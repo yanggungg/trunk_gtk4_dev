@@ -1,0 +1,100 @@
+# Build byproducts of src/make_host.sh (compiled objects, generated
+# Makefiles/headers, per-model selection symlinks, staged/runtime files).
+
+# Compiled objects (none are tracked; safe globally for this C project)
+*.o
+
+# Final/staged binaries and static libs produced by the build
+/nf_host
+/src/nf_host
+/src/lib/libnfdal.a
+/src/nfdal/libnfdal.a
+
+# Generated build files under src/
+/src/Makefile
+/src/Makefile.Rules
+/src/*.built
+/src/webra.made
+/src/make.env
+/src/make_db.env
+/src/tmp
+/src/include/novatek
+/src/include/webra_*.h
+
+# Per-model/arch selection symlinks (retargeted by make_host.sh depending
+# on the model/arch chosen at build time)
+/driver
+/lib/lib_sst
+/webra
+/webra1/lighttpd
+/webra1/tools/debug
+/webra2/nginx
+/webra2/tools/debug
+/webra2/web/app
+
+# webra1/webra2 generated/staged files
+/webra1/mk.conf
+/webra1/src/*.cgi
+/webra1/src/*.fcgi
+/webra1/src/webra_fcgi_def.h
+/webra1/htdocs/cgi-bin/*.cgi
+/webra1/htdocs/cgi-bin/*.fcgi
+/webra1/htdocs/*.fcgi
+/webra2/mk.conf
+/webra2/cgi-bin/
+/webra2/client/webra/webra.fcgi
+/webra2/client/webra/include/webra_feature.h
+/webra2/src/*.fcgi
+/webra2/src/cJSON.h
+/webra2/src/webra_fcgi.h
+/webra2/src/webra_fcgi_app.h
+/webra2/src/webra_fcgi_def.h
+/webra2/sbin/x11vnc
+/webra2/tools/multi_lang/log
+/webra2/tools/multi_lang/newlang/
+/webra2/tools/multi_lang/nf_multilang_string_utf8.txt
+/webra2/web/app-webra2/activex/
+/webra2/web/app-webra2/bplayer.zip
+/webra2/web/app-webra2/error/status-401.html
+/webra2/web/app-webra2/language/
+/webra2/web/app-webra2/styles/styles
+/webra2/web/app-webra2/webra.appcache
+
+# lib/ build outputs
+/lib/libarch.so
+/lib/libicmem.so
+/lib/libsst.so
+/lib/libmtd/*.o
+
+# Runtime/log/env output
+/log/
+/make.env.model
+/data/bplayer/BackupPlayer.exe
+/data/gui/color.cfg
+/data/gui/uxconf.cfg
+/data/install/ramdisk_fwup.gz
+/data/oem_info/tmp.env
+/data/nf_sysdb.conf
+/data/nf_sysdb_version.conf
+
+# DDR-size selector symlink (points at whichever of 3296_2G/3296_4G was
+# selected at build time, same pattern as the symlinks above)
+/RELEASE_BINARY/IPXM5/3296
+
+# Long-untracked legacy GUI icon set (2013-2025 timestamps, unrelated to
+# any specific build run) -- kept out of git per explicit decision
+/data/gui/bmp/
+
+# Previously-tracked files that make_host.sh overwrites in place with a
+# model-specific variant (not symlinks -- real file content differs per
+# selected model), so tracking one model's version is meaningless. Untracked
+# via `git rm --cached` and moved here instead.
+/lib/gobj/include/dispmux.h
+/lib/gobj/include/gobj.h
+/lib/gobj/include/gobjbuddybuffer.h
+/lib/gobj/include/gobjmedia.h
+/lib/gobj/lib/libgobjbuddybuffer.so.0.0.0
+/lib/gobj/lib/libgobjlistbuffer.so.0.0.0
+/lib/gobj/lib/libgobjmedia.so.0.0.0
+/lib/gobj/lib/libipx_dispmux.so
+/run_ipx.sh
