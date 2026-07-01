@@ -1,0 +1,103 @@
+.login-box{
+  margin-top:300px;
+  width: 1000px;
+  
+  display: block;
+
+}
+.login-top {
+  left: 30%;
+  width:400px;
+  height: 50px;
+  top:2px;
+  position: relative;
+  background-color: #f5f5f5;
+  border-top: 1px solid #aaaaaa;
+  border-left: 1px solid #aaaaaa;
+  border-right: 1px solid #aaaaaa;
+  padding: 10px;
+}
+.login-mid{
+  left: 30%;
+  position: relative;
+  width:400px;
+  height:100px overflow-auto;
+  background-color: #fafafa;
+  border-left: 1px solid #aaaaaa;
+  border-right: 1px solid #aaaaaa;
+  padding-left: 10px;
+  padding-right: 10px;
+
+}
+.login_text{
+  width:100px overflow-auto;
+  display: block;
+}
+.login-bot{
+  left: 30%;
+  position: relative;
+  width: 400px;
+  background-color: #bbbbbb;
+  color: #000000;
+  height:25px;
+  border-left: 1px solid #aaaaaa;
+  border-right: 1px solid #aaaaaa;
+  border-bottom: 1px solid #aaaaaa;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.login-table {
+  margin-left:auto;
+
+}
+.loginhelp{
+  float: right;
+  line-height: 25px;
+
+}
+.passwd-table {
+  margin-left:40px;
+
+}
+.passwd-mid{
+  left: 30%;
+  position: relative;
+  width:400px;
+  height:135px overflow-auto;
+  background-color: #fafafa;
+  border-left: 1px solid #aaaaaa;
+  border-right: 1px solid #aaaaaa;
+  padding-left: 10px;
+  padding-right: 10px;
+
+}
+.passwd-textbox{
+  line-height: 30px;
+}
+.login-error{
+   background: #FFCCCC;
+  border:1px solid #FF9999;
+  margin-bottom: 0px;
+  
+  width:300px;
+  margin-left:57px;
+}
+.login-err-msg{
+  text-align: center;
+  font-weight: bold;
+}
+
+
+.login_tooltip{
+  width: 350px;
+  
+  line-height: 30px;
+  margin-top: 3px;
+  border: 2px solid #b0b0fe;
+  float:right;
+  text-align: center;
+  margin-right: 10px;
+  color: black;
+  background: #ffffff;
+  overflow-y: auto;
+}

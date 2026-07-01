@@ -1,0 +1,284 @@
+  .live .live-left {
+    float: left;
+    background-color: #ffffff;
+    width: 150px;
+    height: 615px;
+    border: 1px solid #b3b3b3;
+    position: relative;
+    clear: left;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    
+    /*border:solid #18191b;*/
+  }
+
+  .live .live-left-nonauth {
+    float: left;
+    background-color: #ffffff;
+    width: 150px;
+    height: 615px;
+    /*border: 1px solid #b3b3b3;*/
+    position: relative;
+    clear: left;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    
+    /*border:solid #18191b;*/
+  }
+
+  .live .live-main.right-hide {
+    right: 0px;
+  }
+
+
+
+
+  .left_title {
+    font-size: 15px;
+    text-align: center;
+    height: 20px;
+    max-width:100%;
+    max-height:20px;
+    font-weight: bold;
+    margin: 0px;
+    padding: 0px;
+  /*
+    background: #f0f9ff;
+    background: -moz-linear-gradient(top,  #f0f9ff 0%, #CFD5D8 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f0f9ff), color-stop(100%,#CFD5D8));
+    background: -webkit-linear-gradient(top,  #f0f9ff 0%,#CFD5D8 100%);
+    background: -o-linear-gradient(top,  #f0f9ff 0%,#CFD5D8 100%);
+    background: -ms-linear-gradient(top,  #f0f9ff 0%,#CFD5D8 100%);
+    background: linear-gradient(top,  #f0f9ff 0%,#CFD5D8 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f0f9ff', endColorstr='#a1dbff',GradientType=0 );
+  */
+  }
+
+  .left-sub-top li{
+    list-style:none;
+    padding-top:2px;
+    padding-bottom:2px;
+    font-size: 12px;
+    /*font:bold;*/
+    color: #9b9ea3;
+    padding-left: 10px;
+
+  }
+
+  .left-sub-top ul{
+    list-style:none;
+    padding-top:5px;
+    padding-bottom:5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #d9dada;
+    list-style:none; 
+    padding-left: 10px;
+    margin: 0px;
+    
+  }
+
+  .left-sub-top{
+    height: 35%;
+    max-height:100%;
+    padding-left:5px;
+    /*overflow: auto;*/
+  }
+
+  .left-sub-down li{
+    padding-top:0px;
+    color:#d9dada;
+    font-size: 12px;
+  }
+
+  .left-sub-down li.right{
+    padding-top:0px;
+    padding-right: 5px;
+    text-align:right;
+  }
+
+  .left-sub-down li.center{
+    padding-top:0px;
+    text-align:center;
+
+  }
+
+  .left-sub-down li.left{
+    padding-left:5px;
+    text-align:none;
+  }
+
+  .ptz{
+    width:25px;
+    height:25px;
+    padding: 0px;
+  }
+
+  .left-sub-down{
+    list-style:none;
+    height: 50%;
+    max-height:100%;
+    padding-left:5px;
+  }
+
+  .pantilt_table{
+    padding-right: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 90px;
+    margin: auto;
+    
+  }
+
+  .ptz_table{
+    width: 80px;
+    height:100px;
+    margin: auto;
+    
+  }
+  .ptz_table tr{
+    padding-top: 2px;
+    padding-bottom: 20px;
+  }
+  .btn_up {
+    width: 20px;
+    height: 20px;
+    margin-left: 5px;
+    background: url(../img/ptz/up.png) no-repeat ;
+  }
+  .btn_down {
+    width: 20px;
+    height: 20px;
+    margin-left: 5px;
+    background: url(../img/ptz/down.png) no-repeat;
+  }
+  .btn_left {
+    width: 20px;
+    height: 20px;
+    background: url(../img/ptz/left.png) no-repeat;
+  }
+  .btn_right {
+    width: 20px;
+    height: 20px;
+    background: url(../img/ptz/right.png) no-repeat;
+  }
+  .btn_home {
+    width: 30px;
+    height: 30px;
+    background: url(../img/ptz/select.png) no-repeat;
+    margin: 0px;
+    padding: 0px;
+  }
+  .btn_minus{
+    width: 16px;
+    height: 16px;
+    background: url(../img/ptz/minus_sm.png) no-repeat;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    margin-left: 5px;
+    padding: 0px;
+    background-color: #ffffff;
+  }
+  .btn_plus{
+    width: 16px;
+    height: 16px;
+    background: url(../img/ptz/plus_sm.png) no-repeat;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 0px;
+  }
+  .img_zoom{
+    width: 16px;
+    height: 16px;
+    background: url(../img/ptz/zoom_sm.png) no-repeat;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 0px; 
+  }
+  .img_focus{
+    width: 16px;
+    height: 16px;
+    background: url(../img/ptz/focus_sm.png) no-repeat;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 0px; 
+  }
+  .img_iris{
+    width: 16px;
+    height: 16px;
+    background: url(../img/ptz/iris_sm.png) no-repeat;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 0px; 
+  }
+
+
+  .up_right {
+    -webkit-transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+    transform: rotate(45deg);
+  /*  filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=6);*/
+
+  filter: progid:DXImageTransform.Microsoft.Matrix(
+              M11=0.7071067811865474,
+              M12=-0.7071067811865477,
+              M21=0.7071067811865477,
+              M22=0.7071067811865474,
+              SizingMethod='auto expand');
+  }
+  .down_right{
+    -webkit-transform: rotate(135deg);
+    -moz-transform: rotate(135deg);
+    -o-transform: rotate(135deg);
+    transform: rotate(135deg);
+    filter: progid:DXImageTransform.Microsoft.Matrix(
+              M11=-0.7071067811865477,
+              M12=-0.7071067811865475,
+              M21=0.7071067811865475,
+              M22=-0.7071067811865477,
+              SizingMethod='auto expand');
+  }
+  .down_left{
+    -webkit-transform: rotate(225deg);
+    -moz-transform: rotate(225deg);
+    -o-transform: rotate(225deg);
+    transform: rotate(225deg);
+    filter: progid:DXImageTransform.Microsoft.Matrix(
+              M11=-0.7071067811865475,
+              M12=0.7071067811865476,
+              M21=-0.7071067811865476,
+              M22=-0.7071067811865475,
+              SizingMethod='auto expand');
+  }
+  .up_left{
+    -webkit-transform: rotate(315deg);
+    -moz-transform: rotate(315deg);
+    -o-transform: rotate(315deg);
+    transform: rotate(315deg);
+    filter: progid:DXImageTransform.Microsoft.Matrix(
+              M11=0.7071067811865476,
+              M12=0.7071067811865475,
+              M21=-0.7071067811865475,
+              M22=0.7071067811865476,
+              SizingMethod='auto expand');
+  }
+
+
+  .ptz-range {
+    width:60px;
+  }
+
+  .dropdown_table{
+    padding:auto;
+    margin-top:20px;
+    margin-left: 20px;
+    margin-bottom:20px;
+  }
+
+  .margin_auto {
+    margin:auto;
+    width: auto;
+  }
+
+

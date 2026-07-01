@@ -1,0 +1,142 @@
+/* logo */
+.header{
+  width: 1002px;
+  border-left: 1px solid #b3b3b3;
+  border-right: 1px solid #b3b3b3;
+
+}
+.header_top{
+  position: relative;
+  height: 50px;
+  margin: 0px;
+  top: 4px;
+  background: url("/img/header/header_bg.jpg") repeat-x bottom;
+}
+.brand-logo {
+  margin: 0px;
+  padding: 0px;
+  height: 42px;
+  width: 120px;
+  background: url(../img/logo.png) no-repeat center;
+}
+.icon-fullscreen {
+  height: 20px;
+  width: 22px;
+  background: url(../img/liveview/oipFullScreen.png) no-repeat right;
+  padding: 0px;
+  margin-right: 3px;
+}
+
+.gnb-entry li {
+  float:right;
+  
+}
+
+.gnb-entry li a{
+  color: black;
+  
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+.gnb-remove_line {
+  border-left: 0px solid #888888;
+}
+
+.gnb-add_line {
+  border-left: 1px solid #888888;
+}
+
+/*.gnb-entry li a:last-child{
+  border-right: none;
+  margin-left: 5px;
+  padding-right: 5px;
+}
+*/
+.gnb-entry {
+  list-style-type: none;
+}
+
+.gnb-entry-li {
+  height:15px;
+  line-height:15px;
+  margin-top: 15px;
+  margin-bottom: 0px;
+  padding-bottom: 0px;
+  border-bottom: 1px ;  
+
+}
+
+.gnb-entry-li .active {
+  /*border-bottom: 1px;*/
+  font-weight: bold;
+}
+
+
+
+.gnb {
+  color: #000000;
+  
+  text-decoration: underline;
+  
+
+}
+.textbar{
+  width: 1000px;
+  height: 20px;
+  background-color: rgb(235,238,243);
+  margin: 1px;
+  padding: 0px;
+  border-left: 0px solid #b3b3b3;
+  border-right: 0px solid #b3b3b3;
+  border-top: 1px solid #b3b3b3;
+  position: relative;
+}
+.header .textbar .textbarleft{
+  float: left;
+  margin-left: 5px;
+  font-weight: bold;
+}
+.header .textbar .textbarright{
+  float: right;
+  margin-right: 5px;
+  font-weight: bold;
+}
+
+
+
+.gnb:active, .gnb.active{
+  font-size: 11px;
+  text-decoration: none;
+  color: #000000;
+}
+
+.login {
+  font-size: 12px;
+  color: #d7d7d7;
+  line-height: 45px;
+}
+
+.login-btn {
+  /* TODO: login 버튼 오른쪽 이미지 받아서 넣어야 함. */
+  width: 15px;
+  height: 15px;
+  margin: 0px 20px 0px 12px;
+
+}
+
+.login a {
+  color: #d7d7d7;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.brand-side{
+  float: left;
+  padding-top: 5px;
+  margin-left: 0px;
+  color: #B3B3B8;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: bold;
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>
+<html class="no-js lt-ie9 lt-ie8 lt-ie7">
+<![endif]-->
+<!--[if IE 7]>
+<html class="no-js lt-ie9 lt-ie8" xmlns:ng="http://angularjs.org">
+<![endif]-->
+<!--[if IE 8]>
+<html class="no-js lt-ie9" xmlns:ng="http://angularjs.org">
+<![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" id="indexhtml">
+<!--<![endif]-->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="description" content="">
+    <title>WebRA 2.0</title>
+    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+    <!-- build:css styles/bootstrap.css -->
+    <link rel="stylesheet" href="components/bootstrap.css/css/bootstrap.css">
+    <!-- <link rel="stylesheet" href="components/datetimepicker/css/bootstrap-datetimepicker.min.css"> -->
+    <!-- <link rel="stylesheet" href="components/slider/css/slider.css"> -->
+    <!-- endbuild -->
+    <!-- <link rel="stylesheet" href="components/bootstrap.css/css/bootstrap-responsive.css"> -->
+    <!-- build:css styles/main.css -->
+<!--     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/live.css">
+    <link rel="stylesheet" href="styles/live-left.css">
+    <link rel="stylesheet" href="styles/live-right.css">
+    <link rel="stylesheet" href="styles/live-toolbar.css">
+    <link rel="stylesheet" href="styles/search.css">
+    <link rel="stylesheet" href="styles/archive.css">
+    <link rel="stylesheet" href="styles/setup.css">
+    <link rel="stylesheet" href="styles/info.css">
+    <link rel="stylesheet" href="styles/setup-menu.css"> -->
+    <link rel="stylesheet" href="styles/module/player/player.css">
+    <!-- endbuild -->
+  </head>
+  <body id="ng-app" ng-app="LivePopup" ng-controller="popupWindowCtrl" class="popupPlayer" style="overflow:hidden;">
+    <!--[if lt IE 7]>
+      <p class="chromeframe">You are using an outdated browser. <a href="http://browsehappy.com/">Upgrade your browser today</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to better experience this site.</p>
+      <script src="components/css3/PIE_IE678.js"></script>
+    <![endif]-->
+    <!--[if lt IE 9]>
+      <script src="components/css3/PIE_IE678.js"></script>
+      <script src="components/html5shiv/html5shiv.min.js"></script>
+      <script src="components/respond/respond.min.js"></script>
+      <script src="components/es5-shim/es5-shim.js"></script>
+      <script src="components/json3/lib/json3.min.js"></script>
+    <![endif]-->
+
+
+    <!-- build:js scripts/libs.js -->
+    <script src="components/jquery/jquery.js"></script>
+    <script src="components/angular/angular.js"></script>
+    <script src="components/angular-resource/angular-resource.js"></script>
+    <script src="components/angular-cookies/angular-cookies.js"></script>
+    <script src="components/angular-cookie-master/angular-cookie.js"></script>
+
+    <script src="components/angular-sanitize/angular-sanitize.js"></script>
+    <script src="components/breezeJS/q.min.js"></script>
+    <script src="components/breezeJS/breeze.debug.js"></script>
+    <!-- <script src="components/bootstrap.css/js/bootstrap.js"></script> -->
+    <!-- <script src="components/datetimepicker/js/bootstrap-datetimepicker.min.js"></script> -->
+    <!-- <script src="components/slider/js/bootstrap-slider.js"></script> -->
+    <!-- <script src="components/quicktime/AC_QuickTime.js"></script> -->
+    <script src="components/popupWindow/jquery.popupWindow.js"></script>
+
+    <!-- endbuild -->
+
+    <!--
+    <script src="components/class-js/class.js"></script>
+    <script src="components/class-js/namespace.js"></script>
+    -->
+
+    <!-- build:js scripts/scripts.js -->
+    <!-- <script src="scripts/App.js"></script> -->
+    <!-- <script src="scripts/header/HeaderController.js"></script> -->
+    <!-- Header -->
+    
+
+    <!-- <script src="scripts/footer/FooterController.js"></script> -->
+    <script src="scripts/module/http/HttpService.js"></script>
+    <!-- Module -->
+    <script src="scripts/module/player/PlayerDirective.js"></script>
+    <script src="scripts/module/player/PlayerActivexService.js"></script>
+    <script src="scripts/module/ip/ipService.js"></script>
+    <!-- <script src="scripts/module/db/get_db.js"></script> -->
+    <!-- <script src="scripts/module/db/set_db.js"></script> -->
+    <script src="scripts/module/validate/validate.js"></script>
+    <!-- <script src="scripts/module/modal_window/modal.js"></script> -->
+    <script src="scripts/module/iecheck/iecheck.js"></script>
+    <script src="scripts/module/nf_api/api.js"></script>
+    <script src="scripts/module/mjpeg/mjpeg.js"></script>
+    <script src="scripts/module/cookie/cookie.js"></script>
+    <script src="scripts/module/info/information.js"></script>
+    <!-- Live -->
+    <!-- <script src="scripts/live/LiveController.js"></script> -->
+    <!-- Setup -->
+	<script src="scripts/live/popupWindow.js"></script>
+	<!-- <script src="scripts/sessionSetup/sessionSetupController.js"></script> -->
+	<!-- <script src="scripts/test/TestController.js"></script> -->
+    <!-- endbuild -->
+    <!--
+    <script src="scripts/setup/SetupModel.js"></script>
+    <script src="scripts/setup/SetupDirective.js"></script>
+    <script src="scripts/setup/SetupService.js"></script>
+    <script src="scripts/setup/SetupFilter.js"></script>
+    <script src="scripts/base/BaseController.js"></script>
+    <script src="scripts/base/EventDispatcher.js"></script>
+    <script src="scripts/base/Notifications.js"></script>
+    <script src="scripts/setup/SetupNavDirective.js"></script>
+    <script src="scripts/setup/SetupCommonController.js"></script>
+    <script src="scripts/setup/PageModel.js"></script>
+    <script src="scripts/setup/PageService.js"></script>
+    <script src="scripts/setup/display/OsdController.js"></script>
+    <script src="scripts/search/SearchController.js"></script>
+    <script src="scripts/archive/ArchiveController.js"></script>
+    <script src="scripts/info/InfoController.js"></script>
+    <script src="scripts/login/LoginController.js"></script>
+    <script src="scripts/test/TestController.js"></script>
+    -->
+    <!-- <script src="scripts/setup/SetupController.js"></script> -->
+    <!-- <script src="scripts/setup/SetupPageController.js"></script> -->
+    <!-- <script src="scripts/setup/SetupService.js"></script> -->
+    <div id="popupWindow" ng-include="viewplayer" class="popupPlayer" ng-init="init()">
+    </div>
+    
+
+  </body>
+</html>

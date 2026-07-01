@@ -1,0 +1,75 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.info.swver",
+        "param": "swver"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.hwver",
+        "param": "hwver"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.dateform",
+        "param": "dateform"
+      },
+      {
+        "type": "API",
+        "id": "system/get_license",
+        "param": "license_data"
+      },
+      {
+        "type": "API",
+        "id": "system/get_cam_license",
+        "param": "cam_license_data"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "system/set_license",
+        "param": "license_data"
+      },
+      {
+        "type": "API",
+        "id": "system/set_cam_license",
+        "param": "cam_license_data"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "sys"
+      }
+    ]
+  },
+  "decoding_license_key": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/decoding_license_key",
+          "param": "decoding_license_key"
+        }
+      ]
+    }
+  },
+  "import_from_server": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/import_from_server",
+          "param": "import_from_server"
+        }
+      ]
+    }
+  }
+}

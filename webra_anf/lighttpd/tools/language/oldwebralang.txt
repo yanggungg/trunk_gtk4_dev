@@ -1,0 +1,519 @@
+Key	EN	ENUK	KO
+LTXT_LM_SYSTEM_STARTED	 System Started	 System Started	시스템 시작
+LTXT_LM_SYSTEM_SHUTDOWN	 System Shutdown	 System Shutdown	시스템 종료
+LTXT_LM_ABNORMAL_SHUTDOWN_DETECTED	 Abnormal Shutdown Detected	 Abnormal Shutdown Detected	비정상 종료
+LTXT_LM_SYSTEM_RECOVERED	 System Recovered	 System Recovered	시스템 복구
+LTXT_LM_SYSTEM_DATE/TIME_CHANGED	 System Date/Time Changed : 	 System Date/Time Changed : 	시스템 날짜/시간 변경 :
+LTXT_LM_FIRMWARE_UPGRADE_START	 Firmware Upgrade Start : 	 Firmware Upgrade Start : 	펌웨어 업그레이드 시작 :
+LTXT_LM_FORMAT_DISKS	 Format Disks : 	 Format Disks : 	디스크 포맷 :
+LTXT_LM_CHECK_DISK	 Check Disk : 	 Check Disk : 	디스크 검사 :
+LTXT_LM_LOCAL_LOG_ON	 Local Log On : 	 Local Log On : 	로컬 로그 온 :
+LTXT_LM_LOCAL_LOG_OFF	 Local Log Off : 	 Local Log Off : 	로컬 로그 오프 :
+LTXT_LM_REMOTE_LOG_ON	 Remote Log On : 	 Remote Log On : 	원격 로그 온 :
+LTXT_LM_REMOTE_LOG_OFF	 Remote Log Off : 	 Remote Log Off : 	원격 로그 오프 :
+LTXT_LM_REC_SETUP_CHANGED	 Rec. Setup Changed:	 Rec. Setup Changed:	녹화 설정 변경 :
+LTXT_LM_SYS_SETUP_CHANGED	 Sys. Setup Changed:	 Sys. Setup Changed:	시스템 설정 변경 :
+LTXT_LM_SENSOR	 Sensor 	 Sensor 	센서 
+LTXT_LM_MOTION_DETECTION	 Motion Detection 	 Motion Detection 	모션 감지 
+LTXT_LM_VIDEO_ON	 Video On : #	 Video On : #	 영상 연결  : #
+LTXT_LM_VIDEO_LOSS	 Video Loss : #	 Video Loss : #	 영상 없음 : #
+LTXT_LM_USER_DEFINED_EVENT	 User Defined Event 	 User Defined Event 	 사용자 정의 이벤트 
+LTXT_LM_SMART_WARNING	 S.M.A.R.T. Warning : 	 S.M.A.R.T. Warning : 	 S.M.A.R.T. 경고 : 
+LTXT_LM_HDD_OVER_TEMPERATURE	 HDD Over Temperature : 	 HDD Over Temperature : 	 HDD 온도 초과 : 
+LTXT_LM_DISK_FULL	 Disk Full : 	 Disk Full : 	 디스크 FULL : 
+LTXT_LM_OVERWRITE_START	 Overwrite Start : 	 Overwrite Start : 	 덮어쓰기 시작 : 
+LTXT_LM_REC_CONT_START	Recording On : #	Recording On : #	녹화 시작 : #
+LTXT_LM_REC_ALARM_START	Alarm Recording On : #	Alarm Recording On : #	알람 녹화 시작 : #
+LTXT_LM_REC_MOTION_START	Motion Recording On : #	Motion Recording On : #	모션 녹화 시작 : #
+LTXT_LM_REC_USER_START	User Recording On : #	User Recording On : #	사용자 녹화 시작 : #
+LTXT_LM_REC_PANIC_START	Panic Recording On : #	Panic Recording On : #	긴급 녹화 시작 : #
+LTXT_LM_REC_CONT_STOP	Recording Off : #	Recording Off : #	연속 녹화 중지 : #
+LTXT_LM_REC_ALARM_STOP	Alarm Recording Off : #	Alarm Recording Off : #	알람 녹화 중지 : #
+LTXT_LM_REC_MOTION_STOP	Motion Recording Off : #	Motion Recording Off : #	모션 녹화 중지 : #
+LTXT_LM_REC_USER_STOP	User Recording Off : #	User Recording Off : #	사용자 녹화 중지 : #
+LTXT_LM_REC_PANIC_STOP	Panic Recording Off : #	Panic Recording Off : #	긴급 녹화 중지 : #
+LTXT_LOF_LIVE_DISPLAY	 Live Display	 Live Display	 라이브
+LTXT_LOF_SEARCH	 Search	 Search	 검색
+LTXT_LOF_ARCHIVING	 Archiving	 Archiving	 저장
+LTXT_LOF_SYSTEM_SETUP	 System Setup	 System Setup	 시스템 설정
+LTXT_LOF_RECORD_SETUP	 Record Setup	 Record Setup	 녹화 설정
+LTXT_REC_RECORD_MODE	Record Mode	Record Mode	녹화 모드
+LTXT_REC_NORMAL_REC_PARAMETER	Normal Rec. Parameter	Normal Rec. Parameter	연속녹화. 옵션
+LTXT_REC_NORMAL_REC_SCHEDULE	Normal Rec. Schedule	Normal Rec. Schedule	연속녹화. 스케쥴
+LTXT_REC_INTENSIVE_REC_PARAMETER	Intensive Rec. Parameter	Intensive Rec. Parameter	집중 녹화. 옵션
+LTXT_REC_INTENSIVE_REC_SCHEDULE	Intensive Rec. Schedule	Intensive Rec. Schedule	집중 녹화. 스케쥴
+LTXT_REC_SWITCHING_REC_PARAMETER	Switching Rec. Parameter	Switching Rec. Parameter	스위칭 녹화. 옵션
+LTXT_REC_PANIC_REC_PARAMETER	Panic Rec. Parameter	Panic Rec. Parameter	수동 녹화. 옵션
+LTXT_REC_RECORD_OPERATION	Record Operation	Record Operation	녹화 모드
+LTXT_REC_SIMPLE_RECORD	Simple Record	Simple Record	간단 녹화
+LTXT_REC_ADV_REC_DAY_PARAMETER	ADV. Rec. Day Parameter	ADV. Rec. Day Parameter	고급 녹화. 일간 옵션
+LTXT_REC_ADV_REC_DAY_SCHEDULE	ADV. Rec. Day Schedule	ADV. Rec. Day Schedule	고급 녹화. 일간 스케쥴
+LTXT_REC_ADV_REC_WEEK_PARAMETER	ADV. Rec. Week Parameter	ADV. Rec. Week Parameter	고급 녹화. 주간 옵션
+LTXT_REC_ADV_REC_WEEK_SCHEDULE	ADV. Rec. Week Schedule	ADV. Rec. Week Schedule	고급 녹화. 주간 스케쥴
+LTXT_REC_CONT_REC_PARAMETER	CONT. Rec. Parameter	CONT. Rec. Parameter	연속 녹화. 옵션
+LTXT_REC_CONT_REC_SCHEDULE	CONT. Rec. Schedule	CONT. Rec. Schedule	연속 녹화. 스케쥴
+LTXT_REC_ALARM_REC_PARAMETER	Alarm Rec. Parameter	Alarm Rec. Parameter	알람 녹화. 옵션
+LTXT_REC_ALARM_REC_SCHEDULE	Alarm Rec. Schedule	Alarm Rec. Schedule	알람 녹화. 스케쥴
+LTXT_REC_CONTMOTION_REC_PARAMETER	CONT/Motion Rec. Parameter	CONT/Motion Rec. Parameter	연속/모션 녹화. 옵션
+LTXT_REC_CONTMOTION_REC_SCHEDULE	CONT/Motion Rec. Schedule	CONT/Motion Rec. Schedule	연속/모션 녹화. 스케쥴
+LTXT_REC_MOTION_REC_PARAMETER	Motion Rec. Parameter	Motion Rec. Parameter	모션 녹화. 옵션
+LTXT_REC_MOTION_REC_SCHEDULE	Motion Rec. Schedule	Motion Rec. Schedule	모션 녹화. 스케쥴
+LTXT_REC_NETWORK_STREAM_PARAMETER	Streaming  Parameter	Streaming  Parameter	스트리밍 파라미터
+LTXT_REC_NETWORK_STREAM_SCHEDULE	Streaming Schedule	Streaming Schedule	스트리밍 스케쥴
+LTXT_SYS_CAMERA_TITLE	Camera Title	Camera Title	카메라 이름
+LTXT_SYS_CAMERA_COLOR	Camera Color	Camera Color	카메라 색상
+LTXT_SYS_CAMERA_PTZ	Camera PTZ	Camera PTZ	카메라 PTZ
+LTXT_SYS_CAMERA_OSD	Camera OSD	Camera OSD	카메라 OSD
+LTXT_SYS_DISPLAY_SCREEN_TEMPLATE	Display Screen Template	Display Screen Template	화면 템플릿
+LTXT_SYS_SPEAKER	Speaker	Speaker	스피커
+LTXT_SYS_AUDIO	Audio	Audio	오디오
+LTXT_SYS_USER_GROUP	User Group	User Group	사용자 그룹
+LTXT_SYS_NETWORK_PROTOCOL	Network Protocol	Network Protocol	네트워크 프로토콜
+LTXT_SYS_NETWORK_EMAIL	Network E-mail	Network E-mail	네트워크 E-mail
+LTXT_SYS_CAMERA_COVERT	Camera Covert	Camera Covert	영상 숨김
+LTXT_SYS_CAMERA_MOTION_SENSOR	Camera Motion Sensor	Camera Motion Sensor	카메라 모션 센서
+LTXT_SYS_SYSTEM_MANAGEMENT	System Management	System Management	시스템 관리
+LTXT_SYS_CAMERA_AUDIO_MAPPING	Camera Audio Mapping	Camera Audio Mapping	오디오 연결
+LTXT_SYS_DISPLAY_OSD	Display OSD	Display OSD	화면 OSD
+LTXT_SYS_DISPLAY_MONITOR	Display Monitor	Display Monitor	화면 모니터
+LTXT_SYS_AUTO_LOGOUT	Auto Logout	Auto Logout	자동 로그아웃
+LTXT_OFF	 Off	 Off	해제
+LTXT_ON	 On	 On	설정
+LTXT_INTERNAL	 Internal	 Internal	내부 
+LTXT_EXTERNAL	 External	 External	외부
+LTXT_RTYPE_CONTINUOUS	Continuous	Continuous	연속
+LTXT_RTYPE_SENSOR	Sensor	Sensor	센서
+LTXT_RTYPE_MOTION	Motion	Motion	모션
+LTXT_RTYPE_USER_EVENT	User event	User event	사용자 이벤트
+LTXT_RTYPE_PANIC	Panic	Panic	수동
+LTXT_STORAGE	 Storage	 Storage	저장장치
+LTXT_LOG_ERR	Unknown Message!!	 Known Message!!	알수없는메세지!!
+LTXT_MSG_WAIT	Please wait...	Please wait...	기다려주세요...
+LTXT_MSG_RUN	Process is running...	Process is running...	실행중...
+LTXT_MSG_ALREADY	Is already running...	Is already running...	이미실행중...
+LTXT_ERR_COMPLETE	Complete!	Complete!	완료!
+LTXT_ERR_FAIL	Fail!	Fail!	실패!
+LTXT_ERR_SUCCESS	Success!	Success!	성공!
+LTXT_ERR_FIELDASTERISK	Field Error! Look at the Mouse Focus Field	Field Error! Look at the Mouse Focus Field	에러!마우스포커스위치를보세요.
+LTXT_ERR_FIELDEMPTY	Field is Empty! 	Field is Empty! 	비어있음.!
+LTXT_ERR_FIELDLENOVER	Field value is length over! 	Field value is length over! 	값의길이가큼!
+LTXT_ERR_FIELDLENSHORT	Field value is length Short! 	Field value is length Short! 	값의길이가작음!
+LTXT_ERR_FIELDVALOVER	Field value is greater than Maximum Value! 	Field value is greater than Maximum Value! 	최대값을넘었음!
+LTXT_ERR_FIELDVALOVERFPS	Maximum FPS has been exceeded	Maximum FPS has been exceeded	최대 FPS 값을 넘었습니다. 
+LTXT_ERR_FIELDVALLESS	Field value is less than Minimum Value! 	Field value is less than Minimum Value! 	최소값보다작음!
+LTXT_ERR_SPECIALCHAR	Contains special characters in field! 	Contains special characters in field! 	특수문자에러!
+LTXT_ERR_EMAIL	E-mail format error! 	E-mail format error! 	이메일포맷에러!
+LTXT_ERR_LANGUAGE	Only English language! 	Only English language! 	영문자만입력가능!
+LTXT_ERR_DVRINSETUP	DVR setup is being configured by local administrator.!	DVR setup is being configured by local administrator.!	Local Administrator가 DVR 설정 변경 중 입니다. 잠시 후 다시 시도하여 주십시오.
+LTXT_ERR_DVRINARCH	DVR Archiving is being configured by local administrator.!	DVR Archiving is being configured by local administrator.!	Local Administrator가 백업 중 입니다. 잠시 후 다시 시도하여 주십시오.
+LTXT_ERR_DVRINARCH_SAMSUNG	DVR Backup is being configured by local administrator.! 	DVR Backup is being configured by local administrator.! 	Local Administrator가 DVR 백업 중 입니다. 잠시 후 다시 시도하여 주십시오.
+LTXT_ERR_DVRINPLAYBACK	DVR Playback is being configured by local administrator.! 	DVR Playback is being configured by local administrator.! 	Local Administrator가 영상재생중 입니다. 잠시 후 다시 시도하여 주십시오.
+LTXT_ERR_WEBINPLAYBACKORARCH	Playback or Archving is being configured by other Web Remote Agent.! 	Playback or Archving is being configured by other Web Remote Agent.! 	다른 Web Remote Agent에서 재생 또는 백업 중입니다. 
+LTXT_DELMSG	Do you want to delete?	Do you want to delete?	삭제하시겠습니까?
+LTXT_SAVEMSG	Do you want to save?	Do you want to save?	저장하시겠습니까?
+LTXT_DISPLAYCHANNEL	Display Channel	Display Channel	채널선택
+LTXT_OLD_DATE	Date Setting error! Field [From] date is large than Field [To] date	Date Setting error! Field [From] date is large than Field [To] date	날짜설정에러! 시작일이 종료일보다 더 미래입니다.
+LTXT_CVTOSDMSG	Covert	Covert	숨김
+LTXT_BROWERERRMSG	Browser Not Support!	Browser Not Support!	브라우저가지원하지않습니다!
+LTXT_ERR_FILESYSTEM_NOT_READY	DVR File System Not Ready! Waiting... 	DVR File System Not Ready! Waiting... 	DVR 파일 시스템이 준비되지 않았습니다. 잠시만 기다려주세요..
+LTXT_ERR_DISCONNECT	DVR Was Disconnected!	DVR Was Disconnected!	DVR과 연결이 끊겼습니다!
+LTXT_ERR_NOPERMISSION	No Permission!	No Permission!	권한없음!
+LTXT_ERR_SEND	Send Error!	Send Error!	전송 실패
+LTXT_ERR_RECV	Receive Error!	Receive Error!	수신 실패
+LTXT_ERR_NODISK	No Disk In DVR!	No Disk In DVR!	DVR에 Disk가 없습니다
+LTXT_ERR_LIVESAVESTOP	Live backup was done!	Live backup was done!	라이브 저장을 중단합니다.
+LTXT_ERR_LIVEBACKUP_HDD	Backup Error! HDD Lack Of Capacity!	Backup Error! HDD Lack Of Capacity!	저장 실패! 하드디스크 용량 부족합니다.!
+LTXT_ERR_IPCHANGE	Disconnect! DVR's IP has been changed.	Disconnect! DVR's IP has been changed.	연결 종료! DVR은 IP가 변경 되었습니다.!
+LTXT_ERR_DISKFORMAT	Disconnect! DVR begins to format	Disconnect! DVR begins to format	연결 종료! DVR은 DISK FORMAT 되었습니다.!
+LTXT_ERR_POWEROFF	Disconnect! DVR has been shut down	Disconnect! DVR has been shut down	연결 종료! DVR은 종료 되었습니다.!
+LTXT_ERR_TIMECHANGE	Disconnect! The time of DVR was changed.	Disconnect! The time of DVR was changed.	연결 종료! DVR은 시간이 변경 되었습니다.!
+LTXT_ERR_FWUPGRAGE	Disconnect! DVR is trying to update its firmware	Disconnect! DVR is trying to update its firmware	연결 종료! DVR은 FW 변경 되었습니다.!
+LTXT_ERR_FACTORYDEFAULT	Disconnect! Factory Default setting was applied (on DVR).	Disconnect! Factory Default setting was applied (on DVR).	연결 종료! DVR은 초기화 되었습니다.!
+LTXT_ERR_DISKMAN	Disconnect! DVR is now changing the disk configuration.	Disconnect! DVR is now changing the disk configuration.	연결 종료! DVR은 DISK 관리합니다.!
+LTXT_ERR_USERMAN	Disconnect! DVR Is managing user information.	Disconnect! DVR Is managing user information.	연결 종료! DVR은 USER 관리합니다!
+LTXT_ERR_SYSDBLOAD	Disconnect! DVR has reloaded the database.	Disconnect! DVR has reloaded the database.	연결 종료! DVR은 Database를 Load하였습니다!
+LTXT_ERR_RUNSEARCH	Disconnect! Search operation is in progress on DVR	f	연결 종료! DVR은 재생중입니다!
+LTXT_ERR_RUNARCH	Disconnect! Archiving operation is in progress on DVR	Disconnect! Archiving operation is in progress on DVR	여결 종료! DVR은 백업중입니다!
+LTXT_ERR_NETWORK	Network was disconnected	Network was disconnected	네트워크 연결이 끊겼습니다. 
+LTXT_ERR_RECORDINGSETTING	Recording configuration is not valid.	Recording configuration is not valid.	레코딩 설정이 잘못되었습니다.
+LTXT_ERR_MAXCLIENTCONNECT	Exceeded maximum client connection 	Exceeded maximum client connection 	최대 사용자 연결을 초과 하였습니다.
+LTXT_ERR_USERPASSWD	User id or password error.	User id or password error.	사용자 아이디 또는 패스워드 에러입니다. 
+LTXT_ERR_WEBBROWER_ALL_CLOSE	Please close and restart the Web Browser	Please close and restart the Web Browser	모든 Web Brower를 종료하고 재시작 하십시요
+LTXT_LIVE	Live	Live	라이브
+LTXT_PLAYBACK	Search	Search	검색
+LTXT_SETUP	Setup	Setup	셋업
+LTXT_INFOMATION	 Information 	 Information 	정보
+LTXT_ANFWEBREMOTEVIEWER	WEB Remote Viewer	WEB Remote Viewer	웹 뷰어
+LTXT_ANFTITLE	WEB Remote Viewer	WEB Remote Viewer	웹 뷰어
+LTXT_LIVEDISP_1DIVISION	1 Division	1 Division	1분할
+LTXT_LIVEDISP_4DIVISION	4 Division	4 Division	4분할
+LTXT_LIVEDISP_8DIVISION	8 Division	8 Division	8분할
+LTXT_LIVEDISP_9DIVISION	9 Division	9 Division	9분할
+LTXT_LIVEDISP_16DIVISION	16 Division	16 Division	16분할
+LTXT_LIVEDISP_SEVERALDISP	Several Display	Several Display	여러장
+LTXT_LIVEDISP_ONEDISP	One Display	One Display	한장
+LTXT_LIVEDISP_FULLSCREEN	Full Screen	Full Screen	전체화면
+LTXT_LIVEDISP_SAVE	Save	Save	저장
+LTXT_LIVEDISP_SAVE_STOP	Stop	Stop	멈춤
+LTXT_LIVEDISP_PRINT	Print	Print	프린트
+LTXT_LIVEDISP_CAPTUREIMAGE	Capture Image	Capture Image	이미지캡쳐
+LTXT_LIVEDISP_SETTING	ActiveX Setting	ActiveX Setting	ActiveX설정
+LTXT_OK	Ok	Ok	확인
+LTXT_CANCEL	Cancel	Cancel	취소
+LTXT_SELECT_ALL	All	All	전체
+LTXT_CHANNEL_CH1	CH1	CH1	채널1
+LTXT_CHANNEL_CH2	CH2	CH2	채널2
+LTXT_CHANNEL_CH3	CH3	CH3	채널3
+LTXT_CHANNEL_CH4	CH4	CH4	채널4
+LTXT_CHANNEL_CH5	CH5	CH5	채널5
+LTXT_CHANNEL_CH6	CH6	CH6	채널6
+LTXT_CHANNEL_CH7	CH7	CH7	채널7
+LTXT_CHANNEL_CH8	CH8	CH8	채널8
+LTXT_CHANNEL_CH9	CH9	CH9	채널9
+LTXT_CHANNEL_CH10	CH10	CH10	채널10
+LTXT_CHANNEL_CH11	CH11	CH11	채널11
+LTXT_CHANNEL_CH12	CH12	CH12	채널12
+LTXT_CHANNEL_CH13	CH13	CH13	채널13
+LTXT_CHANNEL_CH14	CH14	CH14	채널14
+LTXT_CHANNEL_CH15	CH15	CH15	채널15
+LTXT_CHANNEL_CH16	CH16	CH16	채널16
+LTXT_RECTITLE_SIZE	Size	Size 	사이즈
+LTXT_RECTITLE_FRAMERATE	Frame Rate	Frame Rate	프레임수
+LTXT_RECTITLE_QUALITY	Quality	Quality	품질
+LTXT_RECTITLE_AUDIO	Audio	Audio	오디오
+LTXT_RECTITLE_FPS	FPS	FPS	FPS
+LTXT_RECTITLE_REMMAIN	Remained	Remained	남음
+LTXT_RECTITLE_ALARM	Alarm	Alarm	알람
+LTXT_SETUPMENU_CAMERA	Camera	Camera	카메라
+LTXT_SETUPMENU_DISPLAY	Display	Display	화면
+LTXT_SETUPMENU_SOUND	Sound	Sound	소리
+LTXT_SETUPMENU_SYSTEM	System	System	시스템
+LTXT_SETUPMENU_RECORD	Record	Record	녹화
+LTXT_SETUPMENU_USER	User	User	유저
+LTXT_SETUPMENU_NETWORK	Network	Network	네트워크
+LTXT_SETUPMENU_EVENTSENSOR	Sensor	Sensor	센서
+LTXT_SETUPMENU_CAM_IPCAMERA	IP Camera	IP Camera	IP카메라
+LTXT_SETUPMENU_CAM_MOTION	Motion	Motion	모션
+LTXT_SETUPMENU_CAM_PTZ	PTZ	PTZ	PTZ
+LTXT_SETUPMENU_DISP_OSD	OSD	OSD	OSD
+LTXT_SETUPMENU_DISP_MONITOR	Monitor	Monitor	모니터
+LTXT_SETUPMENU_SOUND_AUDIO_BUZZER	Audio/Buzzer	Audio/Buzzer	오디오/부저
+LTXT_SETUPMENU_SOUND_BUZZER	Buzzer	Buzzer	부저
+LTXT_SETUPMENU_SYS_DATETIME	Date/Time	Date/Time	날짜/시간
+LTXT_SETUPMENU_SYS_MANAGEMENT	Management	Management	시스템관리
+LTXT_SETUPMENU_SYS_CONTROLDEVICE	Control Device	Control Device	컨트롤장치
+LTXT_SETUPMENU_SYS_CONTROLDEVICE_SAMSUNG	Remote Controller	Remote Controller	원격 조정
+LTXT_SETUPMENU_REC_RECORDINGOPERATION	Operation	Operation	녹화설정
+LTXT_SETUPMENU_REC_ALARMRECORDING	Alarm	Alarm	알람녹화
+LTXT_SETUPMENU_REC_PANICRECORDING	Panic	Panic	수동 녹화
+LTXT_SETUPMENU_REC_ADVANCED	Advanced	Advanced	설정 녹화
+LTXT_SETUPMENU_REC_MANUALRECORDING	Manual	Manual	수동 녹화
+LTXT_SETUPMENU_REC_NETSTREAMING	Network Streaming	Network Streaming	네트워크 전송
+LTXT_SETUPMENU_USER_MANAGEMENT	Management	Management	사용자관리
+LTXT_SETUPMENU_USER_AUTHORITY	Authority	Authority	사용자권한
+LTXT_SETUPMENU_USER_LOGOUT	Log Out	Log Out	로그아웃
+LTXT_SETUPMENU_NET_IPSETUP	Network	Network	네트워크설정
+LTXT_SETUPMENU_NET_EMAIL	E-mail	E-mail	이메일
+LTXT_SETUPMENU_EVENT_HDDEVENT	HDD Event	HDD Event	HDD이벤트
+LTXT_SETUPMENU_EVENT_ALARMINPUT	Alarm Input	Alarm Input	알람입력
+LTXT_SETUPMENU_EVENT_ALARMOUTPUT	Alarm Output	Alarm Output	알람출력
+LTXT_SETUPMENU_EVENT_BUZZEROUT	Buzzer Out	Buzzer Out	부저출력
+LTXT_SETUPMENU_EVENT_EMAILNOTIFICATION	E-mail Notification	E-mail Notification	이메일통지
+LTXT_SETUPMENU_EVENT_ALARMOUTPUT	Alarm Output	Alarm Output	알람출력
+LTXT_LIVE_CHANNELNO	Channel No	Channel No	채널번호
+LTXT_LIVE_REFRESHTIME	Refresh Time	Refresh Time	새로고침시간
+LTXT_LIVE_ALARM	Alarm	Alarm	알람
+LTXT_LIVE_MOTION	Motion	Motion	모션
+LTXT_LIVE_VIDEOLOSS	Video Loss	Video Loss	영상 손실
+LTXT_LIVE_RECORDING	Recording 	Recording 	녹화
+LTXT_LIVE_ALARMOUT	Alarm Out	Alarm Out	알람아웃
+LTXT_LIVE_STATUS	Status	Status	상태
+LTXT_LIVE_LOG	Log	Log	로그
+LTXT_LIVE_PTZ	PTZ	PTZ	PTZ
+LTXT_LIVE_LOGCAMTITLE	Camera Title	Camera Title	카메라타이틀
+LTXT_LIVE_LOGDATETIME	Date Time	Date Time	날짜/시간
+LTXT_LIVE_LOGLOG	Log	Log	로그
+LTXT_LIVE_PTZPATTERN	Pattern	Pattern	패턴
+LTXT_LIVE_PTZPRESET	Preset	Preset	프리셋
+LTXT_LIVE_PTZSWING	Swing	Swing	스윙
+LTXT_LIVE_SWINGSTART	Start	Start	시작
+LTXT_LIVE_SWINGEND	End	End	끝
+LTXT_LIVE_PTZFOCUS	Focus	Focus	포커스
+LTXT_LIVE_PTZZOOM	Zoom	Zoom	확대
+LTXT_LIVE_PTZIRIS	Iris	Iris	조리개
+LTXT_LIVE_PTZPTZ	PTZ	PTZ	PTZ
+LTXT_LIVE_RELOAD	Reload	Reload	재설정
+LTXT_LIVE_PAGEDOWN	Page Down	Page Down	다음페이지
+LTXT_LIVE_PAGEUP	Page Up	Page Up	이전페이지
+LTXT_LIVE_PATTERNSET	Set	Set	셋팅
+LTXT_LIVE_PATTERNRUN	Run	Run	동작
+LTXT_LIVE_PATTERNRUN	Run	Run	동작
+LTXT_LIVE_PRESETSET	Set	Set	셋팅
+LTXT_LIVE_PRESETRUN	Run	Run	동작
+LTXT_LIVE_SWINGRUN	Run	Run	동작
+LTXT_SEARCHBYEVENT_SEARCHBYTIME	Search By Time	Search By Time	시간검색
+LTXT_SEARCHBYEVENT_SEARCHBYEVENT	Search By Event	Search By Event	로그검색
+LTXT_SEARCHBYEVENT_EVENT	Event	Event	이벤트
+LTXT_SEARCHBYEVENT_ALL	All	All	모두선택
+LTXT_SEARCHBYEVENT_SYSTEM	System	System	시스템
+LTXT_SEARCHBYEVENT_SETUP	Setup	Setup	셋업
+LTXT_SEARCHBYEVENT_MOTION	Motion	Motion	모션
+LTXT_SEARCHBYEVENT_SMART	S.M.A.R.T. 	S.M.A.R.T. 	S.M.A.R.T.
+LTXT_SEARCHBYEVENT_ALARM	Alarm	Alarm	알람
+LTXT_SEARCHBYEVENT_VIDEOLOSS	Video Loss	Video Loss	비디오
+LTXT_SEARCHBYEVENT_RECORD	Record	Record	녹화
+LTXT_SEARCHBYEVENT_OTHER	Other	Other	그외
+LTXT_SEARCHBYEVENT_PERIOD	Period	Period	기간
+LTXT_SEARCHBYEVENT_FROM	From	From	시작
+LTXT_SEARCHBYEVENT_TO	To	To	끝
+LTXT_SEARCHBYEVENT_DATETIME	Date / Time	Date / Time	날짜/시간
+LTXT_SEARCHBYEVENT_LOG	Log	Log	로그
+LTXT_SEARCHBYEVENT_RF	RF	RF	역방향배속재생
+LTXT_SEARCHBYEVENT_BACKPLAY	Back Play	Back Play	역방향재생
+LTXT_SEARCHBYEVENT_PAUSE	Pause	Pause	멈춤
+LTXT_SEARCHBYEVENT_PLAY	Play	Play	재생
+LTXT_SEARCHBYEVENT_FF	FF	FF	배속재생
+LTXT_SEARCHBYEVENT_BTNSEARCH	Search	Search	검색
+LTXT_SEARCHBYEVENT_PAGEDOWN	Page Down	Page Down	이전페이지
+LTXT_SEARCHBYEVENT_PAGEUP	Page Up	Page Up	다음페이지
+LTXT_SEARCHBYTIME_SEARCHBYTIME	Search By Time	Search By Time	시간검색
+LTXT_SEARCHBYTIME_SEARCHBYEVENT	Search By Event	Search By Event	로그검색
+LTXT_SEARCHBYTIME_PRE	PRE	PRE	일반
+LTXT_SEARCHBYTIME_CONTINUOUS	Continuous	Continuous	연속
+LTXT_SEARCHBYTIME_TIMER	Timer	Timer	연속
+LTXT_SEARCHBYTIME_PANIC	Panic	Panic	수동
+LTXT_SEARCHBYTIME_MANUAL	Manual	Manual	수동
+LTXT_SEARCHBYTIME_ALARM	Alarm	Alarm	알람
+LTXT_SEARCHBYTIME_MOTION	Motion	Motion	모션
+LTXT_SEARCHBYTIME_USER	User	User	유저
+LTXT_SEARCHBYTIME_RF	RF	RF	역방향배속재생
+LTXT_SEARCHBYTIME_BACKPLAY	Back Play	Back Play	역방행재생
+LTXT_SEARCHBYTIME_PAUSE	Pause	Pause	멈춤
+LTXT_SEARCHBYTIME_PLAY	Play	Play	재생
+LTXT_SEARCHBYTIME_FF	FF	FF	배속재생
+LTXT_SEARCHBYTIME_REFRESH	Refresh	Refresh	새로고침
+LTXT_SEARCHBYTIME_START	Play	Play	재생
+LTXT_SEARCHBYTIME_BACKUP	Backup	Backup	백업
+LTXT_SETUPCAMCAM_TITLE	Camera Title	Camera Title	카메라타이틀
+LTXT_SETUPCAMCAM_COVERT	Covert	Covert	화면숨김
+LTXT_SETUPCAMCAM_AUDIO	Audio	Audio	오디오
+LTXT_SETUPCAMPTZ_PTZSETTING	PTZ Setting	PTZ Setting	PTZ셋팅
+LTXT_SETUPCAMPTZ_ADDRESS	Address	Address	주소
+LTXT_SETUPCAMPTZ_AUTOFOCUS	Auto Focus	Auto Focus	자동포커스
+LTXT_SETUPCAMPTZ_PTSPEED	P/T Speed	P/T Speed	P/T속도
+LTXT_SETUPCAMPTZ_FOCUSSPEED	Focus Speed	Focus Speed	포커스속도
+LTXT_SETUPCAMPTZ_PROTOCOL	Protocol	Protocol	프로토콜
+LTXT_SETUPCAMPTZ_BAUDRATE	Baudrate	Baudrate	전송속도
+LTXT_SETUPCAMPTZ_AUTOIRIS	Auto Iris	Auto Iris	자동조리개
+LTXT_SETUPCAMPTZ_ZOOMSPEED	Zoom Speed	Zoom Speed	줌속도
+LTXT_SETUPCAMPTZ_IRISSPEED	Iris Speed	Iris Speed	조리개속도
+LTXT_SETUPCAMMOTION_MOTIONSETTING	Motion Setting	Motion Setting	모션셋팅
+LTXT_SETUPCAMMOTION_SELECT	Select	Select	선택
+LTXT_SETUPCAMMOTION_NORMAL	Normal	Normal	해제
+LTXT_SETUPCAMMOTION_SELECTALL	Select All	Select All	전체선택
+LTXT_SETUPCAMMOTION_REVERSEALL	REVERSE ALL	REVERSE ALL	전체반전
+LTXT_SETUPCAMMOTION_DELETEALL	Delete All	Delete All	전체해제
+LTXT_SETUPCAMMOTION_SENSITIVITY	Sensitivity	Sensitivity	감도
+LTXT_SETUPDISPOSD_OSDSETTING	OSD Setting	OSD Setting	OSD셋팅
+LTXT_SETUPDISPOSD_STATUSBARTIMEOUT	Status Bar Timeout	Status Bar Timeout	상태바타임아웃
+LTXT_SETUPDISPOSD_CAMERATITLE	Camera Title	Camera Title	카메라타이틀
+LTXT_SETUPDISPOSD_RECORDINGMODEICON	Recording Mode Icon	Recording Mode Icon	녹화모드아이콘
+LTXT_SETUPDISPOSD_BORDER	Border	Border	테두리
+LTXT_SETUPDISPOSD_BORDERCOLOR	Border Color	Border Color	테두리색상
+LTXT_SETUPDISPOSD_MOTIONSENSORDISPLAY	Motion Sensor Display	Motion Sensor Display	움직임감지출력
+LTXT_SETUPDISPOSD_MOTIONCOLOR	Motion Color	Motion Color	움직임감지색상
+LTXT_SETUPDISPOSD_LANGUAGE	Language	Language	언어
+LTXT_SETUPDISPMONITOR_MONITORSETTING	Monitor Setting	Monitor Setting	모니터설정
+LTXT_SETUPDISPMONITOR_SEQUENCEDWELL	Sequence Dwell	Sequence Dwell	시퀀스유지시간
+LTXT_SETUPDISPMONITOR_SPOTDWELL	Spot Dwell	Spot Dwell	스팟유지시간
+LTXT_SETUPDISPMONITOR_DEINTERLACEMODE	De-interlace Mode	De-interlace Mode	디-인터레이스모드
+LTXT_SETUPDISPMONITOR_ALARMPOPUPMODE	Alarm Pop-up Mode	Alarm Pop-up Mode	알람팝업모드
+LTXT_SETUPDISPMONITOR_ALARMPOPUPDWELL	Alarm Pop-up Dwell	Alarm Pop-up Dwell	알람팝업유지시간
+LTXT_SETUPDISPMONITOR_MOTIONPOPUPMODE	Motion Pop-up Mode	Motion Pop-up Mode	모션팝업모드
+LTXT_SETUPDISPMONITOR_MOTIONPOPUPDWELL	Motion Pop-up Dwell	Motion Pop-up Dwell	모션팝업유지시간
+LTXT_SETUPDISPSOUND_AUDIOSETTING	Audio Setting	Audio Setting	오디오설정
+LTXT_SETUPDISPSOUND_LIVEAUDIO	Live Audio	Live Audio	라이브오디오
+LTXT_SETUPDISPSOUND_DEFAULTAUDIOCHANNEL	Default Audio Channel	Default Audio Channel	기본오디오체널
+LTXT_SETUPDISPSOUND_NETWORKAUDIOTRANSMISSION	Network Audio Transmission	Network Audio Transmission	네트워크오디오전송
+LTXT_SETUPDISPSOUND_NETWORKAUDIORECEIVE	Network Audio Receive	Network Audio Receive	네트워크오디오수신
+LTXT_SETUPDISPSOUND_BUZZERSETTING	Buzzer Setting	Buzzer Setting	부저설정
+LTXT_SETUPDISPSOUND_KEYPAD	Keypad	Keypad	키패드
+LTXT_SETUPSYSDATETIME_DATETIMESETTING	Date/Time Setting	Date/Time Setting	날짜/시간설정
+LTXT_SETUPSYSDATETIME_DATEFORMAT	Date Format	Date Format	날짜형식
+LTXT_SETUPSYSDATETIME_TIMEFORMAT	Time Format	Time Format	시간형식
+LTXT_SETUPSYSDATETIME_NETWORKTIMESERVERSETUP	Network Time Server Setup	Network Time Server Setup	네트워크시간서버설정
+LTXT_SETUPSYSDATETIME_TIMEZONESETUP	Time Zone Setup	Time Zone Setup	타임존설정
+LTXT_SETUPSYSDATETIME_DST	D.S.T	D.S.T	D.S.T
+LTXT_SETUPSYSDATETIME_SYNC	SYNC	SYNC	동기
+LTXT_SETUPSYSMANAGE_SYSTEMINFORMATIONSETTING	System Information Setting	System Information Setting	시스템정보설정
+LTXT_SETUPSYSMANAGE_SWVERSION	S/W Version	S/W Version	소프트웨어버전
+LTXT_SETUPSYSMANAGE_HWVERSION	H/W Version	H/W Version	하드웨어버전
+LTXT_SETUPSYSMANAGE_VIDEOSIGNALTYPE	Video Signal Type	Video Signal Type	비디오신호타입
+LTXT_SETUPSYSMANAGE_DISKCAPACITY	Disk Capacity	Disk Capacity	디스크크기
+LTXT_SETUPSYSMANAGE_IPADDRESS	IP Address	IP Address	IP주소
+LTXT_SETUPSYSMANAGE_MACADDRESS	MAC Address	MAC Address	MAC주소
+LTXT_SETUPSYSMANAGE_DDNSDOMAINNAME	DDNS Domain Name	DDNS Domain Name	DDNS도메인이름
+LTXT_SETUPSYSMANAGE_RTSPPORT	RTSP Service Port	RTSP Service Port	RTSP서비스포트
+LTXT_SETUPSYSMANAGE_WEBSERVERPORT	Web Server Port	Web Server Port	웹서버포트
+LTXT_SETUPSYSMANAGE_SYSTEMMANAGEMENTSETTING	System Management Setting	System Management Setting	시스템관리설정
+LTXT_SETUPSYSMANAGE_SYSTEMNAME	System Name	System Name	시스템이름
+LTXT_SETUPSYSMANAGE_FACTORYDEFAULT	Factory Default	Factory Default	기본설정으로변경
+LTXT_SETUPSYSMANAGE_PASSWORD	Password	Password	암호
+LTXT_SETUPSYSMANAGE_LOAD	Load	Load	실행
+LTXT_SETUPSYSMANAGE_DDNSHOSTNAME	DDNS Host Name	DDNS Host Name	DDNS 호스트 이름
+LTXT_SETUPSYSMANAGE_DDNSSTATUS	DDNS Status	DDNS Status	DDNS 상태
+LTXT_SETUPSYSCONTROLDEV_CONTROLDEVICESETTING	Control Device Setting	Control Device Setting	컨트롤장치설정
+LTXT_SETUPSYSCONTROLDEV_SYSTEMID	System ID	System ID	시스템ID
+LTXT_SETUPSYSCONTROLDEV_SYSTEMID_SAMSUNG	Remote Controller ID	Remote Controller ID	원격 장치 ID
+LTXT_SETUPSYSCONTROLDEV_PROTOCOL	Protocol	Protocol	프로토콜
+LTXT_SETUPSYSCONTROLDEV_BAUDRATE	Baud Rate	Baud Rate	전송률
+LTXT_SETUPSYSCONTROLDEV_DEVICE	Device	Device	장치
+LTXT_SETUPRECRECORDINGOPERATION_RECORDINGOPERATIONSETTING	Recording Operation Setting	Recording Operation Setting	녹화운영설정
+LTXT_SETUPRECRECORDINGOPERATION_SCHEDULEMODE	Schedule Mode	Schedule Mode	스케줄모드
+LTXT_SETUPRECRECORDINGOPERATION_PREEVENTRECORDINGTIME	Pre Event Recording Time	Pre Event Recording Time	Pre이벤트녹화시간
+LTXT_SETUPRECRECORDINGOPERATION_POSTEVENTRECORDINGTIME	Post Event Recording Time	Post Event Recording Time	Post이벤트녹화시간
+LTXT_SETUPRECRECORDINGOPERATION_INTENSIVERECORDING	Intensive Recording	Intensive Recording	집중 녹화
+LTXT_SETUPRECRECORDINGOPERATION_INTENSIVERECORDINGPRIORITY	Intensive Recording Priority	Intensive Recording Priority	집중 녹화 우선순위
+LTXT_SETUPRECCONTINUOUS_CONTINUSOUSMOTIONRECORDINGSETTING	Continuous / Motion Recording Setting	Continuous / Motion Recording Setting	연속/모션녹화설정
+LTXT_SETUPRECCONTINUOUS_SIZEFPSQUALITY	Size / FPS / Quality	Size / FPS / Quality	사이즈/FPS/품질
+LTXT_SETUPRECCONTINUOUS_ACTIVATION	Activation	Activation	스케줄
+LTXT_SETUPRECCONTINUOUS_TIME	Time	Time	시간
+LTXT_SETUPRECCONTINUOUSACT_CONTINUSOUSMOTIONRECORDINGSETTING	Continuous / Motion Recording Setting	Continuous / Motion Recording Setting	연속/모션녹화설정
+LTXT_SETUPRECCONTINUOUSACT_SIZEFPSQUALITY	Size / FPS / Quality	Size / FPS / Quality	사이즈/FPS/퀄리티
+LTXT_SETUPRECCONTINUOUSACT_ACTIVATION	Activation	Activation	스케줄
+LTXT_SETUPRECCONTINUOUSACT_TIME	Time	Time	시간
+LTXT_SETUPRECCONTINUOUSACT_NONE	None	None	해제
+LTXT_SETUPRECCONTINUOUSACT_CONT	Cont	Cont	Cont
+LTXT_SETUPRECCONTINUOUSACT_MOT	Mot	Mot	Mot
+LTXT_SETUPRECCONTINUOUSACT_CONTMOT	Cont / Mot	Cont / Mot	Cont/Mot
+LTXT_SETUPRECCONTINUOUSACT_SELECTALL	Select All	Select All	전체선택
+LTXT_SETUPRECCONTINUOUSACT_REVERSEALL	REVERSE ALL	REVERSE ALL	전체반전
+LTXT_SETUPRECCONTINUOUSACT_DELETEALL	Delete All	Delete All	전체해제
+LTXT_SETUPRECALARM_ALARMRECORDINGSETTING	Alarm Recording Setting	Alarm Recording Setting	알람녹화설정
+LTXT_SETUPRECALARM_SIZEFPSQUALITY	Size / FPS / Quality	Size / FPS / Quality	사이즈/FPS/품질
+LTXT_SETUPRECALARM_ACTIVATION	Activation	Activation	스케줄
+LTXT_SETUPRECALARM_TIME	Time	Time	시간
+LTXT_SETUPRECALARMACT_ALARMRECORDINGSETTING	Alarm Recording Setting	Alarm Recording Setting	알람녹화설정
+LTXT_SETUPRECALARMACT_SIZEFPSQUALITY	Size / FPS / Quality	Size / FPS / Quality	사이즈/FPS/품질
+LTXT_SETUPRECALARMACT_ACTIVATION	Activation	Activation	스케줄
+LTXT_SETUPRECALARMACT_TIME	Time	Time	시간
+LTXT_SETUPRECALARMACT_OFF	Off	Off	해제
+LTXT_SETUPRECALARMACT_ON	On	On	선택
+LTXT_SETUPRECALARMACT_SELECTALL	Select All	Select All	전체선택
+LTXT_SETUPRECALARMACT_REVERSEALL	REVERSE ALL	REVERSE ALL	전체반전
+LTXT_SETUPRECALARMACT_DELETEALL	Delete All	Delete All	전체해제
+LTXT_SETUPRECPANIC_NETSTREAMRECORDINGSETTING	Net Streaming Recording Setting	Net Streaming Recording Setting	네트워크 스트리밍 설정
+LTXT_SETUPRECPANIC_PANICRECORDINGSETTING	Panic Recording Setting	Panic Recording Setting	긴급녹화설정
+LTXT_SETUPRECPANIC_MANUALRECORDINGSETTING	Manual Recording Setting	Manual Recording Setting	수동 녹화 시간
+LTXT_SETUPRECPANIC_PANICRECORDINGSETTING_SAMSUNG	Instant Recording Setting	Instant Recording Setting	수동 녹화 시간
+LTXT_SETUPRECMANUAL_RECT_TIME	Manual Recording Time	Manual Recording Time	수동 녹화 시간
+LTXT_SETUPRECSIMPLE_RECORDINGSETTING	Simple Recording Setting	Simple Recording Setting	간단 녹화 설정
+LTXT_SETUPUSERMANAGEMENT_USERMANAGEMENTSETTING	User Management Setting	User Management Setting	사용자관리설정
+LTXT_SETUPUSERMANAGEMENT_USERID	User ID	User ID	사용자ID
+LTXT_SETUPUSERMANAGEMENT_PASSWORD	Password	Password	비밀번호
+LTXT_SETUPUSERMANAGEMENT_GROUP	Group	Group	그룹
+LTXT_SETUPUSERMANAGEMENT_EMAIL	E-mail	E-mail	이메일
+LTXT_SETUPUSERMANAGEMENT_NOTIFICATION	Notification	Notification	통지
+LTXT_SETUPUSERMANAGEMENT_DELADD	Del/Add	Del/Add	삭제/추가
+LTXT_SETUPUSERMANAGEMENT_DEL	Del	Del	삭제
+LTXT_SETUPUSERMANAGEMENT_ADMIN	ADMIN	ADMIN	ADMIN
+LTXT_SETUPUSERMANAGEMENT_MANAGER	MANAGER	MANAGER	MANAGER
+LTXT_SETUPUSERMANAGEMENT_USER	USER	USER	USER
+LTXT_SETUPUSERAUTHORITY_USERAUTHORITYSETTING	User Authority Setting	User Authority Setting	유저인증설정
+LTXT_SETUPUSERAUTHORITY_MANAGER	Manager	Manager	관리자
+LTXT_SETUPUSERAUTHORITY_USER	User	User	유저
+LTXT_SETUPUSERAUTHORITY_SETUP	Setup	Setup	설정
+LTXT_SETUPUSERAUTHORITY_PTZ	PTZ	PTZ	PTZ
+LTXT_SETUPUSERAUTHORITY_SEARCH	Search	Search	검색
+LTXT_SETUPUSERAUTHORITY_ARCHIVING	Archiving	Archiving	저장
+LTXT_SETUPUSERAUTHORITY_REMOTEAGENT	Remote Agent	Remote Agent	웹 뷰어
+LTXT_SETUPUSERLOGOUT_AUTOLOGOUT	Auto Logout	Auto Logout	자동로그아웃
+LTXT_SETUPUSERLOGOUT_DURATION	Duration	Duration	지속시간
+LTXT_SETUPUSERIPSETUP_IPSETUPSETTING	IP Setup Setting	IP Setup Setting	IP설정
+LTXT_SETUPUSERIPSETUP_IPADDRESS	IP Address	IP Address	IP주소
+LTXT_SETUPUSERIPSETUP_SUBNETMASK	Subnet Mask	Subnet Mask	서브넷마스크
+LTXT_SETUPUSERIPSETUP_GATEWAY	Gateway	Gateway	게이트웨이
+LTXT_SETUPUSERIPSETUP_DNS1STSERVER	DNS 1st Server	DNS 1st Server	DNS2차서버
+LTXT_SETUPUSERIPSETUP_DNS2STSERVER	DNS 2nd Server	DNS 2nd Server	DNS1차서버
+LTXT_SETUPUSERIPSETUP_NETCLIENTPORT	RTSP Service Port	RTSP Service Port	RTSP서비스포트
+LTXT_SETUPUSERIPSETUP_WEBSERVICEPORT	Web Server Port	Web Server Port	웹 서비스포트
+LTXT_SETUPUSERIPSETUP_BANDWITH	Bandwidth	Bandwidth	전송폭
+LTXT_SETUPUSERIPSETUP_MAXTXSPEED	Max TX Speed	Max TX Speed	최대전송속도
+LTXT_SETUPUSEREMAIL_EMAILSETTING	E-mail Setting	E-mail Setting	E-메일설정
+LTXT_SETUPUSEREMAIL_SERVER	Server	Server	서버
+LTXT_SETUPUSEREMAIL_PORT	Port	Port	포트
+LTXT_SETUPUSEREMAIL_SECURITY	Security	Security	보안
+LTXT_SETUPUSEREMAIL_USER	User	User	사용자
+LTXT_SETUPUSEREMAIL_PASSWORD	Password	Password	비밀번호
+LTXT_SETUPUSEREMAIL_FROM	From	From	반송메일주소
+LTXT_SETUPUSEREMAIL_DEFAULTSERVER	Default Server	Default Server	기본 서버
+LTXT_SETUPUSEREMAIL_TESTEMAIL	Test E-Mail	Test E-Mail	이메일 테스트
+LTXT_SETUPUSEREMAIL_TEST	Test 	Test 	테스트
+LTXT_SETUPUSERDDNS_SERVERNAME	DDNS Server Name	DDNS Server Name	DDNS 서버 이름
+LTXT_SETUPUSERDDNS_DOMAINNAME	Domain Name	Domain Name	도메인 이름
+LTXT_SETUPEVENTHDDEVENT_HDDEVENTSETTING	HDD Event Setting	HDD Event Setting	하드이벤트설정
+LTXT_SETUPEVENTHDDEVENT_SMARTALARAM	S.M.A.R.T Alarm	S.M.A.R.T Alarm	스마트알람
+LTXT_SETUPEVENTHDDEVENT_CHECKINTERVAL	Check Interval	Check Interval	간격검사
+LTXT_SETUPEVENTHDDEVENT_DISKFULLEVENT	Disk Full Event	Disk Full Event	디스크풀이벤트
+LTXT_SETUPEVENTALARMINPUT_ALARMINPUTSETTING	Alarm Input Setting	Alarm Input Setting	알람입력설정
+LTXT_SETUPEVENTALARMINPUT_OPERATION	Operation	Operation	운영
+LTXT_SETUPEVENTALARMINPUT_TYPE	Type	Type	타입
+LTXT_SETUPEVENTALARMINPUT_TEXT	Text	Text	텍스트
+LTXT_SETUPEVENTALARMOUTPUT_ALARMOUTPUTSETTING	Alarm Output Setting	Alarm Output Setting	알람출력설정
+LTXT_SETUPEVENTALARMOUTPUT_ALARMOUT	Alarm Out	Alarm Out	알람출력
+LTXT_SETUPEVENTALARMOUTPUT_OPERATION	Operation	Operation	운영
+LTXT_SETUPEVENTALARMOUTPUT_MODE	Mode	Mode	모드
+LTXT_SETUPEVENTALARMOUTPUT_TYPE	Type	Type	타입
+LTXT_SETUPEVENTALARMOUTPUT_DURATION	Duration	Duration	지속
+LTXT_SETUPEVENTALARMOUTPUT_HDDEVENT	HDD Event	HDD Event	하드이벤트
+LTXT_SETUPEVENTBUZZER_BUZZEROUTSETTING	Buzzer Out Setting	Buzzer Out Setting	부저출력설정
+LTXT_SETUPEVENTBUZZER_OPERATION	Operation	Operation	운영
+LTXT_SETUPEVENTBUZZER_MODE	Mode	Mode	모드
+LTXT_SETUPEVENTBUZZER_HDDEVENT	HDD Event	HDD Event	하드이벤트
+LTXT_SETUPEVENTBUZZER_DURATION	Duration	Duration	지속
+LTXT_SETUPEVENT_PTZPRESET_OPERATION	Operation	Operation	운영
+LTXT_SETUPEVENT_PTZPRESET_ALARM	Alarm	Alarm	알람
+LTXT_SETUPEVENT_PTZPRESET_VIDEOLOSS	Video Loss	Video Loss	비디오로스
+LTXT_SETUPEVENT_PTZPRESET_MOTION	Motion	Motion	모션
+LTXT_COMBO_MENU_SEC	Sec	Sec	초
+LTXT_COMBO_MENU_ALWAYS	Always	Always	항상
+LTXT_COMBO_MENU_MIN	Min	Min	분
+LTXT_COMBO_MENU_WHITE	White	White	흰색
+LTXT_COMBO_MENU_GRAY	Gray	Gray	회색
+LTXT_COMBO_MENU_YELLOW	Yellow	Yellow	노란색
+LTXT_COMBO_MENU_BLUE	Blue	Blue	파란색
+LTXT_COMBO_MENU_GREEN	Green	Green	녹색
+LTXT_COMBO_MENU_RED	Red	Red	빨간색
+LTXT_COMBO_MENU_AMPM	AM/PM	AM/PM	오전/오후
+LTXT_COMBO_MENU_HOUR	Hour	Hour	시간
+LTXT_COMBO_MENU_YYYYMMDD	YYYY/MM/DD	YYYY/MM/DD	년/월/일
+LTXT_COMBO_MENU_MMDDYYYY	MM/DD/YYYY	MM/DD/YYYY	월/일/년
+LTXT_COMBO_MENU_DDMMYYYY	DD/MM/YYYY	DD/MM/YYYY	일/월/년
+LTXT_COMBO_MENU_DAILY	Daily	Daily	매일
+LTXT_COMBO_MENU_WEEKLY	Weekly	Weekly	주간
+LTXT_COMBO_MENU_SUPER	Super	Super	최상
+LTXT_COMBO_MENU_HIGHEST	Highest	Highest	가장높음
+LTXT_COMBO_MENU_HIGH	High	High	높음
+LTXT_COMBO_MENU_STANDARD	Standard	Standard	표준
+LTXT_COMBO_MENU_LOW	Low	Low	낮음
+LTXT_COMBO_MENU_KBYTE	Kbyte	Kbyte	Kbyte
+LTXT_COMBO_MENU_N0	N/O	N/O	N/O
+LTXT_COMBO_MENU_NC	N/C	N/C	N/C
+LTXT_COMBO_MENU_ADD	Add	Add	생성
+LTXT_COMBO_MENU_DEL	Del	Del	삭제
+LTXT_COMBO_MENU_UNTILKEY	Until Key	Until Key	키 입력까지
+LTXT_COMBO_MENU_ENABLE	Enable	Enable	사용
+LTXT_COMBO_MENU_DISABLE	Disable	Disable	사용하지 않음
+LTXT_COMBO_MENU_LATCHED	Latched	Latched	Latched
+LTXT_COMBO_MENU_TRANSPARENT	Transparent	Transparent	Transparent
+LTXT_COMBO_MENU_NEAREST	Latest	Latest	내림차순
+LTXT_COMBO_MENU_FARTHEST	Oldest	Oldest	오름차순
+LTXT_COMBO_MENU_SUN	Sun	Sun	일
+LTXT_COMBO_MENU_MON	Mon	Mon	월
+LTXT_COMBO_MENU_TUE	Tue	Tue	화
+LTXT_COMBO_MENU_WED	Wed	Wed	수
+LTXT_COMBO_MENU_THU	Thu	Thu	목
+LTXT_COMBO_MENU_FRI	Fri	Fri	금
+LTXT_COMBO_MENU_SAT	Sat	Sat	토
+LTXT_SETUPCAMCAM_CH	CH	CH	채널
+LTXT_CAMCH	CH	CH	채널

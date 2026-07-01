@@ -1,0 +1,134 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "system/get_security",
+        "param": "security"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.enhanced_pw",
+        "param": "enhanced_pw"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.login_search_arch",
+        "param": "login_search_arch"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.enhanced_id",
+        "param": "enhanced_id"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.id_input_mode",
+        "param": "id_input_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.double_login",
+        "param": "double_login"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.diagnostic_data.ftp.host",
+        "param": "ftp/host"        
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.diagnostic_data.ftp.port",
+        "param": "ftp/port"        
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.diagnostic_data.ftp.username",
+        "param": "ftp/username"        
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.diagnostic_data.ftp.passwd",
+        "param": "ftp/passwd"        
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.diagnostic_data.enable",
+        "param": "ftp/enable"  
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "system/set_security",
+        "param": "security"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.security.enhanced_pw",
+        "param": "enhanced_pw"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.security.login_search_arch",
+        "param": "login_search_arch"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.security.enhanced_id",
+        "param": "enhanced_id"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.security.id_input_mode",
+        "param": "id_input_mode"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.security.double_login",
+        "param": "double_login"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.diagnostic_data.ftp.host",
+        "param": "ftp/host"        
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.diagnostic_data.ftp.port",
+        "param": "ftp/port"        
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.diagnostic_data.ftp.username",
+        "param": "ftp/username"        
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.diagnostic_data.ftp.passwd",
+        "param": "ftp/passwd"        
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.diagnostic_data.enable",
+        "param": "ftp/enable"  
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "sys"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "usr"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "rec"
+      }
+    ]
+  }
+}

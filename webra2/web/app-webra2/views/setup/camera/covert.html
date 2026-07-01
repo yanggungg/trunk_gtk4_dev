@@ -1,0 +1,136 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/covert'})">
+  <div id="ViewController" ng-controller="SetupCameraCovertCtrl">
+    <fieldset>
+      <table class='webra-table covert'>
+        <thead>
+          <tr>
+            <th>
+              {{"CHANNEL" | translate}}
+            </th>
+            <th>
+              ADMIN
+            </th>
+            <th>
+              MANAGER
+            </th>
+            <th>
+              USER
+            </th>
+            <th>
+              {{"LOG OUT" | translate}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              {{"ALL" | translate}}
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_table_header_even camera_covert_select' ng-model='admin' ng-change="changeAll('admin', admin)" integer>
+                <option value=''>{{"---" | translate}}</option>
+                <option value='0'>{{"OFF" | translate}}</option>
+                <option value='1'>{{"ON" | translate}}</option>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_table_header_even camera_covert_select' ng-model='manager' ng-change="changeAll('manager', manager)" integer>
+                <option value=''>{{"---" | translate}}</option>
+                <option value='0'>{{"OFF" | translate}}</option>
+                <option value='1'>{{"ON" | translate}}</option>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_table_header_even camera_covert_select' ng-model='user' ng-change="changeAll('user', user)" integer>
+                <option value=''>{{"---" | translate}}</option>
+                <option value='0'>{{"OFF" | translate}}</option>
+                <option value='1'>{{"ON" | translate}}</option>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_table_header_even camera_covert_select' ng-model='logout' ng-change="changeAll('logout', logout)" integer>
+                <option value=''>{{"---" | translate}}</option>
+                <option value='0'>{{"OFF" | translate}}</option>
+                <option value='1'>{{"ON" | translate}}</option>
+              </select>
+            </td>
+          </tr>
+          <tr ng-repeat='ch in chs'>
+            <td>
+              {{ch.title}}
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select'  ng-change="updateCovert()" ng-model="ch.cv_admin" ng-options="onoff.val as onoff.name for onoff in onoff_array" integer>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select' ng-change="updateCovert()" ng-model="ch.cv_manager" ng-options="onoff.val as onoff.name for onoff in onoff_array" integer>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select' ng-change="updateCovert()" ng-model="ch.cv_user" ng-options="onoff.val as onoff.name for onoff in onoff_array" integer>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select' ng-change="updateCovert()" ng-model="ch.cv_logoff" ng-options="onoff.val as onoff.name for onoff in onoff_array" integer>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class='webra-table covert shown_as'>
+        <thead>
+          <tr>
+            <th>
+              
+            </th>
+            <th>
+              ADMIN
+            </th>
+            <th>
+              MANAGER
+            </th>
+            <th>
+              USER
+            </th>
+            <th>
+              {{"LOG OUT" | translate}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="shown_as_td">
+              {{"SHOWN AS" | translate}}
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select' ng-model="data.admin" integer>
+                <option value='0'>{{"NO VIDEO" | translate}}</option>
+                <option value='1'>{{"COVERT" | translate}}</option>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select' ng-model="data.manager" integer>
+                <option value='0'>{{"NO VIDEO" | translate}}</option>
+                <option value='1'>{{"COVERT" | translate}}</option>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select' ng-model="data.user" integer>
+                <option value='0'>{{"NO VIDEO" | translate}}</option>
+                <option value='1'>{{"COVERT" | translate}}</option>
+              </select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_covert_select' ng-model="data.logoff" integer>
+                <option value='0'>{{"NO VIDEO" | translate}}</option>
+                <option value='1'>{{"COVERT" | translate}}</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </fieldset>
+  </div>
+</div>

@@ -1,0 +1,191 @@
+{
+  "menu": [
+    {
+      "id": "camera",
+      "path": "/setup/camera",
+      "title": "CAMERA",
+      "icon" : "icon_video",
+      "submenu": [
+        {
+          "title": "Codec Setup",
+          "path": "/setup/camera/codec",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Image Setup",
+          "path": "/setup/camera/image",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Motion Sensor",
+          "path": "/setup/camera/motion",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Privacy Mask",
+          "path": "/setup/camera/mask",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Embedded OSD",
+          "path": "/setup/camera/embeddedosd",
+          "templateUrl": "",
+          "controller": ""
+        }
+
+      ]
+    },
+    {
+      "id": "display",
+      "path": "/setup/display",
+      "title": "DISPLAY",
+      "icon" : "icon_display",
+      "submenu": [
+        {
+          "title": "OSD",
+          "path": "/setup/display/osd",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "user",
+      "path": "/setup/user",
+      "title": "USER",
+      "icon" : "icon_user",
+      "submenu": [
+        {
+          "title": "Management",
+          "path": "/setup/user/management",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Group Authority",
+          "path": "/setup/user/authority",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "path": "/setup/network",
+      "title": "NETWORK",
+      "icon" : "icon_network",
+      "submenu": [
+        {
+          "title": "IP Setup",
+          "path": "/setup/network/ip",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "DDNS",
+          "path": "/setup/network/ddns",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "EMAIL",
+          "path": "/setup/network/email",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "UPnP",
+          "path": "/setup/network/upnp",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "RTP",
+          "path": "/setup/network/rtp",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "path": "/setup/system",
+      "title": "SYSTEM",
+      "icon" : "icon_system",
+      "submenu": [
+        {
+          "title": "DATE / TIME",
+          "path": "/setup/system/datetime",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "System Management",
+          "path": "/setup/system/management",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "System Information",
+          "path": "/setup/system/information",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Security",
+          "path": "/setup/system/security",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Schedule preset",
+          "path": "/setup/system/schedule",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "path": "/setup/event",
+      "title": "EVENT",
+      "icon" : "icon_event",
+      "submenu": [
+        {
+          "title": "Action",
+          "path": "/setup/event/action",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Event Notification",
+          "path": "/setup/event/notification",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Alarm Event",
+          "path": "/setup/event/alarm",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Motion Event",
+          "path": "/setup/event/motion",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "System Event",
+          "path": "/setup/event/system",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    }
+  ]
+}

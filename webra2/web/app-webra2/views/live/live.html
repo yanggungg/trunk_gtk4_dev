@@ -1,0 +1,264 @@
+<!-- live -->
+<div ng-init="init()">
+  <div class="live" >
+    <!-- live-view -->
+    <div class="row-fluid box clear">
+      <div class="live-left "  ng-class="showLeftMenu">
+        <!-- <div class="left_select_btn width100" ng-click="devicelist()">Device List</div>
+        <div class="left-sub-top overflow-auto" ng-hide="devicelistmenu" style="height:{{up_height}}%">
+              <ul>View
+                <li>CAM1</li>
+                <li>CAM2</li>
+                <li>CAM3</li>
+                <li>CAM4</li>
+              </ul>
+        </div> -->
+      <div class="categorytitle" ng-show="!supportFisheyeMenu">PTZ</div>
+      <div class="tab_backgroundBtn" ng-show="supportFisheyeMenu">
+        <button type="button" class="tab_push_backgroundBtn" id="TAB_BUTTON_PTZ" ng-class="TAB_BUTTON_PTZ" ng-mouseover="tabBtnManager('TAB_BUTTON_PTZ','over')" ng-Mousedown="tabBtnManager('TAB_BUTTON_PTZ','push')" ng-Mouseleave="tabBtnManager('TAB_BUTTON_PTZ','normal')" ng-init="tabBtnManager('TAB_BUTTON_PTZ','normal')" ng-hide="old_ie">
+          <div class="tab_backgroundBtn" style="border-right:1px;">
+            <div class="categorytitleBtn">PTZ</div>
+          </div>
+        </button>
+        <button type="button" class="tab_push_backgroundBtn" id="TAB_BUTTON_FISHEYE" ng-class="TAB_BUTTON_FISHEYE" ng-mouseover="tabBtnManager('TAB_BUTTON_FISHEYE','over')" ng-Mousedown="tabBtnManager('TAB_BUTTON_FISHEYE','push')" ng-Mouseleave="tabBtnManager('TAB_BUTTON_FISHEYE','normal')" ng-init="tabBtnManager('TAB_BUTTON_FISHEYE','normal')" ng-hide="old_ie">
+          <div class="tab_backgroundBtn" style="border-left:1px;">
+            <div class="categorytitleBtn">FISHEYE</div>
+          </div>
+        </button>
+      </div>
+        <div id="ptz_article" class="left-sub-down overflow-auto" ng-hide="LeftShowDiv == 'fisheye_article'">
+          <div class="ptz_area">
+            <div class='control-group'>
+              <div class='control-tour-label' >{{"TYPE" | translate}}</div>
+              <div class='tour-control'>
+                <select class="ptz-dropdown-box" ng-model="TypePtz" ng-init="TypePtz = 0" integer>
+                  <option value="0">{{"CONTINUOUS" | translate }}</option>
+                  <option value="1">{{"ABSOLUTE" | translate }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div toolbar-Ptz ptztype="continuous" ng-show="TypePtz == 0"></div>
+            <div toolbar-Ptz ptztype="absolute" ng-show="TypePtz == 1"></div>
+          </div>
+        </div>
+        <div id="fisheye_article" class='left-sub-down overflow-auto' ng-hide="LeftShowDiv == 'ptz_article'">
+          <div class='control-controls'>
+            <h4 class="control-tour-label"><span>|</span> {{"DEFAULT VIEW TYPE" | translate}}</h4>
+          </div>
+          <div class='control-controls'></div>
+          <div class='control-controls'>
+            <li class="motion-radio-button">
+              <input type="radio" ng-disabled="!isFisheyeCam" ng-model="default_view" ng-change="ChangeViewType(default_view)" ng-value="0" value="0" name="viewType" style="margin-right:10px"/>{{"SINGLE VIEW" | translate}}
+            </li>
+            <div class='control-controls'></div>
+            <li class="motion-radio-button">
+              <input type="radio" ng-disabled="!isFisheyeCam" ng-model="default_view" ng-change="ChangeViewType(default_view)" ng-value="1" value="1" name="viewType" style="margin-right:10px"/>{{"QUAD VIEW" | translate}}
+            </li>
+            <div class='control-controls'></div>
+            <li class="motion-radio-button">
+              <input type="radio" ng-disabled="!isFisheyeCam" ng-model="default_view" ng-change="ChangeViewType(default_view)" ng-value="2" value="2" name="viewType" style="margin-right:10px"/>{{"PANORAMA VIEW" | translate}}
+            </li>
+          </div>
+        </div>
+
+      </div>
+
+      <div ng-class="['left-' + showLeftMenu, 'right-' + showRightMenu, 'live-main']" ng-init='initPlayer()'>
+        <!-- <div ng-include="viewplayer" style="width:100%;height:99.8%;"> -->
+        <!-- <div id="PlayerWindow" ng-include="viewplayer" >
+        </div> -->
+        <!-- ActiveXPlayer -->
+        <div activex-Player page="live" id='activexplayer' ng-class='show_player != playerType.ACTIVEX ? "hide-session-player" : "new-player"' hide='{{show_player != playerType.ACTIVEX ? 1 : 0}}'></div>
+        <div jpeg-Player class='new-player' ng-show='show_player == playerType.JPEG'></div>
+        <div embedded-Player page="live" class='new-player' ng-show='show_player == playerType.EMBEDDED'></div>
+        <div class='dev_block_bg' ng-show='show_player == 2'>
+          <label>{{ "Some features are limited due to suspected replicas." | translate }}</label>
+        </div>
+
+        <!-- <div player-Area player="{{player}}" class='new-player'></div> -->
+      </div>
+
+      <div class="live-right overflow-auto" ng-class="showRightMenu ">
+        <div class="tab_background">
+
+          <button type="button" class="" id="TAB_BUTTON_TIMELINE" ng-class="TAB_BUTTON_TIMELINE" ng-mouseover="tabBtnManager('TAB_BUTTON_TIMELINE','over')" ng-Mousedown="tabBtnManager('TAB_BUTTON_TIMELINE','push')" ng-Mouseleave="tabBtnManager('TAB_BUTTON_TIMELINE','normal')" ng-init="tabBtnManager('TAB_BUTTON_TIMELINE','normal')" ng-hide="old_ie">
+          <img ng-src="{{TAB_BUTTON_TIMELINE_IMG}}" />
+          </button>
+          <button type="button" class="" id="TAB_BUTTON_EVENTLOG" ng-class="TAB_BUTTON_EVENTLOG" ng-mouseover="tabBtnManager('TAB_BUTTON_EVENTLOG','over')" ng-Mousedown="tabBtnManager('TAB_BUTTON_EVENTLOG','push')" ng-Mouseleave="tabBtnManager('TAB_BUTTON_EVENTLOG','normal')" ng-init="tabBtnManager('TAB_BUTTON_EVENTLOG','normal')">
+          <img ng-src="{{TAB_BUTTON_EVENTLOG_IMG}}" />
+          </button>
+          <button type="button" class="" id="TAB_BUTTON_EVENTSTATUS"  ng-class="TAB_BUTTON_EVENTSTATUS" ng-mouseover="tabBtnManager('TAB_BUTTON_EVENTSTATUS','over')" ng-Mousedown="tabBtnManager('TAB_BUTTON_EVENTSTATUS','push')" ng-Mouseleave="tabBtnManager('TAB_BUTTON_EVENTSTATUS','normal')" ng-init="tabBtnManager('TAB_BUTTON_EVENTSTATUS','normal')">
+          <img ng-src="{{TAB_BUTTON_EVENTSTATUS_IMG}}" />
+          </button>
+          <button type="button" class="" id="TAB_BUTTON_SYS_STATUS"  ng-class="TAB_BUTTON_SYS_STATUS" ng-mouseover="tabBtnManager('TAB_BUTTON_SYS_STATUS','over')" ng-Mousedown="tabBtnManager('TAB_BUTTON_SYS_STATUS','push')" ng-Mouseleave="tabBtnManager('TAB_BUTTON_SYS_STATUS','normal')" ng-init="tabBtnManager('TAB_BUTTON_SYS_STATUS','normal')">
+          <img ng-src="{{TAB_BUTTON_SYS_STATUS_IMG}}" />
+          </button>
+        </div>
+
+        <!-- ?�측 ?�?�트 메뉴 -->
+        <div ng-include="timeline_url" ng-hide="RightShowDiv != 'timeline'" class="right-container">
+        </div>
+
+        <div ng-hide="RightShowDiv != 'eventlog'" class="right-container" style="overflow:auto;">
+          <div toolbar-Noti notitype="live_log"></div>
+        </div>
+
+        <div ng-hide="RightShowDiv != 'eventstatus'" class="right-container" style="overflow:auto;">
+          <!-- <div toolbar-Noti notitype="alarm"></div> -->
+          <div class='alarm-control-label'>{{'ALARM IN(CAMERA)' | translate}}</div>
+          <div alarm-manager-button alarmtype='alarm_in_cam'></div>
+
+          <div class='alarm-control-label'>{{'ALARM IN(NVR)' | translate}}</div>
+          <div alarm-manager-button alarmtype='alarm_in_nvr'></div>
+
+          <div class='alarm-control-label'>{{'ALARM OUT(CAMERA)' | translate}}</div>
+          <div alarm-manager-button alarmtype='alarm_out_cam'></div>
+
+          <div class='alarm-control-label'>{{'ALARM OUT(NVR)' | translate}}</div>
+          <div alarm-manager-button alarmtype='alarm_out_nvr'></div>
+
+          <div class='alarm-control-label'>{{'MOTION' | translate}}</div>
+          <div alarm-manager-button alarmtype='motion'></div>
+
+          <div class='alarm-control-label'>{{'VIDEO LOSS' | translate}}</div>
+          <div alarm-manager-button alarmtype='vloss'></div>
+
+          <div ng-show="supportAnalysisType.is_supported_aibox" class='alarm-control-label'>{{'AI BOX FAILURE EVENT' | translate}} <button class="notify_detail_button" type="button" ng-click="showDetailAiboxConnectionInfo()">{{'DETAIL' | translate}}</button></div>
+          <div ng-show="supportAnalysisType.is_supported_aibox" alarm-manager-button alarmtype='aibox_trouble'></div>
+          <!-- <div toolbar-Noti notitype="system_event"></div> -->
+
+        </div>
+
+        <div ng-hide="RightShowDiv != 'detection'" class="right-container" style="overflow:auto;">
+        </div>
+
+        <div ng-hide="RightShowDiv != 'system'" class="right-container" style="overflow:auto;">
+
+
+          <div toolbar-Noti notitype="network"></div>
+          <div toolbar-Noti notitype="session"></div>
+          <div toolbar-Noti notitype="storage"></div>
+          <div toolbar-Noti notitype="system"></div>
+
+        </div>
+
+      </div>
+    </div>
+    <!-- //live-view -->
+
+    <!-- live-toolbar -->
+    <div class="row-fluid live-toolbar clear">
+      <!-- <div class="span3 height20"> -->
+        <!-- <div class="row-fluid height20"> -->
+          <div class="btn_toolbar btn_toolbarleft " ng-click="toggleLeftMenu()"  ng-class="showMenuBtn" ng-show="showLeftMenuToggleButton">
+            <button type="button" class="show_hide_button"><div class="btn_menu"></div></button>
+          </div>
+        <!-- </div> -->
+      <!-- </div> -->
+      <div class="toolbar_center height20">
+      <div style="float:left;">
+        <div toolbar-Widget iconType="selectStream" class="toolbar_margin" size="small" ></div>
+      </div>
+
+      <div>
+        <div toolbar-Widget iconType="selectChannel" size="small" style="float:left;margin-top:10px;margin-right:40px;"></div>
+      </div>
+
+      <div ng-show="viewmode=='playback'">
+        <div toolbar-Widget iconType="view_1ch" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        <div toolbar-Widget iconType="view_4ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_8ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_9ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_16ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_32ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="seq_view" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="shift_view" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="osd" size="small" style="float:left;margin-top:7px;"></div>
+
+
+        <!-- <div toolbar-Widget iconType="zoom" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div> -->
+        <div toolbar-Widget iconType="fullscreen" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+
+
+
+        <div toolbar-Widget iconType="audio" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        <div toolbar-Widget iconType="mic" size="small" style="float:left;margin-top:7px;"></div>
+
+
+        <div toolbar-Widget iconType="playback_fastbackward" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        <div toolbar-Widget iconType="playback_backward" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="playback_pause" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="playback_forward" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="playback_fastforward" size="small" style="float:left;margin-top:7px;"></div>
+
+
+        <div toolbar-Widget iconType="snapshot" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        <div toolbar-Widget iconType="print" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="save_avi" size="small" style="float:left;margin-top:7px;"></div>
+
+
+        <div toolbar-Widget iconType="playback_exit" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+
+      </div>
+
+
+      <div ng-show="viewmode=='live'">
+        <div toolbar-Widget iconType="counter" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+
+        <div toolbar-Widget iconType="view_1ch" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        <div toolbar-Widget iconType="view_4ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_8ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_9ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_16ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="view_32ch" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="seq_view" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="shift_view" size="small" style="float:left;margin-top:7px;"></div>
+        <!-- <div toolbar-Widget iconType="multiwindow" size="small" style="float:left;margin-top:7px;"></div> -->
+        <div toolbar-Widget iconType="osd" size="small" style="float:left;margin-top:7px;"></div>
+
+
+
+        <div toolbar-Widget iconType="audio" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        <div toolbar-Widget iconType="mic" size="small" style="float:left;margin-top:7px;"></div>
+
+
+        <div toolbar-Widget iconType="freeze" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+
+        <!-- <div toolbar-Widget iconType="zoom" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div> -->
+        <div toolbar-Widget iconType="fullscreen" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+
+
+
+
+
+        <div toolbar-Widget iconType="snapshot" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        <div toolbar-Widget iconType="print" size="small" style="float:left;margin-top:7px;"></div>
+        <div toolbar-Widget iconType="save_avi" size="small" style="float:left;margin-top:7px;"></div>
+
+        <div>
+          <div toolbar-Widget iconType="panic" size="small" style="float:left;margin-top:7px;margin-left:20px;"></div>
+        </div>
+
+        <div>
+          <button type="button" class="bg_tool_btn_l" style="float:left;margin-top:7px;margin-left:20px;" ng-click="alarmBtnManager(2)" ng-init="alarmBtnManager(0)"><div ng-class="tool_btn_alarm"></div></button>
+          
+          <button type="button" class="bg_tool_btn_l" style="float:left;margin-top:7px;"  ng-init="sessionBtnManager(0)" ng-click="sessionBtnManager(2)"><div ng-class="tool_btn_session"></div></button>
+        </div>
+
+        <div>
+          <button type="button" class="bg_tool_btn_l" style="float:left;margin-top:7px;margin-left:20px;" ng-click="systemStatusBtnManager()"><div ng-class="tool_btn_sysinfo"></div></button>
+        </div>
+
+      </div>
+      </div>
+
+      <div class="btn_toolbar btn_toolbarright" ng-click="toggleRightMenu()" ng-class="showMenuBtn">
+        <button type="button" class="show_hide_button"><div class="btn_menu"></div></button>
+        <!-- <img src="img/toolbar/btn_menu_d.png"> -->
+      </div>
+    </div>
+    <!-- //live-toolbar -->
+  </div>
+</div>
+<!-- //live

@@ -1,0 +1,35 @@
+div#helpcontent.full {
+padding: 10px 30px 90px 30px;
+}
+
+div#helpcontent h1 {
+font: 11pt/normal Verdana,sans-serif;
+font-weight: bold;
+color: #4b496b;
+}
+
+div#helpcontent p {
+font: 8pt/normal Verdana,sans-serif;
+margin-top: 0;
+}
+
+div#helpcontent h2 {
+font: 10pt/normal Verdana,sans-serif;
+font-weight: bold;
+color: #4b496b;
+}
+
+div#helpcontent ol {
+display: block;
+list-style-type: decimal;
+-webkit-margin-before: 1em;
+-webkit-margin-after: 1em;
+-webkit-margin-start: 0px;
+-webkit-margin-end: 0px;
+-webkit-padding-start: 40px;
+}
+
+div#helpcontent li {
+display: list-item;
+text-align: -webkit-match-parent;
+}

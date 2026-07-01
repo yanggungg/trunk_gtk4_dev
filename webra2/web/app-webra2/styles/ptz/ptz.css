@@ -1,0 +1,29 @@
+.ptzControl {
+
+}
+
+.ptzControl .left_menu{
+  position: absolute;
+  left: 5px;
+  top: 51px;
+  width: 300px;
+  bottom: 5px;
+  border: 1px solid #333;
+}
+
+.ptzControl .left_menu .number{
+  width: 50px;
+}
+
+.ptzControl .left_menu .text{
+  width: 200px;
+}
+
+.ptzControl .right_menu{
+  position: absolute;
+  left: 310px;
+  top: 51px;
+  right: 5px;
+  bottom: 5px;
+  border: 1px solid #333;
+}

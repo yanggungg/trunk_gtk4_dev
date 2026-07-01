@@ -1,0 +1,1753 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/setup'})">
+  <div id="ViewController" ng-controller="SetupCameraSetupCtrl">
+    <select class='dropdown-box camera_channels' 
+            ng-model='current_ch' 
+            ng-options='c.value as c.label for c in cams' 
+            ng-change="changeChannel()">
+    </select>
+    <label class='control-label camera_setup_label'>{{model_name | translate}}</label>
+
+    <!-- <div activex-Player id="activexplayer" page="preview_live" ng-class='show_player != 0 ? "setup-hide-session-player" : "setup-new-player"' hide='{{show_player != 0 ? 1 : 0}}'></div> -->
+    <div  activex-Player 
+          id="activexplayer" 
+          page="preview_live" 
+          ng-class='$parent.getSetupActiveXPreviewStyle()' 
+          ng-hide='{{show_player != 0 ? 1 : 0}}'>
+    </div>
+    <ul tabset class="camera-setup-menutab">
+      <li tab heading='{{"IMAGE SETTINGS" | translate}}' 
+          ng-click="tapchanger('image')">
+        <div class='control-group'>
+          <div class='camera_setup_div'>
+            <div  class='camera_setup_div_preview' 
+                  ng-show='show_player != 2'>
+              <!-- <div jpeg-Player class='setup-new-player' ng-show="tap_location == 'image'" path="setup"></div> -->
+              <div  jpeg-Player ng-class='$parent.getSetupPreviewStyle()' 
+                    ng-show="tap_location == 'image'" 
+                    path="setup">
+              </div>
+            </div>
+            <div  class='camera_setup_dev_block_bg' 
+                  ng-show='show_player == 2'>
+              <label>{{ "Some features are limited due to suspected replicas." | translate }}</label>
+            </div>
+
+            <div class='camera_setup_slider_div'>
+              <div  class='control-group'
+                    ng-show="checkVisibleById('mirror', 'image')">
+                <label class='control-label camera_setup_label'>{{"MIRROR IMAGE" | translate}}</label>
+                <select class='dropdown-box form-control camera_margin_top'
+                        ng-model="getObjectById('mirror', 'image').selected"
+                        ng-disabled="checkDisableById('mirror', 'image')"
+                        ng-options="op.getValue() as (op.caption | translate) for op in getOptionsById('mirror', 'image')"
+                        ng-change="callbackDropboxChange('mirror', 'image')"
+                        ng-if="getOptionsById('mirror', 'image').length > 0">
+                </select>
+              </div>
+
+              <div class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('brightness', 'image')"
+                ng-disabled="checkDisableById('brightness', 'image')">
+                <label class='control-label camera_setup_label'>{{"BRIGHTNESS" | translate}}</label>
+                <article class='camera_setup_article'>
+                  <div  data-range-slider
+                        data-floor="{{getSelectedOptionById('brightness', 'image').min}}"
+                        data-ceiling="{{getSelectedOptionById('brightness', 'image').max}}"
+                        data-ng-model="getSelectedOptionById('brightness', 'image').value"
+                        data-disabled="{{checkDisableById('brightness', 'image')}}">
+                  </div>
+                </article>
+                <input  class='input-box camera_setup_input'
+                        type="number"
+                        style="width:60px"
+                        ng-model="getSelectedOptionById('brightness', 'image').value"
+                        ng-disabled="checkDisableById('brightness', 'image')"
+                        ng-change="checkSliderValidById('brightness', 'image')"/>
+                <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('brightness', 'image').min+"~"+getSelectedOptionById('brightness', 'image').max+"]"}}</label>
+              </div>
+              <div class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('contrast', 'image')"
+                ng-disabled="checkDisableById('contrast', 'image')">
+                <label class='control-label camera_setup_label'>{{"CONTRAST" | translate}}</label>
+                <article class='camera_setup_article'>
+                  <div  data-range-slider
+                        data-floor="{{getSelectedOptionById('contrast', 'image').min}}"
+                        data-ceiling="{{getSelectedOptionById('contrast', 'image').max}}"
+                        data-ng-model="getSelectedOptionById('contrast', 'image').value"
+                        data-disabled="{{checkDisableById('contrast', 'image')}}">
+                  </div>
+                </article>
+                <input  class='input-box camera_setup_input'
+                        type="number"
+                        style="width:60px"
+                        ng-model="getSelectedOptionById('contrast', 'image').value"
+                        ng-disabled="checkDisableById('contrast', 'image')"
+                        ng-change="checkSliderValidById('contrast', 'image')"/>
+                <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('contrast', 'image').min+"~"+getSelectedOptionById('contrast', 'image').max+"]"}}</label>
+              </div>
+              <div  class='control-group camera_setup_slider_padding'
+                    ng-show="checkVisibleById('tint', 'image')"
+                    ng-disabled="checkDisableById('tint', 'image')">
+                <label class='control-label camera_setup_label'>{{"Hue" | translate}}</label>
+                <article class='camera_setup_article'>
+                  <div  data-range-slider
+                        data-floor="{{getSelectedOptionById('tint', 'image').min}}"
+                        data-ceiling="{{getSelectedOptionById('tint', 'image').max}}"
+                        data-ng-model="getSelectedOptionById('tint', 'image').value"
+                        data-disabled="{{checkDisableById('tint', 'image')}}">
+                  </div>
+                </article>
+                <input  class='input-box camera_setup_input'
+                        type="number"
+                        style="width:60px"
+                        ng-model="getSelectedOptionById('tint', 'image').value"
+                        ng-disabled="checkDisableById('tint', 'image')"
+                        ng-change="checkSliderValidById('tint', 'image')"/>
+                <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('tint', 'image').min+"~"+getSelectedOptionById('tint', 'image').max+"]"}}</label>
+              </div>
+              <div  class='control-group camera_setup_slider_padding'
+                    ng-show="checkVisibleById('color', 'image')"
+                    ng-disabled="checkDisableById('color', 'image')">
+                <label class='control-label camera_setup_label'>{{"COLOR" | translate}}</label>
+                <article class='camera_setup_article'>
+                  <div  data-range-slider
+                        data-floor="{{getSelectedOptionById('color', 'image').min}}"
+                        data-ceiling="{{getSelectedOptionById('color', 'image').max}}"
+                        data-ng-model="getSelectedOptionById('color', 'image').value"
+                        data-disabled="{{checkDisableById('color', 'image')}}">
+                  </div>
+                </article>
+                <input  class='input-box camera_setup_input'
+                        type="number"
+                        style="width:60px"
+                        ng-model="getSelectedOptionById('color', 'image').value"
+                        ng-disabled="checkDisableById('color', 'image')"
+                        ng-change="checkSliderValidById('color', 'image')"/>
+                <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('color', 'image').getMin()+"~"+getSelectedOptionById('color', 'image').getMax()+"]"}}</label>
+              </div>
+              <div  class='control-group camera_setup_slider_padding'
+                    ng-show="checkVisibleById('sharpness', 'image')"
+                    ng-disabled="checkDisableById('sharpness', 'image')">
+                <label class='control-label camera_setup_label'>{{"SHARPNESS" | translate}}</label>
+                <article class='camera_setup_article'>
+                  <div  data-range-slider
+                        data-floor="{{getSelectedOptionById('sharpness', 'image').min}}"
+                        data-ceiling="{{getSelectedOptionById('sharpness', 'image').max}}"
+                        data-ng-model="getSelectedOptionById('sharpness', 'image').value"
+                        data-disabled="{{checkDisableById('sharpness', 'image')}}">
+                  </div>
+                </article>
+                <input  class='input-box camera_setup_input'
+                        type="number"
+                        style="width:60px"
+                        ng-model="getSelectedOptionById('sharpness', 'image').value"
+                        ng-disabled="checkDisableById('sharpness', 'image')"
+                        ng-change="checkSliderValidById('sharpness', 'image')"/>
+                <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('sharpness', 'image').min+"~"+getSelectedOptionById('sharpness', 'image').max+"]"}}</label>
+              </div>
+              <div class='controls'>
+              </div>
+
+              <div class='control-group'>
+                <input  type='button' 
+                        class='button2' 
+                        ng-disabled='model_name == "Not connected"' 
+                        value="{{'COPY SETTINGS TO' | translate}}" 
+                        ng-click="modal_open('copysettingsto', 0)"/>
+                <input  type='button' 
+                        class='button2'
+                        value="{{getPoeOnOff() | translate}}"
+                        ng-click="modal_open('poePowerOnOff')"
+                        ng-show="isVisiblePoeOnOff()"/>
+              </div>
+            </div>
+          </div>
+          <div class='camera_setup_div_focus'>
+            <div ng-show="isFocusTitleVisible()">
+              <h4 class='titleText'><span>|</span> {{"FOCUS" | translate}}</h4>
+            </div>
+            <div class='control-group'>
+              <label class='control-label camera_setup_label camera_setup_label_slider'
+                     ng-show='isAutoFocusLabelVisible()'>
+                     {{"AUTO FOCUS" | translate}}</label>
+              <select class='dropdown-box form-control camera_setup_select'
+                      ng-show="checkVisibleById('focus', 'image')"
+                      ng-model="getObjectById('focus', 'image').selected"
+                      ng-disabled="checkDisableById('focus', 'image')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('focus', 'image')"
+                      ng-change="callbackDropboxChange('focus', 'image')"
+                      ng-if="getOptionsById('focus', 'image').length > 0">
+              </select>
+              <input type='button'
+                     class='btn btn-default btn-sm camera_select_btn'
+                     value='{{"ONE PUSH" | translate}}'
+                     ng-show="checkVisibleById('onepush', 'image')"
+                     ng-click="callbackButtonClick('onepush')"/>
+              <input type='button'
+                     class='btn btn-default btn-sm camera_select_btn'
+                     value='{{"HOME" | translate}}'
+                     ng-show="checkVisibleById('home', 'image')"
+                     ng-click="callbackButtonClick('home')"/>
+            </div>
+
+            <div class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('cospeed', 'image')">
+              <label class='control-label camera_setup_label'>{{"SPEED" | translate}}</label>
+              <article class='camera_setup_article'>
+                <div  data-range-slider
+                      data-floor="{{getSelectedOptionById('cospeed', 'image').min}}"
+                      data-ceiling="{{getSelectedOptionById('cospeed', 'image').max}}"
+                      data-ng-model="getSelectedOptionById('cospeed', 'image').value"
+                      data-disabled="{{checkDisableById('cospeed', 'image')}}">
+                  </div>
+                </article>
+                <input  class='input-box camera_setup_input'
+                        type="number"
+                        style="width:60px"
+                        ng-model="getSelectedOptionById('cospeed', 'image').value"
+                        ng-disabled="checkDisableById('cospeed', 'image')"
+                        ng-change="checkSliderValidById('cospeed', 'image')"/>
+                <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('cospeed', 'image').min+"~"+getSelectedOptionById('cospeed', 'image').max+"]"}}</label>
+            </div>
+
+            <div class='control-group'
+                 ng-show="isFocusLabelVisible()">
+              <label class='control-label camera_setup_label camera_setup_label_slider'>{{"FOCUS" | translate}}</label>
+              <input type='button'
+                     class='btn btn-default btn-sm camera_select_btn'
+                     value='{{"NEAR" | translate}}'
+                     ng-show="checkVisibleById('focusnear', 'image')"
+                     ng-mousedown="callbackButtonClick('focusnear')"
+                     ng-mouseup="callbackButtonClick('stop')"/>
+              <input type='button'
+                     class='btn btn-default btn-sm camera_select_btn'
+                     value='{{"FAR" | translate}}'
+                     ng-show="checkVisibleById('focusfar', 'image')"
+                     ng-mousedown="callbackButtonClick('focusfar')"
+                     ng-mouseup="callbackButtonClick('stop')"/>
+            </div>
+
+            <div class='control-group'
+              ng-show="checkVisibleById('focus_limit', 'image')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"FOCUS NEAR LIMIT" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('focus_limit', 'image').selected"
+                      ng-disabled="checkDisableById('focus_limit', 'image')"
+                      ng-options="op.getValue() as (op.caption | translate) for op in getOptionsById('focus_limit', 'image')"
+                      ng-change="callbackDropboxChange('focus_limit', 'image')"
+                      ng-if="getOptionsById('focus_limit', 'image').length > 0">
+              </select>
+            </div>
+
+            <div  class='control-group'
+                  ng-show="checkVisibleById('stabilizer', 'image')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"STABILIZER" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('stabilizer', 'image').selected"
+                      ng-disabled="checkDisableById('stabilizer', 'image')"
+                      ng-options="op.getValue() as (op.caption | translate) for op in getOptionsById('stabilizer', 'image')"
+                      ng-change="callbackDropboxChange('stabilizer', 'image')"
+                      ng-if="getOptionsById('stabilizer', 'image').length > 0">
+              </select>
+            </div>
+
+            <div class='control-group'
+              ng-show="checkVisibleById('ir_correction', 'image')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"IR CORRECTION" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('ir_correction', 'image').selected"
+                      ng-disabled="checkDisableById('ir_correction', 'image')"
+                      ng-options="op.getValue() as (op.caption | translate) for op in getOptionsById('ir_correction', 'image')"
+                      ng-change="callbackDropboxChange('ir_correction', 'image')"
+                      ng-if="getOptionsById('ir_correction', 'image').length > 0">
+              </select>
+            </div>
+
+            <div ng-show="isWhiteBalanceLabelVisible()">
+              <h4 class='titleText'><span>|</span> {{"WHITE BALANCE" | translate}}</h4>
+            </div>
+
+            <div  class='control-group'
+                  ng-show="checkVisibleById('wb', 'image')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"WHITE BALANCE" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('wb', 'image').selected"
+                      ng-disabled="checkDisableById('wb', 'image')"
+                      ng-options="op.getValue() as (op.caption | translate) for op in getOptionsById('wb', 'image')"
+                      ng-change="callbackDropboxChange('wb', 'image')"
+                      ng-if="getOptionsById('wb', 'image').length > 0">
+              </select>
+            </div>
+
+            <!-- crgain -->
+            <div  class='control-group camera_setup_slider_padding'
+                  ng-show="checkVisibleById('crgain', 'image')">
+              <label class='control-label camera_setup_label'>{{"CR GAIN" | translate}}</label>
+              <article class='camera_setup_article'>
+                <div  data-range-slider
+                      data-floor="{{getSelectedOptionById('crgain', 'image').min}}"
+                      data-ceiling="{{getSelectedOptionById('crgain', 'image').max}}"
+                      data-ng-model="getSelectedOptionById('crgain', 'image').value"
+                      data-disabled="{{checkDisableById('crgain', 'image')}}">
+                </div>
+              </article>
+              <input  class='input-box camera_setup_input'
+                      type="number"
+                      style="width:60px"
+                      ng-model="getSelectedOptionById('crgain', 'image').value"
+                      ng-disabled="checkDisableById('crgain', 'image')"
+                      ng-change="checkSliderValidById('crgain', 'image')"/>
+            </div>
+            <!-- crgain -->
+            <!-- cbgain -->
+            <div  class='control-group camera_setup_slider_padding'
+                  ng-show="checkVisibleById('cbgain', 'image')">
+              <label class='control-label camera_setup_label'>{{"CB GAIN" | translate}}</label>
+              <article class='camera_setup_article'>
+                <div  data-range-slider
+                      data-floor="{{getSelectedOptionById('cbgain', 'image').min}}"
+                      data-ceiling="{{getSelectedOptionById('cbgain', 'image').max}}"
+                      data-ng-model="getSelectedOptionById('cbgain', 'image').value"
+                      data-disabled="{{checkDisableById('cbgain', 'image')}}">
+                </div>
+              </article>
+              <input  class='input-box camera_setup_input'
+                type="number"
+                style="width:60px"
+                ng-model="getSelectedOptionById('cbgain', 'image').value"
+                ng-disabled="checkDisableById('cbgain', 'image')"
+                ng-change="checkSliderValidById('cbgain', 'image')"/>
+            </div>
+            <!-- cbgain -->
+
+            <div class='control-group'
+              ng-show="checkVisibleById('mwb', 'image')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MWB" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('mwb', 'image').selected"
+                      ng-disabled="checkDisableById('mwb', 'image')"
+                      ng-options="op.getValue() as (op.caption | translate) for op in getOptionsById('mwb', 'image')"
+                      ng-change="callbackDropboxChange('mwb', 'image')"
+                      ng-if="getOptionsById('mwb', 'image').length > 0">
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+      </li>
+
+      <li tab heading='{{"EXPOSURE" | translate}}' ng-click="tapchanger('exposure')">
+        <div class='camera_setup_div'>
+
+          <div  class='camera_setup_div_preview' 
+                ng-show='show_player != 2'>
+            <!-- <div jpeg-Player class='setup-new-player' ng-show="tap_location == 'exposure'" path="setup"></div> -->
+            <div  jpeg-Player 
+                  ng-class='$parent.getSetupPreviewStyle()' 
+                  ng-show="tap_location == 'exposure'" 
+                  path="setup">
+            </div>
+          </div>
+          <div  class='camera_setup_dev_block_bg' 
+                ng-show='show_player == 2'>
+            <label>{{ "Some features are limited due to suspected replicas." | translate }}</label>
+          </div>
+
+          <div class='camera_setup_div_exposure_mode'>
+            <!-- exposure mode -->
+            <div class='control-group'
+              ng-show="checkVisibleById('mode', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MODE" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('mode', 'exposure').selected"
+                      ng-disabled="checkDisableById('mode', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('mode', 'exposure')"
+                      ng-change="callbackDropboxChange_mode()"
+                      ng-if="getOptionsById('mode', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- exposure mode -->
+
+            <!-- priority -->
+            <div class='control-group'
+              ng-show="checkVisibleById('priority', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"PRIORITY" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('priority', 'exposure').selected"
+                      ng-disabled="checkDisableById('priority', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('priority', 'exposure')"
+                      ng-change="callbackDropboxChange('priority', 'exposure')"
+                      ng-if="getOptionsById('priority', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- priority -->
+
+            <!-- blc -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('blc', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BLC CONTROL" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('blc', 'exposure').selected"
+                      ng-disabled="checkDisableById('blc', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('blc', 'exposure')"
+                      ng-change="callbackDropboxChange('blc', 'exposure')"
+                      ng-if="getOptionsById('blc', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- blc -->
+
+            <!-- blc level -->
+            <div  class='control-group camera_setup_slider_padding'
+                  ng-show="checkVisibleById('blclevel', 'exposure')"
+                  ng-disabled="checkDisableById('blclevel', 'exposure')">
+              <label class='control-label camera_setup_label'>{{"BLC LEVEL" | translate}}</label>
+              <article class='camera_setup_article'>
+                  <div  data-range-slider
+                        data-floor="{{getSelectedOptionById('blclevel', 'exposure').min}}"
+                        data-ceiling="{{getSelectedOptionById('blclevel', 'exposure').max}}"
+                        data-ng-model="getSelectedOptionById('blclevel', 'exposure').value"
+                        data-disabled="{{checkDisableById('blclevel', 'exposure')}}">
+                  </div>
+              </article>
+                  <input  class='input-box camera_setup_input'
+                          type="number"
+                          style="width:60px"
+                          ng-model="getSelectedOptionById('blclevel', 'exposure').value"
+                          ng-disabled="checkDisableById('blclevel', 'exposure')"
+                          ng-change="checkSliderValidById('blclevel', 'exposure')"/>
+                  <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('blclevel', 'exposure').min+"~"+getSelectedOptionById('blclevel', 'exposure').max+"]"}}</label>
+              </div>
+
+            <!-- hlc -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('hlc', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"HLC" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('hlc', 'exposure').selected"
+                      ng-disabled="checkDisableById('hlc', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('hlc', 'exposure')"
+                      ng-change="callbackDropboxChange('hlc', 'exposure')"
+                      ng-if="getOptionsById('hlc', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- hlc -->
+
+            <!-- defog -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('defog', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"DEFOG" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('defog', 'exposure').selected"
+                      ng-disabled="checkDisableById('defog', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('defog', 'exposure')"
+                      ng-change="callbackDropboxChange('defog', 'exposure')"
+                      ng-if="getOptionsById('defog', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- defog -->
+
+            <!-- dnr -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('dnr', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"DNR" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('dnr', 'exposure').selected"
+                      ng-disabled="checkDisableById('dnr', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in (getOptionsById('dnr', 'exposure')|filter:{visible: true})"
+                      ng-change="callbackDropboxChange('dnr', 'exposure')"
+                      ng-if="getOptionsById('dnr', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- dnr -->
+
+            <!-- antiflicker -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('antiflicker', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"ANTI-FLICKER" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-disabled="checkDisableById('antiflicker', 'exposure')"
+                      ng-model="getObjectById('antiflicker', 'exposure').selected"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('antiflicker', 'exposure')"
+                      ng-change="callbackDropboxChange_antiflicker('antiflicker')"
+                      ng-if="getOptionsById('antiflicker', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- antiflicker -->
+
+            <!-- antiflicker_motion -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('antiflicker_motion', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"ANTI-FLICKER" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('antiflicker_motion', 'exposure').selected"
+                      ng-disabled="checkDisableById('antiflicker_motion', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('antiflicker_motion', 'exposure')"
+                      ng-change="callbackDropboxChange_antiflicker('antiflicker_motion')"
+                      ng-if="getOptionsById('antiflicker_motion', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- antiflicker_motion -->
+
+            <!-- antiflicker_motion_off -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('antiflicker_motion_off', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"ANTI-FLICKER" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('antiflicker_motion_off', 'exposure').selected"
+                      ng-disabled="checkDisableById('antiflicker_motion_off', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('antiflicker_motion_off', 'exposure')"
+                      ng-change="callbackDropboxChange_antiflicker('antiflicker_motion_off')"
+                      ng-if="getOptionsById('antiflicker_motion_off', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- antiflicker_motion_off -->
+
+            <!-- antiflicker_auto_off -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('antiflicker_auto_off', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"ANTI-FLICKER" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('antiflicker_auto_off', 'exposure').selected"
+                      ng-disabled="checkDisableById('antiflicker_auto_off', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('antiflicker_auto_off', 'exposure')"
+                      ng-change="callbackDropboxChange_antiflicker('antiflicker_auto_off')"
+                      ng-if="getOptionsById('antiflicker_auto_off', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- antiflicker_auto_off -->
+
+            <!-- max_shutter_50 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('max_shutter_50', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MAX SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('max_shutter_50', 'exposure').selected"
+                      ng-disabled="checkDisableById('max_shutter_50', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('max_shutter_50', 'exposure')"
+                      ng-change="callbackDropboxChange_maxshutter('max_shutter_50', 'exposure')"
+                      ng-if="getOptionsById('max_shutter_50', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- max shutter 50 -->
+
+            <!-- max_shutter_60 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('max_shutter_60', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MAX SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('max_shutter_60', 'exposure').selected"
+                      ng-disabled="checkDisableById('max_shutter_60', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('max_shutter_60', 'exposure')"
+                      ng-change="callbackDropboxChange_maxshutter('max_shutter_60', 'exposure')"
+                      ng-if="getOptionsById('max_shutter_60', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- max_shutter_60 -->
+
+            <!-- max_shutter_off -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('max_shutter_off', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MAX SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('max_shutter_off', 'exposure').selected"
+                      ng-disabled="checkDisableById('max_shutter_off', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('max_shutter_off', 'exposure')"
+                      ng-change="callbackDropboxChange_maxshutter('max_shutter_off', 'exposure')"
+                      ng-if="getOptionsById('max_shutter_off', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- max_shutter_off -->
+
+            <!-- max_shutter_motion_off -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('max_shutter_motion_off', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MAX SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('max_shutter_motion_off', 'exposure').selected"
+                      ng-disabled="checkDisableById('max_shutter_motion_off', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('max_shutter_motion_off', 'exposure')"
+                      ng-change="callbackDropboxChange_maxshutter('max_shutter_motion_off', 'exposure')"
+                      ng-if="getOptionsById('max_shutter_motion_off', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- max_shutter_motion_off -->
+
+            <!-- max_shutter_motion_off_on -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('max_shutter_motion_off_on', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MAX SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('max_shutter_motion_off_on', 'exposure').selected"
+                      ng-disabled="checkDisableById('max_shutter_motion_off_on', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('max_shutter_motion_off_on', 'exposure')"
+                      ng-change="callbackDropboxChange_maxshutter('max_shutter_motion_off_on', 'exposure')"
+                      ng-if="getOptionsById('max_shutter_motion_off_on', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- max_shutter_motion_off_on -->
+
+            <!-- max_shutter_auto_off_off -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('max_shutter_auto_off_off', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MAX SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('max_shutter_auto_off_off', 'exposure').selected"
+                      ng-disabled="checkDisableById('max_shutter_auto_off_off', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('max_shutter_auto_off_off', 'exposure')"
+                      ng-change="callbackDropboxChange_maxshutter('max_shutter_auto_off_off', 'exposure')"
+                      ng-if="getOptionsById('max_shutter_auto_off_off', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- max_shutter_auto_off_off -->
+
+            <!-- max_shutter_auto_off_on_tv -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('max_shutter_auto_off_on_tv', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"MAX SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('max_shutter_auto_off_on_tv', 'exposure').selected"
+                      ng-disabled="checkDisableById('max_shutter_auto_off_on_tv', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('max_shutter_auto_off_on_tv', 'exposure')"
+                      ng-change="callbackDropboxChange_maxshutter('max_shutter_auto_off_on_tv', 'exposure')"
+                      ng-if="getOptionsById('max_shutter_auto_off_on_tv', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- max_shutter_auto_off_on_tv -->
+
+            <!-- base_shutter_50 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_50', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_50', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_50', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_50', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_50', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_50', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_50 -->
+
+            <!-- base_shutter_60 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_60', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_60', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_60', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_60', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_60', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_60', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_60 -->
+
+            <!-- base_shutter_100 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_100', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_100', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_100', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_100', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_100', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_100', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_100 -->
+
+            <!-- base_shutter_120 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_120', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_120', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_120', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_120', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_120', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_120', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_120 -->
+
+            <!-- base_shutter_100_300 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_100_300', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_100_300', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_100_300', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_100_300', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_100_300', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_100_300', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_100_300 -->
+
+            <!-- base_shutter_100_5000 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_100_5000', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_100_5000', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_100_5000', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_100_5000', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_100_5000', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_100_5000', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_100_5000 -->
+
+            <!-- base_shutter_120_360 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_120_360', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_120_360', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_120_360', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_120_360', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_120_360', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_120_360', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_120_360 -->
+
+            <!-- base_shutter_120_5000 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_120_5000', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_120_5000', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_120_5000', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_120_5000', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_120_5000', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_120_5000', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_120_5000 -->
+
+            <!-- base_shutter_120_262 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_120_262', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_120_262', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_120_262', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_120_262', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_120_262', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_120_262', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_120_262 -->
+
+            <!-- base_shutter_30_262 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_30_262', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_30_262', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_30_262', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_30_262', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_30_262', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_30_262', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_30_262 -->
+
+            <!-- base_shutter_25_100 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_25_100', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_25_100', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_25_100', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_25_100', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_25_100', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_25_100', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_25_100 -->
+
+            <!-- base_shutter_25_300 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_25_300', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_25_300', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_25_300', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_25_300', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_25_300', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_25_300', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_25_300 -->
+
+            <!-- base_shutter_25_5000 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_25_5000', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_25_5000', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_25_5000', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_25_5000', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_25_5000', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_25_5000', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_25_5000 -->
+
+            <!-- base_shutter_30_120 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_30_120', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_30_120', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_30_120', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_30_120', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_30_120', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_30_120', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_30_120 -->
+
+            <!-- base_shutter_30_360 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_30_360', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_30_360', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_30_360', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_30_360', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_30_360', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_30_360', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_30_360 -->
+
+            <!-- base_shutter_30_5000 -->
+            <div  class='control-group'
+                  ng-show="checkVisibleById('base_shutter_30_5000', 'exposure')">
+              <label class='control-label camera_setup_label camera_margin_top'>{{"BASE SHUTTER SPEED" | translate}}</label>
+              <select class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('base_shutter_30_5000', 'exposure').selected"
+                      ng-disabled="checkDisableById('base_shutter_30_5000', 'exposure')"
+                      ng-options="option.value as (option.caption | translate) for option in getOptionsById('base_shutter_30_5000', 'exposure')"
+                      ng-change="callbackDropboxChange_baseshutter('base_shutter_30_5000', 'exposure')"
+                      ng-if="getOptionsById('base_shutter_30_5000', 'exposure').length > 0">
+              </select>
+            </div>
+            <!-- base_shutter_30_5000 -->
+
+          </div>
+        </div>
+
+        <div class='camera_setup_div_focus'>
+          <div ng-show="isExposureTimeLableVisible()">
+            <h4 class='titleText'><span>|</span> {{"EXPOSURE TIME" | translate}}</h4>
+          </div>
+
+          <!-- minetime -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('minetime', 'exposure')"
+                ng-disabled="checkDisableById('minetime', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"MIN EXPOSURE TIME" | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('minetime', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('minetime', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('minetime', 'exposure').value"
+                    data-disabled="{{checkDisableById('minetime', 'exposure')}}">
+              </div>
+              </article>
+              <input  class='input-box camera_setup_input'
+                      type="number"
+                      style="width:60px"
+                      ng-model="getSelectedOptionById('minetime', 'exposure').value"
+                      ng-disabled="checkDisableById('minetime', 'exposure')"
+                      ng-change="checkSliderValidById('minetime', 'exposure')"/>
+              <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('minetime', 'exposure').min+"~"+getSelectedOptionById('minetime', 'exposure').max+"]"}}</label>
+            </div>
+
+          <!-- maxetime -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('maxetime', 'exposure')"
+                ng-disabled="checkDisableById('maxetime', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"MAX EXPOSURE TIME" | translate}}</label>
+            <article class='camera_setup_article'>
+                <div  data-range-slider
+                      data-floor="{{getSelectedOptionById('maxetime', 'exposure').min}}"
+                      data-ceiling="{{getSelectedOptionById('maxetime', 'exposure').max}}"
+                      data-ng-model="getSelectedOptionById('maxetime', 'exposure').value"
+                      data-disabled="{{checkDisableById('maxetime', 'exposure')}}">
+                </div>
+                </article>
+                <input  class='input-box camera_setup_input'
+                        type="number"
+                        style="width:60px"
+                        ng-model="getSelectedOptionById('maxetime', 'exposure').value"
+                        ng-disabled="checkDisableById('maxetime', 'exposure')"
+                        ng-change="checkSliderValidById('maxetime', 'exposure')"/>
+                <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('maxetime', 'exposure').min+"~"+getSelectedOptionById('maxetime', 'exposure').max+"]"}}</label>
+            </div>
+
+          <!-- etime -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('etime', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"EXPOSURE TIME" | translate}}</label>
+            <article class='camera_setup_article'>
+                <div  data-range-slider
+                      data-floor="{{getSelectedOptionById('etime', 'exposure').min}}"
+                      data-ceiling="{{getSelectedOptionById('etime', 'exposure').max}}"
+                      data-ng-model="getSelectedOptionById('etime', 'exposure').value"
+                      data-disabled="{{checkDisableById('etime', 'exposure')}}">
+                </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('etime', 'exposure').value"
+                    ng-disabled="checkDisableById('etime', 'exposure')"
+                    ng-change="checkSliderValidById('etime', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('etime', 'exposure').min+"~"+getSelectedOptionById('etime', 'exposure').max+"]"}}</label>
+            </div>
+
+          <!-- slowshutter -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('slowshutter', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{"SLOW SHUTTER" | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('slowshutter', 'exposure').selected"
+                    ng-disabled="checkDisableById('slowshutter', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('slowshutter', 'exposure')"
+                    ng-change="callbackDropboxChange('slowshutter', 'exposure')"
+                    ng-if="getOptionsById('slowshutter', 'exposure').length > 0">
+            </select>
+          </div>
+          <!-- slowshutter -->
+
+          <div ng-show='isGainLabelVisible()'>
+            <h4 class='titleText'><span>|</span> {{"GAIN" | translate}}</h4>
+          </div>
+          <!-- mingain -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('mingain', 'exposure')"
+                ng-disabled="checkDisableById('mingain', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"MIN GAIN" | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('mingain', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('mingain', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('mingain', 'exposure').value"
+                    data-disabled="{{checkDisableById('etime', 'exposure')}}">
+              </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('mingain', 'exposure').value"
+                    ng-disabled="checkDisableById('mingain', 'exposure')"
+                    ng-change="checkSliderValidById('mingain', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('mingain', 'exposure').min+"~"+getSelectedOptionById('mingain', 'exposure').max+"]"}}</label>
+            </div>
+
+          <!-- maxgain -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('maxgain', 'exposure')"
+                ng-disabled="checkDisableById('maxgain', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"MAX GAIN" | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('maxgain', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('maxgain', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('maxgain', 'exposure').value"
+                    data-disabled="{{checkDisableById('maxgain', 'exposure')}}">
+              </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('maxgain', 'exposure').value"
+                    ng-disabled="checkDisableById('maxgain', 'exposure')"
+                    ng-change="checkSliderValidById('maxgain', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('maxgain', 'exposure').min+"~"+getSelectedOptionById('maxgain', 'exposure').max+"]"}}</label>
+            </div>
+
+          <!-- gain -->
+          <div class='control-group camera_setup_slider_padding'
+            ng-show="checkVisibleById('gain', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"GAIN" | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('gain', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('gain', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('gain', 'exposure').value"
+                    data-disabled="{{checkDisableById('gain', 'exposure')}}">
+              </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('gain', 'exposure').value"
+                    ng-disabled="checkDisableById('gain', 'exposure')"
+                    ng-change="checkSliderValidById('gain', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('gain', 'exposure').min+"~"+getSelectedOptionById('gain', 'exposure').max+"]"}}</label>
+            </div>
+
+          <!-- maxagc -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('maxagc', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{"MAX AGC" | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('maxagc', 'exposure').selected"
+                    ng-disabled="checkDisableById('maxagc', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('maxagc', 'exposure')"
+                    ng-change="callbackDropboxChange('maxagc', 'exposure')"
+                    ng-if="getOptionsById('maxagc', 'exposure').length > 0">
+            </select>
+          </div>
+          <!-- maxagc -->
+
+          <div ng-show="isIrisLabelVisible()">
+            <h4 class='titleText'><span>|</span> {{"IRIS" | translate}}</h4>
+          </div>
+
+          <!-- maxiris -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('maxiris', 'exposure')"
+                ng-disabled="checkDisableById('maxiris', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"MAX IRIS" | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('maxiris', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('maxiris', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('maxiris', 'exposure').value"
+                    data-disabled="{{checkDisableById('maxiris', 'exposure')}}">
+              </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('maxiris', 'exposure').value"
+                    ng-disabled="checkDisableById('maxiris', 'exposure')"
+                    ng-change="checkSliderValidById('maxiris', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('maxiris', 'exposure').min+"~"+getSelectedOptionById('maxiris', 'exposure').max+"]"}}</label>
+          </div>
+
+          <!-- miniris -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('miniris', 'exposure')"
+                ng-disabled="checkDisableById('miniris', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"MIN IRIS" | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('miniris', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('miniris', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('miniris', 'exposure').value"
+                    data-disabled="{{checkDisableById('miniris', 'exposure')}}">
+              </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('miniris', 'exposure').value"
+                    ng-disabled="checkDisableById('miniris', 'exposure')"
+                    ng-change="checkSliderValidById('miniris', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('miniris', 'exposure').min+"~"+getSelectedOptionById('miniris', 'exposure').max+"]"}}</label>
+          </div>
+
+          <!-- dc_iris -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('dc_iris', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{"IRIS CONTROL" | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('dc_iris', 'exposure').selected"
+                    ng-disabled="checkDisableById('dc_iris', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('dc_iris', 'exposure')"
+                    ng-change="callbackDropboxChange('dc_iris', 'exposure')"
+                    ng-if="getOptionsById('dc_iris', 'exposure').length > 0">
+            </select>
+            <input  type='button' 
+                    class='btn btn-default btn-sm camera_select_btn' 
+                    ng-show="checkVisibleById('calibration', 'exposure')" 
+                    value='{{"CALIBRATION" | translate}}' 
+                    ng-click="callbackButtonClick('calibration')"/>
+          </div>
+          <!-- dc_iris -->
+
+          <!-- dc_iris_motion -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('dc_iris_motion', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{"IRIS CONTROL" | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('dc_iris_motion', 'exposure').selected"
+                    ng-disabled="checkDisableById('dc_iris_motion', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('dc_iris_motion', 'exposure')"
+                    ng-change="callbackDropboxChange('dc_iris_motion', 'exposure')"
+                    ng-if="getOptionsById('dc_iris_motion', 'exposure').length > 0">
+            </select>
+            <input  type='button' 
+                    class='btn btn-default btn-sm camera_select_btn' 
+                    ng-show="checkVisibleById('calibration', 'exposure')" 
+                    value='{{"CALIBRATION" | translate}}' 
+                    ng-click="callbackButtonClick('calibration')"/>
+          </div>
+          <!-- dc_iris_motion -->
+
+          <!-- iris -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('iris', 'exposure')">
+            <label class='control-label camera_setup_label'>{{"IRIS" | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('iris', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('iris', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('iris', 'exposure').value"
+                    data-disabled="{{checkDisableById('iris', 'exposure')}}">
+              </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('iris', 'exposure').value"
+                    ng-disabled="checkDisableById('iris', 'exposure')"
+                    ng-change="checkSliderValidById('iris', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('iris', 'exposure').min+"~"+getSelectedOptionById('iris', 'exposure').max+"]"}}</label>
+          </div>
+
+          <div ng-show="isWdrLabelVisible()">
+            <h4 class='titleText'><span>|</span> {{"WIDE DYNAMIC RANGE" | translate}}</h4>
+          </div>
+
+          <!-- wdr -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('wdr', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{"WIDE DYNAMIC MODE" | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('wdr', 'exposure').selected"
+                    ng-disabled="checkDisableById('wdr', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('wdr', 'exposure')"
+                    ng-change="callbackDropboxChange_wdr('wdr', 'exposure')"
+                    ng-if="getOptionsById('wdr', 'exposure').length > 0">
+            </select>
+          </div>
+          <!-- wdr -->
+
+          <!-- wdrlevel -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('wdrlevel', 'exposure')">
+              <label class='control-label camera_setup_label'>{{"LEVEL" | translate}}</label>
+              <article class='camera_setup_article'>
+                <div  data-range-slider
+                      data-floor="{{getSelectedOptionById('wdrlevel', 'exposure').min}}"
+                      data-ceiling="{{getSelectedOptionById('wdrlevel', 'exposure').max}}"
+                      data-ng-model="getSelectedOptionById('wdrlevel', 'exposure').value"
+                      data-disabled="{{checkDisableById('wdrlevel', 'exposure')}}">
+                </div>
+              </article>
+              <input  class='input-box camera_setup_input'
+                      type="number"
+                      style="width:60px"
+                      ng-model="getSelectedOptionById('wdrlevel', 'exposure').value"
+                      ng-disabled="checkDisableById('wdrlevel', 'exposure')"
+                      ng-change="checkSliderValidById('wdrlevel', 'exposure')"/>
+              <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('wdrlevel', 'exposure').min+"~"+getSelectedOptionById('wdrlevel', 'exposure').max+"]"}}</label>
+            </div>
+          
+          <!-- DAY(COLOR) / NIGHT(BW) SECTION -->
+          <!-- TITLE AND OPTION TEXT SWITCHING BY SUPPORT COLOvu OR NOT IN EXPOSURE DATA ON SUCCESS -->
+          <!-- ILLUMINATION OR DAY/NIGHT -->
+          <div ng-show="isDayNightLableVisible()">
+            <h4 class='titleText'><span>|</span> {{ dayNightSectionTitles.section | translate}}</h4>
+          </div>
+
+          <!-- ircut -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('ircut', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{ dayNightSectionTitles.ircut | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('ircut', 'exposure').selected"
+                    ng-disabled="checkDisableById('ircut', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('ircut', 'exposure')"
+                    ng-change="callbackDropboxChange('ircut', 'exposure')"
+                    ng-if="getOptionsById('ircut', 'exposure').length > 0">
+            </select>
+          </div>
+          <!-- ircut -->
+
+          <!-- ircutm -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('ircutm', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{ dayNightSectionTitles.ircut | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('ircutm', 'exposure').selected"
+                    ng-disabled="checkDisableById('ircutm', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('ircutm', 'exposure')"
+                    ng-change="callbackDropboxChange('ircutm', 'exposure')"
+                    ng-if="getOptionsById('ircutm', 'exposure').length > 0">
+            </select>
+          </div>
+          <!-- ircutm -->
+
+          <!-- dnn_toggle -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('dnn_toggle', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{ dayNightSectionTitles.dnnToggle | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('dnn_toggle', 'exposure').selected"
+                    ng-disabled="checkDisableById('dnn_toggle', 'exposure')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('dnn_toggle', 'exposure')"
+                    ng-change="callbackDropboxChange('dnn_toggle', 'exposure')"
+                    ng-if="getOptionsById('dnn_toggle', 'exposure').length > 0">
+            </select>
+          </div>
+          <!-- dnn_toggle -->
+
+          <!-- adaptive_ir -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('adaptive_ir', 'exposure')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{ dayNightSectionTitles.adaptiveIr | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('adaptive_ir', 'exposure').selected"
+                    ng-disabled="checkDisableById('adaptive_ir', 'exposure') || checkExtraConditionForIrcutDisabled() "
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('adaptive_ir', 'exposure')"
+                    ng-change="callbackDropboxChange('adaptive_ir', 'exposure')"
+                    ng-if="getOptionsById('adaptive_ir', 'exposure').length > 0">
+            </select>
+          </div>
+          <!-- adaptive_ir -->
+
+          <!-- dnn_sense_dton -->
+          <div  class='control-group camera_setup_slider_padding'
+                ng-show="checkVisibleById('dnn_sense_dton', 'exposure')">
+            <label class='control-label camera_setup_label'>{{ dayNightSectionTitles.dayToNight | translate}}</label>
+            <article class='camera_setup_article'>
+              <div  data-range-slider
+                    data-floor="{{getSelectedOptionById('dnn_sense_dton', 'exposure').min}}"
+                    data-ceiling="{{getSelectedOptionById('dnn_sense_dton', 'exposure').max}}"
+                    data-ng-model="getSelectedOptionById('dnn_sense_dton', 'exposure').value"
+                    data-disabled="{{checkDisableById('dnn_sense_dton', 'exposure')}}">
+              </div>
+            </article>
+            <input  class='input-box camera_setup_input'
+                    type="number"
+                    style="width:60px"
+                    ng-model="getSelectedOptionById('dnn_sense_dton', 'exposure').value"
+                    ng-disabled="checkDisableById('dnn_sense_dton', 'exposure')"
+                    ng-change="checkSliderValidById('dnn_sense_dton', 'exposure')"/>
+            <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('dnn_sense_dton', 'exposure').min+"~"+getSelectedOptionById('dnn_sense_dton', 'exposure').max+"]"}}</label>
+          </div>
+
+          <!-- dnn_sense_ntod -->
+            <div  class='control-group camera_setup_slider_padding'
+                  ng-show="checkVisibleById('dnn_sense_ntod', 'exposure')">
+              <label class='control-label camera_setup_label'>{{ dayNightSectionTitles.nightToDay | translate}}</label>
+              <article class='camera_setup_article'>
+                <div  data-range-slider
+                      data-floor="{{getSelectedOptionById('dnn_sense_ntod', 'exposure').min}}"
+                      data-ceiling="{{getSelectedOptionById('dnn_sense_ntod', 'exposure').max}}"
+                      data-ng-model="getSelectedOptionById('dnn_sense_ntod', 'exposure').value"
+                      data-disabled="{{checkDisableById('dnn_sense_ntod', 'exposure')}}">
+                </div>
+              </article>
+              <input  class='input-box camera_setup_input'
+                      type="number"
+                      style="width:60px"
+                      ng-model="getSelectedOptionById('dnn_sense_ntod', 'exposure').value"
+                      ng-disabled="checkDisableById('dnn_sense_ntod', 'exposure')"
+                      ng-change="checkSliderValidById('dnn_sense_ntod', 'exposure')"/>
+              <label class='camera_setup_label_minmax'>{{"["+getSelectedOptionById('dnn_sense_ntod', 'exposure').min+"~"+getSelectedOptionById('dnn_sense_ntod', 'exposure').max+"]"}}</label>
+            </div>
+
+            <div ng-show="checkVisibleById('dnn_schedule', 'exposure')">
+              <label class='control-label camera_setup_label'>{{ dayNightSectionTitles.daytime | translate}}</label>
+              <select id="dnn_schedule_start_hour" style="width:50px"
+                      class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('dnn_schedule', 'exposure').start_hour.value"
+                      ng-disabled="checkDisableById('dnn_schedule', 'exposure')"
+                      ng-options="option for option in hour_options"
+                      ng-change="callbackDropboxChange('dnn_schedule', 'exposure')"
+                      integer>
+              </select>
+              :<select id="dnn_schedule_start_min" style="width:50px"
+                      class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('dnn_schedule', 'exposure').start_min.value"
+                      ng-disabled="checkDisableById('dnn_schedule', 'exposure')"
+                      ng-options="option for option in min_options"
+                      ng-change="callbackDropboxChange('dnn_schedule', 'exposure')"
+                      integer>
+              </select>
+              ~<select id="dnn_schedule_end_hour" style="width:50px"
+                      class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('dnn_schedule', 'exposure').end_hour.value"
+                      ng-disabled="checkDisableById('dnn_schedule', 'exposure')"
+                      ng-options="option for option in hour_options"
+                      ng-change="callbackDropboxChange('dnn_schedule', 'exposure')"
+                      integer>
+              </select>
+              :<select id="dnn_schedule_end_min" style="width:50px"
+                      class='dropdown-box form-control camera_margin_top'
+                      ng-model="getObjectById('dnn_schedule', 'exposure').end_min.value"
+                      ng-disabled="checkDisableById('dnn_schedule', 'exposure')"
+                      ng-options="option for option in min_options"
+                      ng-change="callbackDropboxChange('dnn_schedule', 'exposure')"
+                      integer>
+              </select>
+            </div>
+
+            <!-- INDEPENDENT EXPOSURE PROFILE -->
+            <div ng-if=" isSupportColorvu() ">
+              <div class='control-group'>
+                <label class='control-label camera_setup_label camera_margin_top'>{{ "Control" | translate}}</label>
+                <select class='dropdown-box form-control camera_margin_top'
+                        ng-model="data.comp.illumination_ctrl"
+                        ng-disabled="checkIlluminationDisabled('ctrl')"
+                        ng-options="option.value as (option.caption | translate) for option in getColorvuCtrlOptions()"
+                        ng-if="getColorvuCtrlOptions().length > 0">
+                </select>
+              </div>
+
+              <div class='control-group camera_setup_slider_padding'>
+                <label class='control-label camera_setup_label camera_margin_top'>{{ "Level" | translate}}</label>
+                <div  data-range-slider
+                      data-floor="{{ data.colorvu.level.min }}"
+                      data-ceiling="{{ data.colorvu.level.max }}"
+                      data-ng-model="data.comp.illumination_level"
+                      data-disabled="{{ checkIlluminationDisabled('level') }}">
+                </div>
+                <input  class='input-box camera_setup_input'
+                      type="number"
+                      style="width:60px"
+                      ng-model="data.comp.illumination_level"
+                      ng-disabled="checkIlluminationDisabled('level')"
+                      min="{{ data.colorvu.level.min }}"
+                      max="{{ data.colorvu.level.max }}"
+                      />
+              <label class='camera_setup_label_minmax'>{{"["+data.colorvu.level.min+"~"+data.colorvu.level.max+"]"}}</label>
+              </div>
+              
+            </div>
+
+        </div>
+
+        <div class='control-group'>
+          <input  type='button' 
+                  class='button2' 
+                  ng-disabled='model_name == "Not connected"' 
+                  value='{{"COPY SETTINGS TO" | translate}}' 
+                  ng-click="modal_open('copysettingsto', 0)"/>
+          <input  type='button' 
+                  class='button2'
+                  value="{{getPoeOnOff() | translate}}"
+                  ng-click="modal_open('poePowerOnOff')"
+                  ng-show="isVisiblePoeOnOff()"/>
+        </div>
+      </li>
+
+      <li tab heading='{{"FOCUS COMPENSATION" | translate}}' ng-click="tapchanger('focus')">
+        <div>
+          <h4 class='titleText'><span>|</span> {{"FOCUS COMPENSATION" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <!-- tem_comp_mode -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('tem_comp_mode', 'focus')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{"TEMPERATURE" | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('tem_comp_mode', 'focus').selected"
+                    ng-disabled="checkDisableById('tem_comp_mode', 'focus')"
+                    ng-change="callbackDropboxChange_focus('tem_comp_mode')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('tem_comp_mode', 'focus')">
+            </select>
+          </div>
+          <!-- temp_comp_mode -->
+        </div>
+
+        <div class='control-group'>
+          <!-- temp_comp_mode -->
+          <div  class='control-group'
+                ng-show="checkVisibleById('dnn_comp_mode', 'focus')">
+            <label class='control-label camera_setup_label camera_margin_top'>{{"DAY/NIGHT" | translate}}</label>
+            <select class='dropdown-box form-control camera_margin_top'
+                    ng-model="getObjectById('dnn_comp_mode', 'focus').selected"
+                    ng-disabled="checkDisableById('dnn_comp_mode', 'focus')"
+                    ng-change="callbackDropboxChange_focus('dnn_comp_mode')"
+                    ng-options="option.value as (option.caption | translate) for option in getOptionsById('dnn_comp_mode', 'focus')">
+            </select>
+          </div>
+          <!-- temp_comp_mode -->
+        </div>
+
+        <div class='controls'></div>
+        <div class='controls'></div>
+        <div class='controls'></div>
+        <div class='controls'></div>
+
+        </li>
+        <li tab heading='{{"ROI SETTINGS" | translate}}' ng-click="tapchanger('roi')">
+          <div ng-show="$parent.data.roi.isSupport != 0  && !manual_only  ">
+            <h4 class='titleText'><span>|</span> {{"ROI" | translate}}</h4>
+          </div>
+
+          <div class="control-group" ng-show=" !manual_only && $parent.data.roi.isSupport != 0  && !manual_only">
+            <label class="control-label">{{"ROI MODE" | translate}}</label>
+
+            <div class="controls">
+              <select ng-model="data.roi.mode" ng-disabled="data.main.rate_control==='IDNR' || data.main.codec == 2 || $parent.data.roi.isSupport == 0" ng-change="roiModeChange()" integer>
+                <option value="1" ng-if=" getRoiSupportMode(1) ">{{"OFF" | translate}}</option>
+                <option value="2" ng-if=" getRoiSupportMode(2) ">{{"AUTO" | translate}}</option>
+                <option value="4" ng-if=" getRoiSupportMode(4) ">{{"MANUAL" | translate}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group" ng-show="!manual_only && $parent.data.roi.isSupport != 0 && getRoiSupportMode(2)">
+            <label class="control-label">{{"BACKGROUND IMAGE QUALITY" | translate}}</label>
+
+            <div class="controls">
+              <select ng-model="data.roi.quality" ng-disabled="data.roi.mode != 2" integer>
+                <option value="0">{{"LOW" | translate}}</option>
+                <option value="1">{{"MID" | translate}}</option>
+                <option value="2">{{"HIGH" | translate}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <h4 class='titleText'><span>|</span> {{"PREVIEW" | translate}}</h4>
+          </div>
+
+          <div class="notice_roi_region">
+            <span style="background-color: #FFBF00; color: #FFBF00;">
+              ||||||
+            </span>
+            <span>
+              {{"INTEREST REGION" | translate}}
+            </span>
+            <span style="background-color: #58D3F7; color: #58D3F7;">
+              ||||||
+            </span>
+            <span>
+              {{"NO-INTEREST REGION" | translate}}
+            </span>
+          </div>
+          <div ng-class="getCorridorView() ? 'corridor' : ''" class="camera_preview roi"
+               ng-show='show_player != 2'>
+            <!-- <div jpeg-Player class='roi-preview' path="setup"></div> -->
+            <div jpeg-Player 
+                 ng-class="getCorridorView() ? 'corridor' : ''" class="jpeg-preview roi"
+                 path="setup">
+            </div>
+            <div multiple-selection-zone w="16" h="10" pagetype="roi" selectable-callback="callback_func" class="multiselection-wrapper">
+            </div>
+          </div>
+          <div ng-class="getCorridorView() ? 'camera_setup_roi_dev_block_bg_corridor' : 'camera_setup_roi_dev_block_bg'"
+               ng-show='show_player == 2'>
+            <label>{{ "Some features are limited due to suspected replicas." | translate }}</label>
+          </div>
+
+          <div class='camera_motion_preview_btn_area'>
+            <button type="button" class='button2' ng-click="clearAll()">{{"DELETE" | translate}}</button>
+          </div>
+
+          <div class="motion-radio-table">
+            <div class="control-group motion-radio-group">
+              <ul class="motion-radio-group-all">
+                <li class="motion-radio-button">
+                  <!-- <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="-1" ng-disabled="!$parent.areaProfile.is_support"> -->
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="-1" ng-disabled="roiAreaDisabled()">
+                  {{"ALL VIEW" | translate}}
+                </li>
+              </ul>
+            </div>
+            <div class="motion-radio-group-left">
+              <ul class="motion-radio-group-left">
+                <li class="motion-radio-button">
+                  <!-- <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="0" ng-disabled="!$parent.areaProfile.is_support || 0 >= $parent.areaProfile.area_num"/> -->
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="0"
+                    ng-disabled="0 >= $parent.data.roi.area_num || roiAreaDisabled()"/>
+                  {{"AREA 1" | translate}}
+                </li>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="2"
+                  ng-disabled="2 >= $parent.data.roi.area_num || roiAreaDisabled()" />
+                  {{"AREA 3" | translate}}
+                </li>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="4"
+                  ng-disabled="4 >= $parent.data.roi.area_num || roiAreaDisabled()" />
+                  {{"AREA 5" | translate}}
+                </li>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="6"
+                  ng-disabled="6 >= $parent.data.roi.area_num || roiAreaDisabled()" />
+                  {{"AREA 7" | translate}}
+                </li>
+                <!-- <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="8"
+                  ng-disabled="8 >= $parent.data.roi.area_num || ($parent.data.roi.isOption == 1 && $parent.data.roi.mode != 2) || $parent.data.roi.isSupport == 0" />
+                  {{"AREA 9" | translate}}
+                </li> -->
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="1"
+                  ng-disabled="1 >= $parent.data.roi.area_num || roiAreaDisabled()" />
+                  {{"AREA 2" | translate}}
+                </li>
+
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="3"
+                  ng-disabled="3 >= $parent.data.roi.area_num || roiAreaDisabled()" />
+                  {{"AREA 4" | translate}}
+                </li>
+
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="5"
+                  ng-disabled="5 >= $parent.data.roi.area_num || roiAreaDisabled()" />
+                  {{"AREA 6" | translate}}
+                </li>
+
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="7"
+                  ng-disabled="7 >= $parent.data.roi.area_num || roiAreaDisabled()" />
+                  {{"AREA 8" | translate}}
+                </li>
+
+                <!-- <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.roi_selectarea" ng-change="changeArea()" ng-value="9"
+                  ng-disabled="9 >= $parent.data.roi.area_num || ($parent.data.roi.isOption == 1 && $parent.data.roi.mode != 2) || $parent.data.roi.isSupport == 0" />
+                  {{"AREA 10" | translate}}
+                </li> -->
+              </ul>
+            </div>
+          </div>
+
+        </li>
+
+        <li tab heading='{{"STREAM SETUP" | translate}}' ng-click="tapchanger('stream')">
+        <table class='webra-table'>
+          <thead>
+            <tr>
+              <th rowspan="2">
+                {{"PROPERTY" | translate}}
+              </th>
+              <th colspan="2">
+                {{"VIDEO STREAM" | translate}}
+              </th>
+            </tr>
+            <tr>
+              <th>
+                {{"VIDEO 1" | translate}}
+              </th>
+              <th>
+                {{"VIDEO 2" | translate}}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {{"CODEC" | translate}}
+              </td>
+              <td ng-show='support_codec_select'>
+                <!-- {{"H.264" | translate}} -->
+                <select class='dropdown-box form-control stream'
+                      ng-model='data.stream.vcodec.current[0]'
+                      ng-options='o.val as o.name for o in streamCodecOption[0]'
+                      ng-disabled='flag_disable_stream || data.stream.vcodec.current[0] === undefined || streamCodecOption[0].length < 2'
+                      style="margin-right:0px; height:27px">
+                </select>
+              </td>
+              <td ng-show='!support_codec_select'>{{"H.264" | translate}}</td>
+              <td ng-show='support_codec_select'>
+                <select class='dropdown-box form-control stream'
+                      ng-model='data.stream.vcodec.current[1]'
+                      ng-options='o.val as o.name for o in streamCodecOption[1]'
+                      ng-disabled='flag_disable_stream || data.stream.vcodec.current[1] === undefined || streamCodecOption[1].length < 2'
+                      style="margin-right:0px; height:27px">
+                </select>
+              </td>
+              <td ng-show='!support_codec_select'>{{"H.264" | translate}}</td>
+            </tr>
+            <tr>
+              <td>
+                {{"RESOLUTION" | translate}}
+              </td>
+              <td>
+                <select class='dropdown-box form-control stream'
+                      ng-model='data.stream.resolution.current[0]'
+                      ng-options='o.val as o.name for o in streamResolutionOption[0]'
+                      ng-disabled='flag_disable_stream || data.stream.resolution.current[0] === undefined'
+                      ng-change = 'changeStreamResolution(0)'
+                      style="margin-right:0px; height:27px">
+                </select>
+              </td>
+              <td>
+                <select class='dropdown-box form-control'
+                      ng-model='data.stream.resolution.current[1]'
+                      ng-options='o.val as o.name for o in streamResolutionOption[1]'
+                      ng-disabled='flag_disable_stream || data.stream.resolution.current[1] === undefined'
+                      style="margin-right:0px; height:27px">
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                {{"MAXIMUM FRAME RATE" | translate}}
+              </td>
+              <td>
+                <!-- <input type="number"
+                     class='input-box form-control'
+                     ng-model="data.stream.fps.current[0]"
+                     ng-disabled="flag_disable_stream || data.stream.fps.current[0] === undefined"
+                     max="{{data.stream.fps.max[0]}}"
+                     min="2">
+                </input> -->
+                <input type="number"
+                     class='input-box form-control'
+                     ng-model="data.stream.fps.current[0]"
+                     ng-disabled="flag_disable_stream || data.stream.fps.current[0] === undefined">
+                </input>
+              </td>
+              <td>
+                <!-- <input type="number"
+                     class='input-box form-control'
+                     ng-model="data.stream.fps.current[1]"
+                     ng-disabled="flag_disable_stream || data.stream.fps.current[1] === undefined || data.stream.encoder_cnt < 2"
+                     max="{{data.stream.fps.max[1]}}"
+                     min="2">
+                </input> -->
+                <input type="number"
+                     class='input-box form-control'
+                     ng-model="data.stream.fps.current[1]"
+                     ng-disabled="flag_disable_stream || data.stream.fps.current[1] === undefined || data.stream.encoder_cnt < 2">
+                </input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                {{'BITRATE CONTROL' | translate}}
+              </td>
+              <td>
+                <select class='dropdown-box form-control'
+                      ng-model='data.stream.bitrate_ctrl.current[0]'
+                      ng-disabled="checkDisableVBR(0) || data.stream.bitrate_ctrl.current[0] === undefined || data.stream.bitrate_ctrl.support[0] === 0 || streamBitrateCtrlOption[0].length < 2"
+                      ng-options='o.val as o.name for o in streamBitrateCtrlOption[0]'
+                      style="margin-right:0px; height:27px">
+                </select>
+              </td>
+              <td>
+                <select class='dropdown-box form-control .stream-control'
+                      ng-model='data.stream.bitrate_ctrl.current[1]'
+                      ng-disabled="checkDisableVBR(1)
+                                  || data.stream.bitrate_ctrl.current[1] === undefined
+                                  || data.stream.bitrate_ctrl.support[1] === 0
+                                  || streamBitrateCtrlOption[1].length < 2
+                                  || data.stream.bitrate_ctrl.current[0] == 'IDNR'"
+                      ng-options='o.val as o.name for o in streamBitrateCtrlOption[1]'
+                      style="margin-right:0px; height:27px">
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                {{"MAXIMUM BIT RATE(kbps)" | translate}}
+              </td>
+              <td>
+                <!-- <input type="number"
+                     class="input-box form-control"
+                     ng-model="data.stream.bitrate.max.current[0]"
+                     ng-disabled="flag_disable_stream"
+                     ng-change="changeMaxBitrate(0)"
+                     max="{{data.stream.bitrate.max[0]}}"
+                     min="{{data.stream.bitrate.min.current[0]}}"/> -->
+                <input type="number"
+                     class="input-box form-control"
+                     ng-model="data.stream.bitrate.max.current[0]"
+                     ng-disabled="flag_disable_stream"
+                     ng-change="changeMaxBitrate(0)"/>
+              </td>
+              <td>
+                <!-- <input type="number"
+                     class="input-box form-control"
+                     ng-model="data.stream.bitrate.max.current[1]"
+                     ng-disabled="flag_disable_stream || data.stream.encoder_cnt < 2"
+                     ng-change="changeMaxBitrate(1)"
+                     max="{{data.stream.bitrate.max[1]}}"
+                     min="{{data.stream.bitrate.min.current[1]}}"/> -->
+                <input type="number"
+                     class="input-box form-control"
+                     ng-model="data.stream.bitrate.max.current[1]"
+                     ng-disabled="flag_disable_stream || data.stream.encoder_cnt < 2"
+                     ng-change="changeMaxBitrate(1)"/>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                {{"MINIMUM BIT RATE(kbps)" | translate}}
+              </td>
+              <td>
+                <!-- <input type="number"
+                     class="input-box form-control"
+                     ng-model="data.stream.bitrate.min.current[0]"
+                     ng-disabled="flag_disable_stream"
+                     ng-change="changeMinBitrate(0)"
+                     max="{{data.stream.bitrate.max.current[0]}}"
+                     min="{{data.stream.bitrate.min[0]}}"/> -->
+                <input type="number"
+                    class="input-box form-control"
+                    ng-model="data.stream.bitrate.min.current[0]"
+                    ng-disabled="flag_disable_stream"
+                    ng-change="changeMinBitrate(0)"/>
+              </td>
+              <td>
+                <!-- <input type="number"
+                     class="input-box form-control"
+                     ng-model="data.stream.bitrate.min.current[1]"
+                     ng-disabled="flag_disable_stream || data.stream.encoder_cnt < 2"
+                     ng-change="changeMinBitrate(1)"
+                     max="{{data.stream.bitrate.max.current[1]}}"
+                     min="{{data.stream.bitrate.min[1]}}"/> -->
+                <input type="number"
+                    class="input-box form-control"
+                    ng-model="data.stream.bitrate.min.current[1]"
+                    ng-disabled="flag_disable_stream || data.stream.encoder_cnt < 2"
+                    ng-change="changeMinBitrate(1)"/>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class='control-group camera_corridor_view'>
+          <label class='control-label camera_setup_label camera_setup_label_slider'
+                 ng-hide="data.stream.corridor.support == 0">
+            {{"CORRIDOR VIEW" | translate}}
+          </label>
+          <select class='dropdown-box form-control'
+                  ng-model="data.stream.corridor.value"
+                  ng-disabled="data.stream.corridor.support == 0"
+                  ng-options="o.val as o.name for o in streamCorridorViewOption"
+                  ng-hide="data.stream.corridor.support == 0"
+                  integer>
+          </select>
+        </div>
+        <div class='control-group'>
+          <input type='button' class='button2' ng-disabled='model_name == "Not connected"' value="{{'COPY SETTINGS TO' | translate}}" ng-click="modal_open('copysettingsto', 1)"/>
+        </div>
+      </li>
+
+      <!-- <li tab heading='{{"DIRECT CONFIGURE" | translate}}' disabled="true">
+        <div class='controls'></div>
+        <div class='control-group'>
+          <input type='button' class='btn btn-default btn-sm' value='{{"START" | translate}}' disabled/>
+        </div>
+        <div class='controls'></div>
+        <p>{{"*If you press 'START' button, you can configure the IP cameras directly by the web access." | translate}}</p>
+        <p>{{"Warning: In this mode, the video recording will be stopped automatically."}}</p>
+      </li> -->
+
+    </ul tabset>
+  </div>
+</div>

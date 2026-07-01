@@ -1,0 +1,50 @@
+<div ng-controller="PasswdChangeCtrl" ng-init="init()" class="login-box" >
+	<div class="login-top">
+		<img src="../img/logo.png">
+	</div>
+	<div class="passwd-mid">
+		<div class="login-error" ng-show="error">
+    	  <span class="login-err-msg">{{errormessage}}</span>
+		</div>
+		<table class="passwd-table">
+			
+			<tr>
+				<td class="passwd-textbox">
+					{{Lang["Current Password"] || "Current Password"}}:
+				</td>
+				<td>
+					<input type="password" ng-model="crtpassword">
+				</td>
+			</tr>
+			<tr>
+				<td class="passwd-textbox">
+					{{Lang["New Password"] || "New Password"}}:
+				</td>
+				<td>
+					<input type="password" ng-model="newpassword">
+				</td>
+			</tr>
+			<tr>
+				<td class="passwd-textbox">
+					{{Lang["Retry Password"] || "Retry Password"}}:
+				</td>
+				<td>
+					<input type="password" ng-model="retrypassword">
+				</td>
+			</tr>
+			<tr>
+				<td >
+				</td>
+				<td style="float:right;">
+					<button ng-model="login" ng-click="save()">{{Lang["Save"] || "Save"}}</button>
+					<button ng-model="login" ng-click="cancel()">{{Lang["Cancel"] || "Cancel"}}</button>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="login-bot">
+		
+		<label ng-mouseover="tooltip=true" ng-mouseleave="tooltip=false" class="loginhelp">{{Lang["Login Help"] || "Login Help"}}</label>
+		<span ng-show="tooltip" id="tooltip_area" class="login_tooltip">{{Lang["Password must be between 4 and 64 characters"] || "Password must be between 4 and 64 characters"}}</span>
+	</div>
+</div>

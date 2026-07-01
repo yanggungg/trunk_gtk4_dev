@@ -1,0 +1,248 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'network/security'})">
+  <div id="ViewController" ng-controller="SetupNetworkSecurityCtrl">
+    <ul tabset>
+      <li tab heading="{{'ENCRYPTION' | translate}}">
+        <div>
+          <h4 class="titleText"><span>|</span> {{ "RTSP SERVICE PORT" | translate }}</h4>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "RTSP ENCRYPTION ENABLE" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.srtspon" integer>
+              <option value="0" label="{{ 'OFF' | translate}}"></option>
+              <option value="1" label="{{ 'ON' | translate}}"></option>
+            </select>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "RTSP ENCRYPTION METHOD" | translate }}</label>
+          <div class='controls'>
+            <input type="text" class='input-box control-label form-control network_align_txt' ng-model="data.srtsp_method" disabled/>
+          </div>
+        </div>
+
+        <div class='controls'></div>
+
+        <div>
+          <h4 class="titleText"><span>|</span> {{ "WEB SERVICE PORT" | translate }}</h4>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "HTTPS ENABLE" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.httpson" integer>
+              <option value="0" label="{{ 'OFF' | translate}}"></option>
+              <option value="1" label="{{ 'ON' | translate}}"></option>
+            </select>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "HTTP AUTHENTICATION METHOD" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.httpauth_method" integer>
+              <option value="0" label="{{ 'BASIC' | translate}}"></option>
+              <option value="1" label="{{ 'DIGEST' | translate}}"></option>
+            </select>
+          </div>
+        </div>
+
+        <div class='controls'></div>
+
+        <div>
+          <h4 class="titleText"><span>|</span> {{ "SSL CERTIFICATE" | translate }}</h4>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "WEB SERVER TYPE" | translate }}</label>
+          <div class='controls'>
+            <input type="text" id="serverType" value="NGINX" disabled />
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "INSTALL / DELETE" | translate }}</label>
+          <div class='controls'>
+            <button class="button2" type="button" ng-click="modal_open('install')"> {{ "INSTALL" | translate }} </button>
+            <button class="button2" type="button" ng-click="modal_open('delete')"> {{ "DELETE" | translate }} </button>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "INFORMATION" | translate }}</label>
+          <div class='controls'>
+            <button class="button2" type="button" ng-click="modal_open('info')"> {{ "SHOW" | translate }} </button>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "DCV(HTTP)" | translate }}</label>
+          <div class='controls'>
+            <button class="button2" type="button" ng-click="modal_open('dcv')"> {{ "UPLOAD" | translate }} </button>
+          </div>
+        </div>
+
+      </li>
+
+      <li tab heading="{{'IP FILTER' | translate}}">
+        <div class='control-group'>
+          <label class='control-label'>{{ "IP FILTER ENABLE" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.filter.enable" integer>
+              <option value="0">{{ "OFF" | translate }}</option>
+              <option value="1">{{ "ON" | translate }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "IP FILTER RULE" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.filter.opmode" ng-disabled="!data.filter.enable" integer>
+              <option value="0">{{ "ALLOW LIST" | translate }}</option>
+              <option value="1">{{ "DENY LIST" | translate }}</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="webra-table network-security">
+          <thead>
+            <tr>
+              <th>
+                {{ "TYPE" | translate }}
+              </th>
+              <th>
+                {{ "LIST" | translate }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="filter in filter_obj">
+              <td>
+                {{ filter.type_string | translate }}
+              </td>
+              <td>
+                {{ filter.addr_string }}
+              </td>
+              <td class="button-table-box">
+                <button type='button' class='button1 network_table_btn' ng-show="filter.type != 0" ng-click="edit_filter($index)" ng-disabled="!data.filter.enable">{{ "EDIT" | translate}}</button>
+                <button type='button' class='button1 network_table_btn' ng-show="filter.type == 0 && $index < data.filter.RCNT+1" ng-click="add_filter($index)" ng-disabled="!data.filter.enable">{{ "ADD" | translate}}</button>
+              </td>
+              <td class="button-table-box">
+                <button type='button' class='button1 network_table_btn' ng-show="filter.type != 0" ng-click="del_filter($index)" ng-disabled="!data.filter.enable">{{ "DELETE" | translate}}</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </li>
+
+      <li tab heading="{{'IEEE 802.1x' | translate}}">
+        <div>
+          <h4 class="titleText"><span>|</span> {{ "IEEE 802.1x Setup" | translate }}</h4>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "IEEE 802.1x" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.nac.use" integer>
+              <option value="0" label="{{ 'OFF' | translate}}"></option>
+              <option value="1" label="{{ 'ON' | translate}}"></option>
+            </select>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "EAP TYPE" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.nac.eap_type" ng-disabled="!data.nac.use" integer>
+              <!-- <option value="0" label="{{ 'EAP-MD5' | translate}}"></option>
+              <option value="1" label="{{ 'EAP-TTLS' | translate}}"></option>
+              <option value="2" label="{{ 'EAP-TLS' | translate}}"></option> -->
+              <option value="0" label="{{ 'EAP-TLS' | translate}}"></option>
+              <option value="1" label="{{ 'EAP-MD5' | translate}}"></option>
+            </select>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "EAPOL VERSION" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.nac.eapol_ver" ng-disabled="!data.nac.use" integer>
+              <option value="0" label="1"></option>
+              <option value="1" label="2"></option>
+              <!-- <option value="2" label="3"></option> -->
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group" ng-hide="true">
+          <label class="control-label">{{ "ANONYOMOUS IDENTITY" | translate }}</label>
+          <div class="controls">
+            <input class="input-box" type="text" ng-model="data.nac.anonymous" ng-disabled="(data.nac.eap_type != 1 && data.nac.use == 1) || data.nac.use == 0" >
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "ID" | translate }}</label>
+          <div class='controls'>
+            <input class="input-box" type="text" ng-model="data.nac.id" ng-disabled="!data.nac.use">
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "PASSWORD" | translate }}</label>
+          <div class='controls'>
+            <input class="input-box" type="password" ng-model="data.nac.pw" ng-disabled="!data.nac.use">
+          </div>
+        </div>
+
+        <div class="control-group"></div>
+
+        <div>
+          <h4 class="titleText"><span>|</span> {{ "CERTIFICATE SETTING" | translate }}</h4>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "CA CERTIFICATE" | translate }}</label>
+          <div class='controls'>
+            <input class="input-box" type="text" ng-model="ca_dir" ng-disabled="true">
+            <button type='button' class='button2 nac_button' ng-click="modal_open('ca_dir')" ng-disabled="!data.nac.use">{{ "FIND" | translate}}</button>
+            <button type='button' class='button2 nac_button' ng-click="modal_open('ca_del')" ng-disabled="!data.nac.use || ca_disabled">{{ "DEL" | translate}}</button>
+            <button type='button' class='button2 nac_button' ng-click="modal_open('ca_info')" ng-disabled="!data.nac.use || ca_disabled">{{ "INFO" | translate}}</button>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "CLIENT CERTIFICATE" | translate }}</label>
+          <div class='controls'>
+            <input class="input-box" type="text" ng-model="client_dir" ng-disabled="true">
+            <button type='button' class='button2 nac_button' ng-click="modal_open('client_dir')" ng-disabled="!data.nac.use">{{ "FIND" | translate}}</button>
+            <button type='button' class='button2 nac_button' ng-click="modal_open('client_del')" ng-disabled="!data.nac.use || client_disabled">{{ "DEL" | translate}}</button>
+            <button type='button' class='button2 nac_button' ng-click="modal_open('client_info')" ng-disabled="!data.nac.use || client_disabled">{{ "INFO" | translate}}</button>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "CLIENT KEY" | translate }}</label>
+          <div class='controls'>
+            <input class="input-box" type="text" ng-model="client_key_dir" ng-disabled="true">
+            <button type='button' class='button2 nac_button' ng-click="modal_open('client_key_dir')" ng-disabled="!data.nac.use">{{ "FIND" | translate}}</button>
+            <button type='button' class='button2 nac_button' ng-click="modal_open('client_key_del')" ng-disabled="!data.nac.use || client_key_disabled">{{ "DEL" | translate}}</button>
+            <!-- <button type='button' class='button2 nac_button' ng-click="modal_open('client_key_info')" ng-disabled="!data.nac.use">{{ "INFO" | translate}}</button> -->
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label'>{{ "CLIENT KEY PASSWORD" | translate }}</label>
+          <div class='controls'>
+            <input class="input-box" type="password" ng-model="data.nac.prikey_pw" ng-disabled="!data.nac.use">
+          </div>
+        </div>
+
+      </li>
+    </ul>
+  </div>
+</div>

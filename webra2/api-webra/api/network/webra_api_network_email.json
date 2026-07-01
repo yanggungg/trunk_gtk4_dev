@@ -1,0 +1,190 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "net.email.id",
+        "param": "emailid"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email.passwd",
+        "param": "emailpwd"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email.smtpsvr",
+        "param": "smtpsvr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email.smtpport",
+        "param": "smtpport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email.ssl",
+        "param": "ssl"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email.testmail",
+        "param": "testmail"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email.from",
+        "param": "from"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email.individual",
+        "param": "individual"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.id",
+        "param": "2nd_emailid"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.passwd",
+        "param": "2nd_emailpwd"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.smtpsvr",
+        "param": "2nd_smtpsvr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.smtpport",
+        "param": "2nd_smtpport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.ssl",
+        "param": "2nd_ssl"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.testmail",
+        "param": "2nd_testmail"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.from",
+        "param": "2nd_from"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.email_2nd.individual",
+        "param": "2nd_individual"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "net.email.id",
+        "param": "emailid"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email.passwd",
+        "param": "emailpwd"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email.smtpsvr",
+        "param": "smtpsvr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email.smtpport",
+        "param": "smtpport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email.ssl",
+        "param": "ssl"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email.testmail",
+        "param": "testmail"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email.from",
+        "param": "from"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email.individual",
+        "param": "individual"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.id",
+        "param": "2nd_emailid"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.passwd",
+        "param": "2nd_emailpwd"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.smtpsvr",
+        "param": "2nd_smtpsvr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.smtpport",
+        "param": "2nd_smtpport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.ssl",
+        "param": "2nd_ssl"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.testmail",
+        "param": "2nd_testmail"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.from",
+        "param": "2nd_from"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.email_2nd.individual",
+        "param": "2nd_individual"
+      },
+      {
+	    "type": "SYSDBFIRE",
+        "id": "net"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_NET_EMAIL"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "network/email_test",
+        "param": "email"
+      }
+    ]
+  }
+}

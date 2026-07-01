@@ -1,0 +1,81 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"ADD LICENSE PLATE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div style="overflow: hidden;">
+    <div>
+      <div>
+        <label style="width: 180px;">{{"LICENSE PLATE" | translate}}</label>
+        <input type='text' ng-model="plateNumber" class='form-control input-box' style="width:380px; margin-bottom: 5px;" ng-trim='false'/>
+      </div>
+      <!-- <div>
+        <label style="width: 180px;">{{"COUNTRY" | translate}}</label>
+        <input type='text' ng-model="country" class='form-control input-box' style="width:380px; margin-bottom: 5px;" ng-trim='false'/>
+      </div> -->
+    </div>
+  </div>
+  <div style="margin-top: 10px;">
+    <div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[0]"
+                ng-checked="lprAddGroupList[0]" boolean/>
+        <!-- <label>{{"GROUP1" | translate}}</label> -->
+        <label>{{lprGroupList[0].name}}</label>
+      </div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[1]"
+                ng-checked="lprAddGroupList[1]" boolean/>
+        <!-- <label>{{"GROUP2" | translate}}</label> -->
+        <label>{{lprGroupList[1].name}}</label>
+      </div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[2]"
+                ng-checked="lprAddGroupList[2]" boolean/>
+        <!-- <label>{{"GROUP3" | translate}}</label> -->
+        <label>{{lprGroupList[2].name}}</label>
+      </div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[3]"
+                ng-checked="lprAddGroupList[3]" boolean/>
+        <!-- <label>{{"GROUP4" | translate}}</label> -->
+        <label>{{lprGroupList[3].name}}</label>
+      </div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[4]"
+                ng-checked="lprAddGroupList[4]" boolean/>
+        <!-- <label>{{"GROUP5" | translate}}</label> -->
+        <label>{{lprGroupList[4].name}}</label>
+      </div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[5]"
+                ng-checked="lprAddGroupList[5]" boolean/>
+        <!-- <label>{{"GROUP6" | translate}}</label> -->
+        <label>{{lprGroupList[5].name}}</label>
+      </div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[6]"
+                ng-checked="lprAddGroupList[6]" boolean/>
+        <!-- <label>{{"GROUP7" | translate}}</label> -->
+        <label>{{lprGroupList[6].name}}</label>
+      </div>
+      <div class="add_display_inline_block add_width_280px">
+        <input type="checkbox" class="add_margin_left_10px"
+                ng-model="lprAddGroupList[7]"
+                ng-checked="lprAddGroupList[7]" boolean/>
+        <!-- <label>{{"GROUP8" | translate}}</label> -->
+        <label>{{lprGroupList[7].name}}</label>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="ok()">{{"OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>

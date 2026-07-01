@@ -1,0 +1,81 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/ptz'})">
+  <div id="ViewController" ng-controller="SetupCameraPtzCtrl">
+    <fieldset>
+      <table class='webra-table'>
+        <thead>
+          <tr>
+            <th>
+              {{"CHANNEL" | translate}}
+            </th>
+            <th>
+              {{"RS485" | translate}}
+            </th>
+            <th>
+              {{"ID" | translate}}
+            </th>
+            <th>
+              {{"PROTOCOL" | translate}}
+            </th>
+            <th>
+              {{"BAUD RATE" | translate}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              {{"ALL" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' ng-model='rs485' ng-change="changeAll('rs485', rs485)" integer>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_ptz_select' ng-model='addr' ng-options="val as val for val in range()" ng-disabled='!rs485' ng-change="changeAll('addr', addr)" integer></select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_ptz_select' ng-model='protocol' ng-options="protocol.val as protocol.name for protocol in protocols" ng-disabled='!rs485' ng-change="changeAll('protocol', protocol)" integer></select>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_ptz_select' ng-model='baud' ng-disabled='!rs485' ng-change="changeAll('baud', baud)" integer>
+                <option value='2400'>2400</option>
+                <option value='4800'>4800</option>
+                <option value='9600'>9600</option>
+                <option value='19200'>19200</option>
+                <option value='38400'>38400</option>
+                <option value='57600'>57600</option>
+                <option value='115200'>115200</option>
+              </select>
+            </td>
+          </tr>
+          <tr ng-repeat='ch in chs'>
+            <td>
+              {{ch.title}}
+            </td>
+            <td>
+              <input type='checkbox' ng-model='ch.rs485' ng-checked="ch.rs485" boolean>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_ptz_select' ng-model='ch.addr' ng-options="val as val for val in range()" ng-disabled='!ch.rs485' integer>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_ptz_select' ng-model='ch.protocol' ng-options="protocol.val as protocol.name for protocol in protocols" ng-disabled='!ch.rs485' integer>
+            </td>
+            <td>
+              <select class='dropdown-box form-control camera_ptz_select' ng-model='ch.baud' ng-disabled='!ch.rs485' integer>
+              <option value='2400'>2400</option>
+              <option value='4800'>4800</option>
+              <option value='9600'>9600</option>
+              <option value='19200'>19200</option>
+              <option value='38400'>38400</option>
+              <option value='57600'>57600</option>
+              <option value='115200'>115200</option>
+            </select>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </fieldset>
+
+  </div>
+</div>

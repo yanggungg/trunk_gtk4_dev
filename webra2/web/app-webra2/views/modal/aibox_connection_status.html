@@ -1,0 +1,48 @@
+<div class="modal-header">
+  <h3 class="modal-title">
+    <span style="vertical-align: middle; display:inline-block; width:100%">{{"AI BOX CONNECTION STATUS" | translate}}</span>
+    <!-- <span style="vertical-align: middle; display:inline-block; width:68%; text-align: right;"><span style="cursor:pointer" ng-click="close()">X</span></span> -->
+  </h3>
+</div>
+<div class="modal-body" id="aibox_connection_status_body">
+  
+    <div class="aibox_connection_status_wrapper">
+        
+        <table class="webra-table"> 
+          <thead>
+            <tr>
+              <th style="width:10%" >{{ "CHANNEL" | translate }}</th>
+              <th style="width:5%" >{{ "CAMERA" | translate }}</th>
+              <th style="width:10%" >{{ "MAC ADDRESS" | translate }}</th>
+              <th style="width:15%" >{{ "IP ADDRESS" | translate }}</th>
+              <th style="width:45%" >{{ "STATUS" | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="ch in chs" class="{{ch.view_class}}" ng-show="is_loaded">
+              <td >{{$index + 1 }}</td>
+              <td >{{ch.title}}</td>
+              <td >{{ch.mac}}</td>
+              <td  class="warnning_url">
+                <a ng-show="ch.use_link" href="{{ch.host_url}}">
+                  {{ch.host_url}}
+                </a>
+                <span ng-show="!ch.use_link">
+                  {{ch.host_url | translate}}
+                </span>
+              </td>
+              <td  class="warnning_text">
+                {{ch.status_text | translate}}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div ng-hide="is_loaded" ng-style="loading_img_style()">
+          <img src="../../img/progress/busy.gif"/>
+        </div>
+    </div>
+  
+</div>
+<div class="modal-footer" id="network_status_footer">
+  <button class="btn btn-default" ng-click="ok()">{{"OK" | translate}}</button>
+</div>

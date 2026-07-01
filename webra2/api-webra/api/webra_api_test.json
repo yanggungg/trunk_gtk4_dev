@@ -1,0 +1,226 @@
+{
+  "db": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "DBGET",
+          "id": "sys.test.string",
+          "param": "string"
+        },
+        {
+          "type": "DBGET",
+          "id": "sys.test.uint",
+          "param": "uint"
+        },
+        {
+          "type": "DBGET",
+          "id": "sys.test.int",
+          "param": "int"
+        },
+        {
+          "type": "DBGET",
+          "id": "sys.test.bool",
+          "param": "bool"
+        }
+      ]
+    },
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "DBSET",
+          "id": "sys.test.string",
+          "param": "string"
+        },
+        {
+          "type": "DBSET",
+          "id": "sys.test.uint",
+          "param": "uint"
+        },
+        {
+          "type": "DBSET",
+          "id": "sys.test.int",
+          "param": "int"
+        },
+        {
+          "type": "DBSET",
+          "id": "sys.test.bool",
+          "param": "bool"
+        }
+      ]
+    }
+  },
+  "api": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "test_get",
+          "param": "api"
+        }
+      ]
+    },
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "test_post",
+          "param": "api"
+        }
+      ]
+    }
+  },
+  "regex": {
+    "$(CH)": {
+      "GET": {
+        "permission": [],
+        "proc": [
+          {
+            "type": "DBGET",
+            "id": "sys.test.string.$(CH)",
+            "param": "string"
+          },
+          {
+            "type": "DBGET",
+            "id": "sys.test.uint.$(CH)",
+            "param": "uint"
+          },
+          {
+            "type": "DBGET",
+            "id": "sys.test.int.$(CH)",
+            "param": "int"
+          },
+          {
+            "type": "DBGET",
+            "id": "sys.test.bool.$(CH)",
+            "param": "bool"
+          }
+        ]
+      },
+      "POST": {
+        "permission": [],
+        "proc": [
+          {
+            "type": "DBSET",
+            "id": "sys.test.string.$(CH)",
+            "param": "string"
+          },
+          {
+            "type": "DBSET",
+            "id": "sys.test.uint.$(CH)",
+            "param": "uint"
+          },
+          {
+            "type": "DBSET",
+            "id": "sys.test.int.$(CH)",
+            "param": "int"
+          },
+          {
+            "type": "DBSET",
+            "id": "sys.test.bool.$(CH)",
+            "param": "bool"
+          }
+        ]
+      }
+    }
+  },
+  "webapi": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "WEBAPI",
+          "method": "GET",
+          "id": "test/db",
+          "param": "db"
+        }
+      ]
+    }
+  },
+  "repeat": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "REPEAT",
+          "start": 0,
+          "end": 1,
+          "statement": [
+            {
+                "type": "DBGET",
+                "id": "sys.test.bool",
+                "param": "bool"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "apirepeat": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "REPEAT",
+          "start": 0,
+          "end": 1,
+          "statement": [
+            {
+                "type": "WEBAPI",
+                "method": "GET",
+                "id": "test/regex/$$",
+                "param": "$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "session": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "SESSION",
+          "id": "test_session",
+          "param": "session"
+        }
+      ]
+    },
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "SESSION",
+          "id": "test_session",
+          "param": "session"
+        }
+      ]
+    }
+  },
+  "download": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "FILE",
+          "id": "test_download",
+          "param": "download"
+        }
+      ]
+    },
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "FILE",
+          "id": "test_download",
+          "param": "download"
+        }
+      ]
+    }
+  }
+}

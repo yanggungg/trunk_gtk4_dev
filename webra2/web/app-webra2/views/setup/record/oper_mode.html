@@ -1,0 +1,116 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'record/oper'})">
+  <div id="ViewController" ng-controller="SetupRecordOperationModeCtrl">
+    <fieldset>
+      <div>
+        <h4 class="titleText"><span>|</span> {{"RECORDING CONFIGURATION MODE" | translate}}</h4>
+      </div>
+      <div class='control-group'>
+        <label class='control-label record_label'>{{"MODE" | translate}}</label>
+        <select class='form-control record_oper_mode dropdown-box' ng-model='conf_mode' ng-change='changeMode(conf_mode)' integer>
+          <option value='0'>{{"AUTO CONFIGURATION" | translate}}</option>
+          <option value='1'>{{"MANUAL CONFIGURATION" | translate}}</option>
+        </select>
+      </div>
+      <div class='control-group'>
+        <label class='control-label record_label'>{{"SMART STORAGE COMPRESSION" | translate}}</label>
+        <select class='form-control record_oper_mode dropdown-box' ng-model='data.smart_storage' integer>
+          <option value='0'>{{"OFF" | translate}}</option>
+          <option value='1'>{{"ON" | translate}}</option>
+        </select>
+      </div>
+      
+      <div class='controls'></div>
+
+      <div ng-show="conf_mode==0">
+        <div>
+          <h4 class="titleText"><span>|</span> {{"AUTOMATIC RECORD CONFIGURATION MODE" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <label class='control-label record_auto_label'>{{"CONTINUOUS RECORD" | translate}}
+            <input type='radio' class='record_input' name='mode' ng-click='data.auto_config=0' ng-checked='data.auto_config==0'>
+          </label>
+          <select class='form-control record_oper_conf dropdown-box' ng-model='data.priority_mode' ng-disabled='data.auto_config!=0' integer>
+            <option value='0'>{{"HD RECORDING DATE PRIORITY" | translate}}</option>
+            <option value='1'>{{"HD IMAGE QUALITY PRIORITY" | translate}}</option>
+          </select>
+          <!--Tooltip-->
+        </div>
+        <div class='controls'></div>
+  
+        <div class='control-group'>
+          <label class='control-label record_auto_label'>
+            <input type='radio' ng-checked='data.auto_config==1' class='record_input' name='mode' ng-click="modal_open('motion')">
+            {{"MOTION RECORD" | translate}}
+          </label>
+        </div>
+        <div class='controls'></div>
+        <div class='control-group'>
+          <label class='control-label record_auto_label'>
+            <input type='radio' ng-checked='data.auto_config==2' class='record_input' name='mode' ng-click="modal_open('alarm')">
+            {{ "AI/ALARM RECORD" | translate}}
+          </label>
+        </div>
+        <div class='controls'></div>
+        <div class='control-group'>
+          <label class='control-label record_auto_label'>
+            <input type='radio' ng-checked='data.auto_config==3' class='record_input' name='mode' ng-click="modal_open('motionAlarm')">
+            {{ "MOTION/AI/ALARM RECORD" | translate}}
+          </label>
+        </div>
+        <div class='controls'></div>
+        <div class='control-group'>
+          <label class='control-label record_auto_label'>
+            <input type='radio' ng-checked='data.auto_config==4' class='record_input' name='mode' ng-click="modal_open('intensiveMotion')">
+            {{"INTENSIVE MOTION RECORD" | translate}}
+          </label>
+        </div>
+        <div class='controls'></div>
+        <div class='control-group'>
+          <label class='control-label record_auto_label'>
+            <input type='radio' ng-checked='data.auto_config==5' class='record_input' name='mode' ng-click="modal_open('intensiveAlarm')">
+            {{ "INTENSIVE AI/ALARM RECORD" | translate}}
+          </label>
+        </div>
+        <div class='controls'></div>
+        <div class='control-group'>
+          <label class='control-label record_auto_label'>
+            <input type='radio' ng-checked='data.auto_config==6' class='record_input' name='mode' ng-click="modal_open('intensiveMotionAlarm')">
+            {{ "INTENSIVE MOTION/AI/ALARM RECORD" | translate}}
+          </label>
+        </div>
+      </div>
+
+      <div ng-show="conf_mode==1">
+        <div>
+          <h4 class="titleText"><span>|</span> {{"MANUAL CONFIGURATION OPTIONS" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <label class='control-label record_label'>{{"SCHEDULE MODE" | translate}}</label>
+          <select class='form-control dropdown-box' ng-model='sched' ng-change='changeSchedule(sched)' integer>
+            <option value='0'>{{"DAILY" | translate}}</option>
+            <option value='1'>{{"WEEKLY" | translate}}</option>
+          </select>
+        </div>
+        <div class='control-group'>
+          <label class='control-label record_label'>{{"PRE RECORDING TIME" | translate}}</label>
+          <select class='form-control dropdown-box' ng-model='pre' ng-change='pre_rec()' ng-options='t.value as (t.name|translate) for t in pres' integer></select>
+        </div>
+        <div class='control-group'>
+          <label class='control-label record_label'>{{"POST RECORDING TIME" | translate}}</label>
+          <select class='form-control dropdown-box' ng-model='post' ng-change='post_rec()' ng-options='t.value as (t.name|translate) for t in posts' integer></select>
+        </div>
+      </div>
+  
+        <div class='controls'></div>
+        <div class='controls'></div>
+  
+      <div>
+        <h4 class="titleText"><span>|</span> {{"PANIC RECORDING OPTIONS" | translate}}</h4>
+      </div>
+      <div class='control-group'>
+        <label class='control-label record_label'>{{"PANIC RECORDING TIME" | translate}}</label>
+        <select class='form-control dropdown-box' ng-model='data.rec_panic_time' ng-options='t.value as (t.name|translate) for t in times' ng-change='setPanic(data.rec_panic_time)' integer></select>
+      </div>
+    </fieldset>
+  </div>
+</div>

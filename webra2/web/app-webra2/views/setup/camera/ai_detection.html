@@ -1,0 +1,405 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/ai_detection'})">
+    <div id="ViewController" ng-controller="SetupCameraAIDetectionCtrl">
+      <fieldset>
+      <ul tabset>
+        <li tab heading='{{"PROPERTY" | translate}}' class="add_display_inline_block">
+          <div style="min-width:1080px">
+            <!-- left panel -->
+            <div class="add_width_half
+                        add_display_inline_block">
+              <div class="add_display_inline_block">
+                <div class="add_display_inline_block
+                            add_width_180px">
+                  <label class="add_margin_top_10px">
+                    {{"CHANNEL" | translate}}
+                  </label>
+                  <select class="add_float_right
+                                 add_margin_top_5px"
+                          ng-model='current.channel'
+                          ng-change="change_channel()"
+                          ng-options='c.value as c.label for c in options_channel'
+                          id="dlva_channel"
+                          style="width: 60%">
+                  </select>
+                </div>
+                <div class="add_display_inline_block add_width_180px add_margin_left_20px">
+                  <label class="add_margin_top_10px">
+                    {{"ACTIVATION" | translate}}
+                  </label>
+                  <select ng-model="data.dlva[current.channel].act"
+                          ng-change="change_activation()"
+                          ng-disabled=""
+                          class="add_width_half
+                                 add_float_right
+                                 add_margin_top_5px" integer>
+                    <option value="1">{{"ON" | translate}}</option>
+                    <option value="0">{{"OFF" | translate}}</option>
+                  </select>
+                </div>
+              </div>
+              <!-- PREVIEW -->
+              <div style="margin-top:10px; margin-bottom:10px;">
+                <canvas id="preview" width="480" height="300">
+  
+                </canvas>
+              </div>
+
+              <div class="add_display_inline_block add_width_100per">
+                <div style="float:left; margin-left:20px;">
+                  <button class="button1" ng-click="callbackDLVAGuide()" style="width:30px; border-radius:5px;">?</button>
+                </div>
+                <div style="width:80%; float:left; margin-left:10px;">
+                  <div>
+                    <span style="white-space:pre-line">{{"Configure an area for AI detection.\nThe size of the detection area determines the object size that can be detected.\nFor more information, click the Help button." | translate}}</span>
+                  </div>
+                  <!-- <div>
+                    <span>For more information, click the Help button.</span>
+                  </div> -->
+                </div>
+              </div>
+
+              <br>
+
+              <div>
+                <div style="margin-left:20px; white-space:pre-line;">
+                  <span style="white-space:pre-line;">1) {{"The AI detection event is stopped while setting AI detection." | translate}}</span>
+                  <span style="white-space:pre-line;">2) {{"The analysis interval--the amount of time that passes before new objects can be detected\n--increases as more channels are enabled for AI detection\n(E.g., 2-channels has twice the interval as 1-channel)." | translate}}</span>
+                </div>
+
+              </div>
+            </div>
+  
+            <!-- right panel -->
+            <div class="add_width_half add_display_inline_block add_margin_left_20px">
+              <div>
+                <div class="add_display_inline_block add_width_100per">
+                  <label class="add_margin_top_10px">{{"DETECTION TYPE" | translate}}</label>
+                  <select class="add_float_right add_width_half"
+                          ng-model="current.detection_type"
+                          ng-change="change_activation()"
+                          ng-disabled="data.dlva[current.channel].act == false"
+                          ng-options="option.value as option.name for option in options_detection_type">
+                  </select>
+                </div>
+              </div>
+  
+              <div>
+                <div class="add_display_inline_block add_width_100per">
+                  <label class="add_margin_top_10px">{{"IGNORING INTERVAL" | translate}}</label>
+                  <select ng-model="data.dlva[current.channel].ignore_interval" 
+                          class="add_float_right add_width_half"
+                          ng-disabled="data.dlva[current.channel].act == false"
+                          integer>
+                    <option value="1">{{"1 SEC" | translate}}</option>
+                    <option value="2">{{"2 SEC" | translate}}</option>
+                    <option value="3">{{"3 SEC" | translate}}</option>
+                    <option value="5">{{"5 SEC" | translate}}</option>
+                    <option value="10">{{"10 SEC" | translate}}</option>
+                    <option value="15">{{"15 SEC" | translate}}</option>
+                    <option value="30">{{"30 SEC" | translate}}</option>
+                    <option value="60">{{"60 SEC" | translate}}</option>
+                  </select>
+                </div>
+              </div>
+  
+              <ul tabset>
+                <li tab heading="{{'INTRUSION DETECTION' | translate}}" ng-show="current.detection_type=='idz'" active="current.detection_type=='idz'">
+                  <div>
+                    <div class="add_display_inline_block">
+                      <input type="checkbox" class="add_margin_left_10px"
+                             ng-true-value="1"
+                             ng-false-value="0"
+                             ng-disabled="data.dlva[current.channel].act == false"
+                             ng-model="data.dlva[current.channel].idz.human.item_list.person"
+                             ng-checked="data.dlva[current.channel].idz.human.item_list.person==1"
+                             integer/>
+                      <label class="add_margin_left_10px">{{"HUMAN DETECTION" | translate}}</label>
+                    </div>
+                  </div>
+  
+                  <hr style="border-top: 1px solid black">
+  
+                  <div class="add_display_inline_block">
+                    <input type="checkbox" class="add_margin_left_10px"
+                           ng-true-value="1"
+                           ng-false-value="0"
+                           integer
+                           ng-model="data.dlva[current.channel].idz.vehicle.all_checked"
+                           ng-click="check_intrusion_vehicle_all($event)"
+                           ng-disabled="data.dlva[current.channel].act == false"
+                           ng-checked="data.dlva[current.channel].idz.vehicle.item_list.car==1
+                                       && data.dlva[current.channel].idz.vehicle.item_list.bus==1
+                                       && data.dlva[current.channel].idz.vehicle.item_list.bike==1"/>
+                    <label class="add_margin_left_10px">{{"VEHICLE DETECTION" | translate}}</label>
+
+                    <!-- <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block add_width_180px" ng-repeat="(key, value) in current.idz.vehicle">
+                        <input type="checkbox"
+                          class="add_margin_left_10px"
+                          ng-model="value"/>
+
+                        <label>{{key.toUpperCase()}}</label>
+                      </div>
+                    </div> -->
+
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block add_width_180px">
+                        <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               ng-model="data.dlva[current.channel].idz.vehicle.item_list.car"
+                               ng-checked="data.dlva[current.channel].idz.vehicle.item_list.car==1"
+                               ng-disabled="data.dlva[current.channel].act == false"
+                               integer/>
+                        <label>{{"CAR" | translate}}</label>
+                      </div>
+                      <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                        <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               ng-model="data.dlva[current.channel].idz.vehicle.item_list.bus"
+                               ng-checked="data.dlva[current.channel].idz.vehicle.item_list.bus==1"
+                               ng-disabled="data.dlva[current.channel].act == false"
+                               integer/>
+                        <label ng-show="!isDayou">{{"BUS" | translate}}</label>
+                        <label ng-show="isDayou">{{"BUS AND FULL-SIZE CAR" | translate}}</label>
+                      </div>
+                    </div>
+
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block add_width_180px">
+                        <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               ng-model="data.dlva[current.channel].idz.vehicle.item_list.bike"
+                               ng-checked="data.dlva[current.channel].idz.vehicle.item_list.bike==1"
+                               ng-disabled="data.dlva[current.channel].act == false"
+                               integer/>
+                        <label>{{"BIKE" | translate}}</label>
+                      </div>
+                    </div>
+  
+                  </div>
+  
+                  <hr style="border-top: 1px solid black">
+  
+                  <div>
+                    <div class="add_display_inline_block">
+                      <!-- <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               integer ng-click="check_intrusion_animal()" ng-checked="is_intrusion_animal_checked()"/> -->
+                      <input type="checkbox" class="add_margin_left_10px"
+                             ng-true-value="1"
+                             ng-false-value="0"
+                             ng-model="data.dlva[current.channel].idz.animal.item_list.animal"
+                             ng-checked="data.dlva[current.channel].idz.animal.item_list.animal==1"
+                             ng-disabled="data.dlva[current.channel].act == false"
+                             integer/>
+                      <label class="add_margin_left_10px">{{"ANIMAL DETECTION" | translate}}</label>
+                    </div>
+                  </div>
+
+                  <hr style="border-top: 1px solid black" ng-show="is_show_dlva_counter==true">
+
+                  <div class="add_display_inline_block" ng-show="is_show_dlva_counter==true">
+                    <input type="checkbox" class="add_margin_left_10px"
+                            ng-model="data.dlva[current.channel].idz.counter.active"
+                            ng-checked="data.dlva[currrent.channel].idz.counter.active == 1"
+                            ng-disabled="data.dlva[current.channel].act == false"
+                            />
+                    <label class="add_margin_left_10px">{{"COUNTER" | translate}}</label>
+                    
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block">
+                        <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value="16777215"
+                                ng-false-value="0"
+                                ng-model="data.dlva[current.channel].idz.counter.d_color"
+                                ng-checked="data.dlva[current.channel].idz.counter.d_color == 16777215"
+                                ng-disabled="data.dlva[current.channel].idz.counter.active == false
+                                            || data.dlva[current.channel].act == false"
+                                integer/>
+                        <label>{{"DISPLAY COUNTER" | translate}}</label>
+                      </div>
+                    </div>
+                    
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block">
+                        <input type="checkbox" class="add_margin_left_10px"
+                                ng-model="data.dlva[current.channel].idz.counter.noti"
+                                ng-checked="data.dlva[current.channel].idz.counter.noti == 1"
+                                ng-disabled="data.dlva[current.channel].idz.counter.active == false
+                                            || data.dlva[current.channel].act == false"
+                                />
+                        <!-- <label>{{"EVENT COUNTING NUMBER TO MAKE EVENT NOTIFICATION" | translate}} : </label> -->
+                        <label>{{"COUNTER EVENT TRIGGER QUANTITY" | translate}} : </label>
+                      </div>
+                    </div>
+
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block">
+                        <input
+                            class="add_margin_left_20px"
+                            type="number"
+                            style="width:60px"
+                            ng-model="data.dlva[current.channel].idz.counter.e_value"
+                            ng-disabled="data.dlva[current.channel].idz.counter.noti == false
+                                        || data.dlva[current.channel].act == false"
+                            maxlength="3"
+                            min="1"
+                            max="999"
+                            onkeyup="this.value=this.value.replace(/[^0-9]/g,'')"
+                            integer
+                            />
+                          <label
+                            class="camera_setup_label_minmax">{{"[1~999]"}}</label>
+                      </div>
+                    </div>
+
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block">
+                        <input type="checkbox" class="add_margin_left_10px"
+                                ng-model="data.dlva[current.channel].idz.counter.reset"
+                                ng-checked="data.dlva[current.channel].idz.counter.reset == 1"
+                                ng-disabled="data.dlva[current.channel].idz.counter.active == false
+                                            || data.dlva[current.channel].act == false
+                                            || data.dlva[current.channel].idz.counter.noti == false"
+                                />
+                        <!-- <label>{{"RESET EVENT COUNTING NUMBER AFTER EVENT NOTIFICATION" | translate}}</label> -->
+                        <label>{{"RESET COUNTER AFTER EVENT" | translate}}</label>
+                      </div>
+                    </div>
+                  </div>
+  
+                </li>
+                
+                <li tab heading="{{'ILLEGAL PARKING' | translate}}" ng-show="current.detection_type=='ipz'" active="current.detection_type=='ipz'">
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block add_width_180px">
+                        <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               integer
+                               ng-model="data.dlva[current.channel].ipz.all_checked"
+                               ng-click="check_ipz_all($event)"
+                               ng-disabled="data.dlva[current.channel].act == false"
+                               ng-checked="data.dlva[current.channel].ipz.item_list.car==1
+                                           && data.dlva[current.channel].ipz.item_list.bus==1
+                                           && data.dlva[current.channel].ipz.item_list.bike==1"/>
+                        <label class="add_margin_left_10px">{{"ALL" | translate}}</label>
+                      </div>
+                    </div>
+
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                        <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               ng-disabled="data.dlva[current.channel].act == false"
+                               ng-model="data.dlva[current.channel].ipz.item_list.car"
+                               ng-checked="data.dlva[current.channel].ipz.item_list.car==1"
+                               integer/>
+                        <label class="add_margin_left_10px">{{"CAR" | translate}}</label>
+                      </div>
+                      <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                        <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               ng-disabled="data.dlva[current.channel].act == false"
+                               ng-model="data.dlva[current.channel].ipz.item_list.bus"
+                               ng-checked="data.dlva[current.channel].ipz.item_list.bus==1"
+                               integer/>
+                        <label class="add_margin_left_10px" ng-show="!isDayou">{{"BUS" | translate}}</label>
+                        <label class="add_margin_left_10px" ng-show="isDayou">{{"BUS AND FULL-SIZE CAR" | translate}}</label>
+                      </div>
+                    </div>
+  
+                    <div class="add_margin_left_10px">
+                      <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                        <input type="checkbox" class="add_margin_left_10px"
+                               ng-true-value="1"
+                               ng-false-value="0"
+                               ng-disabled="data.dlva[current.channel].act == false"
+                               ng-model="data.dlva[current.channel].ipz.item_list.bike"
+                               ng-checked="data.dlva[current.channel].ipz.item_list.bike==1"
+                               integer/>
+                        <label class="add_margin_left_10px">{{"BIKE" | translate}}</label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="add_display_inline_block add_width_100per">
+                        <label class="add_width_half">{{"PARKING TIME" | translate}}</label>
+                        <select class="add_width_half"
+                                ng-model="data.dlva[current.channel].ipz.dwell"
+                                ng-disabled="data.dlva[current.channel].act == false"
+                                integer>
+                          <option value="0">{{ "IMMEDIATELY" | translate }}</option>
+                          <option value="1">{{ "1 MIN" | translate }}</option>
+                          <option value="3">{{ "3 MIN" | translate }}</option>
+                          <option value="5">{{ "5 MIN" | translate }}</option>
+                          <option value="10">{{ "10 MIN" | translate }}</option>
+                          <option value="15">{{ "15 MIN" | translate }}</option>
+                          <option value="30">{{ "30 MIN" | translate }}</option>
+                          <option value="60">{{ "60 MIN" | translate }}</option>
+                        </select>
+                      </div>
+    
+                    </div>
+
+                  <br/>
+                  <br/>
+                  <br/>
+                  <br/>
+                  <br/>
+                  <br/>
+                  <br/>
+  
+                </li>
+              </ul>
+  
+            </div>
+          </div>
+        </li>
+  
+        <li tab heading='{{"SCHEDULE" | translate}}'>
+          <div class='event_table'>
+            <ul>
+              <li class='event_table_days_header'>
+                <label class="event_label">{{"YOIL" | translate}}</label>
+              </li>
+              <li class='event_table_days_header'>
+                <select ng-model="current.today"
+                  class='form-control event_day_select dropdown-box'
+                  ng-change='callback_change_day()' integer>
+                  <option value="0">{{"SUN" | translate}}</option>
+                  <option value="1">{{"MON" | translate}}</option>
+                  <option value="2">{{"TUE" | translate}}</option>
+                  <option value="3">{{"WED" | translate}}</option>
+                  <option value="4">{{"THU" | translate}}</option>
+                  <option value="5">{{"FRI" | translate}}</option>
+                  <option value="6">{{"SAT" | translate}}</option>
+                </select>
+              </li>
+            </ul>
+          </div>
+          <div class='event_table'>
+            <ul>
+              <li class='event_table_header event_header_empty'>
+              </li>
+              <li class='event_table_header event_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+            </ul>
+            <ul>
+              <div class='record_div_style'>
+                <li class='record_table_header record_header record_schedule_cam' ng-class="{odd:$index % 2 == 0}" ng-repeat='ch in options_channel track by $index'>{{$index+1}}</li>
+              </div>
+            </ul>
+            <div style='white-space: normal;' multiple-selection-zone pagetype="ai_detection_schedule" selectable-callback="update_model">
+            </div>
+          </div>
+        </li>
+      </ul>
+      </fieldset>
+    </div>
+  </div>

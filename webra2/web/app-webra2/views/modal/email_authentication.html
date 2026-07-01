@@ -1,0 +1,33 @@
+  <div class="modal-header">
+    <h3 class="modal-title">{{"AUTHENTICATION INFORMATION SETUP" | translate}}</h3>
+  </div>
+  <div class="modal-body">
+    {{ "E-mail has not been certified.\nA registered authentication information may be used for verification\nif you forget your password." | translate }}
+
+  <div id="dialog_account_info" class="account_dialog">
+    <div>
+      <h4 class="titleText"><span>|</span>{{"E-MAIL ADDRESS SETUP" | translate}}</h4>
+    </div>
+    <div ng-show="alert_show">
+      <b>{{ alert_msg | translate }}<b>
+    </div>
+    <div class='control-group'>
+      <label class='control-label' style="float: none; width: 180px;">{{"E-MAIL ADDRESS" | translate}}</label>
+      <input type='text' class='input-box form-control align-center' style="width:175px" ng-disabled="isRequestedCertificationCode" ng-model='email_address' maxlength='60' string>
+      <button type="button" class="button2 user_management_btn ng-binding" style="width:auto" ng-model="send_email_auth" ng-click="send_auth_code(email_address)" ng-disabled="isRequestedCertificationCode">{{"SEND VERIFICATION CODE"| translate}}</button>
+    </div>
+    <div class='control-group'>
+      <label class='control-label' style="float: none; width: 180px;">{{"INPUT VERIFICATION CODE" | translate}}</label>
+      <input type='text' class='input-box form-control align-center' style="width:100px;" ng-model='input_auth_codes' maxlength='30' ng-disabled="isNotLiveCertificationCode" string>
+      <input type="text" class='input-box form-control align-center' style="width:75px; text-align: center;" ng-model="timer" maxlength='30' ng-disabled="isNotLiveCertificationCode" readonly />
+      <button type="button" class="button2 user_management_btn ng-binding" style="width:100px" ng-click="check_auth_code(input_auth_codes, false)" ng-disabled="isNotLiveCertificationCode">{{"OK"| translate}}</button>
+    </div>
+    <div class='control-group' ng-show="showAuthPopup" style="text-align:left">
+        <input type="checkbox" ng-model='auth_hide'><label>{{"Do not show the window again." | translate }}</label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" ng-disabled="isNotCertified" ng-click="ok()">{{"APPLY" | translate}}</button>
+      <button class="btn btn-primary" ng-click="cancel()">{{"AUTHENTICATE LATER" | translate}}</button>
+    </div>
+  </div>
+</div>

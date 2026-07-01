@@ -1,0 +1,65 @@
+<HTML>
+<HEAD>
+	<TITLE>DVR Web Viewer</TITLE>
+	<script language="JavaScript" type="text/JavaScript">
+	<!-- 
+		window.onload=on_load;
+   	    window.onunload = on_unload;
+  	    document.onkeydown = processKey; 
+
+      	function processKey() 
+       	{
+			if ((event.ctrlKey == true && 
+         	    (event.keyCode == 78 || event.keyCode == 82)) || 
+           	    (event.keyCode >= 112 && event.keyCode <= 123) || 
+              	 event.keyCode == 8)
+           	{
+				event.keyCode = 0; 
+                event.cancelBubble = true; 
+                event.returnValue = false; 
+            }
+            if(event.keyCode == 27)
+           	{
+                event.keyCode = 0; 
+                event.cancelBubble = true;
+                event.returnValue = false;
+            }
+        }
+        function on_load()
+        {
+			var url = window.location;
+			url = String(url).split('?');
+			var param = String(url[1]).split('&');
+			var param1 = String(param[0]).split('='); // IP
+			var param2 = String(param[1]).split('='); // PORT
+			var param3 = String(param[2]).split('='); // MAX_CH
+			var param4 = String(param[3]).split('='); // ID
+			var param5 = String(param[4]).split('='); // PW
+
+			if (param1[1] == '' && param2[1] == '' && param3[1] == '' && param4[1] == '' && param5[1] == '')
+				dvr.dvrWebStart();
+			else {
+				if (param2[1] == '')
+					param2[1] = '0';
+				if (param3[1] == '')
+					param3[1] = '0';
+
+				dvr.dvrWebConnect(param1[1], param2[1], param4[1], param5[1], param3[1]);
+			}
+        }
+        function on_unload()
+        {           
+			dvr.dvrWebStop();
+        }
+	--> 
+    </script>
+</HEAD>
+
+<BODY topmargin="0" leftmargin="0" marginwidth="0" marginheight="0">
+	<OBJECT ID="dvr" WIDTH=800 HEIGHT=600 CLASSID="CLSID:3A52566B-6018-485B-B713-8B9FF660D8E8" CODEBASE="webdvr2.17.1.15_29.0.0.0.cab#version=2,17,1,15"></OBJECT>
+<img src="linkimg_xrplus.JPG" width="800" height="35" border="0" usemap="#ImageMap1">
+<map name="ImageMap1">
+<area shape="rect" coords="39, 9, 141, 27" href="SystemPack_1.0.0.0.msi">
+<area shape="rect" coords="160, 8, 263, 28" href="LanguagePack_1.0.0.6.msi">
+</map></BODY>
+</HTML> 

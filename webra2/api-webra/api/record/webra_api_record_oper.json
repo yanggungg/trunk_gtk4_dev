@@ -1,0 +1,435 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.priority_mode",
+        "param": "priority_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto_config",
+        "param": "auto_config"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.sched_mode",
+        "param": "sched_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.mode",
+        "param": "rec_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.smart_storage",
+        "param": "smart_storage"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.panic_time",
+        "param": "rec_panic_time"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion.size",
+        "param": "automotion/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion.fps",
+        "param": "automotion/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion.quality",
+        "param": "automotion/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion.audio",
+        "param": "automotion/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.alarm.size",
+        "param": "autoalarm/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.alarm.fps",
+        "param": "autoalarm/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.alarm.quality",
+        "param": "autoalarm/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.alarm.audio",
+        "param": "autoalarm/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion_alarm.size",
+        "param": "automotionalarm/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion_alarm.fps",
+        "param": "automotionalarm/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion_alarm.quality",
+        "param": "automotionalarm/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.motion_alarm.audio",
+        "param": "automotionalarm/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.m_intensive.normal.size",
+        "param": "automintens_normal/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.m_intensive.normal.fps",
+        "param": "automintens_normal/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.m_intensive.normal.quality",
+        "param": "automintens_normal/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.m_intensive.motion.size",
+        "param": "automintens_motion/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.m_intensive.motion.fps",
+        "param": "automintens_motion/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.m_intensive.motion.quality",
+        "param": "automintens_motion/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.m_intensive.audio",
+        "param": "automintens_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.a_intensive.normal.size",
+        "param": "autoaintens_normal/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.a_intensive.normal.fps",
+        "param": "autoaintens_normal/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.a_intensive.normal.quality",
+        "param": "autoaintens_normal/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.a_intensive.alarm.size",
+        "param": "autoaintens_motion/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.a_intensive.alarm.fps",
+        "param": "autoaintens_motion/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.a_intensive.alarm.quality",
+        "param": "autoaintens_motion/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.a_intensive.audio",
+        "param": "autoaintens_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.ma_intensive.normal.size",
+        "param": "automaintens_normal/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.ma_intensive.normal.fps",
+        "param": "automaintens_normal/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.ma_intensive.normal.quality",
+        "param": "automaintens_normal/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.ma_intensive.motion_alarm.size",
+        "param": "automaintens_motion/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.ma_intensive.motion_alarm.fps",
+        "param": "automaintens_motion/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.ma_intensive.motion_alarm.quality",
+        "param": "automaintens_motion/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.auto.ma_intensive.audio",
+        "param": "automaintens_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.pre_rec_time",
+        "param": "pre_rec_time"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.post_rec_time",
+        "param": "post_rec_time"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility_get_camprofile2",
+        "param": "camprofile"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "rec.auto_config",
+        "param": "auto_config"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.sched_mode",
+        "param": "sched_mode"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.mode",
+        "param": "rec_mode"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.smart_storage",
+        "param": "smart_storage"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.panic_time",
+        "param": "rec_panic_time"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion.size",
+        "param": "automotion/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion.fps",
+        "param": "automotion/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion.quality",
+        "param": "automotion/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion.audio",
+        "param": "automotion/audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.alarm.size",
+        "param": "autoalarm/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.alarm.fps",
+        "param": "autoalarm/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.alarm.quality",
+        "param": "autoalarm/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.alarm.audio",
+        "param": "autoalarm/audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion_alarm.size",
+        "param": "automotionalarm/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion_alarm.fps",
+        "param": "automotionalarm/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion_alarm.quality",
+        "param": "automotionalarm/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.motion_alarm.audio",
+        "param": "automotionalarm/audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.m_intensive.normal.size",
+        "param": "automintens_normal/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.m_intensive.normal.fps",
+        "param": "automintens_normal/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.m_intensive.normal.quality",
+        "param": "automintens_normal/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.m_intensive.motion.size",
+        "param": "automintens_motion/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.m_intensive.motion.fps",
+        "param": "automintens_motion/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.m_intensive.motion.quality",
+        "param": "automintens_motion/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.m_intensive.audio",
+        "param": "automintens_audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.a_intensive.normal.size",
+        "param": "autoaintens_normal/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.a_intensive.normal.fps",
+        "param": "autoaintens_normal/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.a_intensive.normal.quality",
+        "param": "autoaintens_normal/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.a_intensive.alarm.size",
+        "param": "autoaintens_motion/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.a_intensive.alarm.fps",
+        "param": "autoaintens_motion/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.a_intensive.alarm.quality",
+        "param": "autoaintens_motion/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.a_intensive.audio",
+        "param": "autoaintens_audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.ma_intensive.normal.size",
+        "param": "automaintens_normal/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.ma_intensive.normal.fps",
+        "param": "automaintens_normal/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.ma_intensive.normal.quality",
+        "param": "automaintens_normal/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.ma_intensive.motion_alarm.size",
+        "param": "automaintens_motion/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.ma_intensive.motion_alarm.fps",
+        "param": "automaintens_motion/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.ma_intensive.motion_alarm.quality",
+        "param": "automaintens_motion/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.auto.ma_intensive.audio",
+        "param": "automaintens_audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.pre_rec_time",
+        "param": "pre_rec_time"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.post_rec_time",
+        "param": "post_rec_time"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "rec"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_REC_OPERATION"
+      }
+    ]
+  }
+}

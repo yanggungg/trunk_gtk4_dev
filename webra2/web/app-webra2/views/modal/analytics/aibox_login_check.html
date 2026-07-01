@@ -1,0 +1,17 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"LOG IN" | translate}} ({{"AI BOX" | translate}})</h3>
+</div>
+<div class="modal-body">
+  <div>
+    <span style="width: 80px; text-align:center;">{{"User ID" | translate}}</span>
+    <input type='text' ng-model="authId" class='form-control input-box' style="width:160px; margin-bottom: 5px;" ng-trim='false'/>
+  </div>
+  <div>
+    <span style="width: 80px; text-align:center;">{{"PASSWORD" | translate}}</span>
+    <input type='password' ng-model="authPw" class='form-control input-box' style="width:160px; margin-bottom: 5px;" ng-trim='false'/>
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="ok()">{{"OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>

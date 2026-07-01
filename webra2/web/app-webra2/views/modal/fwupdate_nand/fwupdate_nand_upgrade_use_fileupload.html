@@ -1,0 +1,56 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"FW UPGRADE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div id="nand_information">
+    <!-- nand firmawre upgrade information -->
+    <div id="nand_info_note" class="align_center_with_5per_space add_border_1px">
+        <div class="add_margin_top_20px add_margin_left_10px"><span "nand_info_note"><{{"NOTE" | translate}}></span></div>
+        <div class="add_margin_left_20px"><span "nand_info_dont_close_browser">- {{"Please do not close the current browser window." | translate}}</span></div>
+        <div class="add_margin_left_20px add_margin_bottom_20px"><span "nand_info_dont_close_network">- {{"Do not remove any device power or network cables." | translate}}</span></div>
+    </div>
+
+    <div id="nand_location" class="add_margin_top_10px">
+      <!-- <div ng-hide="isFirmwareUploading">
+        <span>{{"F/W LOCATION" | translate}}</span>
+      </div> -->
+
+      <div ng-hide="disable">{{ "Please select file." | translate }}
+        <div id="fwFileWrapper">
+          <input type="file" ngf-select="onFileSelect($files)">
+          <button type="button" class="btn btn-default" ng-click="send()" ng-disabled="selectedFile == undefined">{{ "UPLOAD" | translate }}</button>
+        </div>
+      </div>
+      <div ng-show="showFileuploadStatus">
+        <div ng-show="showFileUploadStatusMsg" >
+          {{ msg | translate }}
+        </div>
+
+        <div ng-show="showFileUploadErrorMsg" class="red_font">
+            <div>{{ errmsg | translate }}</div>
+            <div>{{ errmsg_2 | translate }}</div>
+        </div>
+
+        <div class="progress progress-striped active">
+          <div id="fw_enable_bar" class="bar" ng-style="getStyle()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- nand firmware status -->
+    <div id="nand_info_status" class="add_margin_top_10px red_font" ng-show="guide_show">
+      <div>
+        <span id="nand_info_status">{{guide_msg | translate}}</span>
+      </div>
+      <div ng-show="isFirmwareUpdateProgressing">
+        <img class="align_center_with_10per_width" src="../img/progress/busy.gif" id='nand_progress_image'>
+      </div>
+    </div>
+  </div>
+  
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-show="showUpgradeBtn" ng-disabled="isNotFirmwareUploaded || isFirmwareUploading || isFirmwareUpdateProgressing" ng-click="onClickNandUpgrade()">{{"FW UPGRADE" | translate }}</button>
+  <button class="btn btn-default" ng-disabled="isFirmwareUploading || isFirmwareUpdateProgressing" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

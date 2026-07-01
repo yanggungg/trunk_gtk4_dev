@@ -1,0 +1,80 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.panic.size",
+        "param": "panic/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.panic.fps",
+        "param": "panic/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.panic.quality",
+        "param": "panic/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.panic.audio",
+        "param": "panic/audio"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility_get_camprofile2",
+        "param": "camprofile"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "rec.panic.size",
+        "param": "panic/size"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.panic.fps",
+        "param": "panic/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.panic.quality",
+        "param": "panic/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.panic.audio",
+        "param": "panic/audio"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "rec"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_REC_PANIC"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "record/panic",
+        "param": "panic"
+      }
+    ]
+  }
+}

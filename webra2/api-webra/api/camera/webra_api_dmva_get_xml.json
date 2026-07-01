@@ -1,0 +1,12 @@
+{
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "dmva/get_xml",
+        "param": "getxml"
+      }
+    ]
+  }
+}

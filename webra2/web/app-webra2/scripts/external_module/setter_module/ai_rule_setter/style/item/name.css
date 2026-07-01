@@ -1,0 +1,51 @@
+rule_name{
+ display: flex;
+justify-content:left;
+align-items: center;
+ width:70%;
+ height:25px;
+}
+
+rule_name multilang_label{
+  display:block;
+  padding-right : 10px;
+}
+
+rule_name .name_wrapper{
+  flex-grow: 1;
+  max-width:70%;
+}
+
+.static_name,.editable_name{
+  position:relative;
+  left:0;
+  top:0;
+
+  display:block;
+  width:100% !important;
+}
+
+.static_name{
+  display:flex;
+  justify-content:left;
+  align-items: center;
+}
+.static_name>.name{
+
+  overflow:hidden;
+  white-space: nowrap;
+  text-overflow:ellipsis;
+  cursor:initial;
+  user-select: text !important;
+}
+
+.static_name>.setup_icon{
+  width:10%;
+  object-fit: contain;
+  cursor:pointer;
+}
+
+.editable_name{
+  width:95% !important;
+}
+

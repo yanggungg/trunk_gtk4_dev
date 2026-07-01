@@ -1,0 +1,46 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "camera/get/privacy",
+        "param": "privacy"
+      },
+      {
+        "type": "API",
+        "id": "compatibility/privacy_profile",
+        "param": "profile"
+      },
+      {
+        "type": "API",
+        "id": "compatibility/corridor_view",
+        "param": "corridor_view"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "camera/set/privacy",
+        "param": "privacy"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "compatibility/privacy_profile",
+        "param": "profile"
+      }
+    ]
+  }
+}

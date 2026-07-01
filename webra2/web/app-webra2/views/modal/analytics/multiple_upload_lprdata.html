@@ -1,0 +1,48 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"BULK UPLOAD" | translate}}</h3>
+</div>
+<div class="modal-body" id="bulk_upload_contents">
+  <div class="example_wrapper">
+    <div>
+      <label>{{ "Example" | translate }}</label>
+    </div>
+    <div>
+      <table border="1">
+        <tr>
+          <th></th>
+          <th>A</th>
+          <th>B</th>
+          <th>C</th>
+          <th>D</th>
+          <th>E</th>
+        </tr>
+        <tr ng-repeat="ex_row in example_data">
+          <th>{{ $index+1 }}</th>
+          <td>{{ ex_row.A }}</td>
+          <td>{{ ex_row.B }}</td>
+          <td>{{ ex_row.C }}</td>
+          <td>{{ ex_row.D }}</td>
+          <td>{{ ex_row.E }}</td>
+        </tr>
+      </table>
+    </div>
+    <div>
+      <span>{{ "1. The first line of the CSV should have the same column names as the example" | translate }}</span>
+    </div>
+    <div>
+      <span>{{ "2. Only the PLATE item is requeired and the rest can be omiited." | translate }}</span>
+    </div>
+  </div>
+
+  <div class="file_upload_wrapper">
+    <div>
+      <label>{{ "File Select" | translate }}</label>
+    </div>
+    <input type="file" accept=".csv" ngf-select="onFileSelect($files)" />
+  </div>
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-disabled="" ng-click="ok()">{{"UPLOAD" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>

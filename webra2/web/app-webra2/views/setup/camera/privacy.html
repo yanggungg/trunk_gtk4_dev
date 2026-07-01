@@ -1,0 +1,164 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/privacy'})">
+  <div id="ViewController" ng-controller="SetupCameraPrivacyCtrl">
+    <fieldset>
+      <ul tabset>
+        <li tab heading="{{'ACTIVATION' | translate}}">
+          <table class="webra-table">
+            <thead>
+              <tr>
+                <th>
+                  {{"CHANNEL" | translate}}
+                </th>
+                <th>
+                  {{"ACTIVATION" | translate}}
+                </th>
+                <th>
+                  {{"MASK COLOR" | translate}}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  {{"ALL" | translate}}
+                </td>
+                <td>
+                  <select class='form-control camera_table_header_even camera_motion_select' ng-model='active' ng-change="changeAll('active', active)" integer>
+                    <option value=''>---</option>
+                    <option value='0'>{{"OFF" | translate}}</option>
+                    <option value='1'>{{"ON" | translate}}</option>
+                  </select>
+                </td>
+                <td>
+                  <select class='form-control camera_table_header_even camera_motion_select' ng-model='color' ng-change="changeAll('color', color)" integer>
+                    <option value=''>---</option>
+                    <option value='0'>{{"BLACK" | translate}}</option>
+                    <option value='1'>{{"WHITE" | translate}}</option>
+                    <option value='2'>{{"LIGHT GRAY" | translate}}</option>
+                    <option value='3'>{{"DARK GRAY" | translate}}</option>
+                    <option value='4'>{{"YELLOW" | translate}}</option>
+                    <option value='5'>{{"RED" | translate}}</option>
+                    <option value='6'>{{"BLUE" | translate}}</option>
+                    <option value='7'>{{"GREEN" | translate}}</option>
+                  </select>
+                </td>
+              </tr>
+              <tr ng-repeat='ch in channels'>
+                <td>
+                  {{ch.title}}
+                </td>
+                <td>
+                  <select class='dropdown-box form-control camera_motion_select' ng-model="ch.act" ng-options="opt.val as opt.name for opt in option_onoff" integer>
+                  </select>
+                </td>
+                <td>
+                  <select class='dropdown-box form-control camera_motion_select' ng-model="ch.color" ng-options="opt.val as opt.name for opt in option_color" integer>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </li>
+        <li tab heading="{{'AREA SETUP' | translate}}">
+
+          <div ng-class="getCorridorView() ? 'corridor' : ''" class="camera_preview privacy"
+               ng-show='dev_block == false'>
+            <div jpeg-Player 
+                 ng-class="getCorridorView() ? 'corridor' : ''" class="jpeg-preview privacy"
+                 path="setup">
+            </div>
+            <div multiple-selection-zone
+                 w="16" 
+                 h="10" 
+                 pagetype="privacy" 
+                 selectable-callback="callback_func" 
+                 class="multiselection-wrapper">
+            </div>
+          </div>
+          <div ng-class="getCorridorView() ? 'camera_setup_roi_dev_block_bg_corridor' : 'camera_setup_roi_dev_block_bg'"
+               ng-show='dev_block == true'>
+            <label>{{ "Some features are limited due to suspected replicas." | translate }}</label>
+          </div>
+
+          <div class='camera_motion_preview_btn_area'>
+            <button type="button" class='button2' ng-click="clearAll()">{{"DELETE" | translate}}</button>
+          </div>
+
+          <div class='control-group'>
+            <label class='control-label'>{{"CHANNEL" | translate}}</label>
+            <div class='controls'>
+              <select class='dropdown-box form-control' ng-options='c.value as c.title for c in channels' ng-model='$parent.selChannel' ng-change="changeChannel()" integer>
+              </select>
+            </div>
+          </div>
+
+          <div class="motion-radio-table">
+            <div class="control-group motion-radio-group">
+              <ul class="motion-radio-group-all">
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="-1" ng-disabled="!$parent.areaProfile.is_support">
+                  {{"ALL VIEW" | translate}}
+                </li>
+              </ul>
+            </div>
+            <div class="motion-radio-group-left">
+              <ul class="motion-radio-group-left">
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="0" ng-disabled="!$parent.areaProfile.is_support || 0 >= $parent.areaProfile.area_num"/>
+                  {{"AREA 1" | translate}}
+                </li>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="2" ng-disabled="!$parent.areaProfile.is_support || 2 >= $parent.areaProfile.area_num">
+                  {{"AREA 3" | translate}}
+                </li>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="4" ng-disabled="!$parent.areaProfile.is_support || 4 >= $parent.areaProfile.area_num">
+                  {{"AREA 5" | translate}}
+                </li>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="6" ng-disabled="!$parent.areaProfile.is_support || 6 >= $parent.areaProfile.area_num">
+                  {{"AREA 7" | translate}}
+                </li>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="8" ng-disabled="!$parent.areaProfile.is_support || 8 >= $parent.areaProfile.area_num">
+                  {{"AREA 9" | translate}}
+                </li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="1" ng-disabled="!$parent.areaProfile.is_support || 1 >= $parent.areaProfile.area_num">
+                  {{"AREA 2" | translate}}
+                </li>
+                
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="3" ng-disabled="!$parent.areaProfile.is_support || 3 >= $parent.areaProfile.area_num">
+                  {{"AREA 4" | translate}}
+                </li>
+                
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="5" ng-disabled="!$parent.areaProfile.is_support || 5 >= $parent.areaProfile.area_num">
+                  {{"AREA 6" | translate}}
+                </li>
+                
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="7" ng-disabled="!$parent.areaProfile.is_support || 7 >= $parent.areaProfile.area_num">
+                  {{"AREA 8" | translate}}
+                </li>
+                
+                <li class="motion-radio-button">
+                  <input type="radio" ng-model="$parent.selectarea" ng-change="changeArea()" ng-value="9" ng-disabled="!$parent.areaProfile.is_support || 9 >= $parent.areaProfile.area_num">
+                  {{"AREA 10" | translate}}
+                </li>
+              </ul>
+            </div>  
+          </div>
+
+        </li>
+      </ul>
+
+    </fieldset>
+  </div>
+</div>

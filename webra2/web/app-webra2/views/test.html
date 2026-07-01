@@ -1,0 +1,260 @@
+<div class="row-fluid box">
+  <button ng-click="redirection()">redirection test</button>
+  <div>
+    <div class="row">
+      <div class="col-md-6" webra-time-picker="" show-date="true" show-time="true" ng-model="date"></div>
+      <div class="col-md-6" webra-date-picker="" ng-model="date" first-day-callback="firstDayCallback()"
+            custom-class="customClass(date, mode)"></div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="date" is-open="timepickerStatus.opened">
+        <p class="input-group">
+          <input type="text" class="form-control" value="{{date.toString()}}" />
+          <span class="input-group-btn">
+            <button type="button" class="btn btn-default" ng-click="openTimepicker($event)"><i class="glyphicon glyphicon-time"></i></button>
+          </span>
+        </p>
+      </div>
+
+      <div class="col-md-6" webra-date-picker-popup="" ng-model="date" is-open="datepickerStatus.opened" >
+        <p class="input-group">
+          <input type="text" class="form-control" value="{{date.toString()}}" />
+          <span class="input-group-btn">
+            <button type="button" class="btn btn-default" ng-click="openDatepicker($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <pre class="alert alert-info">datepicker is: {{date}}</pre>
+  </div>
+
+  <div>
+    <webra-pagination
+      ng-model="currentPage"
+      total-items="totalItems"
+      boundary-links="true"
+      rotate="false">
+    </webra-pagination>
+  </div>
+  <div style="width:40%">
+    <webra-pager total-items="totalItems" ng-model="currentPage"></webra-pager>
+  </div>
+
+  <div>
+    <span>button1</span>
+    <button class="button1 normal1" style="margin: 10px; width: 110px;">button1 normal1</button>
+    <button class="button1 normal2" style="margin: 10px; width: 110px;">button1 normal2</button>
+    <button class="button1 focus" style="margin: 10px; width: 110px;">button1 hover</button>
+    <button class="button1 active" style="margin: 10px; width: 110px;">button1 active</button>
+    <button class="button1 disable" style="margin: 10px; width: 110px;" disabled>button1 disable</button>
+  </div>
+  <div>
+    <span>button2</span>
+    <button class="button2" style="margin: 10px; width: 110px;">button2</button>
+    <button class="button2 focus" style="margin: 10px; width: 110px;">button2 hover</button>
+    <button class="button2 active" style="margin: 10px; width: 110px;">button2 active</button>
+    <button class="button2 disable" style="margin: 10px; width: 110px;" disabled>button2 disable</button>
+  </div>
+  <div>
+    <span>button3</span>
+    <button class="button3" style="margin: 10px; width: 110px;">button3</button>
+    <button class="button3 focus" style="margin: 10px; width: 110px;">button3 hover</button>
+    <button class="button3 active" style="margin: 10px; width: 110px;">button3 active</button>
+    <button class="button3 select" style="margin: 10px; width: 110px;">button3 select</button>
+    <button class="button3 disable" style="margin: 10px; width: 110px;" disabled>button3 disable</button>
+  </div>
+  <div>
+    <span>input-box</span>
+    <input type="text" class="input-box" style="margin: 10px; width: 110px;" value="input-box"/>
+    <input type="text" class="input-box select" style="margin: 10px; width: 110px;" value="select"/>
+    <input type="text" class="input-box" style="margin: 10px; width: 110px;" value="disabled" disabled/>
+  </div>
+  <div>
+    <span>output-box</span>
+    <input type="text" class="output-box" style="margin: 10px; width: 110px;" value="output-box"/>
+    <input type="text" class="output-box" style="margin: 10px; width: 110px;" value="disabled" disabled/>
+  </div>
+
+  <div>
+    <span>dropdown-box</span>
+    <select class="dropdown-box" style="margin: 10px; width: 110px;"/>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+    </select>
+    <select class="dropdown-box focus" style="margin: 10px; width: 110px;"/>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+    </select>
+    <select class="dropdown-box active" style="margin: 10px; width: 110px;"/>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+    </select>
+    <select class="dropdown-box" style="margin: 10px; width: 110px;" disabled/>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+    </select>
+  </div>
+
+  <div>
+    <span>check-box TODO: directive</span>
+    <input type="checkbox" class="check-box" id="checkbox1" style="margin: 10px"/>
+    <label for="checkbox1" class="check-box-label">check box 1</label>
+  </div>
+
+  <div>
+    <span>radio-box TODO: directive</span>
+    <input type="radio" class="radio-box" id="radiobox1" style="margin: 10px"/>
+    <label for="radiobox1" class="radio-box-label">radio box 1</label>
+  </div>
+
+  <div class="webra-form">
+    <span class="webra-form-title">
+      input box
+    </span>
+    <div class="webra-form-input">
+      <input type="text" class="input-box" value="" />
+    </div>
+  </div>
+
+  <div>
+    webra-table
+    <table class="webra-table">
+      <thead>
+        <tr>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1-1</td>
+          <td>1-2</td>
+          <td>1-3</td>
+          <td>1-4</td>
+        </tr>
+        <tr>
+          <td>2-1</td>
+          <td>2-2</td>
+          <td>2-3</td>
+          <td>2-4</td>
+        </tr>
+        <tr>
+          <td>3-1</td>
+          <td>3-2</td>
+          <td>3-3</td>
+          <td>3-4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    webra-table webra-table-border
+    <table class="webra-table webra-table-border">
+      <thead>
+        <tr>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1-1</td>
+          <td>1-2</td>
+          <td>1-3</td>
+          <td>1-4</td>
+        </tr>
+        <tr>
+          <td>2-1</td>
+          <td>2-2</td>
+          <td>2-3</td>
+          <td>2-4</td>
+        </tr>
+        <tr>
+          <td>3-1</td>
+          <td>3-2</td>
+          <td>3-3</td>
+          <td>3-4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    webra-table webra-table-hover
+    <table class="webra-table webra-table-hover">
+      <thead>
+        <tr>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1-1</td>
+          <td>1-2</td>
+          <td>1-3</td>
+          <td>1-4</td>
+        </tr>
+        <tr>
+          <td>2-1</td>
+          <td>2-2</td>
+          <td>2-3</td>
+          <td>2-4</td>
+        </tr>
+        <tr class="active">
+          <td>active 3-1</td>
+          <td>active 3-2</td>
+          <td>active 3-3</td>
+          <td>active 3-4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    webra-table
+    <table class="webra-table">
+      <thead>
+        <tr>
+          <th class="align-left">align-left 1</th>
+          <th class="align-right">align-right 2</th>
+          <th>3</th>
+          <th>4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="title-text">title-text 1-1</td>
+          <td class="header-text">header-text 1-2</td>
+          <td>1-3</td>
+          <td>1-4</td>
+        </tr>
+        <tr>
+          <td>2-1</td>
+          <td>2-2</td>
+          <td>2-3</td>
+          <td>2-4</td>
+        </tr>
+        <tr>
+          <td>3-1</td>
+          <td>3-2</td>
+          <td>3-3</td>
+          <td>3-4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

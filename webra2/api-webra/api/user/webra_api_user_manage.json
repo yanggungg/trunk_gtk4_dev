@@ -1,0 +1,277 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "user/get_manage",
+        "param": "manage"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "user/put_log",
+        "param": "log_list"
+      },
+      {
+        "type": "API",
+        "id": "user/set_manage",
+        "param": "manage"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "usr"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_USR_MANAGE"
+      }
+    ]
+  },
+  "user_get_manage": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/get_manage",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "user_set_manage": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/set_manage",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "expired_pw": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/expired_pw",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "get_init_time": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/get_init_time",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "change_pass": {
+    "PUT": {
+      "permission": [
+        "open"
+      ], 
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/change_pass",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "email_address": {
+    "PUT": {
+      "permission": [
+		    "open"
+      ],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/email_address",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "email_address_init": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/email_address_init",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "email_address_for_findpw": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/email_address_for_findpw",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "check_auth_code": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+          {
+            "type": "API",
+            "id": "user/check_auth_code",
+            "param": "manage"
+          }
+        ]
+      }
+  },
+  "init_check_auth_code": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+          {
+            "type": "API",
+            "id": "user/init_check_auth_code",
+            "param": "manage"
+          }
+        ]
+      }
+  },
+  "get_question": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+          {
+            "type": "API",
+            "id": "user/get_question",
+            "param": "manage"
+          }
+        ]
+      }
+  },
+  "validate_question": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+          {
+            "type": "API",
+            "id": "user/validate_question",
+            "param": "manage"
+          }
+        ]
+      }
+  },
+  "change_email": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+          {
+            "type": "API",
+            "id": "user/change_email",
+            "param": "manage"
+          }
+        ]
+      }
+  },
+  "auth_popup_hide": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/auth_popup_hide",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "set_pass_for_initpw": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/set_pass_for_initpw",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "set_pass_for_findpw": {
+    "PUT": {
+      "permission": [
+        "open"
+      ],
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/set_pass_for_findpw",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "check_password": {
+    "PUT": {
+      "permission": [
+        "open"
+      ], 
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/check_password",
+          "param": "manage"
+        }
+      ]
+    }
+  },
+  "check_password_current_user": {
+    "PUT": {
+      "permission": [
+        "open"
+      ], 
+      "proc": [
+        {
+          "type": "API",
+          "id": "user/check_password_current_user",
+          "param": "manage"
+        }
+      ]
+    }
+  }
+}

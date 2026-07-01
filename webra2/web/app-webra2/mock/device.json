@@ -1,0 +1,55 @@
+{
+        "device": {
+            "max_channel": 8,
+            "notify": {
+                "vloss": 65534,
+                "sensor": 0,
+                "motion": 1,
+                "alarm": 0
+            },
+            "sensor": {
+                "SENSOR_HI16": 8,
+                "SENSOR_CAM": 8,
+                "SENSOR_LO16": 2,
+                "SENSOR": 10,
+                "ALARM_LO16": 1,
+                "ALARM_HI16": 8,
+                "ALARM": 9,
+                "SENSOR_DVR": 2,
+                "ALARM_CAM": 8,
+                "ALARM_DVR": 1
+            },
+            "vendor": "ITX",
+            "model": {
+                "name": "_IPX_0824P",
+                "device_type": 4096
+            },
+            "title": {
+                "name0": "CAM1",
+                "name1": "CAM2",
+                "name2": "CAM3",
+                "name3": "CAM4",
+                "name4": "CAM5",
+                "name5": "CAM6",
+                "name6": "CAM7",
+                "name7": "CAM8",
+                "name10": "CAM11",
+                "name8": "CAM9",
+                "name11": "CAM12",
+                "name9": "CAM10",
+                "name12": "CAM13",
+                "name13": "CAM14",
+                "name14": "CAM15",
+                "name15": "CAM16"
+            },
+            "swver": "18310.1.1.32",
+            "net": {
+                "webport": 8080,
+                "rtspport": 5554
+            },
+            "hwver": "MIPN216B",
+            "mac": "001160ff0071",
+            "title_on": true,
+            "event_osd_disp": true
+        }
+    }

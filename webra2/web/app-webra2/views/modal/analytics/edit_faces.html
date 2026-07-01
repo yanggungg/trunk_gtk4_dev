@@ -1,0 +1,54 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"EDIT FACE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div style="overflow: hidden;">
+    <div style="float: left; width: 180px;">
+        <img src="{{faceInfo.faceImage}}"" style="width: 160px; height: 180px; border: 1px solid black;"/>
+        <div class="button2" style="width: 160px; margin-top:5px;" ngf-select="onFileSelect($files)" ng-model="imageSrc" name="file" ngf-pattern="'image/*'" ngf-accept="'image/*'" accept=".jpg, .jpeg" ngf-min-height="100">{{"UPLOAD" | translate}}</div>  
+        <div class="button2" style="width: 160px; margin-top:5px;"  ng-click="frDbFaceCapture()">{{"CAPTURE (CAM)" | translate}}</div>
+    </div>
+    <div style="float: left; width: 380px;">
+      <div>
+        <span>{{"NAME" | translate}}</span>
+      </div>
+      <div>
+        <input type='text' ng-model="faceInfo.name" class='form-control input-box' style="width:380px; margin-bottom: 5px;" ng-trim='false'/>
+      </div>
+      <div ng-hide="true">
+        <div>
+          <span>{{"MEMO" | translate}}</span>
+        </div>
+        <div>
+          <input type='text' ng-model="faceInfo.memo" class='form-control input-box' style="width:380px; margin-bottom: 5px;" ng-trim='false'/>
+        </div>
+      </div>
+      <div>
+        <span>{{"ADD NEW GROUP" | translate}}</span>
+      </div>
+      <div>
+        <input type='text' ng-model="addGroupName" class='form-control input-box' style="width:220px; margin-bottom: 5px;" ng-trim='false'/>
+        <input type='button' class='button2' ng-click="addFrGroup(addGroupName)" value='{{"ADD NEW GROUP" | translate}}' style="width:140px; float:right; margin-top: 4px;"/>
+      </div>
+      <div>
+        <span>{{"GROUP" | translate}}</span>
+      </div>
+      <div>
+        <!-- <select style="width: 380px; max-width:380px;" ng-change="addFrEditFacesGroupFilter(aiboxFrDbEditFacesGroupList[selectedFaceGroupIndex-1])" ng-model="selectedFaceGroupIndex" ng-options="group.id as group.name for group in aiboxFrDbEditFacesGroupList"> -->
+        <select style="width: 380px; max-width:380px;" ng-change="addFrEditFacesGroupFilter(selectedFaceGroupObject)" ng-model="selectedFaceGroupObject" ng-options="group as group.name for group in frGroupList">
+          <option value="" disabled ng-selected="true">{{"Please select a group." | translate}}</option>
+        </select>
+        <select style="width: 380px; max-width: 380px; height: 150px;" size="7" ng-model="currentEditFacesGroups" multiple  
+                ng-multiple="true"  
+                ng-options="opt.id as opt.name for opt in frEditFacesGroupList">
+        </select>
+        <input type='button' class='button2' ng-click="delFrEditFacesGroupFilter(currentEditFacesGroups)" value='{{"DELETE" | translate}}' style="width:150px; float:right;"/>
+      </div>
+    </div>
+    
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="ok()">{{"OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>

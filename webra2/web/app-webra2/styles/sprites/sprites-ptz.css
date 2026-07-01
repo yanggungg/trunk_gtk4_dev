@@ -1,0 +1,1369 @@
+/* Welcome to Compass.
+ * In this file you should write your main styles. (or centralize your imports)
+ * Import this file using the following HTML or equivalent:
+ * <link href="/stylesheets/screen.css" media="screen, projection" rel="stylesheet" type="text/css" /> */
+/* line 1128, sprites/*.png */
+.sprites-sprite {
+  background-image: url('images/sprites-s5ad7cf660c.png');
+  background-repeat: no-repeat;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn:disabled {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -286px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn_l:disabled {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1326px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn_l {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1374px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn_l:hover:enabled {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1422px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn_l:active:enabled {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1470px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -312px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn:hover:enabled {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -338px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_direction_btn:active:enabled {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -364px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_af {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -312px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_af {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -22px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_af {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_af {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px 0;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_d {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -390px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_d {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -416px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_d {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -442px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_d {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -468px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_dl {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -494px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_dl {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -520px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_dl {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -546px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_dl {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -572px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_dr {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -598px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_dr {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -624px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_dr {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -650px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_dr {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -676px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_focus_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -22px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_focus_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -66px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_focus_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -44px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_focus_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -44px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_focus_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -66px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_focus_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -110px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_focus_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -88px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_focus_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -88px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_home {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -702px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_home {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -728px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_home {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -754px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_home {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -780px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_iris_close {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -110px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_iris_close {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -154px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_iris_close {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -132px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_iris_close {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -132px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_iris_open {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -154px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_iris_open {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -198px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_iris_open {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -176px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_iris_open {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -176px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_af {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1518px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_af {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1566px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_af {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1614px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_af {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1662px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -806px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_d {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1710px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_d {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1758px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_d {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1806px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_d {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1854px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_dl {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1902px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_dl {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1950px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_dl {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1998px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_dl {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2046px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_dr {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2094px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_dr {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2142px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_dr {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2190px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_dr {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2238px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_focus_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2286px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_focus_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2334px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_focus_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2382px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_focus_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2430px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_focus_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2478px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_focus_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2526px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_focus_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2574px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_focus_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2622px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_home {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2670px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_home {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2718px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_home {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2766px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_home {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2814px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_iris_close {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2862px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_iris_close {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2910px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_iris_close {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -2958px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_iris_close {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3006px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_iris_open {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3054px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_iris_open {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3102px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_iris_open {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3150px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_iris_open {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3198px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_l {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3246px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_l {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3294px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_l {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3342px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_l {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3390px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -832px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -858px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -884px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_r {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3438px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_r {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3486px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_r {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3534px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_r {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3582px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_u {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3630px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_u {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3678px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_u {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3726px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_u {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3774px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_ul {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3822px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_ul {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3870px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_ul {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3918px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_ul {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -3966px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_ur {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4014px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_ur {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4062px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_ur {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4110px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_ur {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4158px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_zoom_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4206px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_zoom_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4254px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_zoom_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4302px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_zoom_in {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4350px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_l_zoom_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4398px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_l_zoom_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4446px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_l_zoom_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4494px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_l_zoom_out {
+  height: 48px;
+  width: 48px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -4542px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_r {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -910px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_r {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -936px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_r {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -962px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_r {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -988px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_u {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1014px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_u {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1040px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_u {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1066px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_u {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1092px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_ul {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1118px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_ul {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1144px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_ul {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1170px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_ul {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1196px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_ur {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1222px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_ur {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1248px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_ur {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1274px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_ur {
+  height: 26px;
+  width: 26px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -1300px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_zoom_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -198px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_zoom_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -242px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_zoom_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -220px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_zoom_in {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -220px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:disabled > .ptz_icon_zoom_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -242px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.ptz_icon_zoom_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -286px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:hover:enabled > .ptz_icon_zoom_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -264px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+button:active:enabled > .ptz_icon_zoom_out {
+  height: 22px;
+  width: 22px;
+  background-image: url('images/sprites-s58260dc259.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -22px -264px;
+  padding: 0px;
+}

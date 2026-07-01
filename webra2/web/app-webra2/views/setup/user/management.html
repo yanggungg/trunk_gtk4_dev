@@ -1,0 +1,89 @@
+ <div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'user/manage'})">
+  <div id="ViewController" ng-controller="SetupUserManagementCtrl">
+    <fieldset>
+      <table class='webra-table user-management'>
+        <thead>
+          <tr>
+            <th class='userid'>
+              {{"USER ID" | translate}}
+            </th>
+            <th class='group'>
+              {{"GROUP" | translate}}
+            </th>
+            <th class='covert'>
+              {{"COVERT CHANNEL" | translate}}
+            </th>
+            <th class='email'>
+              {{"EMAIL" | translate}}
+            </th>
+            <th class='email-notify'>
+              <input type='checkbox' class='check-box' name='notify' ng-model='all_email_notify' ng-change='check_all("email_notify", all_email_notify)'/>{{"EMAIL NOTIFY" | translate}}
+            </th>
+            <th>
+              <button type='button' class='button2 user_management_btn' ng-click="modal_open('ADD')" ng-disabled="data.manage.user_count == 120 ||  !isAdminGroup">{{"ADD" | translate}}
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td  >
+              {{list_user[0].userid}}
+            </td>
+            <td  >
+              {{list_user[0].group_name}}
+            </td>
+            <td  >
+              {{list_user[0].list_form_covert}}
+            </td>
+            <td  >
+              {{list_user[0].email}}
+            </td>
+            <td  >
+              <input type='checkbox'
+                   class='check-box'
+                   name='edit'
+                   ng-checked='list_user[0].email_notify'
+                   ng-model='list_user[0].email_notify'
+                   ng-disabled="isCheckableEmailNotify(0)"
+                   ng-change="syncEmailNotify(0)" boolean/>
+            </td>
+            <td  >
+              <button ng-disabled="!isAdmin" type='button' class='button2 user_management_btn'
+                    ng-click="modal_open('EDIT', 0);">{{"EDIT" | translate}}
+              </button>
+            </td>
+          </tr>
+          <tr ng-repeat="user in list_user" ng-if="$index > 0">
+            <td data-ng-dblclick="modal_open('EDIT', $index);">
+              {{user.userid}}
+            </td>
+            <td data-ng-dblclick="modal_open('EDIT', $index);">
+              {{user.group_name}}
+            </td>
+            <td data-ng-dblclick="modal_open('EDIT', $index);">
+              {{user.list_form_covert}}
+            </td>
+            <td data-ng-dblclick="modal_open('EDIT', $index);">
+              {{user.email}}
+            </td>
+            <td data-ng-dblclick="modal_open('EDIT', $index);">
+              <input type='checkbox'
+                   class='check-box'
+                   name='edit'
+                   ng-checked='user.email_notify'
+                   ng-model='user.email_notify'
+                   ng-disabled="isCheckableEmailNotify($index)"
+                   ng-change="syncEmailNotify($index)" boolean/>
+            </td>
+            <td class='edit-width-del'>
+              <button ng-disabled="!(list_user[$index].itsMe || isAdminGroup)" type='button' class='button2 user_management_btn' ng-click="modal_open('EDIT', $index);">{{"EDIT" | translate}}</button>
+              <button ng-disabled="!isAdminGroup" type='button' class='button2 trash_icon_btn'   ng-click="del_user($index)"><img ng-show='isIE()' src='/img/widget/btn_delete_n.png'><div class='btn_delete'></div></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </fieldset>
+  </div>
+</div>

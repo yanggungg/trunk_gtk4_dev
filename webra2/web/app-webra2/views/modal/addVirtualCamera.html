@@ -1,0 +1,179 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"VIRTUAL CAMERA ADD" | translate}}</h3>
+</div>
+
+<div class="modal-body">
+  
+  <div class="virtual_cam_area">
+    
+    <table class="webra-table">
+      <tr>
+        <td>{{ "CAMERA NAME" | translate }}</td>
+        <td><input type="text" class="form-control" style="width:90%" ng-model="CameraInfo.model_name" maxlength="64" string/></td>
+      </tr>
+      <tr>
+        <td>{{ "RTSP 1" | translate }}</td>
+        <td><input type="text" class="form-control" style="width:90%" ng-model="CameraInfo.main" maxlength="256" string/></td>
+      </tr>
+      <tr>
+        <td>{{ "RTSP 2" | translate }}</td>
+        <td><input type="text" class="form-control" style="width:90%" ng-model="CameraInfo.second" maxlength="256" ng-disabled="CameraInfo.main.length <= 0" string/></td>
+      </tr>
+    </table>
+
+    <div ng-show="err_code" class="err_message">
+      {{ err_msg | translate }}
+    </div>
+
+    <div class="ex_message">
+      {{ " * Two RTSP address can be entered" | translate }} <br>
+      {{ "ex) RTSP 1 : rtsp://192.168.100.50:554/live/main" | translate }} <br>
+      {{ "RTSP 2 : rtsp://ADMIN:1234@192.168.100.50:554/snl/live/1/1" | translate }}
+    </div>
+
+    <div>
+      <table class="webra-table">
+        <thead><th colspan="2">{{ "RESTRICTION" | translate }}</th></thead>
+        <tr>
+          <!-- LEFT -->
+          <td class="main_table">
+            <table class="webra-table">
+              <thead><th colspan="2">{{ "BITRATE" | translate }}</th></thead>
+              <tr>
+                <td>4CH</td>
+                <td>MAX 8000kb/s</td>
+              </tr>
+              <tr>
+                <td>8CH, 16CH</td>
+                <td>MAX 4000kb/s</td>
+              </tr>
+            </table>
+
+            <table class="webra-table">
+              <thead><th colspan="2">{{ "FPS" | translate }}</th></thead>
+              <tr>
+                <td>NTSC</td>
+                <td>30, 1</td>
+              </tr>
+              <tr>
+                <td>PAL</td>
+                <td>25, 1</td>
+              </tr>
+            </table>
+
+            <table class="webra-table">
+              <tr>
+                <td class="background_color">VIDEO CODEC</td>
+                <td>H264</td>
+              </tr>
+              <tr>
+                <td class="background_color">AUDIO CODEC</td>
+                <td>G711 u_Law</td>
+              </tr>
+            </table>
+          </td>
+          <!-- LEFT END -->
+          <!-- RIGHT -->
+          <td class="main_table">
+            <table class="webra-table cus_table_style">
+              <thead><th colspan="2">{{ "SUPPORTED RESOLUTION" | translate }}</th></thead>
+              <tr>
+                <td>352x420</td>
+                <td>704x240</td>
+              </tr>
+              <tr>
+                <td>704x480</td>
+                <td>704x480P</td>
+              </tr>
+              <tr>
+                <td>352x288</td>
+                <td>704x288</td>
+              </tr>
+              <tr>
+                <td>704x576</td>
+                <td>704x576P</td>
+              </tr>
+              <tr>
+                <td>640x480</td>
+                <td>720x480</td>
+              </tr>
+              <tr>
+                <td>720x576</td>
+                <td>800x600</td>
+              </tr>
+              <tr>
+                <td>1024x768</td>
+                <td>1280x1024</td>
+              </tr>
+              <tr>
+                <td>1600x1200</td>
+                <td>1280x720</td>
+              </tr>
+              <tr>
+                <td>1920x1080</td>
+                <td>640x352</td>
+              </tr>
+              <tr>
+                <td>640x360</td>
+                <td>640x630I</td>
+              </tr>
+              <tr>
+                <td>1280x720I</td>
+                <td>1920x1280I</td>
+              </tr>
+              <tr>
+                <td>640x400</td>
+                <td>800x450</td>
+              </tr>
+              <tr>
+                <td>1440x900</td>
+                <td>960x480</td>
+              </tr>
+              <tr>
+                <td>960x576</td>
+                <td>320x180</td>
+              </tr>
+              <tr>
+                <td>2304x1296</td>
+                <td>2048x1536</td>
+              </tr>
+              <tr>
+                <td>2560x1440</td>
+                <td>2688x1520</td>
+              </tr>
+              <tr>
+                <td>2560x1600</td>
+                <td>2560x1920</td>
+              </tr>
+              <tr>
+                <td>2592x1920</td>
+                <td>2592x1944</td>
+              </tr>
+              <tr>
+                <td>2992x1680</td>
+                <td>2880x1800</td>
+              </tr>
+              <tr>
+                <td>3200x1800</td>
+                <td>2880x2160</td>
+              </tr>
+              <tr>
+                <td>3072x2048</td>
+                <td>3200x2400</td>
+              </tr>
+            </table>
+          </td>
+          <!-- RIGHT END -->
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  
+
+</div>
+
+<div class="modal-footer">
+  <button class="button1" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="button1" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

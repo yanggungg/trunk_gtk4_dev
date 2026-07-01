@@ -1,0 +1,19 @@
+{
+  "data": {
+    "session_list": {
+      "session_cnt": 2,
+      "user0": {
+        "id": 2,
+        "userid": "ADMIN",
+        "type": 0,
+        "addr": "192.168.120.22"
+      },
+      "user1": {
+        "id": 3,
+        "userid": "ADMIN1",
+        "type": 0,
+        "addr": "192.168.120.22"
+      }
+    }
+  }
+}

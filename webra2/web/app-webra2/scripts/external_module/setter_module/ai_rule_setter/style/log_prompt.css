@@ -1,0 +1,47 @@
+
+log-prompt{
+  display:flex;
+  flex-direction: column;
+  height:100%;
+}
+
+log-header{
+  display:flex;
+}
+
+log-header cell {
+  border:1px solid black;
+}
+
+log-list{
+  display: block;
+  overflow-y: scroll;
+  overflow-y: overlay;
+  
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+log-line{
+  display: flex;
+}
+
+cell{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+
+  border-bottom : 1px solid #000000DD
+}
+cell.time{
+  width:25%;
+  border-right : 1px solid #000000DD
+}
+cell.message{
+  padding-left:10px;
+  flex-grow: 1;
+}
+
+log-line>cell.message{
+  justify-content: left
+}

@@ -1,0 +1,46 @@
+<HTML>
+    <HEAD>
+    <META http-equiv="content-type" content="text/html; charset=euc-kr">
+    <TITLE>DVR Web Agent</TITLE>
+    <SCRIPT LANGUAGE="JavaScript"> 
+    <!-- 
+        window.onload = on_load;
+        window.onunload = on_unload;     
+        opener=""; 
+		function ShowPopup()
+		{
+			var cw = (screen.width - 796) / 2;
+			var ch = (screen.height - 596) / 2;
+			window.open('', 'popup', 'left='+cw+',top='+ch+',width=796,height=635,toolbar=0,scrollbars=0,location=0,status=1,menubar=0,resizable=0');
+		}
+
+		function GoUrl()
+		{
+			var dr = location.search;
+			var ip = dr.slice(1,-1);
+			document.write("<form name='myform' method='get'>");
+			document.write("<input type='hidden' name='param1' value="+ip+" >");	// IP
+			document.write("<input type='hidden' name='param2' value='' >");		// PORT
+			document.write("<input type='hidden' name='param3' value='16' >");		// MAX_CH
+			document.write("<input type='hidden' name='param4' value='' >");		// ID
+			document.write("<input type='hidden' name='param5' value='' >");		// PW
+			document.write("</form>");
+
+			ShowPopup();
+			document.myform.target = 'popup';
+			document.myform.action = 'webdvr123.1.83ML.htm';
+			document.myform.submit();
+		}
+
+        function on_load() 
+        {
+	        GoUrl();
+        }
+        function on_unload() 
+        {
+        }
+      //--> 
+      </SCRIPT> 
+    </HEAD>    
+    <BODY topmargin="0" leftmargin="0" marginwidth="0" marginheight="0"></BODY>
+</HTML>

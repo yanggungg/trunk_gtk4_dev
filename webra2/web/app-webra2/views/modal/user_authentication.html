@@ -1,0 +1,63 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"USER AUTHENTICATION" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <p style="white-space: break-spaces;">{{ "The password may be changed after completing the verification process through\na registered e-mail." | translate }}</p>
+
+  <div id="dialog_account_info" class="account_dialog">
+    <div>
+      <h4 class="titleText"><span>|</span> {{"E-MAIL ADDRESS SETUP" | translate}}</h4>
+    </div>
+    <div ng-show="alert_show">
+      <b>{{ alert_msg | translate }}<b>
+    </div>
+    <div class='control-group'>
+      <label class='control-label' style="float: none; width: 180px; margin-right: 10px;"><input type="radio" ng-init="recoveryType=0" ng-model="recoveryType" value="0" ng-change="radio_change();" style="margin-right: 10px;">{{"USER ID" | translate}}</label>
+      <input type='text' class='input-box form-control align-center' ng-model="userId" style="width:175px" ng-disabled="send_email_auth || recoveryType" maxlength='60' string>
+    </div>
+    <div class='control-group'>
+      <label class='control-label' style="float: none; width: 180px; margin-right: 10px;">{{"E-MAIL" | translate}}</label>
+      <input type='text' class='input-box form-control align-center' style="width:175px" ng-disabled="send_email_auth || recoveryType" ng-model='email_address' maxlength='60' string>
+      <button type="button" class="button2 user_management_btn ng-binding" style="width:auto" ng-model="send_email_auth" ng-click="send_auth_code(userId,email_address)" ng-disabled="send_email_auth || recoveryType">{{"SEND VERIFICATION CODE"| translate}}</button>
+    </div>
+    <div class='control-group' ng-show ="send_email_auth">
+      <label class='control-label' style="float: none; width: 180px; margin-right: 10px;">{{"INPUT VERIFICATION CODE" | translate}}</label>
+      <input type='text' class='input-box form-control align-center' style="width:100px;" ng-model='input_auth_codes' maxlength='30' ng-disabled="check_auth_codeFlag || timeout" string>
+      <input type="text" class='input-box form-control align-center' style="width:75px; text-align: center;" ng-model="timer" maxlength='30' ng-disabled="check_auth_codeFlag" readonly />
+      <button type="button" class="button2 user_management_btn ng-binding" style="width:100px" ng-model="check_auth_codeFlag" ng-click="check_auth_code(input_auth_codes)" ng-disabled="check_auth_codeFlag">{{"OK"| translate}}</button>
+    </div>
+    
+    <div ng-show='question_show && is_question_pw_reset'>
+      <div>&nbsp</div>
+      
+      <div>
+        <h4 class="titleText"><span>|</span> {{"SET SECURITY QUESTIONS" | translate}}</h4>
+      </div>
+      <div ng-show="alert_show3">
+        <b>{{ alert_msg3 | translate }}<b>
+      </div>
+      
+      <div class='control-group' style="margin-bottom: 16px;">
+        <label class='control-label' style="float: none; width: 180px; margin-right: 10px;"><input type="radio" ng-model="recoveryType" value="1" ng-change="radio_change();" style="margin-right: 10px;">{{"USER ID" | translate}}</label>
+        <input type='text' class='input-box form-control align-center' ng-disabled="!recoveryType" ng-model="userId2" style="width:175px;" maxlength='60' string>
+        <button type="button" class="button2 " ng-click="get_questions()" ng-disabled="!recoveryType">{{"CHECK ID"| translate}}</button>
+      </div>
+
+      <label>{{"QUESTIONS" | translate}}</label>
+      <div ng-repeat="queBox in questionBox" class="new-question">
+          <select class="new-question-select" ng-disabled="!recoveryType" ng-model="queBox.new_question" style="height:34px;" ng-options="item.question for item in questionList" name="new_question{{$index}}" id="new_question{{$index}}">
+            <option value="">{{"SELECT" | translate}}</option>
+          </select>
+          <div class="new-answer-input">
+            <input type="text" class="input-box align-center" ng-disabled="!recoveryType" style="width:160px; height:34px;" id="new_answer{{$index}}" ng-model="queBox.new_answer" name="new_answer{{$index}}" maxlength="63"/>
+          </div>
+
+        <div>&nbsp</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" ng-disabled="!check_auth_codeFlag && !email_validate && !recoveryType" ng-click="ok(userId, userId2)">{{"APPLY" | translate}}</button>
+      <button class="btn btn-primary" ng-click="cancel()">{{"CANCEL" | translate}}</button>
+    </div>
+  </div>
+</div>

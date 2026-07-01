@@ -1,0 +1,87 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.vca.cfg.R$$.act",
+            "param": "$$/act"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.vca.cfg.R$$.sched",
+            "param": "$$/sched"
+          }
+        ]
+      },
+      {
+        "type": "API",
+        "id": "dmva/support",
+        "param": "support"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "cam.vca.cfg.R$$.act",
+            "param": "$$/act"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.vca.cfg.R$$.sched",
+            "param": "$$/sched"
+          }
+        ]
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  },
+  "get_dmva": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "dmva/get",
+          "param": "xml"
+        }
+      ]
+    }
+  },
+  "set_dmva": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "dmva/set",
+          "param": "xml"
+        }
+      ]
+    }
+  },
+  "reset": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "dmva/reset",
+          "param": "reset"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<fieldset>
+  <legend>${lang("AI OPTION")}</legend>
+  <div class="radio_group">
+    <option_line>
+      <option_text>${lang("TRACK REFERENCE")}</option_text>
+    </option_line>
+    <option_line class="step1">
+      <input type="radio" name="track_reference" value="${TRACKING_BASE.CENTER}"/>
+      <option_text>${lang("CENTROID")}</option_text>
+    </option_line>
+    <option_line class="step1">
+      <input type="radio" name="track_reference" value="${TRACKING_BASE.BOTTOM}"/>
+      <option_text>${lang("GROUND POINT")}</option_text>
+    </option_line>
+  </div>
+  <option_line class="flex space_between">
+    <option_line style="width:0; flex-grow:1">
+      <input type="checkbox" class="enable_static_filter"/>
+      <option_text>${lang("STATIC OBJECT FILTER")}</option_text>
+    </option_line>
+    <select class="static_filter_level">
+      <option value="${STATIC_FILTER_LEVEL.LOW}">${lang("LOW")}</option>
+      <option value="${STATIC_FILTER_LEVEL.MID}">${lang("MID")}</option>
+      <option value="${STATIC_FILTER_LEVEL.HIGH}">${lang("HIGH")}</option>
+    </select>
+  </option_line>
+</fieldset>

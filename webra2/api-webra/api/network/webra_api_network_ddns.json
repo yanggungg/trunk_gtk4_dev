@@ -1,0 +1,237 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "net.proto.ddnson",
+        "param": "ddnson"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.ddnssvr",
+        "param": "ddnssvr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.ddns.hostname",
+        "param": "hostname"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.ddns.username",
+        "param": "username"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.ddns.passwd",
+        "param": "passwd"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.ddns.email",
+        "param": "email"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.ddns.key",
+        "param": "key"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.ddns.update",
+        "param": "update"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.sequrinet.enabled",
+        "param": "sequrinet_enable"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.mac",
+        "param": "mac"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.unimo.checker",
+        "param": "unimo/checker"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.unimo.port",
+        "param": "unimo/port"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.unimo.server",
+        "param": "unimo/server"
+      },
+      {
+        "type": "API",
+        "id": "network/get_ddns_server",
+        "param": "server"
+      },
+      {
+        "type": "API",
+        "id": "network/unimo_checker_status",
+        "param": "unimo_checker_status"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "net.proto.ddnson",
+        "param": "ddnson"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.ddnssvr",
+        "param": "ddnssvr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.ddns.hostname",
+        "param": "hostname"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.ddns.username",
+        "param": "username"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.ddns.passwd",
+        "param": "passwd"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.ddns.email",
+        "param": "email"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.ddns.key",
+        "param": "key"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.ddns.update",
+        "param": "update"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.sequrinet.enabled",
+        "param": "sequrinet_enable"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.ddns.p2p_enable",
+        "param": "sequrinet_enable"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.unimo.port",
+        "param": "unimo/port"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.unimo.server",
+        "param": "unimo/server"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "net"
+      },
+      {
+        "type": "API",
+        "id": "network/ddns_reg",
+        "param": "reg"
+      },
+      {
+        "type": "API",
+        "id": "network/unimo_checker_status",
+        "param": "unimo_checker_status"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_NET_DDNS"
+      }
+    ]
+  },
+  "get_ddns_server": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/get_ddns_server",
+          "param": "server"
+        }
+      ]
+    }
+  },
+  "ddns_reg": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/ddns_reg",
+          "param": "ddns_reg"
+        }
+      ]
+    }
+  },
+  "ddns_reg_test": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/ddns_reg_test",
+          "param": "ddns_reg_test"
+        }
+      ]
+    }
+  },
+  "ddns_connection_test": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/ddns_connection_test",
+          "param": "ddns_connection_test"
+        }
+      ]
+    }
+  },
+  "unimo_manual_reg": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/unimo_manual_reg",
+          "param": "unimo_manual_reg"
+        }
+      ]
+    }
+  },
+  "unimo_checker_status": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/unimo_checker_status",
+          "param": "unimo_checker_status"
+        }
+      ]
+    }
+  }
+}

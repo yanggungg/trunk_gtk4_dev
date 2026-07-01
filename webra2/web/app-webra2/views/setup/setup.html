@@ -1,0 +1,150 @@
+<!-- setup -->
+<div ng-init="dataUrl = {'get': 'mock/setup.json', 'set': 'test'}">
+  <div class="setup row-fluid">
+    <!-- setup-nav -->
+    <div class="showNavigation">
+      <button type="button" class="btn showNaviBtn" ng-click="showNavigation()">[Navigation] - {{MainTitle | translate}} > {{SubTitle | translate}}</button>
+    </div>
+    <div class="setup-nav overflow-auto" ng-hide="ShowNavi">
+      <div is-setupNav class="accordion" id="setupNav">
+        <div ng-repeat="menu in navData.menu" class="accordion-group">
+          <div class="accordion-heading" ng-class="activeCategory(menu.id)">
+            <a class="accordion-toggle" data-toggle="collapse" data-parent="#setupNav" data-target="#lnb_{{menu.id}}"  ng-click="clickedCategory(menu.id)">
+              <img class="setup-menu-icon" ng-src="img/setup/{{menu.icon}}.png">
+                <span>{{menu.title | translate}}</span>
+            </a>
+          </div>
+          <div id="lnb_{{menu.id}}"  class="accordion-body collapse" ng-class="activeSubNav(menu.id)">
+            <div class="setup-submenu-body">
+              <div ng-repeat="submenu in menu.submenu" class="accordion-inner" ng-hide="submenu.hide" ng-class="activePage(submenu.path)">
+                <a ng-click="clickedSubNav(submenu.path, submenu.disable)" ng-class="{cursor_disabled :submenu.disable, cursor:!submenu.disable}" >
+                  <div title="{{Lang[submenu.title] || submenu.title}}">
+                    <span ng-show="activePage(submenu.path) == 'active'" class="select-nav-subtitle">
+                      ▶
+                    </span>
+                    <span ng-show="activePage(submenu.path) != 'active'" class="select-nav-subtitle">
+                    </span>
+                    <span ng-class="{cursor_disabled :submenu.disable}">
+                      {{submenu.title | translate}}
+                    </span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //setup-nav -->
+
+    <div class="pageLoadProgress" ng-show="pageLoadStatus">
+      <img src="/img/progress/ajax_loader_blue_128.gif" />
+    </div>
+
+    <!-- setup-content -->
+    <div class="setup-content" id="setup-content">
+      <form name="mainForm" class="form-horizontal" ng-init="init()" ng-submit="submit()">
+        <!-- setup-page-header -->
+        <div class="page-header-box default">
+          <h2 class="setup-content-area default title-text">{{ pageNavigationTitle | translate}} > </h2>
+          <h3 class="setup-content-area default sub-title-text">{{pageTitle | translate}}</h3>
+        </div>
+        <!-- //setup-page-header -->
+
+        <!-- setup-page-contents -->
+        <div class="default setup-page-contents" ng-init="nocache()">
+          <div class="alert alert-danger" role="alert" ng-show='validate_status'>
+            <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true" ></span>
+            <span class="sr-only">Error:</span>
+            {{ validate_string | translate }}
+          </div>
+
+          <div class="alert alert-success" role="alert" ng-show='flag_saving'>
+            {{ "Please wait." | translate }}
+          </div>
+
+          <div class="setup-page-area setup-content-area" ng-include src="'views/' + currentPageId + '.html' + timestamp_nocache" ></div>
+
+          <div class="prev_submit_area"></div>
+          <menu class="submit_area" ng-hide="submitarea()">
+            <button type="submit" class='button1 normal2' ng-hide="showAddCamera" ng-disabled="validate_status || flag_saving" accesskey="s">{{"APPLY" | translate}}</button>
+            <button type="button" class='button1 normal1' ng-hide="showAddCamera" ng-disabled="flag_saving" ng-click="setupPagereset()">{{"CANCEL" | translate}}</button>
+            <button type="button" class='button1 normal1' ng-show="showAddCamera" ng-disabled="flag_saving" ng-click="setupPageclose()">{{"CLOSE" | translate}}</button>
+          </menu>
+        </div>
+        <!-- //setup-page-contents -->
+
+        <!-- page-confirm-box -->
+
+        <!-- <div class="page-confirm-box default apply_area">
+        </div> -->
+
+        <!-- //page-confirm-box -->
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="loading" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+  <div class="modal-header">
+    <button type="button" ng-click="SaveDB()" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+    <h3 id="myModalLabel">Loading....</h3>
+  </div>
+  <div class="modal-body">
+    <span>
+      <center>
+        <br><br>Load system data. please wait.<br><br>
+      </center>
+    </span>
+    </table>
+  </div>
+</div>
+
+<div id="passwd_expired" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+  <div class="modal-header">
+    <button type="button" ng-click="SaveDB()" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+    <h3 id="myModalLabel">PASSWORD EXPIRATION NOTICE</h3>
+  </div>
+  <div class="modal-body">
+    <span>
+      <center>
+        <br><br>{{passwd_expired_msg}}<br><br>
+      </center>
+      <label class="checkbox">
+        <input type="checkbox" ng-model="expired_n_show">
+          Don't show this message for a day.
+      </label>
+    </span>
+    </table>
+  </div>
+  <div class="modal-footer">
+    <button class="btn" data-dismiss="modal" ng-click="passwd_expired_set_show()">Close</button>
+    <button class="btn btn-primary"  data-dismiss="modal" ng-click="change_passwd()">RENEW PW</button>
+  </div>
+</div>
+
+<div id="fileupload" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+  <div class="modal-header">
+    <!-- <button type="button" ng-click="SaveDB()" class="close" data-dismiss="modal" aria-hidden="true">×</button> -->
+    <h3 id="myModalLabel">{{ uploadTitle }}</h3>
+  </div>
+  <div class="modal-body">
+    <form id='fw_upload' action="/upload" method="post" enctype="multipart/form-data">
+      <div>
+        <input type="file" id="fileupload0" name="file0" />
+      </div>
+      <button type="button" class="btn" ng-hide="uploadlock" ng-click="fileupload()">{{ "Upload" | translate }}</button>
+    </form>
+    <div class="progress progress-striped active" ng-hide="!uploadSuccess">
+      <div id="fw_enable_bar"class="bar" ng-style="getStyle()"></div>
+    </div>
+    <div>
+      {{ fileuploadMsg }}
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn" data-dismiss="modal" aria-hidden="true" ng-disabled="cancel_btn" ng-click="hideFwUpgrade()">{{ "Close" | translate }}</button>
+    <button class="btn btn-primary" ng-disabled="start_btn" ng-click="updateStart()">{{ "Start" | translate }}</button>
+  </div>
+</div>
+<!-- //setup -->

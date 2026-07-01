@@ -1,0 +1,44 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{modal_title}}</h3>
+</div>
+<div class="modal-body">
+    <div id="lpr_modal_contents">
+      <div>
+        <label>{{"PLATE NUMBER" | translate}}</label>
+        <input type='text' ng-change="overCheck(plateNumber)" ng-model="plateNumber.text" class='form-control input-box' ng-trim='false'
+        placeholder="* {{ 'Required entry' | translate }}"/>
+      </div>
+      <div>
+        <label>{{"OWNER NAME" | translate}}</label>
+        <input type='text' ng-change="overCheck(owner)" ng-model="owner.text" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label>{{"PHONE NUMBER" | translate}}</label>
+        <input type='text' ng-change="overCheck(phone)" ng-model="phone.text" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label>{{"MEMO" | translate}}</label>
+        <input type='text' ng-change="overCheck(memo)" ng-model="memo.text" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div ng-hide="true">
+        <label>{{"EXPIRED DATE" | translate}}</label>
+        <input type='text' ng-model="expired_date" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label>{{"GROUP LIST" | translate}}</label>
+        <ul class="selectable_list double_line">
+          <li ng-repeat="group in lprAddGroupList">
+            <span title="{{group.name}}">{{ group.name }}</span>
+            <input type="checkbox" ng-model="group.selected"/>
+          </li>
+        </ul>
+        <div class="align-right">
+          <button class="button2" ng-click="openNewGroupModal()">{{"ADD NEW GROUP"}}</button>
+        </div>
+      </div>
+    </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="ok()">{{"OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>

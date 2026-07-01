@@ -1,0 +1,148 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'system/information'})">
+  <div id="ViewController" ng-controller="SetupSystemInformationCtrl">
+    <fieldset>
+      <div>
+        <h4 class="titleText"><span>|</span> {{"SYSTEM INFORMATION" | translate}}</h4>
+      </div>
+
+      <div class='control-group' ng-show='data.model != ""'>
+        <label class='control-label'>{{"MODEL" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.model' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"FW VERSION" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.swver' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"LAST FW UPDATE DATE" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='last_fw_uptime' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"HW VERSION" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.hwver' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"DISK CAPACITY" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='disk_capacity' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"DISK USAGE" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='disk_usage' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"NUMBER OF DISKS" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.count.diskCnt' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"IP ADDRESS" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='ipaddr' disabled>
+        </div>
+      </div>
+			<div class='control-group'>
+        <label class='control-label'>{{"IPv6 ADDRESS" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.ipv6addr' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"MAC ADDRESS" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='macaddr' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"DDNS ADDRESS" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.information.dvr_addr_str' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"RTSP SERVICE PORT" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.rtspport' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"WEB SERVICE PORT" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.webport' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"RESOLUTION" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='resolution' disabled>
+        </div>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{"SYSTEM ID" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='system_input form-control' ng-model='data.sysid' disabled>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="titleText"><span>|</span> {{"STATUS" | translate}}</h4>
+      </div>
+
+      <div class='control-group' ng-show='sensor_cam > 0'>
+        <label class='control-label'>{{"ALARM IN(CAMERA)" | translate}}</label>
+        <div class='controls' alarm-manager-button alarmtype='alarm_in_cam'></div>
+      </div>
+
+      <div class='control-group' ng-show='sensor_dvr > 0'>
+        <label class='control-label'>{{"ALARM IN(NVR)" | translate}}</label>
+        <div class='controls' alarm-manager-button alarmtype='alarm_in_nvr'></div>
+      </div>
+
+      <div class='control-group' ng-show='alarm_cam > 0'>
+        <label class='control-label'>{{"ALARM OUT(CAMERA)" | translate}}</label>
+        <div class='controls' alarm-manager-button alarmtype='alarm_out_cam'></div>
+      </div>
+
+      <div class='control-group' ng-show='alarm_dvr > 0'>
+        <label class='control-label'>{{"ALARM OUT(NVR)" | translate}}</label>
+        <div class='controls' alarm-manager-button alarmtype='alarm_out_nvr'></div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"MOTION (CAMERA)" | translate}}</label>
+        <div class='controls' alarm-manager-button alarmtype='motion'></div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"VIDEO LOSS EVENT" | translate}}</label>
+        <div class='controls' alarm-manager-button alarmtype='vloss'></div>
+      </div>
+
+      <!-- <div class='control-group'>
+        <label class='control-label'>{{"AIBOX TROUBLE" | translate}}</label>
+        <div class='controls' alarm-manager-button alarmtype='aibox_trouble'></div>
+      </div> -->
+
+      <!-- <div class='control-group' notitype='alarm'>
+        <label class='control-label'>{{"CAMERA CONNECTION" | translate}}</label>
+
+
+        <div class="right-container alarm-control network_alarm_setup" toolbar-Noti notitype="alarm_setup">
+
+        </div>
+      </div> -->
+    </fieldset>
+  </div>
+</div>

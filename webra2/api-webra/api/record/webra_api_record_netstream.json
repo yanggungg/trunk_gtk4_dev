@@ -1,0 +1,65 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "rec.netstream.fps",
+        "param": "netstream/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.netstream.quality",
+        "param": "netstream/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.netstream.audio",
+        "param": "netstream/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.netstream.enable_stream_control",
+        "param": "netstream/enable_stream_control"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility_get_camprofile2",
+        "param": "camprofile"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "rec.netstream.fps",
+        "param": "netstream/fps"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.netstream.quality",
+        "param": "netstream/quality"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.netstream.audio",
+        "param": "netstream/audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "rec.netstream.enable_stream_control",
+        "param": "netstream/enable_stream_control"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "rec"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_REC_NETSTREAM"
+      }
+    ]
+  }
+}

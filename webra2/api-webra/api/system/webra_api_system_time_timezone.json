@@ -1,0 +1,38 @@
+{
+  "list": {
+    "GET": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "time/timezone/list",
+          "param": "time/timezone/list"
+        }
+      ]
+    }
+  },
+  "info": {
+    "GET": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "time/timezone/info",
+          "param": "time/timezone/info"
+        }
+      ]
+    }
+  },
+  "ax_info": {
+    "GET": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "time/timezone/ax_info",
+          "param": "time/timezone/ax_info"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+.archive .new-archive {
+}
+
+/* left panel */
+.archive .new-archive .archivenew-datepicker {
+}
+
+.archive .new-archive .archivenew-from {
+  margin-top: 10px;
+}
+
+.archive .new-archive .archivenew-to {
+  margin-top: 4px;
+}
+
+.archive .new-archive .archivenew-from span,
+.archive .new-archive .archivenew-to span {
+  width: 40px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.archive .new-archive .archivenew-from .webra-form-input,
+.archive .new-archive .archivenew-to .webra-form-input{
+  width: auto;
+}
+
+.archive .new-archive .archivenew-from .input-time,
+.archive .new-archive .archivenew-to .input-time {
+  width: 174px;
+  height: 24px;
+}
+
+.archive .new-archive .archivenew-from .input-button,
+.archive .new-archive .archivenew-to .input-button {
+  width: 25px;
+  height: 24px;
+  padding: 0px;
+}
+
+.archive .new-archive .archivenew-devicename {
+  margin-top: 4px;
+}
+
+.archive .new-archive .archivenew-devicename span {
+  width: auto;
+  height: 24px;
+  line-height: 24px;
+}
+
+.archive .new-archive .archivenew-devicename .webra-form-input {
+  width: auto;
+  float: right;
+  margin-right: 6%;
+}
+
+.archive .new-archive .archivenew-filter {
+  margin-top: 10px;
+}
+
+.archive .new-archive .archivenew-info {
+  margin-top: 10px;
+}
+
+.archive .new-archive .archivenew-info .archivenew-infolabel {
+  margin-bottom:8px;
+  display: block;
+}
+
+.archive .new-archive .archivenew-info .archivenew-infooutput {
+  margin-bottom:6px;
+  display: block;
+  height: 93px;
+  width: 100%;
+  line-height: 20px;
+}
+.archive .new-archive .archivenew-info button {
+  height: 24px;
+  width: 124px;
+}
+
+.archive .new-archive .poslog-search {
+  margin-top: 6px;
+  margin-bottom: 31px;
+}
+
+.archive .new-archive .poslog-search button {
+  width: 100%;
+}
+/* right panel */
+.archive .new-archive .archivenew-channel {
+  height: 55px;
+}
+
+.archive .new-archive .archivenew-channel .channel-select-unit {
+  float: left;
+}
+
+.archive .new-archive .timeline-regend-box {
+  margin: 6px 0px 10px 0px;
+  height: 14px;
+  line-height: 15px;
+}
+
+.archive .new-archive .timeline-regend-bg {
+  height:14px;
+  width: 14px;
+  float: left;
+  margin-left: 30px;
+}
+
+.archive .new-archive .timeline-regend-txt {
+  float: left;
+  margin-left: 6px;
+}
+
+.archive .new-archive .timeline-regend-bg.prerecording  {background-color:#00ff00;}
+.archive .new-archive .timeline-regend-bg.continuous    {background-color:#2c5a27;}
+.archive .new-archive .timeline-regend-bg.alarm         {background-color:#fe0000;}
+.archive .new-archive .timeline-regend-bg.motion        {background-color:#00befe;}
+.archive .new-archive .timeline-regend-bg.panic         {background-color:#fbfe00;}
+
+.archive .new-archive .timeline {
+  height: 250px;
+  width: 100%;
+}
+
+.archive .new-archive .timeline-ctl-button {
+  height: 24px;
+  margin-bottom: 54px;
+}
+
+.archive .new-archive .timeline-ctl-button button{
+  height: 24px;
+  width: 50px;
+  padding: 0px 13px 0px 13px;
+}
+
+.archive .new-archive .timeline-ctl-button button .wrap_14px{
+  margin: 5px;
+}
+
+.archive .new-archive .timeline-ctl-button .btn-divider{
+  display: inline-block;
+  width: 10px;
+}
+
+.archive .new-archive .timeline-ctl-button i {
+  width: 24px;
+  height: 24px;
+}
+
+.archive .new-archive .thumbnail {
+  border-top: 1px solid black;
+  height: 45%
+}

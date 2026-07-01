@@ -1,0 +1,186 @@
+{
+  
+  "menu":[
+    {
+      "id" : "system",
+      "path" : "/setup/system",
+      "title" : "System",
+      "submenu" : [
+        {
+          "title" : "General Settings",
+          "path" : "/setup/system/general",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Analog Input",
+          "path" : "/setup/system/analog",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Backup & Restore",
+          "path" : "/setup/system/backup",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Information",
+          "path" : "/setup/system/information",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Firmware",
+          "path" : "/setup/system/firmware",
+          "templateUrl" : "",
+          "controller" : "" 
+        }
+      ]
+    },
+    {
+      "id" : "network",
+      "path" : "/setup/network",
+      "title" : "Network",
+      "submenu" : [
+        {
+          "title" : "General",
+          "path" : "/setup/network/general",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "SSL",
+          "path" : "/setup/network/ssl",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "SSH",
+          "path" : "/setup/network/ssh",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "802.1x",
+          "path" : "/setup/network/802",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "SNMP",
+          "path" : "/setup/network/snmp",
+          "templateUrl" : "",
+          "controller" : "" 
+        }
+      ]
+    },
+    {
+      "id" : "camconfig",
+      "path" : "/setup/camconfig",
+      "title" : "Camera Configuration",
+      "submenu" : [
+        {
+          "title" : "General",
+          "path" : "/setup/camconfig/general",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "OSD",
+          "path" : "/setup/camconfig/osd",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "PTZ Settings",
+          "path" : "/setup/camconfig/ptz",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Video Loss Alarm",
+          "path" : "/setup/camconfig/videoloss",
+          "templateUrl" : "",
+          "controller" : "" 
+        }
+      ]
+    },
+    {
+      "id" : "stream",
+      "path" : "/setup/stream",
+      "title" : "A/V Streams",
+      "submenu" : [
+        {
+          "title" : "Video Configuration",
+          "path" : "/setup/stream/video",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Audio Configuration",
+          "path" : "/setup/stream/audio",
+          "templateUrl" : "",
+          "controller" : "" 
+        }
+      ]
+    },
+    {
+      "id" : "user",
+      "path" : "/setup/user",
+      "title" : "Users",
+      "submenu" : [
+        {
+          "title" : "General Settings",
+          "path" : "/setup/user/general",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Users",
+          "path" : "/setup/user/users",
+          "templateUrl" : "",
+          "controller" : "" 
+        }
+      ]
+    },
+    {
+      "id" : "event",
+      "path" : "/setup/event",
+      "title" : "Events",
+      "submenu" : [
+        {
+          "title" : "Alarm Source",
+          "path" : "/setup/event/alarm",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Motion Detection",
+          "path" : "/setup/event/motion",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Sabotage Detection",
+          "path" : "/setup/event/sabotage",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "Relay Open/Close Handler",
+          "path" : "/setup/event/relay",
+          "templateUrl" : "",
+          "controller" : "" 
+        },
+        {
+          "title" : "SMTP Notification Handler",
+          "path" : "/setup/event/smtp",
+          "templateUrl" : "",
+          "controller" : "" 
+        }
+      ]
+    }
+  ]
+  
+}

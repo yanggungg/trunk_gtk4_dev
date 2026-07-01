@@ -1,0 +1,53 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"INSTALL SSL CERTIFICATE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div>
+    <div>
+        <div ng-show="isInit" class="add_margin_top_10px add_margin_left_10px"><span>{{"Select the type of certificate you want to install." | translate}}</span></div>
+        <div ng-show="isInit" class="add_margin_left_10px"><span>{{"Note! Existing certificates will be deleted." | translate}}</span></div>
+        <div ng-show="isBuiltIn" class="add_margin_top_10px add_margin_left_10px"><span>{{"You can renew or reinstall the built-in certificate." | translate}}</span></div>
+        <div ng-show="isCASigned" class="add_margin_top_10px add_margin_left_10px"><span>{{"Certificates issued through the certification authority can be installed." | translate}}</span></div>
+        <div ng-show="isSelfSigned" class="add_margin_top_10px add_margin_left_10px"><span>{{"Automatically generate and install self-signed certificates." | translate}}</span></div>
+    </div>
+
+    <div class="add_margin_top_10px" ng-show="isInit">
+      <div ng-show="false"><input type="radio" name="built-in" value="0" ng-model="certificate_type" integer/> {{ "BUILT-IN CERTIFICATE" | translate }}</div>
+      <div><input type="radio" name="ca-signed" value="1" ng-model="certificate_type" integer/> {{ "CA SIGNED CERTIFICATE" | translate }}</div>
+      <div><input type="radio" name="self_signed" value="2" ng-model="certificate_type" integer/> {{ "SELF SIGNED CERTIFICATE" | translate }}</div>
+    </div>
+
+    <div class="add_margin_top_10px" ng-show="isBuiltIn">
+      <!-- <div ng-hide="disable">{{ "Please select file." | translate }} -->
+        <div id="fwFileWrapper">
+          <input type="file" ngf-select="onFileSelect($files)">
+          <button type="button" class="btn btn-default" ng-click="send()" ng-disabled="selectedFile == undefined">{{ "UPLOAD" | translate }}</button>
+        </div>
+      <!-- </div> -->
+    </div>
+
+    <div class="add_margin_top_10px" ng-show="isCASigned">
+      <div>{{ "PRIVATE KEY" | translate }}</div>
+      <div class="upload_layout">
+        <input type="file" ngf-select="onFileSelect($files, 'private')" class="add_margin_left_10px">
+        <!-- <button type="button" class="btn btn-default" ng-click="send('private')" ng-disabled="privateFile == undefined">{{ "UPLOAD" | translate }}</button> -->
+      </div>
+      <div class="add_margin_top_10px">
+        <div>{{ "PRIVATE KEY PASSWORD" | translate }}</div>
+        <input type="text" ng-disabled="!needKeyPass" ng-model="privateKeyPass" class="add_margin_left_10px">
+      </div>
+      <div class="add_margin_top_10px">{{ "PUBLIC KEY" | translate }}</div>
+      <div class="upload_layout">
+        <input type="file" ngf-select="onFileSelect($files, 'public')" class="add_margin_left_10px">
+        <!-- <button type="button" class="btn btn-default" ng-click="send('public')" ng-disabled="publicFile == undefined">{{ "UPLOAD" | translate }}</button> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="prev()" ng-show="!isInit">{{ "PREV" | translate }}</button>
+  <button class="btn btn-default" ng-click="next()" ng-hide="isSelfSigned || isCASigned">{{ "NEXT" | translate }}</button>
+  <button class="btn btn-default" ng-click="install()" ng-show="isSelfSigned || isCASigned">{{ "INSTALL" | translate }}</button>
+  <button class="btn btn-default" ng-click="close()">{{ "CLOSE" | translate }}</button>
+</div>

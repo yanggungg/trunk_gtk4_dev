@@ -1,0 +1,16 @@
+#!/bin/sh
+
+while :
+do
+	if [ -f /tmp/ready_x ]; then
+#	if [ -f /data1/kjh81/aaa ]; then
+		break
+	fi
+
+	echo "[wait_window]wait for X"
+	sleep 1
+done
+
+#echo "FILE END"
+echo "[wait_window]ready to run"
+/NFDVR/wait_window &

@@ -1,0 +1,265 @@
+<div style="width:100%;height:100%;" ng-controller="LiveCtrl">
+    <div class="live">
+        
+
+        <div class="top_select_btn" ng-show="viewMode == true">
+           <span style="margin:8px;" ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:</span>
+             <select style="width:auto;" id="liveChannelSelect" ng-model="channel.channelCountSelected" ng-options="c.num for c in channel.channelCount" ng-change="channelChange()" ng-show="dvrMaxCH!=1" ng-disabled="streamSelectView||(PMPWarningView&&IE_check&&player=='PMP'&&stream!='quick')">
+              
+             </select>
+             <span style="margin-left:150px;" ng-show="dvrMaxCH==1"></span>
+            <span style="margin-left:12px;font-size:10pt">{{AllChannelStreamConfigData.camname['ch'+(channel.channelCountSelected.num)+'_title']}}</span>
+            <label style="width:450px;float:right;margin-right:20px;" ng-show="dvrMaxCH!=1&&!streamSelectView&&(PMPWarningView&&IE_check&&player=='PMP'&&stream!='quick')" ng-model="versionWarning">The currently installed version of Pelco Media Player (PMP) does not support selection of Video Channel. Please install PMP version 1.9.5 or higher.</label>
+        </div>
+        <div id="live_container" class="middle_live" >
+          <div ng-class="ptzboxvisibility()" ng-show="viewMode == true" >
+            <table class="pantilt_table" ng-hide="(auth_ptz!=0&&loginGroup=='LOGOFF')||loginGroup=='VIEWER'">
+              <tr>
+                <td></td>
+                <td>
+                  <input style="margin-left:5px;border:1px solid #fff;padding:1px;" class="ptzcontroller" id="TILT_UP_CON" type="image" src="img/ptz/up.png"></input>
+                </td>
+                <td>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <input type="image" style="border:1px solid #fff;padding:1px;margin-left:1px;" class="ptzcontroller" id="PAN_LEFT_CON" src="img/ptz/left.png"></input>
+                </td>
+                <td >
+                  <input type="image" style="margin-left:1px;" src="img/ptz/select.png" id="home" ng-click="ptz_home()"></input>
+                <td>
+                  <input type="image" style="border:1px solid #fff;padding:1px;" class="ptzcontroller" id="PAN_RIGHT_CON" src="img/ptz/right.png"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                </td>
+                <td>
+                  <input style="margin-left:5px;border:1px solid #fff;padding:1px;" class="ptzcontroller" id="TILT_DOWN_CON" type="image" src="img/ptz/down.png"></input>
+                </td>
+                <td>
+                </td>
+              </tr>
+            </table>
+
+            <table class="ptz_table" ng-hide="(auth_ptz!=0&&loginGroup=='LOGOFF')||loginGroup=='VIEWER'">
+              <tr >
+                <td>
+                  <input type="image" class="ptzcontroller" id="ZOOM_WIDE_CON" src="img/ptz/minus_sm.png"></input>
+                </td>
+                <td>
+                  <div class="img_zoom"></div>
+                </td>
+                <td>
+                  <input type="image" class="ptzcontroller" id="ZOOM_TELE_CON" src="img/ptz/plus_sm.png"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <input type="image" class="ptzcontroller" id="FOCUS_FAR_CON" src="img/ptz/minus_sm.png"></input>
+                </td>
+                <td >
+                  <div class="img_focus"></div>
+                <td>
+                  <input type="image" class="ptzcontroller" id="FOCUS_NEAR_CON" src="img/ptz/plus_sm.png"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <input type="image" class="ptzcontroller" id="IRIS_CLOSE_CON" src="img/ptz/minus_sm.png"></input>
+                </td>
+                <td>
+                  <div class="img_iris"></div>
+                </td>
+                <td>
+                  <input type="image" class="ptzcontroller" id="IRIS_OPEN_CON" src="img/ptz/plus_sm.png"></input>
+                </td>
+              </tr>
+            </table>
+
+            <table class="dropdown_table" ng-hide="(auth_ptz!=0&&loginGroup=='LOGOFF')||loginGroup=='VIEWER'">
+              <tr>
+                <td style="margin-left:10px;margin-top:20px;" colspan="2">{{Lang["Presets"] || "Presets"}} :</td>
+
+              </tr>
+              <tr>
+              
+                <td >
+                 <select class="live-left-select" ng-model="presetNum" >
+                  <option value="1">  1 </option>
+                  <option value="2">  2 </option>
+                  <option value="3">  3 </option>
+                  <option value="4">  4 </option>
+                  <option value="5">  5 </option>
+                  <option value="6">  6 </option>
+                  <option value="7">  7 </option>
+                  <option value="8">  8 </option>
+                  <option value="9">  9 </option>
+                  <option value="10">  10 </option>
+                  <option value="11">  11 </option>
+                  <option value="12">  12 </option>
+                  <option value="13">  13 </option>
+                  <option value="14">  14 </option>
+                  <option value="15">  15 </option>
+                  <option value="16">  16 </option>
+                  <option value="17">  17 </option>
+                  <option value="18">  18 </option>
+                  <option value="19">  19 </option>
+                  <option value="20">  20 </option>
+                  <option value="21">  21 </option>
+                  <option value="22">  22 </option>
+                  <option value="23">  23 </option>
+                  <option value="24">  24 </option>
+                  <option value="25">  25 </option>
+                  <option value="26">  26 </option>
+                  <option value="27">  27 </option>
+                  <option value="28">  28 </option>
+                  <option value="29">  29 </option>
+                  <option value="30">  30 </option>
+                  <option value="31">  31 </option>
+                  <option value="32">  32 </option>
+                  <option value="33">  33 </option>
+                  <option value="34">  34 </option>
+                  <option value="35">  35 </option>
+                  <option value="36">  36 </option>
+                  <option value="37">  37 </option>
+                  <option value="38">  38 </option>
+                  <option value="39">  39 </option>
+                  <option value="40">  40 </option>
+                  <option value="41">  41 </option>
+                  <option value="42">  42 </option>
+                  <option value="43">  43 </option>
+                  <option value="44">  44 </option>
+                  <option value="45">  45 </option>
+                  <option value="46">  46 </option>
+                  <option value="47">  47 </option>
+                  <option value="48">  48 </option>
+                  <option value="49">  49 </option>
+                  <option value="50">  50 </option>
+                  <option value="51">  51 </option>
+                  <option value="52">  52 </option>
+                  <option value="53">  53 </option>
+                  <option value="54">  54 </option>
+                  <option value="55">  55 </option>
+                  <option value="56">  56 </option>
+                  <option value="57">  57 </option>
+                  <option value="58">  58 </option>
+                  <option value="59">  59 </option>
+                  <option value="60">  60 </option>
+                  <option value="61">  61 </option>
+                  <option value="62">  62 </option>
+                  <option value="63">  63 </option>
+                  <option value="64">  64 </option>
+                  <option value="65">  65 </option>
+                  <option value="66">  66 </option>
+                  <option value="67">  67 </option>
+                  <option value="68">  68 </option>
+                  <option value="69">  69 </option>
+                  <option value="70">  70 </option>
+                  <option value="71">  71 </option>
+                  <option value="72">  72 </option>
+                  <option value="73">  73 </option>
+                  <option value="74">  74 </option>
+                  <option value="75">  75 </option>
+                  <option value="76">  76 </option>
+                  <option value="77">  77 </option>
+                  <option value="78">  78 </option>
+                  <option value="79">  79 </option>
+                  <option value="80">  80 </option>
+                  <option value="81">  81 </option>
+                  <option value="82">  82 </option>
+                  <option value="83">  83 </option>
+                  <option value="84">  84 </option>
+                  <option value="85">  85 </option>
+                  <option value="86">  86 </option>
+                  <option value="87">  87 </option>
+                  <option value="88">  88 </option>
+                  <option value="89">  89 </option>
+                  <option value="90">  90 </option>
+                  <option value="91">  91 </option>
+                  <option value="92">  92 </option>
+                  <option value="93">  93 </option>
+                  <option value="94">  94 </option>
+                  <option value="95">  95 </option>
+                  <option value="96">  96 </option>
+                  <option value="97">  97 </option>
+                  <option value="98">  98 </option>
+                  <option value="99">  99 </option>
+                 </select>
+                </td>
+                <td>
+                   <button class="live-left-btn" ng-click="start_preset()"> {{Lang["Go"] || "Go"}} </button>
+                </td>
+              </tr>
+            </table>
+
+            <table class="dropdown_table" ng-hide="(auth_ptz!=0&&loginGroup=='LOGOFF')||loginGroup=='VIEWER'">
+              <tr>
+                  <td style="margin-left:10px;margin-top:80px;">{{Lang["Patterns"] || "Patterns"}} :
+                </td>
+              </tr>
+              <tr>
+              
+                <td >
+                 <select class="live-left-select" ng-model="patternNum" >
+                  <option value="1">  1 </option>
+                  <option value="2">  2 </option>
+                  <option value="3">  3 </option>
+                  <option value="4">  4 </option>
+                  <option value="5">  5 </option>
+                  <option value="6">  6 </option>
+                  <option value="7">  7 </option>
+                  <option value="8">  8 </option>
+                  <option value="9">  9 </option>
+                  <option value="10">  10 </option>
+                  <option value="11">  11 </option>
+                  <option value="12">  12 </option>
+                  <option value="13">  13 </option>
+                  <option value="14">  14 </option>
+                  <option value="15">  15 </option>
+                 </select>
+                </td>
+
+
+
+
+                <td>
+                  <button class="live-left-btn" ng-click="start_pattern()"> {{Lang["Run"] || "Run"}} </button>
+                </td>
+              </tr>
+            </table>
+           
+        </div>
+
+        <div id="live-main" class="live-main" >
+          <!-- <input type="text" ng-model="viewMode"/> -->
+          <div ng-include src="'views' + livePageId + '.html'+timestamp_nocache" style="width:100%;height:100%;">
+          </div>
+          
+          
+          <div id="activeX_bar" class="bottom-bar" ng-show="streamSelectView==false">
+             
+            <input type="image" class="livebtn" style="float:left;margin-left:8px;" ng-click="selectStream(0)" src="img/liveview/oipVideoSettings.png" ng-hide="(auth_ptz!=0&&loginGroup=='LOGOFF')||loginGroup=='VIEWER'" ng-mouseover="tmp = 4" ng-mouseleave="tmp = 5"></input>
+           <span ng-show="tmp == 4" id="tooltip_area" class="custom_tooltip-left" >{{Lang["Select Stream"] || "Select Stream"}}</span>
+            <span style="line-height:3;" ng-hide="tmp == 4" >{{selectedStreamName}}</span>
+            <input ng-mouseover="tmp = 1" ng-mouseleave="tmp = 5" type="image" class="livebtn" style="float:right;margin-right:10px;"  src="img/liveview/oipSnapShot.png" ng-click="snapshot()"></input>
+            <input ng-mouseover="tmp = 2" ng-mouseleave="tmp = 5" ng-hide = "tmp == 1" type="image" class="livebtn" style="float:right;margin-right:20px;" ng-click="openNewWindow()" src="img/liveview/oipSmallScreen.png">
+            
+            <input ng-hide="tmp == 1 || tmp == 2||loginGroup == 'VIEWER'||(auth_ptz!=0&&loginGroup=='LOGOFF')||stream == 'quick'||!IE_check||player=='quick'" ng-mouseover="tmp = 3" ng-mouseleave="tmp = 5" type="image" class="livebtn" style="float:right;margin-right:20px;" ng-click="clickAndDrag()" src="img/liveview/oipClickAndDrag.png"></input>
+            <span ng-show="tmp == 2" id="tooltip_area" class="custom_tooltip">{{Lang["Open stream in new window"] || "Open stream in new window"}}</span>
+            <span ng-show="tmp == 1" id="tooltip_area" class="custom_tooltip" >{{Lang["Take a snapshot"] || "Take a snapshot"}}</span>
+            <span ng-show="tmp == 3" id="tooltip_area" class="custom_tooltip" >{{Lang["Click and drag mouse to move Encoder"] || "Click and drag mouse to move Encoder"}}</span>
+
+<!-- Click and drag mouse to move Encoder -->
+          </div>
+          
+        </div>
+        
+      </div>
+
+       
+    
+    </div>
+</div>
+<!-- //live

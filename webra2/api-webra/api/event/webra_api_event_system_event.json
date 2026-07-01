@@ -1,0 +1,1286 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.over.arout",
+        "param": "disk/over/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.over.buzzer",
+        "param": "disk/over/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.over.osdpopup",
+        "param": "disk/over/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.over.email",
+        "param": "disk/over/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.over.ftp",
+        "param": "disk/over/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.over.mobile",
+        "param": "disk/over/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.over.mobilepush",
+        "param": "disk/over/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.full.arout",
+        "param": "disk/full/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.full.buzzer",
+        "param": "disk/full/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.full.osdpopup",
+        "param": "disk/full/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.full.email",
+        "param": "disk/full/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.full.ftp",
+        "param": "disk/full/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.full.mobile",
+        "param": "disk/full/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.full.mobilepush",
+        "param": "disk/full/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.arout",
+        "param": "disk/exhau/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.buzzer",
+        "param": "disk/exhau/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.osdpopup",
+        "param": "disk/exhau/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.email",
+        "param": "disk/exhau/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.ftp",
+        "param": "disk/exhau/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.mobile",
+        "param": "disk/exhau/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.mobilepush",
+        "param": "disk/exhau/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.exhau.threshold",
+        "param": "disk/exhau/threshold"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.smart.arout",
+        "param": "disk/smart/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.smart.buzzer",
+        "param": "disk/smart/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.smart.osdpopup",
+        "param": "disk/smart/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.smart.email",
+        "param": "disk/smart/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.smart.ftp",
+        "param": "disk/smart/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.smart.mobile",
+        "param": "disk/smart/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.smart.mobilepush",
+        "param": "disk/smart/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.arout",
+        "param": "disk/nodisk/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.buzzer",
+        "param": "disk/nodisk/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.osdpopup",
+        "param": "disk/nodisk/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.email",
+        "param": "disk/nodisk/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.ftp",
+        "param": "disk/nodisk/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.mobile",
+        "param": "disk/nodisk/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.mobilepush",
+        "param": "disk/nodisk/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.disk.nodisk.cnt",
+        "param": "disk/nodisk/cnt"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.pstart.arout",
+        "param": "rec/pstart/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.pstart.buzzer",
+        "param": "rec/pstart/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.pstart.osdpopup",
+        "param": "rec/pstart/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.pstart.email",
+        "param": "rec/pstart/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.pstart.ftp",
+        "param": "rec/pstart/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.pstart.mobile",
+        "param": "rec/pstart/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.pstart.mobilepush",
+        "param": "rec/pstart/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.arout",
+        "param": "rec/audit/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.buzzer",
+        "param": "rec/audit/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.osdpopup",
+        "param": "rec/audit/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.email",
+        "param": "rec/audit/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.ftp",
+        "param": "rec/audit/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.mobile",
+        "param": "rec/audit/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.mobilepush",
+        "param": "rec/audit/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.rec.audit.restart",
+        "param": "rec/audit/restart"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.booting.arout",
+        "param": "sys/booting/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.booting.buzzer",
+        "param": "sys/booting/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.booting.osdpopup",
+        "param": "sys/booting/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.booting.email",
+        "param": "sys/booting/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.booting.ftp",
+        "param": "sys/booting/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.booting.mobile",
+        "param": "sys/booting/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.booting.mobilepush",
+        "param": "sys/booting/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.arout",
+        "param": "sys/logon_fail/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.buzzer",
+        "param": "sys/logon_fail/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.osdpopup",
+        "param": "sys/logon_fail/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.email",
+        "param": "sys/logon_fail/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.ftp",
+        "param": "sys/logon_fail/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.mobile",
+        "param": "sys/logon_fail/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.mobilepush",
+        "param": "sys/logon_fail/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.logon_fail.cnt",
+        "param": "sys/logon_fail/cnt"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.fan_fail.arout",
+        "param": "sys/fan_fail/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.fan_fail.buzzer",
+        "param": "sys/fan_fail/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.fan_fail.osdpopup",
+        "param": "sys/fan_fail/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.fan_fail.email",
+        "param": "sys/fan_fail/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.fan_fail.ftp",
+        "param": "sys/fan_fail/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.fan_fail.mobile",
+        "param": "sys/fan_fail/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.fan_fail.mobilepush",
+        "param": "sys/fan_fail/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.temper_fail.arout",
+        "param": "sys/temper_fail/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.temper_fail.buzzer",
+        "param": "sys/temper_fail/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.temper_fail.osdpopup",
+        "param": "sys/temper_fail/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.temper_fail.email",
+        "param": "sys/temper_fail/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.temper_fail.ftp",
+        "param": "sys/temper_fail/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.temper_fail.mobile",
+        "param": "sys/temper_fail/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.temper_fail.mobilepush",
+        "param": "sys/temper_fail/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.arout",
+        "param": "sys/poe_fail/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.buzzer",
+        "param": "sys/poe_fail/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.osdpopup",
+        "param": "sys/poe_fail/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.email",
+        "param": "sys/poe_fail/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.ftp",
+        "param": "sys/poe_fail/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.mobile",
+        "param": "sys/poe_fail/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.mobilepush",
+        "param": "sys/poe_fail/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.sys.poe_fail.threshold",
+        "param": "sys/poe_fail/threshold"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.eth_trouble.arout",
+        "param": "net/eth_trouble/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.eth_trouble.buzzer",
+        "param": "net/eth_trouble/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.eth_trouble.osdpopup",
+        "param": "net/eth_trouble/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.eth_trouble.email",
+        "param": "net/eth_trouble/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.eth_trouble.ftp",
+        "param": "net/eth_trouble/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.eth_trouble.mobile",
+        "param": "net/eth_trouble/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.eth_trouble.mobilepush",
+        "param": "net/eth_trouble/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.arout",
+        "param": "net/rfail/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.buzzer",
+        "param": "net/rfail/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.osdpopup",
+        "param": "net/rfail/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.email",
+        "param": "net/rfail/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.ftp",
+        "param": "net/rfail/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.mobile",
+        "param": "net/rfail/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.mobilepush",
+        "param": "net/rfail/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.rfail.cnt",
+        "param": "net/rfail/cnt"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.arout",
+        "param": "net/ddns_fail/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.buzzer",
+        "param": "net/ddns_fail/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.osdpopup",
+        "param": "net/ddns_fail/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.email",
+        "param": "net/ddns_fail/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.ftp",
+        "param": "net/ddns_fail/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.mobile",
+        "param": "net/ddns_fail/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.mobilepush",
+        "param": "net/ddns_fail/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.ddns_fail.cnt",
+        "param": "net/ddns_fail/cnt"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.arout",
+        "param": "net/dhcp_fail/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.buzzer",
+        "param": "net/dhcp_fail/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.osdpopup",
+        "param": "net/dhcp_fail/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.email",
+        "param": "net/dhcp_fail/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.ftp",
+        "param": "net/dhcp_fail/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.mobile",
+        "param": "net/dhcp_fail/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.mobilepush",
+        "param": "net/dhcp_fail/mobilepush"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.dhcp_fail.cnt",
+        "param": "net/dhcp_fail/cnt"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.aibox_trouble.arout",
+        "param": "net/aibox_trouble/arout"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.aibox_trouble.buzzer",
+        "param": "net/aibox_trouble/buzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.aibox_trouble.osdpopup",
+        "param": "net/aibox_trouble/osdpopup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.aibox_trouble.email",
+        "param": "net/aibox_trouble/email"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.aibox_trouble.ftp",
+        "param": "net/aibox_trouble/ftp"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.aibox_trouble.mobile",
+        "param": "net/aibox_trouble/mobile"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.sys.net.aibox_trouble.mobilepush",
+        "param": "net/aibox_trouble/mobilepush"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.over.arout",
+        "param": "disk/over/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.over.buzzer",
+        "param": "disk/over/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.over.osdpopup",
+        "param": "disk/over/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.over.email",
+        "param": "disk/over/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.over.ftp",
+        "param": "disk/over/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.over.mobile",
+        "param": "disk/over/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.over.mobilepush",
+        "param": "disk/over/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.full.arout",
+        "param": "disk/full/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.full.buzzer",
+        "param": "disk/full/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.full.osdpopup",
+        "param": "disk/full/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.full.email",
+        "param": "disk/full/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.full.ftp",
+        "param": "disk/full/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.full.mobile",
+        "param": "disk/full/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.full.mobilepush",
+        "param": "disk/full/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.arout",
+        "param": "disk/exhau/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.buzzer",
+        "param": "disk/exhau/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.osdpopup",
+        "param": "disk/exhau/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.email",
+        "param": "disk/exhau/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.ftp",
+        "param": "disk/exhau/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.mobile",
+        "param": "disk/exhau/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.mobilepush",
+        "param": "disk/exhau/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.exhau.threshold",
+        "param": "disk/exhau/threshold"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.smart.arout",
+        "param": "disk/smart/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.smart.buzzer",
+        "param": "disk/smart/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.smart.osdpopup",
+        "param": "disk/smart/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.smart.email",
+        "param": "disk/smart/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.smart.ftp",
+        "param": "disk/smart/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.smart.mobile",
+        "param": "disk/smart/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.smart.mobilepush",
+        "param": "disk/smart/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.arout",
+        "param": "disk/nodisk/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.buzzer",
+        "param": "disk/nodisk/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.osdpopup",
+        "param": "disk/nodisk/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.email",
+        "param": "disk/nodisk/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.ftp",
+        "param": "disk/nodisk/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.mobile",
+        "param": "disk/nodisk/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.mobilepush",
+        "param": "disk/nodisk/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.disk.nodisk.cnt",
+        "param": "disk/nodisk/cnt"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.pstart.arout",
+        "param": "rec/pstart/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.pstart.buzzer",
+        "param": "rec/pstart/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.pstart.osdpopup",
+        "param": "rec/pstart/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.pstart.email",
+        "param": "rec/pstart/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.pstart.ftp",
+        "param": "rec/pstart/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.pstart.mobile",
+        "param": "rec/pstart/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.pstart.mobilepush",
+        "param": "rec/pstart/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.arout",
+        "param": "rec/audit/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.buzzer",
+        "param": "rec/audit/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.osdpopup",
+        "param": "rec/audit/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.email",
+        "param": "rec/audit/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.ftp",
+        "param": "rec/audit/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.mobile",
+        "param": "rec/audit/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.mobilepush",
+        "param": "rec/audit/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.rec.audit.restart",
+        "param": "rec/audit/restart"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.booting.arout",
+        "param": "sys/booting/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.booting.buzzer",
+        "param": "sys/booting/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.booting.osdpopup",
+        "param": "sys/booting/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.booting.email",
+        "param": "sys/booting/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.booting.ftp",
+        "param": "sys/booting/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.booting.mobile",
+        "param": "sys/booting/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.booting.mobilepush",
+        "param": "sys/booting/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.arout",
+        "param": "sys/logon_fail/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.buzzer",
+        "param": "sys/logon_fail/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.osdpopup",
+        "param": "sys/logon_fail/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.email",
+        "param": "sys/logon_fail/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.ftp",
+        "param": "sys/logon_fail/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.mobile",
+        "param": "sys/logon_fail/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.mobilepush",
+        "param": "sys/logon_fail/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.logon_fail.cnt",
+        "param": "sys/logon_fail/cnt"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.fan_fail.arout",
+        "param": "sys/fan_fail/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.fan_fail.buzzer",
+        "param": "sys/fan_fail/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.fan_fail.osdpopup",
+        "param": "sys/fan_fail/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.fan_fail.email",
+        "param": "sys/fan_fail/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.fan_fail.ftp",
+        "param": "sys/fan_fail/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.fan_fail.mobile",
+        "param": "sys/fan_fail/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.fan_fail.mobilepush",
+        "param": "sys/fan_fail/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.temper_fail.arout",
+        "param": "sys/temper_fail/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.temper_fail.buzzer",
+        "param": "sys/temper_fail/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.temper_fail.osdpopup",
+        "param": "sys/temper_fail/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.temper_fail.email",
+        "param": "sys/temper_fail/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.temper_fail.ftp",
+        "param": "sys/temper_fail/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.temper_fail.mobile",
+        "param": "sys/temper_fail/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.temper_fail.mobilepush",
+        "param": "sys/temper_fail/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.arout",
+        "param": "sys/poe_fail/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.buzzer",
+        "param": "sys/poe_fail/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.osdpopup",
+        "param": "sys/poe_fail/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.email",
+        "param": "sys/poe_fail/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.ftp",
+        "param": "sys/poe_fail/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.mobile",
+        "param": "sys/poe_fail/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.mobilepush",
+        "param": "sys/poe_fail/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.sys.poe_fail.threshold",
+        "param": "sys/poe_fail/threshold"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.eth_trouble.arout",
+        "param": "net/eth_trouble/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.eth_trouble.buzzer",
+        "param": "net/eth_trouble/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.eth_trouble.osdpopup",
+        "param": "net/eth_trouble/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.eth_trouble.email",
+        "param": "net/eth_trouble/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.eth_trouble.ftp",
+        "param": "net/eth_trouble/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.eth_trouble.mobile",
+        "param": "net/eth_trouble/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.eth_trouble.mobilepush",
+        "param": "net/eth_trouble/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.arout",
+        "param": "net/rfail/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.buzzer",
+        "param": "net/rfail/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.osdpopup",
+        "param": "net/rfail/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.email",
+        "param": "net/rfail/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.ftp",
+        "param": "net/rfail/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.mobile",
+        "param": "net/rfail/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.mobilepush",
+        "param": "net/rfail/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.rfail.cnt",
+        "param": "net/rfail/cnt"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.arout",
+        "param": "net/ddns_fail/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.buzzer",
+        "param": "net/ddns_fail/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.osdpopup",
+        "param": "net/ddns_fail/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.email",
+        "param": "net/ddns_fail/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.ftp",
+        "param": "net/ddns_fail/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.mobile",
+        "param": "net/ddns_fail/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.mobilepush",
+        "param": "net/ddns_fail/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.ddns_fail.cnt",
+        "param": "net/ddns_fail/cnt"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.arout",
+        "param": "net/dhcp_fail/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.buzzer",
+        "param": "net/dhcp_fail/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.osdpopup",
+        "param": "net/dhcp_fail/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.email",
+        "param": "net/dhcp_fail/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.ftp",
+        "param": "net/dhcp_fail/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.mobile",
+        "param": "net/dhcp_fail/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.mobilepush",
+        "param": "net/dhcp_fail/mobilepush"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.dhcp_fail.cnt",
+        "param": "net/dhcp_fail/cnt"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.aibox_trouble.arout",
+        "param": "net/aibox_trouble/arout"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.aibox_trouble.buzzer",
+        "param": "net/aibox_trouble/buzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.aibox_trouble.osdpopup",
+        "param": "net/aibox_trouble/osdpopup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.aibox_trouble.email",
+        "param": "net/aibox_trouble/email"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.aibox_trouble.ftp",
+        "param": "net/aibox_trouble/ftp"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.aibox_trouble.mobile",
+        "param": "net/aibox_trouble/mobile"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.sys.net.aibox_trouble.mobilepush",
+        "param": "net/aibox_trouble/mobilepush"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "act"
+      }
+    ]
+  }
+}

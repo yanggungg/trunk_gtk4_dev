@@ -1,0 +1,45 @@
+detect_event{
+  
+  /* for list */
+  width : 0px;
+  flex-basis: 0px;  
+  flex-grow : 1;
+
+  /* for content align */
+  
+  display:flex;
+  flex-direction: column;
+  justify-content:center;
+  align-items: center;
+}
+
+detect_event checkable[data-type="image"]{
+  width : 100%;
+  height:50px;
+  box-sizing: border-box;
+}
+
+detect_event checkable[data-type="image"]>img{
+  max-width : 50px;
+}
+
+detect_event .collapse_arrow{
+  height: 15px;
+  width:100%;
+}
+
+detect_event .collapse_arrow>button{
+  width:100% !important;
+  height:100% !important; 
+  font-size : 10px!important; 
+  
+  border:none;
+  border-radius: 3px;
+
+  color: black;
+  background-color:transparent;
+}
+
+detect_event .collapse_arrow>button:disabled{
+  color: gray
+}

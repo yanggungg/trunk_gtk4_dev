@@ -1,0 +1,54 @@
+<div ng-controller="AnalogInputCtrl" ng-init="init()">
+ <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+    <form name="analoginputform">
+          <fieldset class="pelco-fieldset">
+            <legend class="pelco-legend">{{Lang["Analog Video Input Standard"] || "Analog Video Input Standard"}}</legend>
+            <input type="radio" ng-model="analogData.analog" value="AUTO" style="margin:4px;" ng-change="change_warning();$emit('settingChanged');" >{{Lang["Auto"] || "Auto"}}</input><p></p>
+            <input type="radio" ng-model="analogData.analog" value="NTSC" style="margin:4px;" ng-change="change_warning();$emit('settingChanged');" >NTSC</input><p></p>
+            <input type="radio" ng-model="analogData.analog" value="PAL" style="margin:4px;" ng-change="change_warning();$emit('settingChanged');" >PAL</input><p></p>
+          </fieldset>
+        
+    <!--       <fieldset class="pelco-fieldset" ng-show="dvrMaxCH == 16">
+            <legend class="pelco-legend">Video Termination</legend>
+              <table class="custom-table">
+                <tr>
+                  <td></td>
+                  <td>
+                    Terminate video in the encoder
+                  </td>
+                  <td>
+                    Allow video to pass through to an extermal source
+                  </td>
+                </tr>
+                <tr ng-repeat="ch in channelCount">
+                  <td>
+                    Channel{{ch.num}}
+                  </td>
+                  <td>
+                    <input type="radio" ng-model="analogData['termination'+($index+1)]" value="1" style="margin:4px;"  ng-change="$emit('settingChanged');"></input>
+                  </td>
+                  <td>
+                    <input type="radio" ng-model="analogData['termination'+($index+1)]" value="0" style="margin:4px;" ng-change="$emit('settingChanged');"></input>
+                  </td>
+                </tr>
+                
+              </table>
+
+
+          </fieldset> -->
+  </form>
+          <div >
+            <div class="btn-div">
+              <Button class="setting-btn"  ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+            </div>
+        </div>  
+</div>

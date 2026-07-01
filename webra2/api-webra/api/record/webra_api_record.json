@@ -1,0 +1,12 @@
+{
+  "timeline": "#include record/webra_api_record_timeline.json",
+  "panic": "#include record/webra_api_record_panic.json",
+  "dateinfo": "#include record/webra_api_record_dateinfo.json",
+  "firstlastdate": "#include record/webra_api_record_firstlastdate.json",
+  "oper": "#include record/webra_api_record_oper.json",
+  "continuous": "#include record/webra_api_record_continuous.json",
+  "motion": "#include record/webra_api_record_motion.json",
+  "alarm": "#include record/webra_api_record_alarm.json",
+  "netstream": "#include record/webra_api_record_netstream.json",
+  "archive": "#include record/webra_api_record_archive.json"
+}

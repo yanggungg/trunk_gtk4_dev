@@ -1,0 +1,135 @@
+<div ng-controller="NetworkCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+  <form name="network">
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["System Settings"] || "System Settings"}}</legend>
+       
+
+        <table class="network-table">
+          <tr>
+            <td>
+              {{Lang["Hardware Address"] || "Hardware Address"}} : 
+            </td>
+            <td style="float:left;">
+              <label id="hardwareAddr" style="float:left;" >{{IPAddressData.mac}}</label>
+              
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{Lang["Hostname"] || "Hostname"}} : 
+            </td>
+            <td style="float:left;">
+              <input type="text" ng-model="IPAddressData.hostname" ng-blur="validate()" id="hostname" ng-change="$emit('settingChanged');" maxlen="64"></input>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{Lang["HTTP Port"] || "HTTP Port"}} :
+            </td>
+            <td style="float:left;">
+              <input ng-model="IPAddressData.httpport" ng-blur="validate()" type="number" ng-change="$emit('settingChanged');" ng-keypress="onlyNumber()"></input><span class="font-color-grey"> {{Lang["Default port"] || "Default port"}}:80</span> 
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{Lang["HTTPS Port"] || "HTTPS Port"}} :
+            </td>
+            <td style="float:left;">
+              <input type="number" ng-model="IPAddressData.httpsport" ng-blur="validate()" ng-change="$emit('settingChanged');" ng-keypress="onlyNumber()"></input><span class="font-color-grey"> {{Lang["Default port"] || "Default port"}}:443</span>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{Lang["RTSP Port"] || "RTSP Port"}} :</td>
+            <td style="float:left;">
+              <input type="number" ng-model="IPAddressData.rtspport" ng-blur="validate()" ng-change="$emit('settingChanged');" ng-keypress="onlyNumber()"></input><span class="font-color-grey"> {{Lang["Default port"] || "Default port"}}:554</span>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </table>
+
+
+    </fieldset>
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["IPv4 Settings"] || "IPv4 Settings"}}</legend>
+        <span style="margin-left:30px;">{{Lang["DHCP"] || "DHCP"}}:</span><input type="radio" ng-model="IPAddressData.dhcpon" value="1" style="margin:4px;" ng-change="change_dhcp();$emit('settingChanged');">{{Lang["On"] || "On"}}</input><input type="radio"  ng-model="IPAddressData.dhcpon" value="0" style="margin:4px;" ng-change="change_dhcp();$emit('settingChanged');">{{Lang["Off"] || "Off"}}</input>
+
+
+        <table class="network-table">
+          <tr>
+            <td>
+              <span ng-class="text_disable(IPAddressData.dhcpon != 1)">{{Lang["IP Address"] || "IP Address"}} :</span>
+            </td>
+            <td>
+              <input type="text" ng-model="IPAddressData.ipaddr" ng-blur="validate()" ng-disabled="IPAddressData.dhcpon == 1" ng-change="$emit('settingChanged');"></input>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span ng-class="text_disable(IPAddressData.dhcpon != 1)">{{Lang["Subnet Mask"] || "Subnet Mask"}} :</span>
+            </td>
+            <td>
+              <input type="text" ng-model="IPAddressData.subnet" ng-blur="validate()" ng-disabled="IPAddressData.dhcpon == 1" ng-change="$emit('settingChanged');"></input>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span ng-class="text_disable(IPAddressData.dhcpon != 1)">{{Lang["Gateway"] || "Gateway"}} :</span>
+            </td>
+            <td>
+              <input type="text" ng-model="IPAddressData.gateway" ng-blur="validate()" ng-disabled="IPAddressData.dhcpon == 1" ng-change="$emit('settingChanged');"></input>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span ng-class="text_disable(IPAddressData.dhcpon != 1)">{{Lang["Primary DNS"] || "Primary DNS"}} :</span>
+            </td>
+            <td>
+              <input type="text" ng-model="IPAddressData.dns1" ng-blur="validate()" ng-disabled="IPAddressData.dhcpon == 1" ng-change="$emit('settingChanged');"></input>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span ng-class="text_disable(IPAddressData.dhcpon != 1)">{{Lang["Secondary DNS"] || "Secondary DNS"}} :</span>
+            </td>
+            <td>
+              <input type="text" ng-model="IPAddressData.dns2" ng-blur="validate()" ng-disabled="IPAddressData.dhcpon == 1" ng-change="$emit('settingChanged');"></input>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </table>
+
+    </fieldset>
+     <div class="btn-div">
+              <Button class="setting-btn" ng-click="save_setting()" >{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+            </div>
+  </form>
+</div>

@@ -1,0 +1,473 @@
+{
+  "menu": [
+    {
+      "id": "camera",
+      "path": "/setup/camera",
+      "title": "CAMERA",
+      "icon" : "icon_video",
+      "submenu": [
+        {
+          "title": "CAMERA INSTALLATION",
+          "path": "/setup/camera/installation",
+          "id" : "installation",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "CAMERA TITLE",
+          "path": "/setup/camera/title",
+          "id" : "title",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "CAMERA SETUP",
+          "path": "/setup/camera/setup",
+          "id" : "setup",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "COVERT SETUP",
+          "path": "/setup/camera/covert",
+          "id" : "covert",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "MOTION SENSOR",
+          "path": "/setup/camera/motion",
+          "id" : "motion",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "PTZ SETUP",
+          "path": "/setup/camera/ptz",
+          "id" : "ptz",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "PRIVACY MASK",
+          "path": "/setup/camera/privacy",
+          "id" : "privacy",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "AI ANALYTICS",
+          "path": "/setup/camera/analysis",
+          "id" : "analysis",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "INSTALLATION MODE",
+          "path": "/setup/camera/installation_mode",
+          "id" : "installation_mode",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+
+      ]
+    },
+    {
+      "id": "display",
+      "path": "/setup/display",
+      "title": "DISPLAY",
+      "icon" : "icon_display",
+      "submenu": [
+        {
+          "title": "OSD",
+          "path": "/setup/display/osd",
+          "id" : "osd",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "MONITOR",
+          "path": "/setup/display/monitor",
+          "id" : "monitor",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "path": "/setup/audio",
+      "title": "AUDIO",
+      "icon" : "icon_audio",
+      "submenu": [
+        {
+          "title": "AUDIO",
+          "path": "/setup/audio/audio",
+          "id" : "audio",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "BUZZER",
+          "path": "/setup/audio/buzzer",
+          "id" : "buzzer",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    },
+    {
+      "id": "user",
+      "path": "/setup/user",
+      "title": "USER",
+      "icon" : "icon_user",
+      "submenu": [
+        {
+          "title": "MANAGEMENT",
+          "path": "/setup/user/management",
+          "id" : "management",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "GROUP AUTHORITY",
+          "path": "/setup/user/authority",
+          "id" : "authority",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "path": "/setup/network",
+      "title": "NETWORK",
+      "icon" : "icon_network",
+      "submenu": [
+        {
+          "title": "IP SETUP",
+          "path": "/setup/network/ip",
+          "id" : "ip",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "DDNS.",
+          "path": "/setup/network/ddns",
+          "id" : "ddns",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "EMAIL",
+          "path": "/setup/network/email",
+          "id" : "email",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "SECURITY",
+          "path": "/setup/network/security",
+          "id" : "security",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "SNMP",
+          "path": "/setup/network/snmp",
+          "id" : "snmp",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "RTP",
+          "path": "/setup/network/rtp",
+          "id" : "rtp",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "path": "/setup/system",
+      "title": "SYSTEM",
+      "icon" : "icon_system",
+      "submenu": [
+        {
+          "title": "DATE / TIME",
+          "path": "/setup/system/datetime",
+          "id" : "datetime",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "SYSTEM MANAGEMENT",
+          "path": "/setup/system/management",
+          "id" : "management",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "SYSTEM INFORMATION",
+          "path": "/setup/system/information",
+          "id" : "information",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "CONTROL DEVICE",
+          "path": "/setup/system/control_device",
+          "id" : "control_device",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "SECURITY",
+          "path": "/setup/system/security",
+          "id" : "security",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "LICENSE",
+          "path": "/setup/system/license",
+          "id" : "license",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "path": "/setup/storage",
+      "title": "STORAGE",
+      "icon" : "icon_storage",
+      "submenu": [
+        {
+          "title": "DISK INFORMATION",
+          "path": "/setup/storage/disk_info",
+          "id" : "disk_info",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "DISK OPERATIONS",
+          "path": "/setup/storage/disk_oper",
+          "id" : "disk_oper",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "S.M.A.R.T SETUP",
+          "path": "/setup/storage/smart",
+          "id" : "smart",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "path": "/setup/event",
+      "title": "EVENT",
+      "icon" : "icon_event",
+      "submenu": [
+        {
+          "title": "ALARM OUT",
+          "path": "/setup/event/alarm_out",
+          "id" : "alarm_out",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "EVENT NOTIFICATION",
+          "path": "/setup/event/notification",
+          "id" : "notification",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "ALARM SENSOR",
+          "path": "/setup/event/alarm_sensor",
+          "id" : "alarm_sensor",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "MOTION SENSOR",
+          "path": "/setup/event/motion",
+          "id" : "motion",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "VIDEO LOSS",
+          "path": "/setup/event/video_loss",
+          "id" : "video_loss",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "AI ANALYTICS",
+          "path": "/setup/event/analytics",
+          "id" : "analytics",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "POS / ATM",
+          "path": "/setup/event/pos_atm",
+          "id" : "pos",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "SYSTEM EVENT",
+          "path": "/setup/event/system",
+          "id" : "system",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "path": "/setup/record",
+      "title": "RECORD",
+      "icon" : "icon_record",
+      "submenu": [
+        {
+          "title": "OPERATION MODE",
+          "path": "/setup/record/oper_mode",
+          "id" : "oper_mode",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "CONTINUOUS RECORDING",
+          "path": "/setup/record/continuous",
+          "id" : "continuous",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "MOTION RECORDING",
+          "path": "/setup/record/motion",
+          "id" : "motion",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "AI/ALARM RECORDING",
+          "path": "/setup/record/alarm",
+          "id" : "alarm",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "PANIC RECORDING",
+          "path": "/setup/record/panic",
+          "id" : "panic",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        },
+        {
+          "title": "NETWORK STREAMING",
+          "path": "/setup/record/streaming",
+          "id" : "streaming",
+          "templateUrl": "",
+          "controller": "",
+          "disable" : false,
+          "hide" : false
+        }
+      ]
+    }
+  ]
+}

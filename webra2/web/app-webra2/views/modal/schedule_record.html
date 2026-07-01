@@ -1,0 +1,44 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"SIZE/FPS/QUALITY" | translate}}</h3>
+</div>
+
+<div class="modal-body">
+  <!-- <p>{{modaltime[0]}}{{"시 부터"}}{{modaltime[modaltime.length-1]}}{{"시 까지"}}</p> -->
+  <table class='webra-table webra-table-border'>
+    <tr>
+      <td></td>
+      <td>{{"RESOLUTION" | translate}}</td>
+      <td>{{"FPS" | translate}}</td>
+      <td>{{"QUALITY" | translate}}</td>
+      <td>{{"AUDIO" | translate}}</td>
+    </tr>
+
+    <tr ng-repeat='ch in chs'>
+      <td>{{ch.title}}</td>
+      <td style='height: 34px;'>
+        <!--select-->
+        <select class='dropdown-box' style="width:120px;height:27px;" ng-model='current.resol[$index]' ng-options='o.val as o.name for o in options.resol[$index]'></select>
+      </td>
+      <td>
+        <!--select-->
+        <select class='dropdown-box' style="width:120px;height:27px;" ng-model='current.fps[$index]' ng-options='o.val as o.name for o in options.fps[$index]'></select>
+      </td>
+      <td>
+        <!--select-->
+        <select class='dropdown-box' style="width:120px;height:27px;" ng-model='current.quality[$index]' ng-options='option.value as (option.name|translate) for option in option_quals'>
+        </select>
+      </td>
+      <td>
+        <!--select-->
+        <select class='dropdown-box' style="width:120px;height:27px;" ng-model='current.audio[$index]' ng-disabled='!audio_support' ng-options='option.value as (option.name|translate) for option in option_onoff'>
+        </select>
+      </td>
+    </tr>
+
+  </table>
+</div>
+
+<div class="modal-footer">
+  <button class="button1 btn btn-default" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="button1 btn btn-default" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

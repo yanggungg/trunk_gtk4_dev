@@ -1,0 +1,30 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "event/get_alarm_sensor",
+        "param": "sensor"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "event/set_alarm_sensor",
+        "param": "sensor"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "act"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "alarm"
+      }
+    ]
+  }
+}

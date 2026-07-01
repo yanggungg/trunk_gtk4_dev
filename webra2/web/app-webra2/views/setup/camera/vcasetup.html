@@ -1,0 +1,98 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/vcasetup'})">
+  <div id="ViewController" ng-controller="SetupCameraVcaCtrl">
+    <fieldset>
+      <ul tabset>
+        <li tab heading="{{'PROPERTY' | translate}}">
+          <div class="camera_vca_margin camera_vca_menu">
+            <ul>
+              <li>
+                <label>{{"CHANNEL" | translate}} : </label>
+                <select class='dropdown-box form-control' ng-model='$parent.selChannel' ng-change="changeChannel()" ng-options='c.value as c.title for c in chs' integer>
+                </select>
+              </li>
+              <li>
+                <label>{{"ACTIVATION" | translate}} : </label>
+                <select class='dropdown-box form-control' ng-model='$parent.data[$parent.selChannel].act' ng-disabled="!$parent.data.support[$parent.selChannel].sup_va" ng-change="changeActivation()" integer>
+                  <option value="0">{{"OFF" | translate}}</option>
+                  <option value="1">{{"ON" | translate}}</option>
+                </select>
+              </li>
+            </ul>
+            <ul>
+              <li></li>
+              <li>
+                <label>{{"TYPE" | translate}} : </label>
+                <select class='dropdown-box form-control'>
+                  <option value="0">{{"DETECTION PRIORITY" | translate}}</option>
+                  <option value="1">{{"TRACKING PRIORITY" | translate}}</option>
+                </select>
+              </li>
+            </ul>
+
+          </div>
+          <div class="camera_vca_margin">
+          </div>
+          
+            <div activex-Player page="preview_vca_live" class='new-dmva-player' id='activexplayer'></div>
+          
+          <div class="camera_vca_margin" style="width:720px">
+            <button type="button" class="button2" ng-click="show_wizrd()" ng-disabled="!$parent.data[$parent.selChannel].act">{{"START WIZARD" | translate}}</button>
+            <button type="button" class="button2" ng-click="show_showmenu()" ng-disabled="!$parent.data[$parent.selChannel].act">{{"SHOW SUBMENU" | translate}}</button>
+            <button type="button" class="button2 pull-right" ng-click="resetVA()" ng-disabled="!$parent.data[$parent.selChannel].act">{{"RESET VA" | translate}}</button>
+          </div>
+
+          <div class="camera_vca_margin" style="width:720px">
+            <button type="button" class="button2" ng-click="aibox_coneection()">{{"AI BOX CONNECTION"}}</button>
+            <div class="pull-right">
+              <input type="text" ng-model="$parent.aibox_address"/>
+              <button type="button" class="button2" ng-click="aibox_ipaddress()">{{"AI BOX IP ADDRESS"}}</button>
+            </div>
+          </div>
+        </li>
+
+        <li tab heading="{{'SCHEDULE' | translate}}">
+          <div  class="camera_vca_margin">
+            <label>{{"DAY" | translate}} : 
+              <select class='dropdown-box form-control' ng-model='$parent.selectDays' ng-change="changeDays()" integer>
+                <option value="0">{{"SUN"|translate}}</option>
+                <option value="1">{{"MON"|translate}}</option>
+                <option value="2">{{"TUE"|translate}}</option>
+                <option value="3">{{"WED"|translate}}</option>
+                <option value="4">{{"THU"|translate}}</option>
+                <option value="5">{{"FRI"|translate}}</option>
+                <option value="6">{{"SAT"|translate}}</option>
+              </select>
+            </label>
+          </div>
+
+
+          <div class='record_table'>
+            <ul>
+              <li class='record_table_header record_header_empty'></li>
+              <li class='record_table_header record_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+            </ul>
+            <ul>
+              <div class='record_div_style' ng-repeat='ch in chs'>
+                <li class='record_table_header record_header record_schedule_cam' ng-class="{odd: $index%2 == 0}">{{ch.title}}</li>
+              </div>
+            </ul>
+            <div class='record_schedule' multiple-selection-zone pagetype="record_schedule" selectable-callback="daysCallback_func">
+            </div>
+          </div>
+          
+          
+        </li>
+
+      </ul>
+      
+<!-- 
+      <div>
+        <button type="button" ng-click="getXmlData(0)">GET</button>
+        <button type="button" ng-click="setXmlData(0)">SET</button>
+        <button type="button" ng-click="EnableVA(0, 1)">ENABLE</button>
+        <button type="button" ng-click="EnableVA(0, 0)">DISABLE</button>
+        
+      </div> -->
+    </fieldset>
+  </div>
+</div>

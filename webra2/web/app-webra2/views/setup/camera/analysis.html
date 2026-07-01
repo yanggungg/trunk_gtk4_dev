@@ -1,0 +1,1253 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/analysis'})">
+  <div id="ViewController" ng-controller="SetupCameraAnalysisCtrl">
+    <fieldset>
+      <ul tabset>
+        <li tab heading="{{'ACTIVATION' | translate}}" active="activateFakeTabs[0]" select="changeTabEventHandler(0)">
+        </li>
+        <li tab heading="{{'PROPERTY' | translate}}" active="activateFakeTabs[1]" select="changeTabEventHandler(1)">
+        </li>
+        <li tab heading="{{'SCHEDULE' | translate}}" active="activateFakeTabs[2]" select="changeTabEventHandler(2)">
+        </li>
+        <li tab heading="{{'FACE DATABASE' | translate}}" active="activateFakeTabs[3]" select="changeTabEventHandler(3)"  ng-show="is_show_database_tab">
+        </li>
+        <li tab heading="{{'LICENSE PLATE DATABASE' | translate}}" active="activateFakeTabs[4]" select="changeTabEventHandler(4)"  ng-show="is_show_database_tab">
+        </li>
+      </ul>
+
+      <ul tabset>
+        <li tab class="hide" heading="{{'ACTIVATION' | translate}}" active="activateTabs[0]">
+          <div style="min-width:1200px">
+            <!-- GUIDE AREA -->
+            <div style="display:inline-block; margin-left:20px; vertical-align:top">
+              <!-- LICENSE GUIDE -->
+              <div style="width:250px;" ng-hide="true">
+                <h4 class="titleText"><span>|</span> {{"LICENSE" | translate}}</h4>
+                <div style="margin-left:10px">
+                  <label>
+                    {{"Please verify the license to use the AI engine.\nIf the AI engine is disabled, please register your license and continue setting up." | translate}}
+                  </label>
+                  <input type="button" class="button1" value="LICENSE" ng-click="routeLicense()" style="width:100%"/>
+                </div>
+              </div>
+              <!-- AI BOX GUIDE -->
+              <div style="width:250px; margin-top:20px;" ng-show="supportAnalysisType.is_supported_aibox">
+                <h4 class="titleText"><span>|</span> {{"DEEP LEARNING PLUS" | translate}}</h4>
+                <div style="margin-left:10px">
+                  <label>
+                    {{"You can use Scan to search the AI Box connected to your local network.\nThe MAC address of the detected device will be displayed. Select the AI Box you want to connect." | translate}}
+                  </label>
+                  <input type="button" class="button1" value="{{'AI BOX SCAN' | translate}}" ng-click="searchAiBoxList()" style="width:100%"/>
+                </div>
+              </div>
+            </div>
+            <!-- TABLE AREA -->
+            <div style="display:inline-block">
+              <table class="webra-table" ng-style="ACTIVATION_TABLE_STYLE">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th colspan="5">{{"DEEP LEARNING ENGINE" | translate}}</th>
+                  </tr>
+                  <tr>
+                    <th>{{"CHANNEL" | translate}}</th>
+                    <th>{{"NONE" | translate}}</th>
+                    <th ng-show="supportAnalysisType.is_supported_aibox">{{"AI BOX" | translate}}</th>
+                    <th ng-show="supportAnalysisType.is_supported_aicam">{{"AI CAM" | translate}}</th>
+                    <th ng-show="supportAnalysisType.is_supported_dlva">{{"BUILT-IN AI" | translate}}</th>
+                    <th ng-show="supportAnalysisType.is_supported_dmva">{{"CLASSIC VA" | translate}}</th>
+                  </tr>
+                </thead>
+                <tr ng-repeat='ch in channel'>
+                  <td>
+                    {{($index+1)}}
+                  </td>
+                  <td>
+                    <!-- 0/NONE -->
+                    <input type="radio" name="analysisType{{$index}}" value="0"
+                           ng-model="data.activate[$index].type" ng-checked="data.activate[$index].type == 0"
+                           ng-change="changeAnalysisType($index, '{{data.activate[$index].type}}')"
+                           integer/> 
+                  </td>
+                  <td ng-show="supportAnalysisType.is_supported_aibox">
+                    <!-- 1/AI BOX -->
+                    <input type="radio" name="analysisType{{$index}}" value="1"
+                           ng-model="data.activate[$index].type" ng-checked="data.activate[$index].type == 1"
+                           ng-change="changeAnalysisType($index, '{{data.activate[$index].type}}')"
+                           ng-disabled="isDisabledAIBOX($index)" integer/>
+                    <input type="text" class="input-box form-control align-center"
+                           ng-value="getAIBOXMacAddress($index)" ng-show="aiboxList.length == 0" disabled/>
+                    <select ng-show="aiboxList.length > 0" 
+                      ng-disabled="isNotConnected($index)"
+                      ng-model="data.aibox[$index].mac"
+                      ng-change="changeAIBOXMacAddress($index)"
+                      ng-options="aibox.mac as aibox.label for aibox in aiboxList">
+                      <!-- <option>{{"AI BOX SELECT" | translate}}</option> -->
+                    </select>
+                  </td>
+                  <td ng-show="supportAnalysisType.is_supported_aicam">
+                    <!-- 2/AI CAMERA -->
+                    <input type="radio" name="analysisType{{$index}}" value="2"
+                           ng-model="data.activate[$index].type" ng-checked="data.activate[$index].type == 2"
+                           ng-change="changeAnalysisType($index, '{{data.activate[$index].type}}')"
+                           ng-disabled="isNotConnected($index) || data.enable[$index].ai_camera == 0" integer/>
+                  </td>
+                  <td ng-show="supportAnalysisType.is_supported_dlva">
+                    <!-- 3/BUILT-IN -->
+                    <input type="radio" name="analysisType{{$index}}" value="3"
+                           ng-model="data.activate[$index].type" ng-checked="data.activate[$index].type == 3"
+                           ng-change="changeAnalysisType($index, '{{data.activate[$index].type}}')"
+                           ng-disabled="isNotConnected($index) || data.enable[$index].dlva == 0" integer/>
+                  </td>
+                  <td  ng-show="supportAnalysisType.is_supported_dmva">
+                    <!-- 4/CLASSIC VA -->
+                    <input type="radio" name="analysisType{{$index}}" value="4"
+                           ng-model="data.activate[$index].type" ng-checked="data.activate[$index].type == 4"
+                           ng-change="changeAnalysisType($index, '{{data.activate[$index].type}}')"
+                           ng-disabled="isNotConnected($index) || data.enable[$index].classicva == 0" integer/>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </li>
+        <li tab class="hide" heading="{{'PROPERTY' | translate}}" active="activateTabs[1]">
+          <div class="property_menu_wrapper">
+            <!-- TOP MENU -->
+            <div class="camera_ai_menu">
+              <ul>
+                <li>
+                  <label>{{"CAMERA" | translate}}</label>
+                  <select class="dropdown-box"
+                          id="property_channel"
+                          ng-model="$parent.current_ch"
+                          ng-options="c.value as c.label for c in channel" 
+                          ng-disabled="isAlgorithmChanging"
+                          ng-change="changeChannel('{{$parent.current_ch}}')" integer>
+                  </select>
+                </li>
+                <li>
+                  <label>{{"AI ENGINE" | translate}}</label>
+                  <input type="text" ng-model="$parent.current_analysis_type" disabled/>
+                </li>
+              </ul>
+            </div>
+            <!-- CONTENTS -->
+            <div id="ai_property_contents" class="clear_both">
+
+              <!-- LEFT PANEL -->
+              <div class="left_panel" ng-style="playerTypeHeight">
+                 <!-- NONACTIVEX PREVIEW(AI BOX/AI CAMERA/CLASSIC VA)-->
+                <!-- ACTIVEX PREVIEW(AI BOX/AI CAMERA/CLASSIC VA)-->
+                <!-- CANVAS PREVIEW(BUILT-IN) -->
+                <!-- CANVAS PREVIEW(AI BOX(FR/LPR)/AI CAMERA(FR/LPR))-->
+                <div id="live_viewer_wrapper" ng-show='dev_block == false'>
+                  <div ng-if="isNonActivexSupportBrowser" style="width:800px">
+                    <ai_rule_setter/>
+                    <div embedded-Player 
+                         page='ai_setup'
+                         ng-show="isCurrentAnalysisType(['NONE','AI_BOX','AI_CAMERA','CLASSIC_VA']) && !isCheckedFrLprAlgorithm()"
+                         ></div>
+                  </div>
+                  <div  ng-if="!isNonActivexSupportBrowser"
+                        activex-Player page="preview_vca_live" 
+                      id='activexplayer'    
+                      class='new-dmva-player' 
+                      ng-show="isCurrentAnalysisType(['NONE','AI_BOX','AI_CAMERA','CLASSIC_VA']) && !isCheckedFrLprAlgorithm()"></div>
+
+                  <canvas id="preview" width="720" height="480" style="border:1px solid black;"
+                      ng-show="isCurrentAnalysisType('BUILT_IN')"></canvas>
+                  <!-- <canvas id="aiPreview" width="720" height="480" style="border:1px solid black;"
+                      ng-show="isCurrentAnalysisType('AI_BOX') && data.aibox[$parent.current_ch].algorithm == 'facep_rec_attr'"></canvas> -->
+                  
+                  <div id="aiPreview" ng-show="isCheckedFrLprAlgorithm() && !isChannelChanging">
+                  </div>
+
+                  <div class='camera_setup_roi_dev_block_bg' ng-show='dev_block == true'>
+                    <label>{{ "Some features are limited due to suspected replicas." | translate }}</label>
+                  </div>
+                </div>
+      
+                <!-- AI BOX/AI CAMERA PROPERTY PANEL-->
+                <div ng-show="isCurrentAnalysisType(['NONE','AI_BOX','AI_CAMERA'])">
+                  <!-- <div width="720px">
+                    <div style="display:inline-block">
+                      <input type="checkbox" ng-disabled="isCurrentAnalysisType('NONE')"/>
+                      <label>{{"TRACKING PRIORITY" | translate}}</label>
+                    </div>
+                    <div style="margin-left:300px; display:inline-block">
+                      <label>{{"WHAT IS THE 'TRACKING PRIORITY?'"}}</label>
+                      <input type="button" class="button1" value="?"/>
+                    </div>
+                  </div> -->
+                  <!-- <div style="margin-top:100px">
+                    <ul style="list-style-type: none; margin-left:-40px">
+                      <li style="width:240px; display:inline-block">
+                        <input type="button" class="button1" ng-disabled="isCurrentAnalysisType('NONE')" value="START WIZARD" style="width:240px"/>
+                      </li>
+                      <li style="width:240px; display:inline-block"></li>
+                  
+                    </ul>
+                  </div> -->
+                </div>
+
+      
+                <!-- CLASSIC VA PROPERTY PANEL-->
+                <div class="camera_vca_margin" style="width:720px" ng-show="isCurrentAnalysisType('CLASSIC_VA')">
+                  <input type="button" class="button2" ng-click="showWizard()" ng-disabled="!isActivatedClassicVa()" value="START WIZARD"></button>
+                  <input type="button" class="button2" ng-click="showSubMenu()" ng-disabled="!isActivatedClassicVa()" value="SHOW SUBMENU"></button>
+                  <input type="button" class="button2 pull-right" ng-click="resetVA()" ng-disabled="!isActivatedClassicVa()" value="RESET VA"></button>
+                </div>
+                <!-- AIBOX / AI CAMERA  LIVELOG PROPERTY PANEL-->
+                <div class="camera_vca_margin" style="width:720px" ng-show="isCurrentAnalysisType(['NONE','AI_BOX','AI_CAMERA']) && !isNonActivexSupportBrowser">
+                  <input type="button" class="button2" ng-click="showLiveLogPopup()" value="{{'OPERATION TEST' | translate }}"></button>
+                </div>
+                
+                <!-- BUILT-IN PROPERTY PANEL-->
+                <div ng-show="isCurrentAnalysisType('BUILT_IN')" style="width:720px">
+                  <div>
+                    <input type="button" class="button1" value="?" ng-click="callbackDLVAGuide()" style="width:30px; border-radius:5px; display:inline-block; margin-top:-20px"/>
+                    <label style="width:80%; margin-left:10px;">{{"Configure an area for AI detection.\nThe size of the detection area determines the object size that can be detected.\nFor more information, click the Help button."|translate}}</label>
+                  </div>
+                  <div style="margin-left:20px; white-space:pre-line;">
+                    <span style="white-space:pre-line;">1) {{"The AI detection event is stopped while setting AI detection." | translate}}</span>
+                    <span style="white-space:pre-line;">2) {{"The analysis interval--the amount of time that passes before new objects can be detected\n--increases as more channels are enabled for AI detection\n(E.g., 2-channels has twice the interval as 1-channel)." | translate}}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT PANEL -->
+              <div class="right_panel" ng-style="playerTypeHeight">
+                <!-- BUILT IN OPERATOR MENU -->
+                <div ng-if="isCurrentAnalysisType('BUILT_IN')">
+                  <div class="add_display_inline_block add_width_100per">
+                    <label class="add_margin_top_10px">{{"DETECTION TYPE" | translate}}</label>
+                    <select class="add_float_right add_width_half"
+                            ng-model="current_detection_type"
+                            ng-options="option.value as option.name for option in options_detection_type">
+                    </select>
+                  </div>
+
+
+                  <div class="add_display_inline_block add_width_100per">
+                    <label class="add_margin_top_10px">{{"IGNORING INTERVAL" | translate}}</label>
+                    <select ng-model="data.dlva[$parent.current_ch].ignore_interval" 
+                            class="add_float_right add_width_half"
+                            integer>
+                      <option value="1">{{"1 SEC" | translate}}</option>
+                      <option value="2">{{"2 SEC" | translate}}</option>
+                      <option value="3">{{"3 SEC" | translate}}</option>
+                      <option value="5">{{"5 SEC" | translate}}</option>
+                      <option value="10">{{"10 SEC" | translate}}</option>
+                      <option value="15">{{"15 SEC" | translate}}</option>
+                      <option value="30">{{"30 SEC" | translate}}</option>
+                      <option value="60">{{"60 SEC" | translate}}</option>
+                    </select>
+                  </div>
+
+                  <div ng-show="current_detection_type=='idz'" style="margin-top:20px;">
+                    <div>
+                      <h4 class="titleText"><span>|</span> {{'INTRUSION DETECTION' | translate}}</h4>
+                    </div>
+                    <div>
+                      <div class="add_display_inline_block">
+                        <input type="checkbox" class="add_margin_left_10px"
+                              ng-true-value=1
+                              ng-false-value=0
+                              ng-model="data.dlva[$parent.current_ch].idz.human.item_list.person"
+                              ng-checked="data.dlva[$parent.current_ch].idz.human.item_list.person==1"
+                              integer/>
+                        <label class="add_margin_left_10px">{{"HUMAN DETECTION" | translate}}</label>
+                      </div>
+                    </div>
+
+                    <hr style="border-top: 1px solid black">
+                    <div class="add_display_inline_block">
+                      <input type="checkbox" class="add_margin_left_10px"
+                            ng-true-value=1
+                            ng-false-value=0
+                            integer
+                            ng-model="data.dlva[$parent.current_ch].idz.vehicle.all_checked"
+                            ng-click="checkDlvaAll($event, 'idz_vehicle')"
+                            ng-checked="data.dlva[$parent.current_ch].idz.vehicle.item_list.car==1
+                                        && data.dlva[$parent.current_ch].idz.vehicle.item_list.bike==1"/>
+                      <label class="add_margin_left_10px">{{"VEHICLE DETECTION" | translate}}</label>
+                      <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block add_width_180px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].idz.vehicle.item_list.car"
+                                ng-checked="data.dlva[$parent.current_ch].idz.vehicle.item_list.car==1"
+                                integer/>
+                          <label>{{"CAR" | translate}}</label>
+                        </div>
+                        <!-- <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].idz.vehicle.item_list.bus"
+                                ng-checked="data.dlva[$parent.current_ch].idz.vehicle.item_list.bus==1"
+                                integer/>
+                          <label ng-show="!isDayou">{{"BUS" | translate}}</label>
+                          <label ng-show="isDayou">{{"BUS AND FULL-SIZE CAR" | translate}}</label>
+                        </div> -->
+                        <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].idz.vehicle.item_list.bike"
+                                ng-checked="data.dlva[$parent.current_ch].idz.vehicle.item_list.bike==1"
+                                integer/>
+                          <label>{{"BIKE" | translate}}</label>
+                        </div>
+                      </div>
+
+                      <!-- <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block add_width_180px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].idz.vehicle.item_list.bike"
+                                ng-checked="data.dlva[$parent.current_ch].idz.vehicle.item_list.bike==1"
+                                integer/>
+                          <label>{{"BIKE" | translate}}</label>
+                        </div>
+                      </div> -->
+
+                    </div>
+
+                    <!-- <hr style="border-top: 1px solid black">
+
+                    <div>
+                      <div class="add_display_inline_block">
+                        <input type="checkbox" class="add_margin_left_10px"
+                              ng-true-value=1
+                              ng-false-value=0
+                              ng-model="data.dlva[$parent.current_ch].idz.animal.item_list.animal"
+                              ng-checked="data.dlva[$parent.current_ch].idz.animal.item_list.animal==1"
+                              integer/>
+                        <label class="add_margin_left_10px">{{"ANIMAL DETECTION" | translate}}</label>
+                      </div>
+                    </div> -->
+
+                    <hr style="border-top: 1px solid black" ng-show="is_show_dlva_counter==true">
+
+                    <div class="add_display_inline_block" ng-show="is_show_dlva_counter==true">
+                      <input type="checkbox" class="add_margin_left_10px"
+                              ng-model="data.dlva[$parent.current_ch].idz.counter.active"
+                              ng-checked="data.dlva[currrent.channel].idz.counter.active == 1"
+                              />
+                      <label class="add_margin_left_10px">{{"COUNTER" | translate}}</label>
+                      
+                      <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                  ng-true-value="16777215"
+                                  ng-false-value=0
+                                  ng-model="data.dlva[$parent.current_ch].idz.counter.d_color"
+                                  ng-checked="data.dlva[$parent.current_ch].idz.counter.d_color == 16777215"
+                                  ng-disabled="data.dlva[$parent.current_ch].idz.counter.active == false"
+                                  integer/>
+                          <label>{{"DISPLAY COUNTER" | translate}}</label>
+                        </div>
+                      </div>
+
+                      
+                      <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                  ng-model="data.dlva[$parent.current_ch].idz.counter.noti"
+                                  ng-checked="data.dlva[$parent.current_ch].idz.counter.noti == 1"
+                                  ng-disabled="data.dlva[$parent.current_ch].idz.counter.active == false"
+                                  />
+                          <label>{{"COUNTER EVENT TRIGGER QUANTITY" | translate}} : </label>
+                        </div>
+                      </div>
+
+                      <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block">
+                          <input
+                              class="add_margin_left_20px"
+                              type="number"
+                              style="width:60px"
+                              ng-model="data.dlva[$parent.current_ch].idz.counter.e_value"
+                              ng-disabled="data.dlva[$parent.current_ch].idz.counter.noti == false"
+                              maxlength="3"
+                              min="1"
+                              max="999"
+                              onkeyup="this.value=this.value.replace(/[^0-9]/g,'')"
+                              integer
+                              />
+                            <label
+                              class="camera_setup_label_minmax">{{"[1~999]"}}</label>
+                        </div>
+                      </div>
+
+                      <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                  ng-model="data.dlva[$parent.current_ch].idz.counter.reset"
+                                  ng-checked="data.dlva[$parent.current_ch].idz.counter.reset == 1"
+                                  ng-disabled="data.dlva[$parent.current_ch].idz.counter.active == false
+                                              || data.dlva[$parent.current_ch].idz.counter.noti == false"
+                                  />
+                          <label>{{"RESET COUNTER AFTER EVENT" | translate}}</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <hr style="border-top: 1px solid black">
+
+                    <div class="add_display_inline_block add_width_100per">
+                      <input type="checkbox" class="add_margin_left_10px"
+                              ng-model="data.dlva[$parent.current_ch].idz.en_static_filter"
+                              ng-checked="data.dlva[$parent.current_ch].idz.en_static_filter == true"
+                              />
+                      <label class="add_margin_left_10px">{{"STATIC OBJECT FILTER" | translate}}</label>
+                      <select ng-model="data.dlva[$parent.current_ch].idz.static_filter_sense" 
+                            class="add_float_right add_width_half"
+                            ng-disabled="data.dlva[$parent.current_ch].idz.en_static_filter == 0"
+                            integer>
+                        <option value="0">{{"LOW" | translate}}</option>
+                        <option value="1">{{"MID" | translate}}</option>
+                        <option value="2">{{"HIGH" | translate}}</option>
+                      </select>
+                    </div>
+
+                    <hr style="border-top: 1px solid black">
+
+                    <div class="add_display_inline_block add_width_100per">
+                      <label class="add_margin_top_10px">{{"CONFIDENCE THRESHOLD" | translate}}</label>
+                      <div class="add_display_inline_block add_float_right">
+                        <input
+                          class="input-box form-control"
+                          type="number"
+                          maxlength="3"
+                          min="1"
+                          max="100"
+                          style="width:60px;"
+                          onkeyup="this.value=this.value.replace(/[^0-9]/g,'')"
+                          ng-model="data.dlva[$parent.current_ch].idz.c_threshold"/>
+                        <label>%</label>
+                      </div>
+                    </div>
+
+                  </div>
+                  
+                  <div ng-show="current_detection_type=='ipz'" active="current_detection_type=='ipz'">
+                      <h4 class="titleText"><span>|</span> {{'ILLEGAL PARKING' | translate}}</h4>
+                      <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block add_width_180px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                integer
+                                ng-model="data.dlva[$parent.current_ch].ipz.all_checked"
+                                ng-click="checkDlvaAll($event, 'ipz')"
+                                ng-checked="data.dlva[$parent.current_ch].ipz.item_list.car==1
+                                            && data.dlva[$parent.current_ch].ipz.item_list.bike==1"/>
+                          <label class="add_margin_left_10px">{{"ALL" | translate}}</label>
+                        </div>
+                      </div>
+
+                      <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].ipz.item_list.car"
+                                ng-checked="data.dlva[$parent.current_ch].ipz.item_list.car==1"
+                                integer/>
+                          <label class="add_margin_left_10px">{{"CAR" | translate}}</label>
+                        </div>
+                        <!-- <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].ipz.item_list.bus"
+                                ng-checked="data.dlva[$parent.current_ch].ipz.item_list.bus==1"
+                                integer/>
+                          <label class="add_margin_left_10px" ng-show="!isDayou">{{"BUS" | translate}}</label>
+                          <label class="add_margin_left_10px" ng-show="isDayou">{{"BUS AND FULL-SIZE CAR" | translate}}</label>
+                        </div> -->
+                        <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].ipz.item_list.bike"
+                                ng-checked="data.dlva[$parent.current_ch].ipz.item_list.bike==1"
+                                integer/>
+                          <label class="add_margin_left_10px">{{"BIKE" | translate}}</label>
+                        </div>
+                      </div>
+
+                      <!-- <div class="add_margin_left_10px">
+                        <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                          <input type="checkbox" class="add_margin_left_10px"
+                                ng-true-value=1
+                                ng-false-value=0
+                                ng-model="data.dlva[$parent.current_ch].ipz.item_list.bike"
+                                ng-checked="data.dlva[$parent.current_ch].ipz.item_list.bike==1"
+                                integer/>
+                          <label class="add_margin_left_10px">{{"BIKE" | translate}}</label>
+                        </div>
+                      </div> -->
+
+                      <div>
+                        <div class="add_display_inline_block add_width_100per">
+                          <label class="add_width_half">{{"PARKING TIME" | translate}}</label>
+                          <select class="add_width_half"
+                                  ng-model="data.dlva[$parent.current_ch].ipz.dwell"
+                                  integer>
+                            <option value="0">{{ "IMMEDIATELY" | translate }}</option>
+                            <option value="1">{{ "1 MIN" | translate }}</option>
+                            <option value="3">{{ "3 MIN" | translate }}</option>
+                            <option value="5">{{ "5 MIN" | translate }}</option>
+                            <option value="10">{{ "10 MIN" | translate }}</option>
+                            <option value="15">{{ "15 MIN" | translate }}</option>
+                            <option value="30">{{ "30 MIN" | translate }}</option>
+                            <option value="60">{{ "60 MIN" | translate }}</option>
+                          </select>
+                        </div>
+                      </div>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    </div>
+                </div>
+
+                <!-- DEFAULT / AI BOX / AI CAM OPERATOR MENU -->
+                <div ng-show="isCurrentAnalysisType(['NONE','AI_BOX','AI_CAMERA'])">
+                  <!-- FIRST STEP PANNEL -->
+                  <div ng-show="ruleSetupSteps.first.show">
+                    <!-- AI BOX / DEFAULT -->
+                    <div ng-if="isCurrentAnalysisType('AI_BOX') && supportAnalysisType.is_supported_aibox " class="ai_prop_setup_menu">   
+                      <fieldset>
+                        <legend>{{"Configuring AI BOX from AI BOX WebUI" | translate}}</legend>
+                        <div>
+                          <p>
+                            {{ "Advanced AI BOX algorithm configuration can be performed from AI BOX web UI." | translate}}<br>
+                            {{ "Navigate to the AI BOX web address listed below." | translate}}<br>
+                            {{ "Create AI Action Rules and setup NVR/DVR action item to transmit metadata." | translate}}
+                          </p>
+                        </div>
+                        <div class="control_set">
+                          <div>
+                            <label>{{"Detected AI BOX address :" | translate}}</label>
+                            <a class="link_box" href='{{data.aibox[$parent.current_ch].host_url}}' target="_blank">{{data.aibox[$parent.current_ch].host_url}}</a>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div> 
+                    <!-- AI CAM HAS AIBOX MODULE (PRO/ULTRA) -->
+                    <div ng-if="isCurrentAnalysisType('AI_CAMERA') && supportAnalysisType.is_supported_aicam && isAICamType('HAS_AIBOX_MODULE')" class="ai_prop_setup_menu">   
+                      <fieldset>
+                        <legend>{{"Configuring AI CAM from AI CAM WebUI" | translate}}</legend>
+                        <div>
+                          <p>
+                            {{ "Advanced AI CAM algorithm configuration can be performed from AI CAM web UI." | translate}}<br>
+                            <span ng-hide="true"><!-- HIDE UNTIL CAN GET EXACTLY CONNECTABLE ADDRESS -->
+                              {{ "Navigate to the AI CAM web address listed below." | translate}}<br>
+                            </span>
+                          </p>
+                        </div>
+                        <div class="control_set" ng-hide="true"><!-- HIDE UNTIL CAN GET EXACTLY CONNECTABLE ADDRESS -->
+                          <div>
+                            <label>{{"AI CAM address :" | translate}}</label>
+                            <!-- <a class="link_box" href='{{nowChAiCamInfo.hostUrl}}' target="_blank">{{nowChAiCamInfo.hostUrl}}</a> -->
+                            <span class="link_box" href='{{nowChAiCamInfo.hostUrl}}' target="_blank">{{nowChAiCamInfo.hostUrl}}</span>
+                          </div>
+                        </div>
+
+                        </fieldset>
+                    </div>
+                    <!-- NVR RULE EDITABLE AI CAM ( CLAIR-1ST/CLAIR-2ND ) -->
+                    <div ng-if="isCurrentAnalysisType('AI_CAMERA') && supportAnalysisType.is_supported_aicam && isAICamType([ 'RULE_EDITABLE_USE_NVR_ENGINE', 'RULE_EDITABLE_USE_CAM_ENGINE' ])" class="ai_prop_setup_menu">   
+                      <fieldset>
+                          <legend>{{"Configuring AI CAM from Recorder" | translate}}</legend>
+                          
+                          <div>
+                            <p ng-if="isAICamType('RULE_EDITABLE_USE_NVR_ENGINE')">
+                              {{ "Algorithms mutually supported by the Recorder and AI CAM can be easily configured by activating the rule engine from the Recorder." | translate}}
+                            </p>
+                            <p ng-if="isAICamType('RULE_EDITABLE_USE_CAM_ENGINE')">
+                              {{ "Algorithms mutually supported by the Recorder and AI CAM can be easily configured by activating the rule engine from the Recorder." | translate}}
+                              {{ "Additionally, Analytics can be setup using the Camera Web Interface." | translate}}
+                            </p>
+                          </div>
+
+                          <div class="control_set">
+                            <div>
+                              <label>{{"ACTIVATION" | translate}}</label>
+                              <select class="dropdown-box"
+                                      ng-model="nvrRuleEngineActivation[$parent.current_ch]" 
+                                      ng-change="activateNVRRuleEngine()" 
+                                      ng-disabled="isCurrentAnalysisType('NONE') || isActivationChanging || isAlgorithmChanging || !isAiBoxAlive()" 
+                                      integer>
+                                <option value="1">{{"On" | translate}}</option>
+                                <option value="0">{{"Off" | translate}}</option>
+                              </select>
+                              <img ng-show="isActivationChanging" src="/img/progress/busy.gif" style="width:24px; height:24px; display:inline-block"/>
+                            </div>
+
+                            <div>
+                              <label>{{"ALGORITHM" | translate }}</label>
+                              <!-- AI BOX ALGORITHM -->
+                              <select
+                              class="dropdown-box"
+                              ng-model="data.aibox[$parent.current_ch].algorithm" 
+                              ng-change="changeAlgorithmHandler('{{data.aibox[$parent.current_ch].algorithm}}')"
+                              ng-show="isCurrentAnalysisType(['AI_BOX','AI_CAMERA','NONE'])"
+                              ng-disabled="isCurrentAnalysisType('NONE') || isRightPannelMenuDisabled()"
+                              ng-options="option.value as option.text for option in aiboxAlgorithmOptions"
+                              >
+                              </select>
+                              <img ng-show="isAlgorithmChanging" src="/img/progress/busy.gif" style="width:24px; height:24px; display:inline-block"/>
+                            </div>
+                          </div>
+
+                          <div class="control_set">
+                            <div ng-show="ruleSetup.RULE_ENGINE.show">
+                              <label>{{"RULE ENGINE" | translate}}</label>
+                              <button class="button2" class="button2" type="button" ng-click="showNvrRuleSetup(ruleSetup.RULE_ENGINE)"
+                                      ng-disabled="isRightPannelMenuDisabled() || nowAlgorithmSupportOption(ruleSetup.RULE_ENGINE)">{{'EDIT' | translate}}</button>
+                            </div>
+                            <div ng-show="ruleSetup.CALIBRATION.show">
+                              <label>{{"CALIBRATION" | translate}}</label>
+                              <button class="button2"
+                                      type="button" 
+                                      ng-click="showNvrRuleSetup(ruleSetup.CALIBRATION)" 
+                                      ng-disabled="isRightPannelMenuDisabled() || nowAlgorithmSupportOption(ruleSetup.CALIBRATION)">{{'EDIT' | translate}}</button>
+                            </div>
+                            <div ng-show="ruleSetup.ENGINE_OSD.show">
+                              <label>{{"ENGINE" | translate}}</label>
+                              <button class="button2"
+                                      type="button" 
+                                      ng-click="showNvrRuleSetup(ruleSetup.ENGINE_OSD)" 
+                                      ng-disabled="isRightPannelMenuDisabled() || nowAlgorithmSupportOption(ruleSetup.ENGINE_OSD)">{{'EDIT' | translate}}</button>
+                            </div>
+                            <div ng-show="isAICamType('RULE_EDITABLE_USE_CAM_ENGINE')">
+                              <!-- Make embedded osd setup -->
+                            </div>
+                          </div>
+
+                        </fieldset>
+                        <!-- CLAIR-2ND CAM EMBEDDED OSD OPTION -->
+                        <fieldset ng-if="isAICamType( 'RULE_EDITABLE_USE_CAM_ENGINE' )">
+                          <legend>{{"Configure AI Embedded OSD from Recorder" | translate}}</legend>
+                          <div class="control_set">
+                            <div>
+                              <label>{{ EMBEDDED_OSD_OPTIONS.LABEL.DISPLAY_MODE }}</label>
+                              <!-- camEmbeddedOSD changed every channel change -->
+                              <select 
+                              class="dropdown-box"
+                              ng-model="camEmbeddedOSD.displayMode" 
+                              ng-disabled="false" 
+                              ng-options="option.value as option.text for option in EMBEDDED_OSD_OPTIONS.DISPLAY_MODE"
+                              >
+                            </select>
+                            </div>
+                            <div>
+                              <label>{{ EMBEDDED_OSD_OPTIONS.LABEL.OBJECT_COLOR }}</label>
+                              <select 
+                              class="dropdown-box"
+                              ng-model="camEmbeddedOSD.objectColor" 
+                              ng-disabled="
+                              isCamEmbeddedOsdDisabled() 
+                              || camEmbeddedOSD.displayMode == EMBEDDED_OSD_OPTIONS.DISPLAY_MODE[2].value
+                              " 
+                              ng-options="option.value as option.text for option in EMBEDDED_OSD_OPTIONS.COLOR"
+                              >
+                            </select>
+                            </div>
+                            <div>
+                              <label>{{ EMBEDDED_OSD_OPTIONS.LABEL.RULE_COLOR }}</label>
+                              <select 
+                              class="dropdown-box"
+                              ng-model="camEmbeddedOSD.ruleColor" 
+                              ng-disabled=" 
+                              isCamEmbeddedOsdDisabled()
+                              || camEmbeddedOSD.displayMode == EMBEDDED_OSD_OPTIONS.DISPLAY_MODE[2].value" 
+                              ng-options="option.value as option.text for option in EMBEDDED_OSD_OPTIONS.COLOR"
+                              >
+                            </select>
+                            </div>
+                            <div>
+                              <label>{{ EMBEDDED_OSD_OPTIONS.LABEL.EVENT_COLOR }}</label>
+                              <select 
+                              class="dropdown-box"
+                              ng-model="camEmbeddedOSD.eventColor" 
+                              ng-disabled="isCamEmbeddedOsdDisabled()" 
+                              ng-options="option.value as option.text for option in EMBEDDED_OSD_OPTIONS.COLOR"
+                              >
+                            </select>
+                            </div>
+                            <div>
+                              <label>{{ EMBEDDED_OSD_OPTIONS.LABEL.LINE_WIDTH }}</label>
+                              <select 
+                              class="dropdown-box"
+                              ng-model="camEmbeddedOSD.lineWidth" 
+                              ng-disabled="isCamEmbeddedOsdDisabled()" 
+                              ng-options="option.value as option.text for option in EMBEDDED_OSD_OPTIONS.LINE_WIDTH"
+                              >
+                            </select>
+                            </div>
+                            <div>
+                              <label>{{ EMBEDDED_OSD_OPTIONS.LABEL.BOUNDING_BOX_OBJECT_TYPE }}</label>
+                              <div style="display:inline-block; float:right; width:50%">
+                                <label style="margin-bottom:0px; width:33%" ng-repeat="obj in camEmbeddedOSD.innerModel.objectList">
+                                  <input type="checkbox" 
+                                  ng-model="obj.value" 
+                                  ng-change="makeObjectData()" 
+                                  ng-disabled="
+                                  isCamEmbeddedOsdDisabled()
+                                  || camEmbeddedOSD.displayMode == EMBEDDED_OSD_OPTIONS.DISPLAY_MODE[2].value"
+                                  />
+                                  {{obj.title}}
+                                </label>
+                              </div>
+                            </div>
+                            <div style="line-height: 60px; height:60px">
+                              <label>{{ EMBEDDED_OSD_OPTIONS.LABEL.LINE_TRANSPARENCY }}</label>
+                              <div style="display:inline-block; float:right">
+                                <article class='camera_setup_article'>
+                                  <div  data-range-slider
+                                        data-floor="{{EMBEDDED_OSD_OPTIONS.LINE_TRANSPARENCY.MIN}}"
+                                        data-ceiling="{{EMBEDDED_OSD_OPTIONS.LINE_TRANSPARENCY.MAX}}"
+                                        data-ng-model="camEmbeddedOSD.lineTransparency"
+                                        data-disabled="{{isCamEmbeddedOsdDisabled()}}" >
+                                  </div>
+                                </article>
+                                <input  class='input-box camera_setup_input'
+                                        type="number"
+                                        style="width:60px"
+                                        ng-model="camEmbeddedOSD.lineTransparency"
+                                        ng-disabled="isCamEmbeddedOsdDisabled()"
+                                        ng-blur="checkEmbeddedOSDTransparencyValue()"/>
+                                <label class='camera_setup_label_minmax'>{{"["+EMBEDDED_OSD_OPTIONS.LINE_TRANSPARENCY.MIN+"~"+EMBEDDED_OSD_OPTIONS.LINE_TRANSPARENCY.MAX+"]"}}</label>
+                              </div>
+                            </div>
+                          </div>
+                        </fieldset>
+                        <div ng-if="isAICamType( 'RULE_EDITABLE_USE_CAM_ENGINE' )">
+                          <p style="color: red; padding-top: 0px;">{{ "Caution: Camera Analytics OSD may be disabled if the browser menu is exited incorrectly." | translate}}</p>
+                        </div>
+                    </div> 
+                  </div>
+
+                  <!-- SECOND STEP PANNEL -->
+                  <!-- FR/LPR RIGHT PANEL -->
+                  <div ng-show="ruleSetupSteps.second.show" class="ai_prop_setup_menu">
+
+                    <div ng-show="PROPERTY.LPR.show && false">
+                      <div ng-show="PROPERTY.LPR.options.rule.show">
+                        <fieldset>
+                          <legend>{{"RULE"|translate}}</legend>
+                          <div style="height:480px">
+                            
+                            <label>GROUP</label>
+                            <ul>
+                              <li ng-repeat="group in PROPERTY.LPR.groupList">{{group.name}}</li>
+                            </ul>
+
+                            <label>NAME</label>
+                            <div>
+                              <span>{{PROPERTY.LPR.ruleInfo.name}}</span>
+                            </div>
+
+                            <label>SELECTED MODE</label>
+                            <div>
+                              <span>{{ PROPERTY.LPR.ruleInfo.mode.name }}</span>
+                            </div>
+
+                            <label>MODE LIST</label>
+                            <ul>
+                              <li ng-repeat="mode in PROPERTY.LPR.ruleInfo.modeList">{{mode.name}}</li>
+                            </ul>
+
+                            <label>ZONE</label>
+                            <div>
+                              <span ng-repeat="point in PROPERTY.LPR.ruleInfo.zonePoints">{{point.x}} {{point.y}},</span>
+                            </div>
+
+                            <label>SELECTED GROUP</label>
+                            <ul>
+                              <li ng-repeat="group in PROPERTY.LPR.ruleInfo.selectedGroups">{{group.name}}</li>
+                            </ul>
+                          </div>
+                        </fieldset>
+                      </div>
+                      <div ng-show="PROPERTY.LPR.options.option.show">
+                        <legend>{{"OPTION"|translate}}</legend>
+                          <div style="height:480px"></div>
+                      </div>
+                      <div ng-show="PROPERTY.LPR.options.live_log.show">
+                        <legend>{{"LIVE LOG"|translate}}</legend>
+                          <div style="height:480px"></div>
+                      </div>
+                      <button class="button2" ng-click="previousStep()"> {{"PREVIOUS" | translate}}</button> 
+                    </div>
+
+                    <div ng-show="ruleSetupSteps.second.fr.show">
+                      <div ng-show="ruleSetupSteps.second.rule.show">
+                        <fieldset>
+                          <legend>{{"RULE"|translate}}</legend>
+                          <div style="height:480px"></div>
+                        </fieldset>
+                      </div>
+                      <div ng-show="ruleSetupSteps.second.option.show">
+                        <legend>{{"OPTION"|translate}}</legend>
+                          <div style="height:480px"></div>
+                      </div>
+                      <div ng-show="ruleSetupSteps.second.live_log.show">
+                        <legend>{{"LIVE LOG"|translate}}</legend>
+                          <div style="height:480px"></div>
+                      </div>
+                      <button class="button2" ng-click="previousStep()"> {{"PREVIOUS" | translate}}</button> 
+                    </div>
+                    
+                    <ul tabset>
+                      <li tab heading='{{"RULE" | translate}}'>
+                        <div class="tab_contents_group_50">
+                          <div class="tab_contents_label"><span >{{"ZONE" | translate }}</span></div>
+                          <div class="tab_contents_control">
+                            <div>
+                              <input type="checkbox" ng-model='data[current_algorithm_category][$parent.current_ch][0].act' ng-click="renewZone($event, 0, current_algorithm_category)" boolean>
+                              <!-- <label>{{"ZONE 1" | translate }}</label> -->
+                              <input type="text" ng-model='data[current_algorithm_category][$parent.current_ch][0].name'
+                                    class="input-box form-control align-center"
+                                    value="ZONE 1"/>
+                              <!-- <div class="zone_color" style="display: inline-block; width:30px; height:30px; background-color: black;"></div> -->
+                            </div>
+                            <div>
+                              <input type="checkbox" ng-model='data[current_algorithm_category][$parent.current_ch][1].act' ng-click="renewZone($event, 1, current_algorithm_category)" boolean>
+                              <!-- <label>{{"ZONE 2" | translate }}</label> -->
+                              <input type="text" ng-model='data[current_algorithm_category][$parent.current_ch][1].name'
+                                    class="input-box form-control align-center"
+                                    value="ZONE 2"/>
+                              <!-- <div class="zone_color" style="display: inline-block; width:30px; height:30px; background-color: black;"></div> -->
+                            </div>
+                            <div>
+                              <input type="checkbox" ng-model='data[current_algorithm_category][$parent.current_ch][2].act' ng-click="renewZone($event, 2, current_algorithm_category)" boolean>
+                              <!-- <label>{{"ZONE 3" | translate }}</label> -->
+                              <input type="text" ng-model='data[current_algorithm_category][$parent.current_ch][2].name'
+                                    class="input-box form-control align-center"
+                                    value="ZONE 3"/>
+                              <!-- <div class="zone_color" style="display: inline-block; width:30px; height:30px; background-color: black;"></div> -->
+                            </div>
+                            <div>
+                              <input type="checkbox" ng-model='data[current_algorithm_category][$parent.current_ch][3].act' ng-click="renewZone($event, 3, current_algorithm_category)" boolean>
+                              <!-- <label>{{"ZONE 4" | translate }}</label> -->
+                              <input type="text" ng-model='data[current_algorithm_category][$parent.current_ch][3].name'
+                                    class="input-box form-control align-center"
+                                    value="ZONE 4"/>
+                              <!-- <div class="zone_color" style="display: inline-block; width:30px; height:30px; background-color: black;"></div> -->
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="tab_contents_group_50">
+                          <div class="tab_contents_label"><span ng-show="current_algorithm_category=='fr_config'">{{"GROUP FILTER" | translate }}</span>
+                                                          <span ng-show="current_algorithm_category=='lpr_config'">{{"GROUP" | translate }}</span></div>
+                          <div class="tab_contents_control">
+                            <div class="add_display_inline_block" ng-show="current_algorithm_category=='fr_config'">
+                              <!-- <select ng-model="selectedGroup" ng-options="x for (x, y) in cars">
+                              </select> -->
+                              <!-- <select style="width: 385px; max-width:385px;" ng-change="addFrGroupFilter(selectedGroup)" ng-model="selectedGroup" ng-options="group as group.name for group in aiboxGroupList"> -->
+                                  <select style="width: 385px; max-width:385px;" ng-change="addFrGroupFilter(selectedGroup)" ng-model="selectedGroup" ng-options="group for group in aiboxPropGroupList">
+                                <option value="" disabled selected>{{"Please select a group." | translate}}</option>
+                                <!-- <option value="Unregistered in any group">Unregistered in any group</option> -->
+                              </select>
+                              <select style="width: 385px; max-width: 385px; height: 150px;" size="7" ng-model="currentGroups" multiple  
+                                      ng-multiple="true"  
+                                      ng-options="opt as opt for opt in frGroupList[$parent.current_ch]">
+                              </select>
+                              <input type='button' class='button2' ng-click="delFrGroupFilter(currentGroups)" value="DELETE" style="width:150px; float:right;"/>
+                            </div>
+                          </div>
+                          <!-- <div class="tab_contents_label"><span >{{"GROUP" | translate }}</span></div> -->
+                          <div class="tab_contents_control" ng-show="current_algorithm_category=='lpr_config'">
+                            <div class="add_display_inline_block">
+                              <input type="checkbox" class="add_margin_left_10px"
+                                      boolean
+                                      ng-model="current_algorithm_all_category"
+                                      ng-click="groupAllChangeHandler($event, 'all', current_algorithm_category)"
+                                      ng-checked="isAllChecked(current_algorithm_category)"/>
+                              <label class="add_margin_left_10px">{{"ALL" | translate}}</label>
+              
+                              <div class="add_margin_left_10px">
+                                <div class="add_display_inline_block add_width_180px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[0]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[0]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '0')"
+                                          boolean/>
+                                  <label>{{lprGroupList[0].name}}</label>
+                                </div>
+                                <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[1]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[1]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '1')"
+                                          boolean/>
+                                  <label>{{lprGroupList[1].name}}</label>
+                                </div>
+                              </div>
+
+                              <div class="add_margin_left_10px">
+                                <div class="add_display_inline_block add_width_180px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[2]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[2]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '2')"
+                                          boolean/>
+                                  <label>{{lprGroupList[2].name}}</label>
+                                </div>
+                                <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[3]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[3]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '3')"
+                                          boolean/>
+                                  <label>{{lprGroupList[3].name}}</label>
+                                </div>
+                              </div>
+
+                              <div class="add_margin_left_10px">
+                                <div class="add_display_inline_block add_width_180px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[4]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[4]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '4')"
+                                          boolean/>
+                                  <label>{{lprGroupList[4].name}}</label>
+                                </div>
+                                <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[5]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[5]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '5')"
+                                          boolean/>
+                                  <label>{{lprGroupList[5].name}}</label>
+                                </div>
+                              </div>
+
+                              <div class="add_margin_left_10px">
+                                <div class="add_display_inline_block add_width_180px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[6]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[6]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '6')"
+                                          boolean/>
+                                  <label>{{lprGroupList[6].name}}</label>
+                                </div>
+                                <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+                                  <input type="checkbox" class="add_margin_left_10px"
+                                          ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[7]"
+                                          ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[7]"
+                                          ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '7')"
+                                          boolean/>
+                                  <label>{{lprGroupList[7].name}}</label>
+                                </div>
+                              </div>
+
+                              <div class="add_margin_left_10px">
+                                  <div class="add_display_inline_block add_width_180px">
+                                      <input type="checkbox" class="add_margin_left_10px"
+                                              ng-model="data[current_algorithm_category][$parent.current_ch][0].group_act[8]"
+                                              ng-checked="data[current_algorithm_category][$parent.current_ch][0].group_act[8]"
+                                              ng-click="groupAllChangeHandler($event, 'group', current_algorithm_category, '8')"
+                                              boolean/>
+                                      <label>{{"Unregistered" | translate}}</label>
+                                    </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="add_display_inline_block add_width_100per add_margin_top_10px" ng-show="current_algorithm_category=='lpr_config'">
+                          <label class="add_margin_top_10px add_margin_left_10px">{{"CONFIDENCE THRESHOLD" | translate}}</label>
+                          <div class="add_display_inline_block add_float_right">
+                            <input
+                              class="input-box form-control"
+                              type="number"
+                              maxlength="3"
+                              min="1"
+                              max="100"
+                              style="width:60px;"
+                              onkeyup="this.value=this.value.replace(/[^0-9]/g,'')"
+                              ng-model="data[current_algorithm_category][$parent.current_ch][0].threshold"/>
+                            <label>%</label>
+                          </div>
+                        </div>
+                      </li>
+                      <li tab heading='{{"OPTION" | translate}}'>
+                        <div class="tab_contents_group_50">
+                          <div class="tab_contents_label"><span >{{"OSD OPTION" | translate }}</span></div>
+                          <div class="tab_contents_control">
+                            <div>
+                              <input type="checkbox" ng-change="" ng-model='data[current_algorithm_category][$parent.current_ch].sw_obj_bb' ng-checked="data[current_algorithm_category][$parent.current_ch].sw_obj_bb" boolean/>
+                              <label>{{"DISPLAY OBJECT BOUNDING BOX" | translate }}</label>
+                            </div>
+                            <!-- <div>
+                              <input type="checkbox" ng-model='data[current_algorithm_category][$parent.current_ch].sw_grp_name' ng-checked="data[current_algorithm_category][$parent.current_ch].sw_grp_name" boolean/>
+                              <label>{{"DISPLAY GROUP NAME" | translate }}</label>
+                            </div>
+                            <div>
+                              <input type="checkbox" ng-model='data[current_algorithm_category][$parent.current_ch].sw_rule_name' ng-checked="data[current_algorithm_category][$parent.current_ch].sw_rule_name" boolean/>
+                              <label>{{"DISPLAY FACE NAME" | translate }}</label>
+                            </div> -->
+                            <div ng-show="data.aibox[$parent.current_ch].algorithm.indexOf('lpr') >= 0">
+                              <input type="checkbox" ng-change="" ng-model='data[current_algorithm_category][$parent.current_ch].sw_plate_number' ng-checked="data[current_algorithm_category][$parent.current_ch].sw_plate_number" boolean/>
+                              <label>{{"DISPLAY LICENSE PLATE" | translate }}</label>
+                            </div>
+                            <div>
+                              <input type="checkbox" ng-change="" ng-model='data[current_algorithm_category][$parent.current_ch].sw_rule' ng-checked="data[current_algorithm_category][$parent.current_ch].sw_rule" boolean/>
+                              <label>{{"DISPLAY RULES" | translate }}</label>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <!-- <li tab heading='{{"LIVE LOG" | translate}}'>
+                      </li> -->
+                      <button class="button2" type="button" ng-click="previousStep()"> {{"PREVIOUS" | translate}}</button>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </li>
+        <li tab class="hide" heading="{{'SCHEDULE' | translate}}" active="activateTabs[2]">
+          <div class="camera_vca_margin">
+            <label>{{"DAY" | translate}} : 
+              <select class='dropdown-box form-control' ng-model='$parent.current_day' ng-change="changeScheduleDays()" integer>
+                <option value="0">{{"SUN"|translate}}</option>
+                <option value="1">{{"MON"|translate}}</option>
+                <option value="2">{{"TUE"|translate}}</option>
+                <option value="3">{{"WED"|translate}}</option>
+                <option value="4">{{"THU"|translate}}</option>
+                <option value="5">{{"FRI"|translate}}</option>
+                <option value="6">{{"SAT"|translate}}</option>
+              </select>
+            </label>
+          </div>
+
+          <div class='record_table'>
+            <ul>
+              <li class='record_table_header record_header_empty'></li>
+              <li class='record_table_header record_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+            </ul>
+            <ul>
+              <div class='record_div_style' ng-repeat='ch in channel'>
+                <li class='record_table_header record_header record_schedule_cam' ng-class="{odd: $index%2 == 0}">{{ch.title}}</li>
+              </div>
+            </ul>
+            <div class='record_schedule' multiple-selection-zone pagetype="record_schedule" max-channel="{{MaxChannel}}" selectable-callback="callbackScheduleTableChanged">
+            </div>
+          </div>
+        </li>
+
+        <li tab class="hide" heading="{{'FACE DATABASE' | translate}}" active="activateTabs[3]">
+          <div class="db_menu_wrapper">
+            <div class="camera_ai_menu db_operator_menu" id="fr_operator_menu">
+              <ul class="left">
+                <li>
+                  <label>{{"CAMERA" | translate}}</label>
+                  <select class="dropdown-box"
+                          id="fr_db_channel"
+                          ng-model="$parent.current_fr_db_ch"
+                          ng-options="c.value as c.label for c in channel" 
+                          ng-change="changeFrDbChannel()" 
+                          integer>
+                  </select>
+                  <label class="db_menu_auth_notice" ng-hide="aibox_login_check || !aibox_alive">{{"You need to log in to the AI Box to set up the face database." | translate}}</label>
+                </li>
+                <li>
+                  <label>{{"AI ENGINE" | translate}}</label>
+                  <input type="text" ng-model="$parent.current_fr_db_analysis_type"  disabled/>
+                  <input type="button" class="button2" value='{{"LOG IN" | translate}}' ng-click="aiboxLoginCheckModal(current_fr_db_ch)" ng-disabled="aibox_login_check || !aibox_alive"/>
+                </li>
+                <li>
+                  <label>{{"GROUP NAME" | translate}}</label>
+                    <select ng-disabled="!isDbSetupPrepared()" ng-change="changeFrDbGroup(frDbSelectedGroup)" ng-model="frDbSelectedGroup" ng-options="group.name for group in aiboxFrDbGroupList">
+                    <option value="" disabled selected>{{"Please select a group." | translate}}</option>
+                  </select>
+                  <input type="button" class="button2" value='{{"ADD FACE" | translate}}' ng-disabled="!isDbSetupPrepared()" ng-click="addFaces()" />
+                </li>
+              </ul>
+              
+              <ul class="right" >
+                <li>
+                  <!-- blank -->
+                </li>
+                <li>
+                  <!-- 
+                  <input type='button' class='button2' ng-click="multipleUploadFrData()" value='{{"BULK UPLOAD" | translate}}'/>
+                  <input type='button' class='button2' ng-click="frDeleteAll()" value='{{"DELETE ALL" | translate}}'  /> 
+                  -->
+                </li>
+                <li>
+                  <input type='text' class='form-control input-box' ng-disabled="!isDbSetupPrepared()" placeholder='{{"Face search" | translate}}' ng-model="$parent.fr_search_name" ng-trim='true'/>
+                  <input type='button' class='button2 short_button' ng-disabled="!isDbSetupPrepared()" ng-click="frDbSearch(fr_search_name)" value='{{"SEARCH" | translate}}'/>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="ai_db_contents">
+              <div class="align-right">
+                <label> * {{"Click on a face photo to edit, delete or use other features." | translate}}</label>
+              </div>
+              <ul id="face_list">
+                <li class="face_item {{face.class}}" title="{{face.name}}" ng-repeat="face in currentFaceList">
+                  <div class="image_wrapper">
+                    <img src="{{face.faceImage}}" ng-hide=" face.faceImage == '' || face.faceImage == null "/>
+                  </div>
+                  <div class="name_wrapper">
+                    <label>{{face.name}}</label>
+                  </div>
+                  <div class="button_wrapper">
+                    <button class="button2" ng-click="editFaceData(face)">{{"EDIT" | translate}}</button>
+                    <button class="button2" ng-click="deleteFaceData(face)">{{"DELETE" | translate}}</button>
+                  </div>
+                </li>
+              </ul>
+              <div class="align-center">
+                <label>-{{current_fr_page_num}}-</label>
+              </div>
+                <!-- <webra-pager
+                  class="pagination-sm reserved-pagenation pull-right"
+                  ng-model="currentPage"
+                  total-items="totalItems"
+                  items-per-page="itemsPerPage"
+                  boundary-links="true"
+                  rotate="false">
+                </webra-pager> -->
+            </div>
+          
+            <div class="db_operator_menu">
+              <div class="right">
+                <input type="button" ng-disabled="!isDbSetupPrepared()" class="button2" value='< {{"PREVIOUS" | translate}}' ng-click="frDbPreviousBtn()"/>
+                <input type="button" ng-disabled="!isDbSetupPrepared()" class="button2" value='{{"NEXT" | translate}} >' ng-click="frDbNextBtn()"  />
+            </div>
+
+          </div>
+        </li>
+
+        <li tab class="hide" heading="{{'LICENSE PLATE DATABASE' | translate}}" active="activateTabs[4]">
+          <div class="db_menu_wrapper">
+            <div class="camera_ai_menu db_operator_menu" id="lpr_operator_menu">
+              <ul class="left">
+                <li>
+                  <label>{{"CAMERA" | translate}}</label>
+                  <select class="dropdown-box"
+                          id="lpr_db_channel"
+                          ng-model="$parent.current_lpr_db_ch"
+                          ng-options="c.value as c.label for c in channel" 
+                          ng-change="changeLprDbChannel()" integer>
+                  </select>
+                  <label class="db_menu_auth_notice" ng-hide="aibox_login_check || !aibox_alive">{{"You need to log in to the AI Box to set up the license plate database." | translate}}</label>
+                </li>
+                <li>
+                  <label>{{"AI ENGINE" | translate}}</label>
+                  <input type="text" ng-model="$parent.current_lpr_db_analysis_type" disabled/>
+                  <input type="button" class="button2" value='{{"LOG IN" | translate}}' ng-click="aiboxLoginCheckModal(current_lpr_db_ch)" ng-disabled="aibox_login_check || !aibox_alive"/>
+                  
+                </li>
+                <li>
+                  <label>{{"GROUP NAME" | translate}}</label>
+                    <select class="dropdown-box" ng-disabled="!isDbSetupPrepared()" ng-change="changeLprDbGroup(lprDbSelectedGroup)" ng-model="lprDbSelectedGroup" ng-options="group.name for group in aiboxLprDbGroupList">
+                    <option value="" disabled selected>{{"Please select a group." | translate}}</option>
+                  </select>
+                  <input type="button" class="button2" value='{{"ADD LICENSE PLATE" | translate}}' ng-disabled="!isDbSetupPrepared()" ng-click="addLprDataModal()"/>
+                  
+                </li>
+              </ul>
+
+              <ul class="right ">
+                <li>
+                  <!-- blank -->
+                </li>
+                <li>
+                  <input type='button' class='button2' ng-disabled="!isDbSetupPrepared()" ng-click="lprBulkUpload()" value='{{"BULK UPLOAD" | translate}}'/>
+                  <input type='button' class='button2' ng-disabled="!isDbSetupPrepared()" ng-click="lprDeleteAll()" value='{{"DELETE ALL" | translate}}'  />
+                </li>
+                <li>
+                  <input type='text' class='form-control input-box' ng-disabled="!isDbSetupPrepared()" placeholder='{{"License plate search" | translate}}' ng-model="$parent.lpr_plate_number" ng-trim='true'/>
+                  <input type='button' class='button2 short_button' ng-disabled="!isDbSetupPrepared()" ng-click="lprDbSearch(lpr_plate_number)" value='{{"SEARCH" | translate}}'/>
+                </li>
+              </ul>
+            </div>
+          
+            <div class="ai_db_contents">
+              <div class="lpr_contents_wrapper">
+                <table class='webra-table lpr-management'>
+                  <thead>
+                    <tr>
+                      <th>
+                        {{"PLATE NUMBER" | translate}}
+                      </th>
+                      <th>
+                        {{"OWNER NAME" | translate}}
+                      </th>
+                      <th>
+                        {{"PHONE NUMBER" | translate}}
+                      </th>
+                      <th>
+                        {{"MEMO" | translate}}
+                      </th>
+                      <th><!-- blank --></th>
+                      <th><!-- blank --></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr ng-repeat="lpr in lprInfo">
+                      <td>
+                        {{lpr.lp_text}}
+                      </td>
+                      <td>
+                        {{lpr.owner}}
+                      </td>
+                      <td>
+                        {{lpr.phone}}
+                      </td>
+                      <td>
+                        {{lpr.memo}}
+                      </td>
+                      <td style="width: 150px;">
+                        <button type='button' ng-disabled="lpr.disabled" class='button2 user_management_btn'
+                              ng-click="editLprDataModal(lpr);">{{"EDIT" | translate}}
+                        </button>
+                      </td>
+                      <td style="width: 150px;">
+                        <button type='button' ng-disabled="lpr.disabled" class='button2 user_management_btn'
+                              ng-click="delLprData(lpr)">{{"DELETE" | translate}}
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                  
+                <div class="align-center">
+                  <label>-{{current_lpr_page_num}}-</label>
+                </div>
+              </div>
+            </div>
+            
+            <div class="db_operator_menu">
+              <div class="right">
+                <input type="button" class="button2" ng-disabled="!isDbSetupPrepared()" value='< {{"PREVIOUS" | translate}}' ng-click="lprDbPreviousBtn()" />
+                <input type="button" class="button2" ng-disabled="!isDbSetupPrepared()" value='{{"NEXT" | translate}} >' ng-click="lprDbNextBtn()"/>
+              </div>
+            <div>
+        </div>
+        </li>
+      </ul>
+    </fieldset>
+  </div>
+</div>

@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html>
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <style type="text/css">
+      @import url("../styles/styles/global.css");
+      @import url("../styles/styles/setup.css");
+    </style>
+    <script type="text/javascript" src="../scripts/global.js"></script>
+
+    <script type="text/javascript">info_include();</script>
+
+    <script type="text/javascript" src="../scripts/libs.js"></script>
+    <script type="text/javascript" src="../scripts/top_menu.js"></script>
+    <script type="text/javascript" src="../scripts/left_menu.js"></script>
+    <script type="text/javascript" src="../scripts/validate.js"></script>
+    <script type="text/javascript" src="../scripts/Validator.js"></script>
+    <script type="text/javascript" src="../scripts/AuthorityCheck.js"></script>
+
+    <script type="text/javascript" src="../scripts/libs/json3.min.js"></script>
+
+    <script type="text/javascript">
+    passwordRenewCheck();
+    language_include();</script>
+
+    <link href="../scripts/jquery/themes/ipx/jquery.ui.all.css" rel="stylesheet" type="text/css"/>
+    <script type="text/javascript" src="../scripts/jquery/jquery-1.6.1.js"></script>
+    <script type="text/javascript" src="../scripts/jquery/jquery-ui-1.8.21.custom.min.js"></script>
+
+    <title></title>
+
+  </head>
+
+<body>
+
+  <div id="c_g_div_wrapper">
+    <div id="title_layer">
+      <script type="text/javascript">
+        print_top_menu(document, "SETUP");
+      </script>
+    </div>
+    <div id="c_sp_div_menubar">
+      <div id="c_sp_div_menubar_sub">
+        <ul style="padding-left:10px; padding-top:10px;">
+          <script type="text/javascript">
+            print_left_menu(document, "Network", "Network");
+          </script>
+        </ul>
+      </div>
+
+      <form name="networksetting_ipsetup" id="networksetting_ipsetup">
+        <div id="c_sp_div_contents">
+          <div class="c_sp_div_frame c_sp_div_frame_dot">
+            <h2><span id='lang_IPsetupsetting'>IP setup setting</span></h2>
+            <div class="c_sp_div_net" >
+              <dl>
+                <dt>
+                  <span class="list"><span id='lang_dhcp'>DHCP</span></span>
+                </dt>
+                <dd>
+                  <input type="checkbox" id="dhcp" class="chkdhcp">
+                  <input type="button" id="renew" class="" value="RENEW"/>
+                </dd>
+              </dl>
+            </div>
+            <div class="c_sp_div_net">
+              <dl>
+                <dt><span class="list"><span id='lang_ipaddress'>IP Address</span></span></dt>
+                <dd>
+                  <input type="text" id="ipaddressA" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ipaddressB" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ipaddressC" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ipaddressD" class="iptextbox ipsetting" maxlength="3">
+                </dd>
+                <dt><span class="list"><span id='lang_gateway'>Gateway</span></span></dt>
+                <dd>
+                  <input type="text" id="gatewayA" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="gatewayB" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="gatewayC" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="gatewayD" class="iptextbox ipsetting" maxlength="3">
+                </dd>
+                <dt><span class="list"><span id='lang_subnetmask'>Subnet Mask</span></span></dt>
+                <dd>
+                  <input type="text" id="subnetmaskA" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="subnetmaskB" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="subnetmaskC" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="subnetmaskD" class="iptextbox ipsetting" maxlength="3">
+                </dd>
+                <dt><span class="list"><span id='lang_dns1server'>DNS 1st Server</span></span></dt>
+                <dd>
+                  <input type="text" id="ddns1serverA" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ddns1serverB" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ddns1serverC" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ddns1serverD" class="iptextbox ipsetting" maxlength="3">
+                </dd>
+                <dt><span class="list"><span id='lang_dns2server'>DNS 2st Server</span></span></dt>
+                <dd>
+                  <input type="text" id="ddns2serverA" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ddns2serverB" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ddns2serverC" class="iptextbox ipsetting" maxlength="3">.
+                  <input type="text" id="ddns2serverD" class="iptextbox ipsetting" maxlength="3">
+                </dd>
+              </dl>
+            </div>
+
+            <div class="c_sp_div_net">
+              <dl>
+                <dt><span class="list"><span id='lang_Rtspport'>RTSP service port</span></span></dt>
+                <dd>
+                  <input type="text" id="rtspport" name="rtspport" class="portsetting" maxlength="5">
+                  <input type="button" id="rtsp_autoport" class="portsettingbtn" value="AUTO PORT FORWARDING"/>
+                  <input type="button" id="rtsp_removeport" class="portsettingbtn" value="REMOVE PORT"/>
+                </dd>
+                <dt><span class="list"><span id='lang_Webserviceport'>Web service port</span></span></dt>
+                <dd>
+                  <input type="text" id="netserviceport" name="netserviceport" class="portsetting" maxlength="5">
+                  <input type="button" id="net_autoport" class="portsettingbtn" value="AUTO PORT FORWARDING"/>
+                  <input type="button" id="net_removeport" class="portsettingbtn" value="REMOVE PORT"/>
+                </dd>
+              </dl>
+            </div>
+            <div class="c_sp_div_net">
+              <dl>
+                <dt><span class="list"><span id='lang_MaxTXspeed'>Max TX speed</span></span></dt>
+                <dd>
+                <select id="maxtx" name="maxtx" class="lstdisp" >
+                  <option value="32">256 Kbps</option>
+                  <option value="64">512 Kbps</option>
+                  <option value="128">1 Mbps</option>
+                  <option value="256">2 Mbps</option>
+                  <option value="512">4 Mbps</option>
+                  <option value="1024">8 Mbps</option>
+                  <option value="2048">16 Mbps</option>
+                  <option value="4096">32 Mbps</option>
+                  <option value="8192">MAX</option>
+                </select>
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div id="c_g_div_button">
+            <input type="submit" value="lang_OK" class="c_sp_btn_okcancel"/>
+            <input type="button" value="lang_CANCEL" id="cancel" class="c_sp_btn_okcancel"/>
+          </div>
+          <div id="c_g_div_msg">
+            <div id="errMsg">
+            </div>
+            <div id="printMsg">
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+  <div id="dialog_pleasewait" title="WAIT" style="display: none;">
+    <form id="form_wait">
+      <p><span class="tips">Please Wait...</span></p>
+    </form>
+  </div>
+
+  <div id="dialog_dhcpmsg" title="NOTICE" style="display: none;">
+    <p><span id="lang_dhcpon">DHCP NOTICE</span></p>
+  </div>
+  <script type="text/javascript" src="../scripts/init/NetInit.js"></script>
+  <script type="text/javascript">
+    ShowInit('NetIPSetup');
+  </script>
+
+  <script type="text/javascript" src="../scripts/zzmvc.js"></script>
+  <script type="text/javascript" src="../scripts/Scmevt.js"></script>
+  <script type="text/javascript" src="../scripts/model/NetModel.js"></script>
+  <script type="text/javascript" src="../scripts/view/NetView.js"></script>
+  <script type="text/javascript" src="../scripts/controller/NetController.js"></script>
+  <script type="text/javascript">
+    zzmvc({
+      name: 'NetIPSetup',
+      action: 'index',
+      debug: false
+    });
+    dvrpoke();
+  </script>
+</body>
+</html>

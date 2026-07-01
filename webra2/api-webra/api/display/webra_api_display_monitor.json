@@ -1,0 +1,26 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "disp.monitor.seq_dwell",
+        "param": "seq_dwell"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "disp.monitor.seq_dwell",
+        "param": "seq_dwell"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "disp"
+      }
+    ]
+  }
+}

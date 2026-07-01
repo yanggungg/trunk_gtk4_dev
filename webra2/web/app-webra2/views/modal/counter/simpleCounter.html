@@ -1,0 +1,166 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"AI STATISTICS" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div>
+    <input type="checkbox" ng-checked="array_ch_mask[0]" ng-model="array_ch_mask[0]" ng-change="handlerToggleChannelMask(0)"/>
+    <label class="label_channel" style="width:80px">
+      CH 1
+    </label>
+    <input type="checkbox" ng-checked="array_ch_mask[1]" ng-model="array_ch_mask[1]" ng-change="handlerToggleChannelMask(1)"/>
+    <label class="label_channel" style="width:80px">
+      CH 2
+    </label>
+    <input type="checkbox" ng-checked="array_ch_mask[2]" ng-model="array_ch_mask[2]" ng-change="handlerToggleChannelMask(2)"/>
+    <label class="label_channel" style="width:80px">
+      CH 3
+    </label>
+    <input type="checkbox" ng-checked="array_ch_mask[3]" ng-model="array_ch_mask[3]" ng-change="handlerToggleChannelMask(3)"/>
+    <label class="label_channel" style="width:80px">
+      CH 4
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[4]" ng-change="handlerToggleChannelMask(4)" ng-checked="array_ch_mask[4]"/>
+    <label class="label_channel" style="width:80px" ng-show="deviceChannel>=4">
+      CH 5
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[5]" ng-change="handlerToggleChannelMask(5)" ng-checked="array_ch_mask[5]"/>
+    <label class="label_channel" style="width:80px" ng-show="deviceChannel>=4">
+      CH 6
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[6]" ng-change="handlerToggleChannelMask(6)" ng-checked="array_ch_mask[6]"/>
+    <label class="label_channel" style="width:80px" ng-show="deviceChannel>=4">
+      CH 7
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[7]" ng-change="handlerToggleChannelMask(7)" ng-checked="array_ch_mask[7]"/>
+    <label class="label_channel" style="width:80px" ng-show="deviceChannel>=4">
+      CH 8
+    </label>
+  </div>
+  <div ng-show="deviceChannel>=16">
+    <input type="checkbox" ng-model="array_ch_mask[8]" ng-change="handlerToggleChannelMask(8)" ng-checked="array_ch_mask[8]"/>
+    <label class="label_channel" style="width:80px">
+      CH 9
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[9]" ng-change="handlerToggleChannelMask(9)" ng-checked="array_ch_mask[9]"/>
+    <label class="label_channel" style="width:80px">
+      CH 10
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[10]" ng-change="handlerToggleChannelMask(10)" ng-checked="array_ch_mask[10]"/>
+    <label class="label_channel" style="width:80px">
+      CH 11
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[11]" ng-change="handlerToggleChannelMask(11)" ng-checked="array_ch_mask[11]"/>
+    <label class="label_channel" style="width:80px">
+      CH 12
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[12]" ng-change="handlerToggleChannelMask(12)" ng-checked="array_ch_mask[12]"/>
+    <label class="label_channel" style="width:80px">
+      CH 13
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[13]" ng-change="handlerToggleChannelMask(13)" ng-checked="array_ch_mask[13]"/>
+    <label class="label_channel" style="width:80px">
+      CH 14
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[14]" ng-change="handlerToggleChannelMask(14)" ng-checked="array_ch_mask[14]"/>
+    <label class="label_channel" style="width:80px">
+      CH 15
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[15]" ng-change="handlerToggleChannelMask(15)" ng-checked="array_ch_mask[15]"/>
+    <label class="label_channel" style="width:80px">
+      CH 16
+    </label>
+  </div>
+  <div ng-show="deviceChannel>=32">
+    <input type="checkbox" ng-model="array_ch_mask[16]" ng-change="handlerToggleChannelMask(16)" ng-checked="array_ch_mask[16]"/>
+    <label class="label_channel" style="width:80px">
+      CH 17
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[17]" ng-change="handlerToggleChannelMask(17)" ng-checked="array_ch_mask[17]"/>
+    <label class="label_channel" style="width:80px">
+      CH 18
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[18]" ng-change="handlerToggleChannelMask(18)" ng-checked="array_ch_mask[18]"/>
+    <label class="label_channel" style="width:80px">
+      CH 19
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[19]" ng-change="handlerToggleChannelMask(19)" ng-checked="array_ch_mask[19]"/>
+    <label class="label_channel" style="width:80px">
+      CH 20
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[20]" ng-change="handlerToggleChannelMask(20)" ng-checked="array_ch_mask[20]"/>
+    <label class="label_channel" style="width:80px">
+      CH 21
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[21]" ng-change="handlerToggleChannelMask(21)" ng-checked="array_ch_mask[21]"/>
+    <label class="label_channel" style="width:80px">
+      CH 22
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[22]" ng-change="handlerToggleChannelMask(22)" ng-checked="array_ch_mask[22]"/>
+    <label class="label_channel" style="width:80px">
+      CH 23
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[23]" ng-change="handlerToggleChannelMask(23)" ng-checked="array_ch_mask[23]"/>
+    <label class="label_channel" style="width:80px">
+      CH 24
+    </label>
+  </div>
+  <div ng-show="deviceChannel>=32">
+    <input type="checkbox" ng-model="array_ch_mask[24]" ng-change="handlerToggleChannelMask(24)" ng-checked="array_ch_mask[24]"/>
+    <label class="label_channel" style="width:80px">
+      CH 25
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[25]" ng-change="handlerToggleChannelMask(25)" ng-checked="array_ch_mask[25]"/>
+    <label class="label_channel" style="width:80px">
+      CH 26
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[26]" ng-change="handlerToggleChannelMask(26)" ng-checked="array_ch_mask[26]"/>
+    <label class="label_channel" style="width:80px">
+      CH 27
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[27]" ng-change="handlerToggleChannelMask(27)" ng-checked="array_ch_mask[27]"/>
+    <label class="label_channel" style="width:80px">
+      CH 28
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[28]" ng-change="handlerToggleChannelMask(28)" ng-checked="array_ch_mask[28]"/>
+    <label class="label_channel" style="width:80px">
+      CH 29
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[29]" ng-change="handlerToggleChannelMask(29)" ng-checked="array_ch_mask[29]"/>
+    <label class="label_channel" style="width:80px">
+      CH 30
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[30]" ng-change="handlerToggleChannelMask(30)" ng-checked="array_ch_mask[30]"/>
+    <label class="label_channel" style="width:80px">
+      CH 31
+    </label>
+    <input type="checkbox" ng-model="array_ch_mask[31]" ng-change="handlerToggleChannelMask(31)" ng-checked="array_ch_mask[31]"/>
+    <label class="label_channel" style="width:80px">
+      CH 32
+    </label>
+  </div>
+  <div style="display:inline-block">
+    <div>
+      <label>{{"DAY" | translate}}</label>
+    </div>
+    <div id="day_chart">
+      <div style="width:450px; height:300px; text-align:center; line-height:300px">
+        <img src="/img/progress/busy.gif" style="display:inline-block"/>
+      </div>
+    </div>
+  </div>
+  <div style="display:inline-block">
+    <div>
+      <label>{{"WEEK" | translate}}</label>
+    </div>
+    <div id="hour_chart">
+      <div style="width:400px; height:300px; text-align:center; line-height:300px">
+        <img src="/img/progress/busy.gif" style="display:inline-block"/>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-primary" ng-click="refresh()" style="float:left">{{"REFRESH" | translate}}</button>
+  <button class="btn btn-primary" ng-click="reset()" style="float:left">{{"RESET" | translate}}</button>
+  <button class="btn btn-primary" ng-click="close()">{{"CLOSE" | translate}}</button>
+</div>

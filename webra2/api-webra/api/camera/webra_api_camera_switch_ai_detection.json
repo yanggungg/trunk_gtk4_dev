@@ -1,0 +1,16 @@
+{
+    "POST": {
+        "permission": [],
+        "proc": [
+            {
+                "type": "API",
+                "id": "camera/dlva/switch_dlva",
+                "param": "switch_data"
+            },
+            {
+                "type": "SYSDBFIRE",
+                "id": "cam"
+            }
+        ]
+    }
+}

@@ -1,0 +1,44 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'storage/oper'})">
+  <div id="ViewController" ng-controller="SetupStorageDiskOperationCtrl">
+    <fieldset>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"DISK WRITE MODE" | translate}}</label>
+        <div class='controls'>
+          <select class="form-control dropdown-box" ng-model="data.write_mode" integer>
+            <option value="1">{{"OVERWRITE" | translate}}</option>
+            <option value="0">{{"ONCE" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"RECORDING TIME LIMIT" | translate}}</label>
+        <div class='controls motion-group'>
+          <input type='text' class='form-control storage_input input-box' ng-model="converted_rtime_limit" ng-disabled="data.write_mode == 0 || data.rtime_type == 0" ng-change="convert_display_to_rtime()" style="ime-mode:disabled;">
+          <select class="form-horizontal dropdown-box" ng-disabled="data.write_mode == 0" ng-model="data.rtime_type" ng-change="rtime_type_changer()" integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"HOUR" | translate}}</option>
+            <option value="2">{{"DAY" | translate}}</option>
+            <option value="3">{{"WEEK" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"DISK FORMAT" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-click="modal_open('disk_format')">{{"FORMAT" | translate}}</button>
+        </div>
+      </div>
+
+      <!-- <div class='control-group'>
+        <label class='control-label'>{{"ERASE VIDEO" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="btn btn-default btn-sm">{{"ERASE" | translate}}</button>
+        </div>
+      </div> -->
+
+    </fieldset>
+  </div>
+<!-- </div>

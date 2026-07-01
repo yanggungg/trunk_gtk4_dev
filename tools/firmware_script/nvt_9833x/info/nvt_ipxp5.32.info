@@ -1,0 +1,8 @@
+IMG_NAME_FDT=IPXP5/3296/nvt-all.img
+IMG_NAME_UBOOT=IPXP5/3296/u-boot.img
+IMG_NAME_KERNEL=IPXP5/3296/Image.bin
+IMG_NAME_ATF=IPXP5/3296/atf.img
+IMG_NAME_LOADER=IPXP5/3296/LD98336A.img
+IMG_NAME_RAMDISK=IPXP5/3296/rootfs.ep.ramdisk.bin.raw
+IMG_NAME_MICOM=IPXP5/3296/micom.img
+ROOTFS_PATH=http://192.168.200.5/svn/dvr/ipxp5/filesystem/release/trunk_32

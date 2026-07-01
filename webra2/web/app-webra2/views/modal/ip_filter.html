@@ -1,0 +1,31 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{ title | translate}}</h3>
+</div>
+<div class="modal-body">
+  
+  <div class="alert alert-danger" role="alert" ng-show='dialog_error'>
+    <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true" ></span>
+    <span class="sr-only">{{"Error" | translate}}:</span>
+    {{ validate_string | translate }}
+  </div>
+
+  <div>
+    <div>{{ "TYPE" | translate}}</div>
+    <div>
+      <select class="dropdown-box" ng-model="modal_type" ng-options='opt.val as (opt.label|translate) for opt in type_options' integer >
+      </select>
+    </div>
+  </div>
+  <div>
+    <div>{{ "ADDRESS" | translate}}</div>
+    <div>
+      <input class="input-box" type="text" ng-model="modal_addr_string"/>
+    </div>
+  </div>
+  
+
+</div>
+<div class="modal-footer">
+  <button class="button1" ng-click="ok()" ng-disabled="disabled_ok_btn">{{"OK" | translate}}</button>
+  <button class="button1" ng-click="cancel()">{{"CANCEL" | translate}}</button>
+</div>

@@ -1,0 +1,133 @@
+<div ng-controller="SNMPCtrl" ng-init="init()">
+   <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+  <form name="snmpform">
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["SNMP Configuration"] || "SNMP Configuration"}}</legend>
+        
+          <input type="radio" ng-model="snmpData.snmp"  value="0" style="margin:4px;" ng-change="validate();$emit('settingChanged');">{{Lang["No SNMP Server"] || "No SNMP Server"}}</input><p></p>
+          <input type="radio" ng-model="snmpData.snmp"  value="1" style="margin:4px;" ng-change="validate();$emit('settingChanged');">{{Lang["SNMP V2c"] || "SNMP V2c"}}
+
+            <table class="network-table" style="margin-left:41px;">
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 1)" style="margin-left:30px;" >{{Lang["Community String"] || "Community String"}} :
+                  </label>
+                </td>
+                <td>
+                   <input type="text"  ng-model="snmpData.v2community" ng-disabled="snmpData.snmp != 1"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 1)" style="margin-left:30px;font-weight:bold;">{{Lang["Trap Configuration"] || "Trap Configuration"}}</label>
+                </td>
+                <td>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 1)" style="margin-left:30px;">{{Lang["Address"] || "Address"}} :
+                  </label>
+                </td>
+                <td>
+                  <input type="text" id="address" ng-model="snmpData.v2trap_addr" ng-disabled="snmpData.snmp != 1"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 1)" style="margin-left:30px;">{{Lang["Community String"] || "Community String"}} :</label>
+                </td>
+                <td>
+                    <input type="text" id="trap_community" id="trap_community" ng-model="snmpData.v2trap_community" ng-disabled="snmpData.snmp != 1"></input>
+                </td>
+              </tr>
+            </table>
+          </input>
+          <input type="radio" ng-model="snmpData.snmp" ng-model="snmp"  value="2" style="margin:4px;" ng-change="validate();$emit('settingChanged');">{{Lang["SNMP V3"] || "SNMP V3"}}
+
+            <table class="network-table">
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 2)" style="margin-left:30px;">{{Lang["Engine ID"] || "Engine ID"}} :
+                  </label>
+                </td>
+                <td style="float:left;">
+                  {{snmpData.v3engineid}}
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 2)" style="margin-left:30px;">{{Lang["SNMP user"] || "SNMP user"}} :</label>
+                </td>
+                <td>
+                  <input type="text"  ng-model="snmpData.v3userid" ng-disabled="snmpData.snmp != 2" ng-blur="validate()"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 2)" style="margin-left:30px;">{{Lang["Authentication"] || "Authentication"}} :
+                    <select style="width:auto;"  ng-model="snmpData.v3user_auth"  ng-disabled="snmpData.snmp != 2||snmpData.v3userid.length<2||snmpData.v3userid.length>32" >
+                      <option value="NONE">{{Lang["NONE"] || "NONE"}}</option>
+                      <option value="MD5">{{Lang["MD5"] || "MD5"}}</option>
+                      <option value="SHA">{{Lang["SHA"] || "SHA"}}</option>
+                    </select>
+                  </label>
+                </td>
+                <td>
+                  <input type="text" id="authentication" ng-model="snmpData.v3user_auth_key" ng-disabled="snmpData.snmp != 2||snmpData.v3user_auth=='NONE'"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 2)" style="margin-left:30px;">{{Lang["Privacy"] || "Privacy"}} :
+                    <select style="width:auto;" id="privacySelect" ng-model="snmpData.v3user_priv" ng-disabled="snmpData.snmp != 2||snmpData.v3user_auth=='NONE'">
+                      <option value="NONE">{{Lang["NONE"] || "NONE"}}</option>
+                      <option value="DES">{{Lang["DES"] || "DES"}}</option>
+                      <option value="AES">{{Lang["AES"] || "AES"}}</option>
+                    </select>
+                  </label>
+                </td>
+                <td>
+                  <input type="text" id="privacy" ng-model="snmpData.v3user_priv_key" ng-disabled="snmpData.snmp != 2||snmpData.v3user_auth=='NONE'||snmpData.v3user_priv=='NONE'"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 2)" style="margin-left:30px;font-weight:bold;">{{Lang["Trap Configuration"] || "Trap Configuration"}}</label>
+                </td>
+                <td>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label ng-class="text_disable(snmpData.snmp == 2)" style="margin-left:30px;">{{Lang["Address"] || "Address"}} :</label>
+                </td>
+                <td>
+                    <input type="text" id="v3Address" ng-model="snmpData.v3receiver_address" ng-disabled="snmpData.snmp != 2"></input>
+                </td>
+              </tr>
+            </table>
+
+          </input>
+
+        
+
+    </fieldset>
+  </form>
+
+    
+    <div class="btn-div">
+              <Button class="setting-btn"  ng-click="save_setting()"  ng-disabled="snmpData.snmp == 2&&(snmpData.v3userid.length<2||snmpData.v3userid.length>32)">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

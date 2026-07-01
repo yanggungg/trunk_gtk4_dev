@@ -1,0 +1,12 @@
+{
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "record/timeline",
+        "param": "timeline"
+      }
+    ]
+  }
+}

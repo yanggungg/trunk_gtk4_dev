@@ -1,0 +1,110 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.C$$.cv_admin",
+            "param": "$$/cv_admin"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.C$$.cv_manager",
+            "param": "$$/cv_manager"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.C$$.cv_user",
+            "param": "$$/cv_user"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.C$$.cv_logoff",
+            "param": "$$/cv_logoff"
+          }
+        ]
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.grp.G0.cvt_disp",
+        "param": "admin"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.grp.G1.cvt_disp",
+        "param": "manager"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.grp.G2.cvt_disp",
+        "param": "user"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.grp.G3.cvt_disp",
+        "param": "logoff"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "cam.C$$.cv_admin",
+            "param": "$$/cv_admin"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.C$$.cv_manager",
+            "param": "$$/cv_manager"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.C$$.cv_user",
+            "param": "$$/cv_user"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.C$$.cv_logoff",
+            "param": "$$/cv_logoff"
+          }
+        ]
+      },
+      {
+        "type": "DBSET",
+        "id": "usr.grp.G0.cvt_disp",
+        "param": "admin"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr.grp.G1.cvt_disp",
+        "param": "manager"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr.grp.G2.cvt_disp",
+        "param": "user"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr.grp.G3.cvt_disp",
+        "param": "logoff"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "usr"
+      }
+    ]
+  }
+}

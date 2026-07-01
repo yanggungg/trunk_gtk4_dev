@@ -1,0 +1,27 @@
+{
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "ptz/get_preset",
+        "param": "get_preset"
+      },
+      {
+        "type": "API",
+        "id": "ptz/get_tour",
+        "param": "get_tour"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": ["ptz"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "ptz/run_preset",
+        "param": "run_preset"
+      }
+    ]
+  }
+}

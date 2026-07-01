@@ -1,0 +1,226 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.sys_setup",
+        "param": "setupman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.search",
+        "param": "searchman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.archive",
+        "param": "archman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.rec_setup",
+        "param": "recman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.event",
+        "param": "eventman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.audio",
+        "param": "audioman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.microphone",
+        "param": "micman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.remote",
+        "param": "remoteman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.ptz",
+        "param": "ptzman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G1.shutdown",
+        "param": "shutman"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.sys_setup",
+        "param": "setupusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.search",
+        "param": "searchusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.archive",
+        "param": "archusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.rec_setup",
+        "param": "recusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.event",
+        "param": "eventusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.audio",
+        "param": "audiousr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.microphone",
+        "param": "micusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.remote",
+        "param": "remoteusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.ptz",
+        "param": "ptzusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr/grp.G2.shutdown",
+        "param": "shutusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.sys_setup",
+        "param": "setupman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.search",
+        "param": "searchman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.archive",
+        "param": "archman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.rec_setup",
+        "param": "recman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.event",
+        "param": "eventman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.audio",
+        "param": "audioman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.microphone",
+        "param": "micman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.remote",
+        "param": "remoteman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.ptz",
+        "param": "ptzman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G1.shutdown",
+        "param": "shutman"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.sys_setup",
+        "param": "setupusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.search",
+        "param": "searchusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.archive",
+        "param": "archusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.rec_setup",
+        "param": "recusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.event",
+        "param": "eventusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.audio",
+        "param": "audiousr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.microphone",
+        "param": "micusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.remote",
+        "param": "remoteusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.ptz",
+        "param": "ptzusr"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr/grp.G2.shutdown",
+        "param": "shutusr"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "usr"
+      }
+    ]
+  }
+}

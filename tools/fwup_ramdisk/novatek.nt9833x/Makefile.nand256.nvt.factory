@@ -1,0 +1,69 @@
+#
+#Makefile
+#
+
+export LD_LIBRARY_PATH=/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/usr/local/lib
+
+TARGET_ROOT=/home/$(USER)/filesys_novatek.nt9833x
+
+CROSS_COMPILE = /opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-
+
+AS      =$(CROSS_COMPILE)as
+LD      =$(CROSS_COMPILE)ld
+CC      =$(CROSS_COMPILE)gcc
+CPP     =$(CC) -E
+AR      =$(CROSS_COMPILE)ar
+NM      =$(CROSS_COMPILE)nm
+STRIP   =$(CROSS_COMPILE)strip
+OBJDUMP =$(CROSS_COMPILE)objdump
+RANLIB  =$(CROSS_COMPILE)ranlib
+
+##################################################
+INCDIR += -I$(TARGET_ROOT)/usr/include \
+		  -I$(TARGET_ROOT)/usr/local/include/glib-2.0 \
+		  -I$(TARGET_ROOT)/usr/local/lib/glib-2.0/include \
+		  -I./include -I./ -I./driver/itx_draw
+
+LDFLAGS = -Wl,--export-dynamic
+
+LIBDIR = -L$(TARGET_ROOT)/usr/local/lib \
+		 -L$(TARGET_ROOT)/usr/lib 
+
+LIBS = -lpthread -lglib-2.0 -lgthread-2.0 -lz -lpcre
+
+CFLAGS += -DCHIP_NVT
+CFLAGS += -DENABLE_LOADER_WRITE
+CFLAGS += -DITX_NAND_256M
+CFLAGS += -DENABLE_RESET_FIX
+CFLAGS += -DENABLE_DRV_RESET
+#CFLAGS += -DENABLE_FWUP_UNIT_TEST
+CFLAGS += -DITX_FWUP_DRAW
+CFLAGS += -DENABLE_FWUP_FACTORY
+
+TARGET = fwup_host 
+OBJS = fwup_host.o nf_util_fw.o nf_util_fw_utils.o nf_util_fw_validate.o nf_util_fw_crc.o 
+OBJS += nf_util_fw_net.o nf_util_fw_usb.o
+OBJS += nf_util_fw_backup.o nf_util_mount.o
+OBJS += nf_util_flash.o nf_util_nandwrite.o
+OBJS += nf_util_watchdog.o nf_util_fb.o
+OBJS += nf_param_app.o nf_param_fwver.o
+OBJS += nf_util_drv.o
+OBJS += fwup_host_unit_test.o libmtd/libmtd_legacy.o libmtd/libmtd.o
+OBJS += nf_util_fw_usb.factory.o
+
+SRCS := $(OBJS:.o=.c)
+
+.c.o:
+	$(CC) $(CFLAGS) -o $(@D)/$(@F) $(CFLAGS) $(INCDIR) $(MACRO) -c $(@D)/$(<F)
+
+all :   $(TARGET)
+
+$(TARGET) : $(OBJS)
+	$(CC) -o $(TARGET) $(LIBDIR) $(OBJS) $(LIBS) $(LDFLAGS)
+	#$(STRIP) $(TARGET)
+	chmod 755 $(TARGET)
+
+clean:
+	rm -f $(OBJS) $(TARGET)
+
+

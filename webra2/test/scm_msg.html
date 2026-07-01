@@ -1,0 +1,158 @@
+<!doctype html>
+<html ng-app>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.14/angular.min.js"></script>
+  <style type="text/css">
+    input{width: 50%;}
+    textarea{width:98%;}
+    td{padding:1px; border-right: 1px solid black;border-bottom: 1px solid black;}
+    th{padding:1px; border: 1px solid black;}
+  </style>
+</head>
+
+<body>
+
+  <fieldset ng-controller="ScmCtrl">
+    <legend>scm</legend>
+    <div>
+      <button ng-click="update_all()">UPDATE ALL</button>
+      <button ng-click="update()">UPDATE</button>
+      <button ng-click="stop()">STOP</button>
+      <button ng-click="clear()">CLEAR</button>
+      filter: <input type="text" ng-model="msg_filter"/>
+    </div>
+    <table>
+      <tr>
+        <th>INDEX</th>
+        <th>MSGID(10)</th>
+        <th>MSGID(16)</th>
+        <th>PARAM</th>
+        <th>DYN DATA</th>
+        <th>MSG TYPE</th>
+        <th>MSG DESC</th>
+        <th>DATA TYPE</th>
+        <th>PARAM0</th>
+        <th>PARAM1</th>
+        <th>PARAM2</th>
+        <th>PARAM3</th>
+        <th>CHMAP</th>
+        <th>DATA</th>
+      </tr>
+      <tr ng-repeat="msg in scm_msg_array | filter :msg_filter">
+        <td>{{msg.index}}</td>
+        <td>{{msg.msgid}}</td>
+        <td>{{msg.msgid.toString('16')}}</td>
+        <td>{{msg.param}}</td>
+        <td>{{msg.dynData}}</td>
+        <td>{{msg.msgType}}</td>
+        <td>{{msg.msg}}</td>
+        <td>{{msg.dataType}}</td>
+        <td>{{msg.data.param0}}</td>
+        <td>{{msg.data.param1}}</td>
+        <td>{{msg.data.param2}}</td>
+        <td>{{msg.data.param3}}</td>
+        <td>{{msg.data.chmap}}</td>
+        <td>{{msg.data.data}}</td>
+      </tr>
+    </table>
+  </fieldset>
+
+  <script type='text/javascript'>
+
+    function ScmCtrl($scope, $http) {
+      $scope.scm_status = false;
+      $scope.is_start = false;
+      $scope.is_update_all = false;
+      $scope.scm_index = -1;
+      $scope.scm_msg_array = new Array();
+
+
+      $scope.update_all = function() {
+        $scope.scm_status = true;
+        $scope.is_update_all = true;
+        if (!$scope.is_start) {
+          $scope.start();
+          $scope.is_start = true;
+        }
+      }
+
+      $scope.update = function() {
+        $scope.scm_status = true;
+        $scope.is_update_all = false;
+        if (!$scope.is_start) {
+          $scope.start();
+          $scope.is_start = true;
+        }
+      }
+
+      $scope.stop = function() {
+        $scope.scm_status = false;
+        $scope.is_start = false;
+      }
+
+      $scope.clear = function() {
+        $scope.scm_msg_array = new Array();
+      }
+
+      $scope.start = function() {
+        var http_data = {};
+        http_data.method = "POST",
+        http_data.url = "/cgi-bin/webra.fcgi?notify";
+        http_data.data = {
+          "notify": {
+            "index": $scope.scm_index
+          }
+        };
+
+        $http(http_data).success ( function (data, status, headers, config) {
+          $scope.print_data(data);
+
+          if ($scope.scm_status) {
+            setTimeout($scope.start, 1000);
+          }
+        }). error( function (data, status, headers, config) {
+          $scope.scm_string = data;
+        });
+      }
+
+      $scope.print_data = function(recvdata) {
+        var data = recvdata['data'];
+        var notify = data['notify'];
+        var from = notify['start'];
+        var count = notify['count'];
+        var index;
+        var data;
+
+        if (!$scope.is_update_all) {
+          $scope.scm_msg_array = new Array();
+        }
+        console.log("from : " + from + ", to : " + ((from + count - 1) % 1000));
+        for (var i = 0 ; i < count ; i += 1) {
+          index = '' + ((from + i) % 1000);
+          notify[index].index = from + i;
+          $scope.scm_msg_array.unshift(notify[index]);
+          if (notify[index].dataType == "OBJECT") {
+            console.log(index + '[OBJECT] data');
+            console.log(notify[index].data);
+          }
+
+        }
+
+        $scope.scm_index = (from + count) % 1000;
+
+      }
+
+      $scope.getMsg = function(msgid) {
+        for (var i in $scope.scm_msg) {
+          if (msgid == $scope.scm_msg[i]) {
+            return i;
+          }
+        }
+        return undefined;
+      }
+    }
+  </script>
+</body>
+</html>

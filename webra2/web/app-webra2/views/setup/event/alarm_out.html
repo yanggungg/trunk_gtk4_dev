@@ -1,0 +1,285 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'event/arout'})">
+  <div id="ViewController" ng-controller="SetupEventAlarmOutCtrl">
+    <div alert ng-model='alert' type='danger' ng-show='valid_name'>{{"Please Enter valid name" | translate}}</div>
+    <ul tabset ng-hide="isSupportNvrTab()">
+
+      <li tab heading='{{"ALARM OUT" | translate}}'>
+          <table class="webra-table event-sensor">
+            <thead>
+              <tr >
+                <th class="camera-number">
+                  {{"CAM" | translate}}
+                </th>
+                <th>
+                  {{"NAME" | translate}}
+                </th>
+                <th>
+                  {{"OPERATION" | translate}}
+                </th>
+                <th>
+                  {{"DURATION" | translate}}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  {{"ALL" | translate}}
+                </td>
+                <td>
+                  
+                </td>
+                <td>
+                  <select class='form-control event_table_header event_select dropdown-box' ng-init="oper_all='none'" ng-model='set_all' ng-change='set_oper_all(set_all)' integer>
+                    <option value=''>---</option>
+                    <option value='0'>N/O</option>
+                    <option value='1'>N/C</option>
+                  </select>
+                </td>
+                <td>
+                  <select class='form-control event_table_header event_select dropdown-box' ng-model='durationmodel' ng-options='d.val as d.duration for d in durations' ng-change='set_duration_all(durationmodel)'></select>
+                </td>
+              </tr>
+              <tr ng-repeat='ch in chs'>
+                <td>
+                  {{$index + 1}}
+                </td>
+                <td>
+                  <input type='text' class=' event_arout_input_chname input-box' ng-model='chs[$index].name' ng-change='name_check($index, ch.name)' maxlength="16">
+                </td>
+                <td>
+                  <select class='form-control event_table_li event_select dropdown-box' disabled ng-model='chs[$index].operation' integer>
+                    <option value='0'>N/O</option>
+                    <option value='1'>N/C</option>
+                  </select>
+                </td>
+                <td>
+                  <select class='form-control event_table_li event_select dropdown-box' ng-model='ch.duration' ng-options='s.val as s.duration for s in durations' ng-change='set_duration($index, ch.duration)'></select>
+                </td>
+              </tr>
+              <tr ng-repeat='arout in arout_NVR'>
+                <td>
+                  {{"AO "}}{{$index + 1}}
+                </td>
+                <td>
+                  <input type='text' class='event_arout_input_chname input-box' ng-model='arout_NVR[$index].name' ng-change='name_check_nvr($index, arout.name)'>
+                </td>
+                <td>
+                  <select class='form-control event_table_li event_select dropdown-box' ng-model='arout.operation' ng-change='set_oper_nvr($index, arout.operation)' integer>
+                    <option value='0'>N/O</option>
+                    <option value='1'>N/C</option>
+                  </select>
+                </td>
+                <td>
+                  <select class='form-control event_table_li event_select dropdown-box' ng-model='arout.duration' ng-options='s.val as s.duration for s in durations' ng-change='set_duration_nvr($index, arout.duration)'></select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+        </li>
+    
+        <li tab heading='{{"ON/OFF SCHEDULE" | translate}}' >
+          <div class='event_table'>
+            <ul>
+              <li class='event_table_days_header'>
+                <label class="event_label">{{"YOIL" | translate}}</label>
+              </li>
+              <li class='event_table_days_header'>
+                <select class='form-control event_day_select dropdown-box' ng-model='today' ng-options='c.num as (c.day|translate) for c in days' ng-change='getDay(today)'></select>
+              </li>
+            </ul>
+          </div>
+          <div class='event_table'>
+            <ul>
+              <li class='event_table_header event_header_empty'>
+              </li>
+              <li class='event_table_header event_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+            </ul>
+            <ul>
+              <div class='record_div_style'>
+                <li class='record_table_header record_header record_schedule_cam' ng-class="{odd:$index % 2 == 0}" ng-repeat='ch in chs'>{{$index+1}}</li>
+                <li class='record_table_header record_header record_schedule_cam' ng-class="{odd:$index % 2 == 0}" ng-repeat='arout in arout_NVR'>{{"AO " | translate}}{{$index+1}}</li>
+              </div>
+            </ul>
+            <div style='white-space: normal;' multiple-selection-zone pagetype="event_schedule" selectable-callback="schedule_callback_func">
+            </div>
+          </div>
+        </li>
+    </ul>
+
+    <ul tabset ng-show="isSupportNvrTab()">
+      <li tab heading='{{"CAMERA" | translate}}' >
+        <table class="webra-table event-sensor">
+          <thead>
+            <tr >
+              <th class="camera-number">
+                {{"CAM" | translate}}
+              </th>
+              <th>
+                {{"NAME" | translate}}
+              </th>
+              <th>
+                {{"OPERATION" | translate}}
+              </th>
+              <th>
+                {{"DURATION" | translate}}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {{"ALL" | translate}}
+              </td>
+              <td>
+                
+              </td>
+              <td>
+                <select class='form-control event_table_header event_select dropdown-box' ng-init="oper_all='none'" ng-model='set_all' ng-change='set_oper_all(set_all)' integer>
+                  <option value=''>---</option>
+                  <option value='0'>N/O</option>
+                  <option value='1'>N/C</option>
+                </select>
+              </td>
+              <td>
+                <select class='form-control event_table_header event_select dropdown-box' ng-model='durationmodel["cam"]' ng-options='d.val as d.duration for d in durations' ng-change='set_duration_all("cam", durationmodel["cam"])'></select>
+              </td>
+            </tr>
+            <tr ng-repeat='ch in chs'>
+              <td>
+                {{$index + 1}}
+              </td>
+              <td>
+                <input type='text' class=' event_arout_input_chname input-box' ng-model='chs[$index].name' ng-change='name_check($index, ch.name)' maxlength="16">
+              </td>
+              <td>
+                <select class='form-control event_table_li event_select dropdown-box' disabled ng-model='chs[$index].operation' integer>
+                  <option value='0'>N/O</option>
+                  <option value='1'>N/C</option>
+                </select>
+              </td>
+              <td>
+                <select class='form-control event_table_li event_select dropdown-box' ng-model='ch.duration' ng-options='s.val as s.duration for s in durations' ng-change='set_duration($index, ch.duration)'></select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </li>
+
+      <li tab heading='{{"NVR" | translate}}' >
+          <table class="webra-table event-sensor">
+            <thead>
+              <tr >
+                <th class="camera-number">
+                  {{"CAM" | translate}}
+                </th>
+                <th>
+                  {{"NAME" | translate}}
+                </th>
+                <th>
+                  {{"OPERATION" | translate}}
+                </th>
+                <th>
+                  {{"DURATION" | translate}}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  {{"ALL" | translate}}
+                </td>
+                <td>
+                  
+                </td>
+                <td>
+                  <select class='form-control event_table_header event_select dropdown-box' ng-init="oper_all='none'" ng-model='set_all' ng-change='set_oper_all(set_all)' integer>
+                    <option value=''>---</option>
+                    <option value='0'>N/O</option>
+                    <option value='1'>N/C</option>
+                  </select>
+                </td>
+                <td>
+                  <select class='form-control event_table_header event_select dropdown-box' ng-model='durationmodel["nvr"]' ng-options='d.val as d.duration for d in durations' ng-change='set_duration_all("nvr",durationmodel["nvr"])'></select>
+                </td>
+              </tr>
+              <tr ng-repeat='arout in arout_NVR'>
+                <td>
+                  {{( arout.relay ? "R" : "AO " ) | translate}}{{arout.relay ? $index + 1 : ($index - arout_NVR_R + 1)}}
+                </td>
+                <td>
+                  <input type='text' class='event_arout_input_chname input-box' ng-model='arout_NVR[$index].name' ng-change='name_check_nvr($index, arout.name)' maxlength="16">
+                </td>
+                <td>
+                  <select class='form-control event_table_li event_select dropdown-box' ng-model='arout.operation' ng-change='set_oper_nvr($index, arout.operation)' integer>
+                    <option value='0'>N/O</option>
+                    <option value='1'>N/C</option>
+                  </select>
+                </td>
+                <td>
+                  <select class='form-control event_table_li event_select dropdown-box' ng-model='arout.duration' ng-options='s.val as s.duration for s in durations' ng-change='set_duration_nvr($index, arout.duration)'></select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+        </li>
+
+      <li tab heading='{{"CAMERA ON/OFF SCHEDULE" | translate}}'>
+        <div class='event_table'>
+          <ul>
+            <li class='event_table_days_header'>
+              <label class="event_label">{{"YOIL" | translate}}</label>
+            </li>
+            <li class='event_table_days_header'>
+              <select class='form-control event_day_select dropdown-box' ng-model='today_cam' ng-options='c.num as (c.day|translate) for c in days' ng-change='getDay(today_cam, "cam")'></select>
+            </li>
+          </ul>
+        </div>
+        <div class='event_table'>
+          <ul>
+            <li class='event_table_header event_header_empty'>
+            </li>
+            <li class='event_table_header event_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+          </ul>
+          <ul>
+            <div class='record_div_style'>
+              <li class='record_table_header record_header record_schedule_cam' ng-class="{odd:$index % 2 == 0}" ng-repeat='ch in chs'>{{$index+1}}</li>
+            </div>
+          </ul>
+          <div style='white-space: normal;' multiple-selection-zone pagetype="event_schedule_cam" selectable-callback="cam_schedule_callback_func">
+          </div>
+        </div>
+      </li>
+
+      <li tab heading='{{"NVR ON/OFF SCHEDULE" | translate}}'>
+        <div class='event_table'>
+          <ul>
+            <li class='event_table_days_header'>
+              <label class="event_label">{{"YOIL" | translate}}</label>
+            </li>
+            <li class='event_table_days_header'>
+              <select class='form-control event_day_select dropdown-box' ng-model='today_nvr' ng-options='c.num as (c.day|translate) for c in days' ng-change='getDay(today_nvr, "nvr")'></select>
+            </li>
+          </ul>
+        </div>
+        <div class='event_table'>
+          <ul>
+            <li class='event_table_header event_header_empty'>
+            </li>
+            <li class='event_table_header event_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+          </ul>
+          <ul>
+            <div class='record_div_style'>
+              <li class='record_table_header record_header record_schedule_cam' ng-class="{odd:$index % 2 == 0}" ng-repeat='arout in arout_NVR'>{{( arout.relay ? "R" : "AO " ) | translate}}{{arout.relay ? $index + 1 : ($index - arout_NVR_R + 1)}}</li>
+            </div>
+          </ul>
+          <div style='white-space: normal;' multiple-selection-zone pagetype="event_schedule_nvr" selectable-callback="nvr_schedule_callback_func">
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

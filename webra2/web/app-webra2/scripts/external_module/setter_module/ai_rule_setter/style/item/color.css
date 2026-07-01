@@ -1,0 +1,14 @@
+
+/* Color */
+color{
+  position:relative;
+}
+
+color .selected_color{
+  width : 15px;
+  height : 15px;
+}
+
+color .selected_color{
+  cursor:pointer;
+}

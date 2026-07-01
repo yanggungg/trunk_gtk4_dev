@@ -1,0 +1,15 @@
+<div class="webra-modal-header">
+  <h3 class="modal-title">{{"RESERVE" | translate}}</h3>
+</div>
+  <div class="webra-modal-body">
+    <form name="reserveform" class="webra-form">
+      <span class="webra-form-title">{{"TAG NAME" | translate}}</span>
+      <div class="webra-form-input">
+        <input type="text" class="input-box" ng-model="tagName" maxlength="14" virtual-keyboard/>
+      </div>
+    </form>
+  </div>
+<div class="webra-modal-footer">
+  <button class="button1 normal2" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="button1 normal1" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

@@ -1,0 +1,63 @@
+{
+  "camerasetup" : 
+    {
+      "brightness" : 10,
+      "contrast" : 20,
+      "hue" :  30,
+      "color" :  1,
+      "sharpness" : 11,
+      "wbmode" : 1,
+      "mwbmode" : 0
+    },
+  "exposure" : {
+      "exposuremode" : 1,
+      "agc" : "test",
+      "eshutter" : "2000",
+      "slow" : 1,
+      "maxagc" : 1,
+      "dciris" : 1,
+      "blc" : 1,
+      "daynnight" : 2,
+      "daynnight_sec" : 0
+    },
+  "streamsetup" : {
+      "first" : {
+        "codec" : 1,
+        "size" : "1280x1024",
+        "framerate" : 3,
+        "gop" : 40,
+        "bitrate" : "vbr",
+        "average" : 10000,
+        "mjpegquality" : 100,
+        "boostfps" : 25,
+        "boostgop" : "0"
+      },
+      "second" : {
+        "codec" : 1,
+        "size" : "640x360",
+        "framerate" : 30,
+        "gop" : 40,
+        "bitrate" : "cbr",
+        "average" : 10000,
+        "mjpegquality" : 100,
+        "boostfps" : 25,
+        "boostgop" : "0"
+      },
+      "third" : {
+        "codec" : 1,
+        "size" : "640x360",
+        "framerate" : 30,
+        "gop" : 40,
+        "bitrate" : "cbr",
+        "average" : 10000,
+        "mjpegquality" : 100,
+        "boostfps" : 25,
+        "boostgop" : "0"
+      },
+      "boostquality" : 1,
+      "antiflicker" : 1,
+      "videomirr" : "v_mirror",
+      "bandwidth" : 1,
+      "maxbandwidth" : 3020
+    }
+}

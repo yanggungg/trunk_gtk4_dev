@@ -1,0 +1,234 @@
+
+@import url(./clear.css);
+@import url(./item/color.css);
+@import url(./item/color_palette.css);
+@import url(./item/active.css);
+@import url(./item/type.css);
+@import url(./item/name.css);
+@import url(./item/detect_object_list.css);
+@import url(./item/checkable_item.css);
+@import url(./item/checkable_text.css);
+@import url(./item/checkable_image.css);
+@import url(./item/deletable_text.css);
+@import url(./item/plus.css);
+@import url(./item/detect_event.css);
+@import url(./item/closable_popup_item.css);
+@import url(./item/rule_add_list.css);
+@import url(./context_menu.css);
+@import url(./side_pannel.css);
+@import url(./log_prompt.css);
+
+
+ai_rule_setter{
+  display:flex;
+  flex-direction: column;
+  
+  border:1px solid black;
+  align-items: center;
+}
+
+ai_rule_setter .setter_top{
+  
+}
+
+ai_rule_setter .setter_content{
+  position: relative;
+
+  width:100%;
+  height: 480px;
+  aspect-ratio: 16 / 9;
+}
+ai_rule_setter .setter_content.narrow{
+  width:50%;
+  aspect-ratio: 9 / 16;
+}
+
+ai_rule_setter .setter_content.narrow side_pannel_list{
+  width:100%
+}
+
+ai_rule_setter .setter_content>*{
+  position:absolute;
+  left:0;
+  top:0;
+
+  width:100%;
+  height:100%;
+}
+
+
+ai_rule_setter .setter_content>.side_pannel_layer{
+}
+
+ai_rule_setter .setter_bottom{
+  display:block; 
+  height:150px;
+  width:100%;
+}
+
+ai_rule_setter *.flex{
+  display:flex !important;
+  justify-content:center;
+  align-items: center;
+}
+
+ai_rule_setter *.flex.vertical{
+  flex-direction: column;
+}
+
+ai_rule_setter *.flex.space_between{
+  justify-content: space-between;
+}
+
+ai_rule_setter *.hide{
+  display:none !important;
+}
+
+ai_rule_setter *.plat_shadow{
+  position:relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+}
+/* For more performance */
+ai_rule_setter *.plat_shadow::after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  content: "";
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 5px 5px rgba(0,0,0,0.28);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+}
+
+ai_rule_setter *.plat_shadow:hover::after {
+  opacity: 1;
+}
+
+ai_rule_setter button.plat_shadow:active::after{
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 5px 5px rgba(0,0,0,0.28) inset;
+  opacity: 1;
+}
+
+ai_rule_setter *.popup.drag{
+  transition: none;
+}
+
+ai_rule_setter *.popup .drag-bar{
+  display:none;
+
+  position:absolute;
+  left:0px;
+  top:0px;
+  
+  width:80%;
+  height:30px;
+
+  z-index:999;
+
+  cursor:move
+}
+ai_rule_setter *.popup.drag .drag-bar{
+  display:block ;
+}
+
+ai_rule_setter *.popup.drag.moving .drag-bar{
+  /* Needs very big size */
+  width:1000px;
+  height:500px;
+}
+
+ai_rule_setter *.popup{
+  position : absolute;
+  
+  transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  padding:10px;
+
+  border-radius: 2px;
+  background-color : rgba(255,255,255, 0.95);
+
+  z-index: 999;
+}
+
+ai_rule_setter *.closable{
+  padding-top : 30px;
+}
+
+ai_rule_setter *.closable>.close,
+ai_rule_setter *.closable>.pin{
+  position:absolute;
+  top:0px;
+  right:0px;
+
+  display: block;
+  width:15px;
+  height:15px;
+
+  cursor:pointer;
+  /* temporary attribute before applying background image  */
+  text-align: center;
+  line-height: 15px;
+  font-size:10px;
+  color:rgb(128,128,128);
+}
+
+ai_rule_setter *.closable>.close:hover,
+ai_rule_setter *.closable>.pin:hover{
+
+  /* temporary attribute before applying background image  */
+  color:black;
+}
+
+ai_rule_setter *.closable>.pin{
+  color : rgba(128,128,128, 0.5);
+  right : 15px;
+}
+
+ai_rule_setter *.closable>.pin.active{
+  color:black;
+}
+
+
+ai_rule_setter *.tooltip{
+  position:fixed;
+  left: 0px;
+  top : 0px;
+
+  display:flex;
+  flex-direction: column;
+  justify-content:center;
+  align-items: center;
+
+  background-color :rgba(64,64,64, 0.8);
+  color: white;
+  
+  opacity: 1;
+  
+}
+/* tooltip box arrow */
+ai_rule_setter *.tooltip:after {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	content: "";
+	height: 0;
+	width: 0;
+	pointer-events: none;
+  
+	border: 5px solid transparent;
+	border-top-color: rgba(64,64,64, 0.7);
+	margin-left: -5px;
+  z-index: 1000;
+
+}
+
+ai_rule_setter *.tooltip>*{
+  user-select: none;
+}
+
+ai_rule_setter .context_menu_clickable_layer{
+  position:relative;
+}

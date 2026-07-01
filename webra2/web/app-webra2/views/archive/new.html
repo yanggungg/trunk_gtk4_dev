@@ -1,0 +1,170 @@
+<!-- archiveNew.html -->
+<div ng-controller="ArchiveNewCtrl" class="new-archive">
+
+  <!-- left panel -->
+  <div class="left-panel">
+    <!-- DATEPICKER -->
+    <div webra-date-picker class="archivenew-datepicker"
+      ng-model="searchTime"
+      recording-data="true"
+      first-day-callback="btnCalendarFirst()"
+      last-day-callback="btnCalendarLast()"
+      today-callback="btnCalendarToday()"
+    ></div>
+    <!-- //DATEPICKER -->
+
+    <!-- FROM -->
+    <div class="archivenew-from webra-form" >
+      <span class="webra-form-title align-left">
+        {{ "FROM" | translate }}
+      </span>
+      <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="sectionStartTime" is-open="isOpenSectionStartTimepicker" datepicker-append-to-body="true">
+        <input type="text" class="output-box input-time" value="{{sectionStartTime.toString()}}" disabled/>
+        <button type="button" class="button2 input-button" ng-click="openSectionStartTimepicker($event)"><div class="search_datetime_icon"></div></button>
+      </div>
+    </div>
+    <!-- //FROM -->
+
+    <!-- TO -->
+    <div class="archivenew-to webra-form" >
+      <span class="webra-form-title align-left">
+        {{ "TO" | translate }}
+      </span>
+      <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="sectionEndTime" is-open="isOpenSectionEndTimepicker" datepicker-append-to-body="true">
+        <input type="text" class="output-box input-time" value="{{sectionEndTime.toString()}}" disabled/>
+        <button type="button" class="button2 input-button" ng-click="openSectionEndTimepicker($event)"><div class="search_datetime_icon"></div></button>
+      </div>
+    </div>
+    <!-- //TO -->
+
+    <div class="archivenew-devicename webra-form">
+      <span class="webra-form-title">{{ "DEVICE NAME" | translate }}</span>
+      <div class="webra-form-input">
+        <select class="dropdown-box" ng-model="deviceName" ng-options="media.title for (idx, media) in mediaList" ng-change="callback_mediadevice_change()" ng-value="PC" ng-disabled="status != 'none'"></select>
+      </div>
+    </div>
+
+    <!-- ARCHIVING FILTER -->
+    <div class="group-box archivenew-filter" ng-show="deviceName != mediaList['PC']">
+      <label class="item item-6">
+        <input type="checkbox" ng-model="archiveOptionLog" ng-checked="archiveOptionLog">
+        {{"LOG" | translate}}
+      </label>
+      <label class="item item-6">
+        <input type="checkbox" ng-model="archiveOptionCodec" ng-checked="archiveOptionCodec">
+        {{"CODEC" | translate}}
+      </label>
+      <label class="item item-6">
+        <input type="checkbox" ng-model="archiveOptionPlayer" ng-checked="archiveOptionPlayer">
+        {{"PLAYER" | translate}}
+      </label>
+      <label class="item item-6">
+        <input type="checkbox" ng-model="archiveOptionPoslog" ng-checked="archiveOptionPoslog">
+        {{"POS LOG" | translate}}
+      </label>
+    </div> <!-- // ARCHIVING FILTER -->
+
+    <!-- Archiving info -->
+    <div class="archivenew-info">
+      <span class="archivenew-infolabel">{{ "ARCHIVING INFO" | translate }}</span>
+      <input type="text" class="output-box archivenew-infooutput" ng-model="archiveInfo" disabled>
+      <button class="button3 pull-left" ng-click="btnRelease()">{{ "RELEASE" | translate }}</button>
+      <button class="button3 pull-right" ng-disabled="querying" ng-click="btnQuery()">{{ "QUERY" | translate }}</button>
+    </div><!-- // Archiving info -->
+  </div> <!-- // right panel -->
+
+  <!-- right panel -->
+  <div class="right-panel">
+    <div class="archivenew-channel">
+      <div>
+        <label class="ch_label">
+          <input type="checkbox" class="ch_input" id="checkChAll" ng-model="checkChAll" ng-change="changeCheckChAll()">
+          CH ALL  
+        </label>
+      </div>
+
+      <div ng-repeat="ch in deviceChannel" class="channel-select-unit">
+        <label class="ch_label">
+          <input type="checkbox" class="ch_input" id="checkCh{{ch.index}}" ng-model="ch.checked" ng-checked="ch.checked" ng-change="changeCheckCh(ch)">
+          CH {{ch.index + 1}}
+        </label>
+      </div>
+    </div>
+
+    <div class="timeline-regend-box pull-right"><!-- regend -->
+      <div class="timeline-regend-bg prerecording" ng-style="sq_prerecording" ></div>
+        <span class="timeline-regend-txt">{{ "PRE" | translate }}</span>
+        <div class="timeline-regend-bg continuous" ng-style="sq_continuous"></div>
+        <span class="timeline-regend-txt">{{ "CONTINUOUS" | translate }}</span>
+        <div class="timeline-regend-bg alarm" ng-style="sq_alarm"></div>
+        <span class="timeline-regend-txt">{{ "ALARM" | translate }}</span>
+        <div class="timeline-regend-bg motion" ng-style="sq_motion"></div>
+        <span class="timeline-regend-txt">{{ "MOTION" | translate }}</span>
+        <div class="timeline-regend-bg panic" ng-style="sq_panic"></div>
+        <span class="timeline-regend-txt">{{ "PANIC" | translate }}</span>
+    </div>
+
+    <canvas widget-timeline direction="horizontal" ch="ch" ng-model="searchTime"
+      playstick-time="playstickTime"
+      section-start-time="sectionStartTime"
+      section-end-time="sectionEndTime"
+      class="timeline"
+      mode="mode"
+      ch-label="true"
+      playdragable="false"
+      zoom-step="2"
+
+      contextmenu-click="timelineContextmenuClick(context)"
+      playstick-dclicked="timelinePlaystickDclicked(data)"
+      section-dclicked="timelineSectionDclicked(data)"
+    ></canvas>
+
+    <div class="timeline-ctl-button">
+      <div class="pull-left">
+        <a href="../bplayer.zip">
+          <span>
+            {{"DOWNLOAD BACKUP PLAYER" | translate}}
+          </span>
+        </a>
+        <br>
+        <a href="http://remotebackup.sequrinet.com" target="_blank">
+          <span>
+            {{"DOWNLOAD REMOTE BACKUP TOOL" | translate}}
+          </span>
+        </a>
+      </div>
+
+      <div class="pull-right">
+        <button class="button2" type="button" ng-click="btnRefresh()"><div class="search_refresh_icon"></div></button>
+        <div class="btn-divider"></div>
+        <button class="button2" type="button" ng-click="btnZoomOut()"><div class="search_zoomout_icon"></div></button>
+        <button class="button2" type="button" ng-click="btnZoomIn()"><div class="search_zoomin_icon"></div></button>
+        <div class="btn-divider"></div>
+        <button class="button2" type="button" ng-click="btnMoveLeft()"><div class="wrap_14px search_cal_first_icon"></div></button>
+        <button class="button2" type="button" ng-click="btnMoveRight()"><div class="wrap_14px search_cal_last_icon"></div></button>
+      </div>
+    </div>
+
+    <div class="thumbnail" style="display:none">
+      THUMBNAIL (8/8)
+      <div style="width:100%; height: 100%; border: 1px solid black">
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+        <div style="width: 23%; height:48%; margin: 0.5%; background-color: black; float: left"></div>
+      </div>
+    </div>
+  </div> <!-- // right panel -->
+
+  <!-- bottom button set -->
+  <div class="bottom-panel">
+    <div class="archive-ctl-btn pull-right">
+      <button ng-disabled="!validArchData || querying" class="button1 normal1" ng-click="btnBurn()" ng-hide="hideExport()">{{ "EXPORT" | translate }}</button>
+      <button ng-disabled="!validArchData || querying" class="button1 normal2" ng-click="btnReserve()">{{ "RESERVE" | translate }}</button>
+    </div>
+  </div> <!-- // bottom button set -->
+</div> <!-- // archiveNew.html -->

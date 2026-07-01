@@ -1,0 +1,123 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.dva.D$$.sched",
+            "param": "$$/sched"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.dva.D$$.roi",
+            "param": "$$/roi"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.fisheye_itx.F$$.act",
+            "param": "$$/fisheye_act"
+          }
+        ]
+      }, {
+        "type": "API",
+        "id": "comaptibility_get_camprofile",
+        "param": "profile"
+      }, {
+        "type": "API",
+        "id": "camera/dlva/get",
+        "param": "dlva"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "cam.dva.D$$.roi",
+            "param": "$$/roi"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.dva.D$$.sched",
+            "param": "$$/sched"
+          }
+        ]
+      }, {
+        "type": "API",
+        "id": "camera/dlva/set",
+        "param": "dlva"
+      }, {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  },
+  "get_dlva": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera/dlva/get",
+          "param": "dlva"
+        }
+      ]
+    }
+  },
+  "set_dlva": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera/dlva/set",
+          "param": "dlva"
+        }
+      ]
+    }
+  },
+  "open": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera/dlva/open",
+          "param": "dlva"
+        }
+      ]
+    }
+  },
+  "change": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera/dlva/change",
+          "param": "dlva"
+        }
+      ]
+    }
+  },
+  "close": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera/dlva/close",
+          "param": "dlva"
+        }
+      ]
+    }
+  }
+}
+  

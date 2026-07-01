@@ -1,0 +1,84 @@
+<div ng-controller="AlarmCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+   
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{ Lang["Alarm Input Settings"] || "Alarm Input Settings"}}</legend>
+        
+        <label class="control-label setup_event_margin_left setup_event_margin_top"  ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:
+          <select style="width:auto;"  ng-model="channelCountSelected" ng-change="channelChange()" id="channel" ng-show="dvrMaxCH!=1" integer>
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+            <option value="4">5</option>
+            <option value="5">6</option>
+            <option value="6">7</option>
+            <option value="7">8</option>
+            <option value="8">9</option>
+            <option value="9">10</option>
+            <option value="10">11</option>
+            <option value="11">12</option>
+            <option value="12">13</option>
+            <option value="13">14</option>
+            <option value="14">15</option>
+            <option value="15">16</option>
+          </select> {{data['ch'+channelCountSelected+'_title']}}</label>
+
+          <label class="checkbox setup_event_margin_left " style="width:30px;">
+            <input type="checkbox" ng-checked="selectChannel_enable" ng-model="selectChannel_enable" ng-change="callbackData();$emit('settingChanged');" boolean />
+              {{ Lang["Enabled"] || "Enabled"}}
+          </label>
+
+          <label class="control-label setup_event_margin_left setup_label_area" style="width:80px;">{{Lang["Polarity"] || "Polarity"}} :
+          </label>
+          
+          <div class="setup_input_area">
+          <select style="width:auto;" ng-model="polarity" ng-change="callbackData();$emit('settingChanged');" integer>
+            <option value="0">{{Lang["Normally Open"] || "Normally Open"}}</option>
+            <option value="1">{{Lang["Normally Close"] || "Normally Close"}}</option>
+          </select>
+          <div>
+
+          <label class="control-label setup_event_margin_left setup_label_area" style="width:80px;">{{Lang["Supervised"] || "Supervised"}} :
+          </label>
+          <div class="setup_input_area">
+            <select style="width:auto;" ng-model="supervised" ng-change="callbackData();$emit('settingChanged');" integer>
+              <option value="0">False</option>
+              <option value="1">True</option>
+            </select>          
+          <div>
+
+
+          <div class="setup_event_seconds">
+            {{Lang["Seconds"] || "Seconds"}}
+          </div>
+
+          <div class="setup_event_slider_table">
+            <label class="control-label setup_event_margin_left setup_event_slider_label setup_label_area" style="width:80px;">{{Lang["Dwell Time"] || "Dwell Time"}}:
+            </label>
+
+            <div id="dwell_slider" class="setup_event_slider" />
+            <div class="setup_event_dwelltime_input">
+              <input type="number" class="setup_event_dwelltime_inputtext" ng-model="dwell" ng-change="dwellTime();$emit('settingChanged');"  step="0.1" />
+            </div>
+            
+          </div>
+          
+    </fieldset>
+
+
+    
+    <div class="btn-div">
+      <Button class="setting-btn" ng-click="dbSet()">{{Lang["Save"] || "Save"}}</Button>
+      <Button class="setting-btn" ng-click="dbReset()">{{Lang["Reset"] || "Reset"}}</Button>
+    </div>
+    
+</div>

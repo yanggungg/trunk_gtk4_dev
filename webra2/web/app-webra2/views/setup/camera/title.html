@@ -1,0 +1,28 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/title'})"> 
+  <div id="ViewController" ng-controller="SetupCameraTitleCtrl">
+    <fieldset>
+      <div alert ng-model='alert' type='danger' ng-show='valid_name'>{{"Please Enter valid name" | translate}}</div>
+
+      <table class='webra-table'>
+        <thead>
+          <tr>
+            <th>
+              {{"CHANNEL" | translate}}
+            </th>
+            <th>
+              {{"CAMERA TITLE" | translate}}
+            </th>
+          </tr>
+        </thead>
+        <tr ng-repeat='ch in chs'>
+          <td>
+            {{$index + 1}}
+          </td>
+          <td>
+            <input type='text' class='input-box camera_title' maxlength='16' ng-model="ch.name" ng-change="updateTitle($index, ch.name)" data-ng-trim="false"/>
+          </td>
+        </tr>
+      </table>
+    </fieldset>
+  </div>
+</div>

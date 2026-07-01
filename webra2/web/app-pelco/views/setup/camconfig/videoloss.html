@@ -1,0 +1,50 @@
+<div ng-controller="VideolossCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+   <span class="control-label" style="margin-left:40px;margin-right:5px;" ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:</span>
+        <select style="width:auto;"  ng-model="channelCountSelected" ng-options="c.num for c in channelCount" ng-change="channelChange()" ng-show="dvrMaxCH!=1">
+        <option>1</option>
+      </select> <span style="margin:6px;" ng-show="dvrMaxCH!=1">{{videolossData.camname['ch'+(channelCountSelected.num)+'_title']}}</span>
+   
+        <table class="network-table">
+          <!-- <tr>
+            <td>
+              <label class="control-label" >Video Loss Alarm :
+              </label>
+            </td>
+            <td style="float:left;">
+               <input type="radio" ng-model="videolossData['ch'+channelCountSelected.num].buzzer" value="1" style="margin:4px;" ng-change="$emit('settingChanged');">{{Lang["Enabled"] || "Enabled"}}</input>
+               <input type="radio" ng-model="videolossData['ch'+channelCountSelected.num].buzzer" value="0" style="margin:4px;" ng-change="$emit('settingChanged');">{{Lang["Disabled"] || "Disabled"}}</input>
+            </td>
+          </tr> -->
+          
+          <tr>
+            <td>
+              <label class="control-label" >{{Lang["Delay before alarm"] || "Delay before alarm"}} :
+              </label>
+            </td>
+            <td style="float:left;">
+              <input type="number" style="width:30px;" ng-model="videolossData['ch'+channelCountSelected.num].interval" ng-change="validate();$emit('settingChanged');" ng-keypress="onlyNumber()"></input>
+              {{Lang["Seconds"] || "Seconds"}}
+            </td>
+          </tr>
+          
+        </table>
+     
+
+
+    
+    <div class="btn-div">
+              <Button class="setting-btn" ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

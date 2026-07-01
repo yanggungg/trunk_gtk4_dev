@@ -1,0 +1,27 @@
+.detect_object_list{
+  display:flex;
+  height : 110%;
+  flex-wrap : wrap;
+  justify-content : space-around;
+
+  text-align: center;
+}
+
+.detect_object_list>*{
+  flex-basis: auto;
+  margin-right : 7px;
+  margin-bottom : 3px;
+}
+
+.detect_object_list checkable_text>.item_text{
+  background-color : #FFFFFF;
+}
+
+.detect_object_list checkable_text>.item_text:active,
+.detect_object_list checkable_text>input:checked + .item_text:active {
+  background-color : #AAAAAA3A;
+}
+
+.detect_object_list checkable_text>input:checked + .item_text{
+  background-color : #AAAAAA3A;
+}

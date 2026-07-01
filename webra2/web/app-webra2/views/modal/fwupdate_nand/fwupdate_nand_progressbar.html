@@ -1,0 +1,22 @@
+<div class="modal-header">
+    <h3 class="modal-title">{{"NETWORK F/W UPGRADE" | translate}}</h3>
+  </div>
+  <div class="modal-body">
+    <div id="nand_information">
+      <!-- progress image -->
+      <div>
+        <img src="../images/images/busy.gif" id='nand_progress_image'>
+      </div>
+
+      <!-- nand firmawre progress guide -->
+      <div id="nand_progress_note">
+          <div><span "nand_info_progress_note">{{"NOTE" | translate}}</span></div>
+          <div><span "nand_info_progress_guide1">{{"Please do not close the current browser window." | translate}}</span></div>
+          <div><span "nand_info_progress_guide2">{{"Do not close the firmware server." | translate}}</span></div>
+      </div>
+  
+  </div>
+  <div class="modal-footer">
+    <!-- <button class="btn btn-default" ng-disabled="btn_upgrade_lock" ng-click="onClickNandUpgrade()">{{"FW UPGRADE" | translate }}</button> -->
+    <!-- <button class="btn btn-default" ng-disabled="btn_cancel_lock" ng-click="cancel()">{{ "CLOSE" | translate }}</button> -->
+  </div>

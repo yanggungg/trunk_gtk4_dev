@@ -1,0 +1,11 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"CONFIRM" | translate}}</h3>
+</div>
+<div class="modal-body">
+  {{ modal_text | translate}}
+</div>
+<div class="modal-footer">
+  <button class="button1 normal2" ng-click="ok()" ng-disabled="disabled_ok_btn" ng-hide="hide_ok_btn">{{"OK" | translate}}</button>
+  <button class="button1 normal1" ng-click="close()" ng-disabled="disabled_ok_btn" ng-hide="hide_ok_btn">{{"CANCEL" | translate}}</button>
+</div>
+</div>

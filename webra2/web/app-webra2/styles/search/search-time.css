@@ -1,0 +1,100 @@
+.search .time-search {
+}
+
+.search .time-search .playstick-timepicker {
+  margin-bottom: 20px;
+}
+
+.search .time-search .playstick-timepicker input{
+  width: 221px;
+  height: 24px;
+}
+
+.search .time-search .playstick-timepicker button{
+  height: 24px;
+  width: 36px;
+}
+
+.search .time-search .preview-label {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  color: #444c55;
+  margin-bottom:8px;
+}
+
+.search .time-search .preview-player {
+  width: 262px;
+  height:170px;
+  background-color: black;
+  margin-bottom: 6px;
+  border: 1px solid #273b57
+}
+
+.search .time-search .timeline-regend-box {
+  margin: 6px 0px 10px 0px;
+  height: 14px;
+  line-height: 14px;
+}
+
+.search .time-search .timeline-regend-bg {
+  height:14px;
+  width: 14px;
+  float: left;
+  margin-left: 30px;
+}
+
+.search .time-search .timeline-regend-txt {
+  float: left;
+  margin-left: 6px;
+}
+
+.search .time-search .timeline-regend-bg.prerecording  {background-color:#00ff00;}
+.search .time-search .timeline-regend-bg.continuous    {background-color:#2c5a27;}
+.search .time-search .timeline-regend-bg.alarm         {background-color:#fe0000;}
+.search .time-search .timeline-regend-bg.motion        {background-color:#00befe;}
+.search .time-search .timeline-regend-bg.panic         {background-color:#fbfe00;}
+
+.search .time-search .timeline {
+  height: 250px;
+  width: 100%;
+}
+
+.search .time-search .timeline-ctl-button {
+  height: 24px;
+  margin-bottom: 54px;
+}
+
+.search .time-search .preview-label select {
+  width: 145px;
+}
+
+.search .time-search .timeline-ctl-button button{
+  height: 24px;
+  width: 50px;
+  padding: 0px 13px 0px 13px;
+}
+
+.search .time-search .timeline-ctl-button button .wrap_14px{
+  margin: 5px;
+}
+
+.search .time-search .timeline-ctl-button .btn-divider{
+  display: inline-block;
+  width: 10px;
+}
+
+.search .time-search .timeline-ctl-button i {
+  width: 24px;
+  height: 24px;
+}
+
+.search .time-search .thumbnail-label {
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 10px;
+    line-height: 10px;
+    color: #444c55;
+    margin-bottom:8px;
+}
+
+.search .time-search .thumbnail-preview {
+  height: 170px;
+}

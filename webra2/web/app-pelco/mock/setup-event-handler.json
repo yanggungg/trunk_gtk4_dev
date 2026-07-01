@@ -1,0 +1,238 @@
+{
+  "maxevent" : 8,
+  "handler":[{
+        "id" : "1",
+        "name" : "HANDLER 1",
+        "handler" : "FTP2",
+        "source" : "2",
+        "schedule" : "127",
+        "starttime" : "2200",
+        "endtime" : "2300"
+    },
+    {
+        "id" : "2",
+        "name" : "HANDLER 2",
+        "handler" : "SDCARD4",
+        "source" : "1",
+        "schedule" : "64",
+        "starttime" : "1234",
+        "endtime" : "1321"
+    }
+    ],
+  "source":[{
+        "id" : "1",
+        "name" : "source 1",
+        "source" : "MOTION",
+        "schedule" : "127",
+        "starttime" : "0912",
+        "endtime" : "1500"
+    },
+    {
+        "id" : "2",
+        "name" : "source 2",
+        "source" : "ALARM2",
+        "schedule" : "64",
+        "starttime" : "0900",
+        "endtime" : "2100"
+    }
+    ],
+  "sourcelist":{
+    "list":[{
+        "name" : "SYSTEM",
+        "id" : "1",
+        "on" : true,
+        "sublist":[{
+            "name" : "SYSTEM1",
+            "id" : "test11",
+            "on" : true
+        },
+        {
+            "name" : "SYSTEM2",
+            "id" : "SYSTEM2",
+            "on" : true
+        },
+        {
+            "name" : "SYSTEM3",
+            "id" : "SYSTEM3",
+            "on" : false
+        },
+        {
+            "name" : "SYSTEM4",
+            "id" : "SYSTEM4",
+            "on" : true
+        }]
+      },
+      {
+        "name" : "ALARM",
+        "id" : "2",
+        "on" : true,
+        "sublist":[{
+            "name" : "ALARM1",
+            "id" : "ALARM1",
+            "on" : true
+        },
+        {
+            "name" : "ALARM2",
+            "id" : "ALARM2",
+            "on" : true
+        },
+        {
+            "name" : "ALARM3",
+            "id" : "ALARM3",
+            "on" : false
+        },
+        {
+            "name" : "ALARM4",
+            "id" : "ALARM4",
+            "on" : true
+        }]
+      },
+      {
+        "name" : "TIMER",
+        "id" : "3",
+        "on" : true,
+        "sublist":[{
+            "name" : "TIMER1",
+            "id" : "TIMER1",
+            "on" : true
+        },
+        {
+            "name" : "TIMER2",
+            "id" : "TIMER2",
+            "on" : true
+        },
+        {
+            "name" : "TIMER3",
+            "id" : "TIMER3",
+            "on" : false
+        },
+        {
+            "name" : "TIMER4",
+            "id" : "TIMER4",
+            "on" : true
+        }]
+      },
+      {
+        "name" : "VA",
+        "id" : "4",
+        "on" : true,
+        "sublist":[{
+            "name" : "MOTION",
+            "id" : "MOTION",
+            "on" : true
+        },
+        {
+            "name" : "TAMPER",
+            "id" : "TAMPER",
+            "on" : true
+        },
+        {
+            "name" : "ANALYTICS",
+            "id" : "ANALYTICS",
+            "on" : false
+        }]
+      }]
+  },
+  "handlerlist":{
+    "list":[{
+        "name" : "FTP",
+        "id" : "1",
+        "on" : true,
+        "sublist":[{
+            "name" : "FTP1",
+            "id" : "FTP1",
+            "on" : true
+        },
+        {
+            "name" : "FTP2",
+            "id" : "FTP2",
+            "on" : true
+        },
+        {
+            "name" : "FTP3",
+            "id" : "FTP3",
+            "on" : false
+        },
+        {
+            "name" : "FTP4",
+            "id" : "FTP4",
+            "on" : true
+        }]
+      },
+      {
+        "name" : "E-MAIL",
+        "id" : "2",
+        "on" : true,
+        "sublist":[{
+            "name" : "MAIL1",
+            "id" : "MAIL1",
+            "on" : true
+        },
+        {
+            "name" : "MAIL2",
+            "id" : "MAIL2",
+            "on" : true
+        },
+        {
+            "name" : "MAIL3",
+            "id" : "MAIL3",
+            "on" : false
+        },
+        {
+            "name" : "MAIL4",
+            "id" : "MAIL4",
+            "on" : true
+        }]
+      },
+      {
+        "name" : "RELAY",
+        "id" : "3",
+        "on" : true,
+        "sublist":[{
+            "name" : "RELAY1",
+            "id" : "RELAY1",
+            "on" : true
+        },
+        {
+            "name" : "RELAY2",
+            "id" : "RELAY2",
+            "on" : true
+        },
+        {
+            "name" : "RELAY3",
+            "id" : "RELAY3",
+            "on" : false
+        },
+        {
+            "name" : "RELAY4",
+            "id" : "RELAY4",
+            "on" : true
+        }]
+      },
+      {
+        "name" : "SD CARD",
+        "id" : "4",
+        "on" : false,
+        "sublist":[{
+            "name" : "SD CARD1",
+            "id" : "SDCARD1",
+            "on" : true
+        },
+        {
+            "name" : "SD CARD2",
+            "id" : "SDCARD2",
+            "on" : true
+        },
+        {
+            "name" : "SD CARD3",
+            "id" : "SDCARD3",
+            "on" : false
+        },
+        {
+            "name" : "SD CARD4",
+            "id" : "SDCARD4",
+            "on" : true
+        }]
+      }]
+  }
+}

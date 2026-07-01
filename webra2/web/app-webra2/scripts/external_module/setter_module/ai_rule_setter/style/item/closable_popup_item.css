@@ -1,0 +1,10 @@
+.context_menu_contents .closable.popup .button_wrapper{
+  display:flex;
+  justify-content: space-around;
+
+  margin-top:10px;
+}
+
+.context_menu_contents .closable.popup .button_wrapper>button{
+  width:45%;
+}

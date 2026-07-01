@@ -1,0 +1,264 @@
+<div ng-controller="SearchPosCtrl" class="pos-search">
+  <div class="left-panel">
+    <div class="poslog-from webra-form" >
+      <span class="webra-form-title align-left">
+        {{ "FROM" | translate }}
+      </span>
+      <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="starttime" is-open="isOpenFromTimepicker" datepicker-append-to-body="true">
+        <input type="text" class="output-box" value="{{starttime.toString()}}" disabled/>
+        <button type="button" class="button2" ng-click="openFromTimepicker($event)"><div class="search_datetime_icon"></div></button>
+      </div>
+    </div>
+
+    <div class="poslog-to webra-form" >
+      <span class="webra-form-title align-left">
+        {{ "TO" | translate }}
+      </span>
+      <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="endtime" is-open="isOpenToTimepicker" datepicker-append-to-body="true">
+        <input type="text" class="output-box" value="{{endtime.toString()}}" disabled/>
+        <button type="button" class="button2" ng-click="openToTimepicker($event)"><div class="search_datetime_icon"></div></button>
+      </div>
+    </div>
+
+    <fieldset class="group-box poslog-channel">
+      <legend>{{ "CHANNEL" | translate }}</legend>
+      <div class="item item-12 item-border-bottom">
+        <input type="checkbox" ng-model="allcheckbox" boolean ng-click="all_checkbox1()" ng-init="all_checkbox1()"/>
+        <label for="allcheckbox">{{"ALL" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" ng-model="ch01_btn" ng-checked="ch01_btn" ng-change="changeHandlerChannel(0)" boolean/>
+        <label for="ch01_btn">{{"CH01" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" ng-model="ch02_btn" ng-checked="ch02_btn" ng-change="changeHandlerChannel(1)" boolean/>
+        <label for="ch02_btn">{{"CH02" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" ng-model="ch03_btn" ng-checked="ch03_btn" ng-change="changeHandlerChannel(2)" boolean/>
+        <label for="ch03_btn">{{"CH03" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" ng-model="ch04_btn" ng-checked="ch04_btn" ng-change="changeHandlerChannel(3)" boolean/>
+        <label for="ch04_btn">{{"CH04" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 4">
+        <input type="checkbox" ng-model="ch05_btn" ng-checked="ch05_btn" ng-change="changeHandlerChannel(4)" boolean/>
+        <label for="ch05_btn">{{"CH05" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 4">
+        <input type="checkbox" ng-model="ch06_btn" ng-checked="ch06_btn" ng-change="changeHandlerChannel(5)" boolean/>
+        <label for="ch06_btn">{{"CH06" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 4">
+        <input type="checkbox" ng-model="ch07_btn" ng-checked="ch07_btn" ng-change="changeHandlerChannel(6)" boolean/>
+        <label for="ch07_btn">{{"CH07" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 4">
+        <input type="checkbox" ng-model="ch08_btn" ng-checked="ch08_btn" ng-change="changeHandlerChannel(7)" boolean/>
+        <label for="ch08_btn">{{"CH08" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 8">
+        <input type="checkbox" ng-model="ch09_btn" ng-checked="ch09_btn" ng-change="changeHandlerChannel(8)" boolean/>
+        <label for="ch09_btn">{{"CH09" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 8">
+        <input type="checkbox" ng-model="ch10_btn" ng-checked="ch10_btn" ng-change="changeHandlerChannel(9)" boolean/>
+        <label for="ch10_btn">{{"CH10" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 8">
+        <input type="checkbox" ng-model="ch11_btn" ng-checked="ch11_btn" ng-change="changeHandlerChannel(10)" boolean/>
+        <label for="ch11_btn">{{"CH11" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 8">
+        <input type="checkbox" ng-model="ch12_btn" ng-checked="ch12_btn" ng-change="changeHandlerChannel(11)" boolean/>
+        <label for="ch12_btn">{{"CH12" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 8">
+        <input type="checkbox" ng-model="ch13_btn" ng-checked="ch13_btn" ng-change="changeHandlerChannel(12)" boolean/>
+        <label for="ch13_btn">{{"CH13" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 8">
+        <input type="checkbox" ng-model="ch14_btn" ng-checked="ch14_btn" ng-change="changeHandlerChannel(13)" boolean/>
+        <label for="ch14_btn">{{"CH14" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 8">
+        <input type="checkbox" ng-model="ch15_btn" ng-checked="ch15_btn" ng-change="changeHandlerChannel(14)" boolean/>
+        <label for="ch15_btn">{{"CH15" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch16_btn" ng-checked="ch16_btn" ng-change="changeHandlerChannel(15)" boolean/>
+        <label for="ch16_btn">{{"CH16" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch17_btn" ng-checked="ch17_btn" ng-change="changeHandlerChannel(16)" boolean/>
+        <label for="ch17_btn">{{"CH17" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch18_btn" ng-checked="ch18_btn" ng-change="changeHandlerChannel(17)" boolean/>
+        <label for="ch18_btn">{{"CH18" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch19_btn" ng-checked="ch19_btn" ng-change="changeHandlerChannel(18)" boolean/>
+        <label for="ch19_btn">{{"CH19" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch20_btn" ng-checked="ch20_btn" ng-change="changeHandlerChannel(19)" boolean/>
+        <label for="ch20_btn">{{"CH20" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch21_btn" ng-checked="ch21_btn" ng-change="changeHandlerChannel(20)" boolean/>
+        <label for="ch21_btn">{{"CH21" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch22_btn" ng-checked="ch22_btn" ng-change="changeHandlerChannel(21)" boolean/>
+        <label for="ch22_btn">{{"CH22" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch23_btn" ng-checked="ch23_btn" ng-change="changeHandlerChannel(22)" boolean/>
+        <label for="ch23_btn">{{"CH23" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch24_btn" ng-checked="ch24_btn" ng-change="changeHandlerChannel(23)" boolean/>
+        <label for="ch24_btn">{{"CH24" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch25_btn" ng-checked="ch25_btn" ng-change="changeHandlerChannel(24)" boolean/>
+        <label for="ch25_btn">{{"CH25" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch26_btn" ng-checked="ch26_btn" ng-change="changeHandlerChannel(25)" boolean/>
+        <label for="ch26_btn">{{"CH26" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch27_btn" ng-checked="ch27_btn" ng-change="changeHandlerChannel(26)" boolean/>
+        <label for="ch27_btn">{{"CH27" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch28_btn" ng-checked="ch28_btn" ng-change="changeHandlerChannel(27)" boolean/>
+        <label for="ch28_btn">{{"CH28" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch29_btn" ng-checked="ch29_btn" ng-change="changeHandlerChannel(28)" boolean/>
+        <label for="ch29_btn">{{"CH29" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch30_btn" ng-checked="ch30_btn" ng-change="changeHandlerChannel(29)" boolean/>
+        <label for="ch30_btn">{{"CH30" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch31_btn" ng-checked="ch31_btn" ng-change="changeHandlerChannel(30)" boolean/>
+        <label for="ch31_btn">{{"CH31" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="max_channel > 16">
+        <input type="checkbox" ng-model="ch32_btn" ng-checked="ch32_btn" ng-change="changeHandlerChannel(31)" boolean/>
+        <label for="ch32_btn">{{"CH32" | translate}}</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group-box poslog-item">
+      <legend>{{ "ITEM KEYWORD" | translate }}</legend>
+      <div>
+        <lable class="item item-12">
+          <input type="text" class="input-box" ng-model="search_text0"  maxlength='64' size='10' />
+        </lable>
+      </div>
+      <div>
+        <lable class="item">
+          <select class="dropdown-box" ng-model="operation0" ng-disabled="!search_text0" integer>
+            <option value=0>{{ "AND" | translate }}</option>
+            <option value=1>{{ "OR" | translate }}</option>
+          </select>
+          <input type="text" class="input-box" ng-model="search_text1"  maxlength='64' size='10' ng-disabled="!search_text0"/>
+        </lable>
+      </div>
+      <div>
+        <lable class="item">
+          <select class="dropdown-box" ng-model="operation1" ng-disabled="!search_text0 || !search_text1" integer>
+            <option value=0>{{ "AND" | translate }}</option>
+            <option value=1>{{ "OR" | translate }}</option>
+          </select>
+          <input type="text" class="input-box" ng-model="search_text2"  maxlength='64' size='10' ng-disabled="!search_text0 || !search_text1"/>
+        </lable>
+      </div>
+      <div>
+        <label class="item item-12">
+          <input type="checkbox" ng-model="match_case" ng-checked="match_case" ng-init="match_case=false" ng-disabled="!search_text0" boolean>
+          <span>{{"MATCH CASE" | translate}}</span>
+        </label>
+      </div>
+      <div>
+        <label class="item item-12">
+          <input type="checkbox" ng-model="match_whole" ng-checked="match_whole" ng-init="match_whole=false" ng-disabled="!search_text0" boolean>
+          <span>{{"MATCH WHOLE WORD ONLY" | translate}}</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="poslog-search" >
+      <button type="button" class="button1" ng-click="get_posdata(0);">{{"SEARCH" | translate}}</button>
+    </div>
+
+    <div class="preview-label">
+      {{ 'PREVIEW' | translate }}
+    </div>
+    <div activex-Player page="preview_search" class='preview-player' id='activexplayer' ng-show='show_player == playerType.ACTIVEX '></div>
+    <div embedded-Player page="preview_search" class='preview-player' ng-show='show_player == playerType.EMBEDDED'></div>
+    <span class="preview-time">{{previewTime | webratime}}</span>
+  </div>
+
+  <div class="right-panel table_overflow" ng-init="init_poslog()">
+    <div class="webra-table-warpper">
+      <table class="webra-table webra-table-hover webra-table-border" ng-style="tableheight">
+        <thead>
+          <tr>
+            <th class="align-left webra-poslog-table-col1">{{ "TIME" | translate }}</th>
+            <th class="webra-poslog-table-col2">{{ "CHANNEL" | translate }}</th>
+            <th class="align-left webra-poslog-table-col3">{{ "ITEM" | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="pos in pos_data" ng-click="setPlaybackTime(pos.timestamp, 0, pos.channel, $index)" ng-dblclick="goPlaybackTime(pos.timestamp, 0)" ng-class="{'active': selectedIndex == $index}">
+            <td class="align-left webra-poslog-table-col1">{{pos.time | webratime}}</td>
+            <td class="webra-poslog-table-col2">{{pos.channel+1}}</td>
+            <td class="align-left webra-poslog-table-col3"><span class="webra-eventlog-table-contents">{{pos.text}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="search-table-ctl">
+      <div class="eventlog-orderby webra-form pull-left">
+        <span class="webra-form-title">
+          {{ "ORDER BY" | translate }}
+        </span>
+        <div class="webra-form-input">
+          <select class="form-control dropdown-box" ng-model="select_direction" ng-change="sort_option_change()" ng-init="sort_option = 0" integer>
+            <option value="0">{{"OLDEST" | translate}}</option>
+            <option value="1">{{"LATEST" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pull-right pos-pager">
+        <div ng-show="!select_direction">
+          <button ng-click="pageChanged(1)" class="button2"><div class="search_cal_first_icon"></div></button>
+          <button ng-click="pageChanged(0)" class="button2"><div class="search_cal_last_icon"></div></button>
+        </div>
+
+        <div ng-show="select_direction">
+          <button ng-click="pageChanged(0)" class="button2"><div class="search_cal_first_icon"></div></button>
+          <button ng-click="pageChanged(1)" class="button2"><div class="search_cal_last_icon"></div></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- bottom button set -->
+  <div class="bottom-panel">
+    <div class="search-ctl-btn pull-right">
+      <button class="button1 normal1" type="button" ng-disabled="pb_starttime == 0" ng-click="goPlaybackTime(pb_starttime, 0)">{{ "PLAYBACK" | translate }}</button>
+    </div>
+  </div> <!-- // bottom button set -->
+</div>

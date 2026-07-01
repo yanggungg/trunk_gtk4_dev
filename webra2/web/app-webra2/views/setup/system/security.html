@@ -1,0 +1,102 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'system/security'})">
+  <div id="ViewController" ng-controller="SetupSystemSecurityCtrl">
+    <fieldset>
+
+      <div ng-show="display_data_security_title">
+        <h4 class="titleText"><span>|</span> {{"DATA SECURITY" | translate}}</h4>
+      </div>
+
+      <div class='control-group' ng-show="_is_support_password_check_when_search()">
+        <label class='control-label'>{{"PASSWORD CHECK WHEN SEARCH/BACKUP" | translate}}</label>
+        <div class='controls'>
+          <!--<select class='dropdown-box form-control' ng-model='login_search'  ng-change='set_login_search_arch(login_search)' boolean>-->
+          <select class='dropdown-box form-control' ng-model='data.login_search_arch' boolean>
+            <option value=0>{{"OFF" | translate}}</option>
+            <option value=1>{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group' ng-show="_is_support_dual_login()">
+        <label class='control-label'>{{"DOUBLE LOGIN" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.double_login' boolean>
+            <option value=0>{{"OFF" | translate}}</option>
+            <option value=1>{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"AUDIO SUPPORT" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='audio'  ng-change='set_audio(audio)' boolean>
+          <!--<select class='dropdown-box form-control' ng-model='data.security.support_audio' boolean>-->
+            <option value=0>{{"OFF" | translate}}</option>
+            <option value=1>{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"SNAPSHOT SUPPORT" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='snapshot'  ng-change='set_snapshot(snapshot)' boolean>
+          <!--<select class='dropdown-box form-control' ng-model='data.security.support_snapshot' boolean>-->
+            <option value=0>{{"OFF" | translate}}</option>
+            <option value=1>{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group' ng-hide="true">
+        <label class='control-label'>{{"DIAGNOSTIC DATA" | translate}}</label>
+        <div class='controls'>
+          <!-- <button type='button' class="button2" ng-click="modal_open('debug_logs')">{{"SETUP" | translate}}</button> -->
+          <select class="dropdown-box form-control" ng-model="data.ftp.enable" integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+      
+      <div ng-show="display_account_security_title">
+        <h4 class="titleText"><span>|</span> {{"ACCOUNT SECURITY" | translate}}</h4>
+      </div>
+
+      <div class='control-group' ng-show="support_id_selection_method">
+        <label class='control-label'>{{"ID INPUT METHOD" | translate}}<br>({{"PASSWORD LOGIN" | translate}})</label>
+        <div class='controls'>
+          <!--<select class='dropdown-box form-control' ng-model='id_input_method' ng-change='set_id_input_method(id_input_method)' integer>-->
+          <select class='dropdown-box form-control' ng-model='data.id_input_mode' integer>
+            <option value=0>{{"ID SELECTION METHOD" | translate}}</option>
+            <option value=1>{{"DIRECT INPUT METHOD" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group' ng-show="support_user_id_rule">
+        <label class='control-label'>{{"ENHANCED USER ID RULE" | translate}}</label>
+        <div class='controls'>
+          <!--<select class='dropdown-box form-control' ng-model='enhanced_id' ng-change='set_enhanced_id(enhanced_id)' boolean>-->
+          <select class='dropdown-box form-control' ng-model='data.enhanced_id' boolean>
+            <option value=0>{{"OFF" | translate}}</option>
+            <option value=1>{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group' ng-show="support_pass_rule">
+        <label class='control-label'>{{"ENHANCED PASSWORD RULE" | translate}}</label>
+        <div class='controls'>
+          <!--<select class='dropdown-box form-control' ng-model='enhanced_pwd' ng-change='set_enhanced_pwd(enhanced_pwd)' boolean>-->
+          <select class='dropdown-box form-control' ng-model='data.enhanced_pw' boolean>
+            <option value=0>{{"OFF" | translate}}</option>
+            <option value=1>{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+    </fieldset>
+  </div>
+</div>

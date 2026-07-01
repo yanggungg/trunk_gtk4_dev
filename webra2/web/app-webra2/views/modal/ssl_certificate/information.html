@@ -1,0 +1,25 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{ title }}</h3>
+</div>
+<div class="modal-body">
+  <div class="add_margin_top_10px">
+    <div class="add_margin_top_10px cert_info_item">
+      <div>{{ "ISSUER" | translate }}</div>
+      <input type="text" ng-model="info.issuer" disabled="true" class="add_margin_left_10px add_text_align_center cert_info">
+    </div>
+    <div class="add_margin_top_10px cert_info_item">
+      <div>{{ "SUBJECT" | translate }}</div>
+      <input type="text" ng-model="info.subject" disabled="true" class="add_margin_left_10px add_text_align_center cert_info">
+    </div>
+    <div class="add_margin_top_10px cert_info_item">
+      <div>{{ "VALID FROM" | translate }}</div>
+      <input type="text" ng-model="info.from" disabled="true" class="cert_info2 add_margin_right_10px">
+      ~
+      <input type="text" ng-model="info.to" disabled="true" class="cert_info2">
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-default" ng-disabled="" ng-click="close()">{{ "CLOSE" | translate }}</button>
+</div>

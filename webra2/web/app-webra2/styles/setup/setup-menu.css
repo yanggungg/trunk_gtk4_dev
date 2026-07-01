@@ -1,0 +1,395 @@
+@media screen and (min-width: 900px) {
+  .setup .setup-nav {
+    position: fixed;
+    font-size: 12px;
+    top: 45px;
+    left: 0px;
+    bottom: 0px;
+    width: 210px;
+    background-color: #172131;
+  }
+
+  .setup .setup-nav .accordion {
+    margin-top: 4px;
+  }
+
+  .setup .setup-nav .accordion-group {
+    border: 0px;
+    margin-bottom: 0px;
+    background-color: #172131;
+
+    -webkit-border-radius: 0px;
+    -moz-border-radius: 0px;
+     border-radius: 0px;
+
+  }
+
+  .accordion-heading .accordion-toggle {
+    display: block;
+    padding: 0px;
+  }
+
+  .setup .setup-nav .accordion-heading {
+    padding: 0px;
+    height: 39px;
+    border-bottom: 1px solid #172131;
+    line-height: 39px;
+    cursor: pointer;
+  }
+
+  .setup .setup-nav .accordion-heading a {
+    color: #818d9a;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading:hover {
+    background-color: #232d3e;
+  }
+
+  .setup .setup-nav .accordion-heading:hover a {
+    color: #b7cade;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading:focus {
+    background-color: #141b27;
+    -webkit-box-shadow: inset 0 0 2px #141b27;
+    -moz-box-shadow: inset 0 0 2px #141b27;
+    box-shadow: inset 0 0 2px #141b27;
+  }
+
+  .setup .setup-nav .accordion-heading:focus a {
+    color: #b7cade;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading.active {
+    background-color: #141b27;
+    border-top: 1px solid #121823;
+    border-bottom: 1px solid #141b27;
+    -webkit-box-shadow: inset 0 0 2px #141b27;
+    -moz-box-shadow: inset 0 0 2px #141b27;
+    box-shadow: inset 0 0 2px #141b27;
+  }
+
+  .setup .setup-nav .accordion-heading.active a {
+    color: #dd8200;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading:disabled,
+  .setup .setup-nav .accordion-heading.disabled {
+    background-color: #172131;
+    cursor: not-allowed;
+  }
+
+  .setup .setup-nav .accordion-heading:disabled a,
+  .setup .setup-nav .accordion-heading.disabled a {
+    color: #313b4c;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .setup-menu-icon {
+    margin: 7px 10px 7px 19px;
+    float: left;
+  }
+
+
+  .setup .setup-nav .setup-submenu-body {
+    border-bottom: 1px solid #121823;
+    background-color: #141b27;
+    padding-top: 5px;
+    padding-bottom: 14px;
+  }
+
+  .setup .setup-nav .accordion-inner {
+    height: 30px;
+    width: 100%;
+    line-height: 30px;
+    padding: 0px;
+    padding-left: 19px;
+    padding-right: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 0px;
+    border-top: 1px solid transparent;
+  }
+
+  .setup .setup-nav .accordion-inner a {
+    color: #b7cade;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .setup .setup-nav .accordion-inner:hover {
+    border-top: 1px solid #283448;
+    background-color: #232d3e;
+  }
+
+  .setup .setup-nav .accordion-inner:focus,
+  .setup .setup-nav .accordion-inner:active,
+  .setup .setup-nav .accordion-inner.active {
+    border-top: 1px solid #546f94;
+    background-color: #425774;
+  }
+
+  .setup .setup-nav .accordion-inner:focus a,
+  .setup .setup-nav .accordion-inner:active a,
+  .setup .setup-nav .accordion-inner.active a {
+    color:#ff9600;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-inner:focus:hover,
+  .setup .setup-nav .accordion-inner:active:hover,
+  .setup .setup-nav .accordion-inner.active:hover {
+    border-top: 1px solid #455f86;
+    background-color: #364b6a;
+  }
+
+  .setup .setup-nav .accordion-inner:focus:hover a,
+  .setup .setup-nav .accordion-inner:active:hover a,
+  .setup .setup-nav .accordion-inner.active:hover a {
+    color:#ffb026;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-inner.disabled {
+    background-color: transparent;
+  }
+
+  .setup .setup-nav .accordion-inner.disabled
+  .setup .setup-nav .accordion-inner.disabled:hover a {
+    color:#313b4c;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .setup .setup-nav .cursor_disabled {
+    color: #383D42;
+    cursor:default;
+  }
+
+  .setup .setup-nav .select-nav-subtitle {
+    display: inline-block;
+    width: 15px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+@media screen and (max-width: 900px) {
+  .setup .setup-nav {
+    /*position: fixed;*/
+    font-size: 12px;
+    /*top: 45px;*/
+    /*left: 0px;*/
+    /*bottom: 0px;*/
+    width: 100%;
+    background-color: #172131;
+    height: auto;
+    overflow: visible;
+  }
+
+  .setup .setup-nav .accordion {
+    margin-top: 4px;
+  }
+
+  .setup .setup-nav .accordion-group {
+    border: 0px;
+    margin-bottom: 0px;
+    background-color: #172131;
+
+    -webkit-border-radius: 0px;
+    -moz-border-radius: 0px;
+     border-radius: 0px;
+
+  }
+
+  .accordion-heading .accordion-toggle {
+    display: block;
+    padding: 0px;
+  }
+
+  .setup .setup-nav .accordion-heading {
+    padding: 0px;
+    height: 39px;
+    border-bottom: 1px solid #172131;
+    line-height: 39px;
+    cursor: pointer;
+  }
+
+  .setup .setup-nav .accordion-heading a {
+    color: #818d9a;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading:hover {
+    background-color: #232d3e;
+  }
+
+  .setup .setup-nav .accordion-heading:hover a {
+    color: #b7cade;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading:focus {
+    background-color: #141b27;
+    -webkit-box-shadow: inset 0 0 2px #141b27;
+    -moz-box-shadow: inset 0 0 2px #141b27;
+    box-shadow: inset 0 0 2px #141b27;
+  }
+
+  .setup .setup-nav .accordion-heading:focus a {
+    color: #b7cade;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading.active {
+    background-color: #141b27;
+    border-top: 1px solid #121823;
+    border-bottom: 1px solid #141b27;
+    -webkit-box-shadow: inset 0 0 2px #141b27;
+    -moz-box-shadow: inset 0 0 2px #141b27;
+    box-shadow: inset 0 0 2px #141b27;
+  }
+
+  .setup .setup-nav .accordion-heading.active a {
+    color: #dd8200;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-heading:disabled,
+  .setup .setup-nav .accordion-heading.disabled {
+    background-color: #172131;
+    cursor: not-allowed;
+  }
+
+  .setup .setup-nav .accordion-heading:disabled a,
+  .setup .setup-nav .accordion-heading.disabled a {
+    color: #313b4c;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .setup-menu-icon {
+    margin: 7px 10px 7px 19px;
+    float: left;
+  }
+
+
+  .setup .setup-nav .setup-submenu-body {
+    border-bottom: 1px solid #121823;
+    background-color: #141b27;
+    padding-top: 5px;
+    padding-bottom: 14px;
+  }
+
+  .setup .setup-nav .accordion-inner {
+    height: 30px;
+    width: 100%;
+    line-height: 30px;
+    padding: 0px;
+    padding-left: 19px;
+    padding-right: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 0px;
+    border-top: 1px solid transparent;
+  }
+
+  .setup .setup-nav .accordion-inner a {
+    color: #b7cade;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .setup .setup-nav .accordion-inner:hover {
+    border-top: 1px solid #283448;
+    background-color: #232d3e;
+  }
+
+  .setup .setup-nav .accordion-inner:focus,
+  .setup .setup-nav .accordion-inner:active,
+  .setup .setup-nav .accordion-inner.active {
+    border-top: 1px solid #546f94;
+    background-color: #425774;
+  }
+
+  .setup .setup-nav .accordion-inner:focus a,
+  .setup .setup-nav .accordion-inner:active a,
+  .setup .setup-nav .accordion-inner.active a {
+    color:#ff9600;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-inner:focus:hover,
+  .setup .setup-nav .accordion-inner:active:hover,
+  .setup .setup-nav .accordion-inner.active:hover {
+    border-top: 1px solid #455f86;
+    background-color: #364b6a;
+  }
+
+  .setup .setup-nav .accordion-inner:focus:hover a,
+  .setup .setup-nav .accordion-inner:active:hover a,
+  .setup .setup-nav .accordion-inner.active:hover a {
+    color:#ffb026;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .setup .setup-nav .accordion-inner.disabled {
+    background-color: transparent;
+  }
+
+  .setup .setup-nav .accordion-inner.disabled
+  .setup .setup-nav .accordion-inner.disabled:hover a {
+    color:#313b4c;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .setup .setup-nav .cursor_disabled {
+    color: #383D42;
+    cursor:default;
+  }
+
+  .setup .setup-nav .select-nav-subtitle {
+    display: inline-block;
+    width: 20px;
+  }
+
+  .setup .showNaviBtn {
+    width: 100%;
+  }
+
+}

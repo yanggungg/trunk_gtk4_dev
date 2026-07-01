@@ -1,0 +1,31 @@
+<div ng-controller="SetupCtrl" ng-init="dataUrl = {'get': 'mock/setup.json', 'set': 'test'}">
+    
+    <div ng-init="init()">
+      <ul class="nav nav-tabs" >
+          <li class="dropdown" id="{{menu.id}}_li" ng-repeat="menu in navData.menu" ng-mouseover="showMenu(menu.id)" ng-mouseleave="hideMenu(menu.id)" ng-class="activePage(menu.id)" ng-hide="checkGroup(menu.id)">
+           
+            <a ng-class="myBold(menu.id)" data-toggle="dropdown">
+              {{Lang[menu.title] || menu.title}}
+            </a>
+            
+            <ul id="{{menu.id}}_dropdown" class="dropdown-menu" >
+              <li ng-repeat="submenu in menu.submenu" class="dropdown-text" ng-hide="checkGroup_for_submenu(submenu.path)"><a class="dropdown-text-inner" ng-click="clickedSubNav(submenu.path,menu.id)" data-toggle="tab" title="{{Lang[submenu.title] || submenu.title}}" shape="">{{Lang[submenu.title] || submenu.title}}</a></li>
+              
+            </ul>
+          </li> 
+      </ul>
+  
+      <br>
+      <div class="tab-content well" style="background:#ffffff;border:none;">
+        <div id="image_setup" class="tab-pane active" >
+          <section class="default setup-box" ng-init="nocache()">
+            <article ng-include src="'views' + currentPageId + '.html?ver='+ver" class="height20"></article>
+          </section>
+          
+            
+          
+        </div>
+      </div>
+    </div>
+</div>
+      

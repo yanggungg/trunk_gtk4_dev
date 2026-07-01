@@ -1,0 +1,126 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "net.snmp.version",
+        "param": "version"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v2.communitystring",
+        "param": "v2/communitystring"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v2.trap_conf.address",
+        "param": "v2/conf_address"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v2.trap_conf.communitystring",
+        "param": "v2/conf_communitystring"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v3.engineid",
+        "param": "v3/engineid"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v3.userid",
+        "param": "v3/userid"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v3.user_auth",
+        "param": "v3/user_auth"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v3.user_auth_key",
+        "param": "v3/user_auth_key"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v3.user_priv",
+        "param": "v3/user_priv"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v3.user_priv_key",
+        "param": "v3/user_priv_key"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.snmp.v3.receiver_address",
+        "param": "v3/receiver_address"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "net.snmp.version",
+        "param": "version"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v2.communitystring",
+        "param": "v2/communitystring"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v2.trap_conf.address",
+        "param": "v2/conf_address"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v2.trap_conf.communitystring",
+        "param": "v2/conf_communitystring"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v3.engineid",
+        "param": "v3/engineid"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v3.userid",
+        "param": "v3/userid"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v3.user_auth",
+        "param": "v3/user_auth"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v3.user_auth_key",
+        "param": "v3/user_auth_key"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v3.user_priv",
+        "param": "v3/user_priv"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v3.user_priv_key",
+        "param": "v3/user_priv_key"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.snmp.v3.receiver_address",
+        "param": "v3/receiver_address"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "net"
+      }
+    ]
+  }
+}

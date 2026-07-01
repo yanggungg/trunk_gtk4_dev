@@ -1,0 +1,142 @@
+<div ng-controller="UserCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Authentication Mode"] || "Authentication Mode"}}</legend>
+        <input type="radio" ng-model="userData.mode" value="1" style="margin:4px" ng-change="modechange = true;$emit('settingChanged');"><span style="font-weight:bold;">{{Lang["Open Authentication"] || "Open Authentication"}}:</span> {{Lang["View video and use API without user name and password."] || "View video and use API without user name and password."}}</input>
+        <label style="margin-left:30px;">{{Lang["Require password for PTZ control"] || "Require password for PTZ control"}}:<input type="checkbox" style="margin:4px;" ng-model="userData.needpasswdptz" ng-disabled="userData.mode == 0"></input></label>
+        <input type="radio" ng-model="userData.mode" value="0" style="margin:4px" ng-change="modechange = true;$emit('settingChanged');"><span style="font-weight:bold;">{{Lang["Closed Authentication"] || "Closed Authentication"}}:</span> {{Lang["Video and API cannot be accessed without user name and password."] || "Video and API cannot be accessed without user name and password."}}</input>
+        <label style="margin-left:30px;color:#ff4444;">{{Lang["Video clients must support this mode in order to access this device."] || "Video clients must support this mode in order to access this device."}} {{Lang["Please contact the video client manufacturer to determine if this mode is supported."] || "Please contact the video client manufacturer to determine if this mode is supported."}}</label>
+    </fieldset>
+
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["User and Group Management"] || "User and Group Management"}}</legend>
+        <input type="radio" ng-model="userData.managementmode" value="0" style="margin:4px" ng-change="$emit('settingChanged');">{{Lang["Local Mode"] || "Local Mode"}}: {{Lang["The encoder manages its users and groups locally. Any changes to users and groups only affect this encoder"] || "The encoder manages its users and groups locally. Any changes to users and groups only affect this encoder"}}.</input>
+        <p></p>
+        <input type="radio" ng-model="userData.managementmode" value="1" style="margin:4px" ng-change="$emit('settingChanged');">{{Lang["Remote Mode"] || "Remote Mode"}}: {{Lang["The encoder utilizes a centralized LDAP or Active Directory server for users and groups. The local users page is disabled."] || "The encoder utilizes a centralized LDAP or Active Directory server for users and groups. The local users page is disabled."}}</input>
+        
+        <div ng-show="userData.managementmode == 1">
+          <label style="margin:30px;">{{Lang["Server settings for remote server"] || "Server Settings for remote server"}}</label>
+          <table style="margin:30px;">
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["LDAP Server"] || "LDAP Server"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.ldapserver" ng-blur="validate('ldapserver')"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["LDAP Port"] || "LDAP Port"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.ldapport" ng-blur="validate('ldapport')"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["Base DN"] || "Base DN"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.base_dn" ng-blur="validate('base_dn')"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["Bind DN Template"] || "Bind DN Template"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.bind_dn_template" ng-blur="validate('bind_dn_template')"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["Search Template"] || "Search Template"}} :<label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.search_template" ng-blur="validate('search_template')"></input>
+              </td>
+            </tr>
+          </table>
+
+          <label  style="margin:30px;">{{Lang["Group Mappings for remote server"] || "Group Mappings for remote server"}}</label>
+
+          <table style="margin:30px;margin-left:60px;">
+            <tr>
+              <td >
+                <label class="text-align-right">{{Lang["Admins"] || "Admins"}} :</label>
+              </td>
+              <td> 
+                <input type="text" ng-model="userData.group_map_admins" ng-blur="validate('group_map_admins')"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["Managers"] || "Managers"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.group_map_managers" ng-blur="validate('group_map_managers')"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["Operators"] || "Operators"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.group_map_operators" ng-blur="validate('group_map_operators')"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["Viewers"] || "Viewers"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.group_map_viewers" ng-blur="validate('group_map_viewers')"></input>
+              </td>
+            </tr>
+            
+          </table>
+
+          <label style="margin:30px;">{{Lang["A user must be authenticated by the remote server prior to entering remote mode."] || "A user must be authenticated by the remote server prior to entering remote mode."}}</label>
+
+          <table style="margin:30px;margin-left:70px;">
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["User"] || "User"}} :</label>
+              </td>
+              <td>
+                <input type="text" ng-model="userData.user"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right">{{Lang["Password"] || "Password"}} :</label>
+              </td>
+              <td>
+                <input type="password" ng-model="userData.passwd"></input>
+              </td>
+            </tr>
+            
+            
+          </table>
+
+        </div>    
+    </fieldset>
+
+
+    
+    <div class="btn-div">
+              <Button class="setting-btn" ng-click="save_setting()" >{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

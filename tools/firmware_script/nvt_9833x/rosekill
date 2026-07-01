@@ -1,0 +1,254 @@
+#! /bin/bash
+
+# param1 : model
+# param2 : protocol ver
+# param3 : minor
+# param4 : vendor
+# param5 : rose info file
+# param6 : auto or manual
+# param7 : 2nd version
+
+#======================================================================================================
+FW_SCRIPT_DIR_ROOT=$PWD
+
+case "$1" in
+	IPXP5)
+		nmodel="97"
+	;;
+	IPXM5)
+		nmodel="99"
+	;;
+	* )
+		echo $1
+		exit 1;
+	;;
+esac
+
+case "$2" in
+	04)
+		nch="1"
+		nframe="0"
+		;;
+	08)
+		nch="2"
+		nframe="0"
+		;;
+	16)
+		nch="3"
+		nframe="0"
+		;;
+	32)
+		nch="4"
+		nframe="0"
+		;;
+	*)
+		exit 1
+		;;
+esac
+
+case "$3" in
+	std)
+		ntype="1"
+		;;
+	cap)
+		ntype="9"
+		;;
+	*)
+		exit 1
+		;;
+esac
+
+if [ ${12} = 0 ]
+then
+	vendor=$6
+elif [ ${12} = 1 ]
+then
+	vendor=$6"A"
+elif [ ${12} = 2 ]
+then
+	vendor=$6"D"
+fi
+
+export FW_HEADER_MODEL=${1}"_"${2}
+export FW_PARAM_MAJOR=${nmodel}${nch}${ntype}${nframe}
+export FW_PARAM_MODEL_TYPE=$3
+export FW_PARAM_PROTO=$4
+export FW_PARAM_MINOR=$5
+export FW_PARAM_VENDOR=${vendor}
+export FW_PARAM_UI_TYPE=$7
+
+#export FW_PARAM_PROTO=$2
+#export FW_PARAM_MINOR=$3
+#export FW_PARAM_VENDOR=$4
+#export FW_PARAM_VERSION_2ND=$7
+
+case "$1" in
+	IPXP5)
+		export fwtype_info=./info/$8
+		export vendor_info=./info/logo/$9
+	;;
+	IPXM5)
+		export fwtype_info=./info/$8
+		export vendor_info=./info/logo/$9
+	;;
+	* )
+		echo $1
+		exit 1;
+	;;
+esac
+
+export auto_work=${10}
+
+if [ $auto_work != "auto" ]; then
+	echo $DBG "!press any key to continue."
+	read VAL
+fi
+
+if [ $FW_HEADER_MODEL = "IPXP5_32" ]
+then
+    rm -v fw_env_var.mk
+    cp -av fw_env_var.mk.nt9833x.ipxp5 fw_env_var.mk
+elif [ $FW_HEADER_MODEL = "IPXM5_32" ]
+then
+    rm -v fw_env_var.mk
+    cp -av fw_env_var.mk.nt9833x.ipxm5 fw_env_var.mk
+else
+    echo "FW Header Model Error!!"
+    exit 1
+fi
+
+source ./fw_env_var.mk
+
+pushd .
+cd $user_nfdvr
+rm -f nf_host
+cd $user_nfdvr/src
+make clean
+
+# fix 20180525 by pakkhman
+# ${14} : DDR size (IPXM5 only: 4G/2G), ignored for IPXP5
+bash ./make_host.sh PACKAGING $1 $2 $7 $6 ${12} ${13} ${14}
+
+if [ $? -ne 0 ]; then
+        popd
+        echo "Build failed";
+        touch error.mark
+        exit 1
+fi
+cd $user_nfdvr
+
+if [ ! -f nf_host ]; then
+        echo "Build failed: nf_host not found";
+        popd
+        touch error.mark
+        exit 1;
+fi
+
+popd
+
+echo "----------------------------------------------------------------------"
+echo "INFORMATION : "
+echo "    uboot : " $IMG_NAME_UBOOT
+echo "    kernel : "$IMG_NAME_KERNEL
+echo "    logo : " $IMG_NAME_LOGO
+echo "    web cab : " $WEB_FILENAME_CAB
+echo "    web htm : " $WEB_FILENAME_HTM
+echo "    web html : " $WEB_FILENAME_HTML
+echo ""
+echo "Major : $FW_PARAM_MAJOR"
+echo "Protocol : $FW_PARAM_PROTO"
+echo "Minor : $FW_PARAM_MINOR"
+echo "Vendor : $FW_PARAM_VENDOR"
+echo "UI type : $7"
+echo "----------------------------------------------------------------------"
+echo "COMMAND : "
+echo "    ./mk_cp_file.sh `date +%Y%m%d` nfdvr"
+echo "    ./mk_cp_file.sh `date +%Y%m%d` usr"
+echo "    ./fw_upgrade.sh `date +%Y%m%d` `date +%H%M`"
+echo "----------------------------------------------------------------------"
+
+#======== Log File Create ======================================================
+
+echo "----------------------------------------------------------------------" > ./release_log.txt
+echo "INFORMATION : " >> ./release_log.txt
+echo "    uboot : " $IMG_NAME_UBOOT >> ./release_log.txt
+echo "    kernel : "$IMG_NAME_KERNEL >> ./release_log.txt
+echo "    logo : " $IMG_NAME_LOGO >> ./release_log.txt
+echo "    web cab : " $WEB_FILENAME_CAB >> ./release_log.txt
+echo "    web htm : " $WEB_FILENAME_HTM >> ./release_log.txt
+echo "    web html : " $WEB_FILENAME_HTML >> ./release_log.txt
+echo ""	>> ./release_log.txt
+echo "Major : $FW_PARAM_MAJOR" >> ./release_log.txt
+echo "Protocol : $FW_PARAM_PROTO" >> ./release_log.txt
+echo "Minor : $FW_PARAM_MINOR" >> ./release_log.txt
+echo "Vendor : $FW_PARAM_VENDOR" >> ./release_log.txt
+echo "UI type : $7" >> ./release_log.txt
+echo "----------------------------------------------------------------------" >> ./release_log.txt
+
+#=============================================================================
+
+################# update packaging filesystem  #################
+rm -vrf $DIR_USER_FW_FILESYS
+echo ""
+echo ""
+echo ""
+echo "----------------------------------------------------------------------" >> ./release_log.txt
+echo "ROOT FILE SYSTEM : $DIR_PACKAGING_FILESYS" >> ./release_log.txt
+echo "----------------------------------------------------------------------" >> ./release_log.txt
+svn export $DIR_PACKAGING_FILESYS $DIR_USER_FW_FILESYS
+
+################## onvif-main.fcgi file added ##################
+case "$2" in
+    04)
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_8ch.fcgi
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_16ch.fcgi
+        mv $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_4ch.fcgi $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main.fcgi
+        echo "ONVIF 4CH File MV"
+        ;;
+    08)
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_4ch.fcgi
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_16ch.fcgi
+        mv $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_8ch.fcgi $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main.fcgi
+        echo "ONVIF 8CH File MV"
+        ;;
+    16)
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_4ch.fcgi
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_8ch.fcgi
+        mv $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_16ch.fcgi $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main.fcgi
+        echo "ONVIF 16CH File MV"
+        ;;
+	32)
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_4ch.fcgi
+        rm -rf $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_8ch.fcgi
+        mv $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main_16ch.fcgi $DIR_USER_FW_FILESYS/NFDVR/onvif/lighttpd/htdocs/cgi-bin/onvif-main.fcgi
+        echo "ONVIF 16CH File MV"
+        ;;
+    *)
+        echo "!!!!!!! ONVIF FILE NOT FOUND !!!!!!!"
+        ;;
+esac
+
+################# make nf_sysdb_version.conf file #################
+echo "==================> make nf_sysdb_version.conf file start <=================="
+echo "<nf_sysdb>"  > $FILENAME_VER_CONF
+echo "<sys>"      >> $FILENAME_VER_CONF
+
+echo "<item key=\"sys.info.swver\"                                          type=\"STRING\"   min=\"0\" max=\"64\" val=\"$FW_PARAM_VER_NAME\" />" >> $FILENAME_VER_CONF
+echo "<item key=\"sys.info.swver2nd\"                                          type=\"STRING\"   min=\"0\" max=\"64\" val=\"$FW_PARAM_2ND_VER_NAME\" />" >> $FILENAME_VER_CONF
+
+echo "</sys>" >> $FILENAME_VER_CONF
+echo "</nf_sysdb>" >> $FILENAME_VER_CONF
+echo "==================> make nf_sysdb_version.conf file finish <=================="
+
+bash ./mk_cp_file.sh nfdvr
+bash ./mk_cp_file.sh usr
+bash ./mk_cp_file.sh modules
+
+#cd $user_nfdvr/tools/firmware_script/nvt_na51055
+cd $FW_SCRIPT_DIR_ROOT
+
+bash ./fw_upgrade.sh "$FW_HEADER_MODEL" `date +%Y%m%d%H%M`
+
+if [ -d NFDVR ]; then
+	rm -rf NFDVR
+fi

@@ -1,0 +1,23 @@
+{
+  "GET": {
+    "permission": ["live"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "jpeg_raw",
+        "param": "ch"
+      }
+    ]
+  },
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+          "type": "API",
+          "id": "jpeg_raw",
+          "param": "ch"
+      }
+    ]
+  }
+}
+

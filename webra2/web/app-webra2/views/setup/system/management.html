@@ -1,0 +1,192 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'system/management'})">
+  <div id="ViewController" ng-controller="SetupSystemManagementCtrl" ng-init="scm_manager()">
+    <fieldset>
+      <!-- FW Update(nvr) -->
+      <div class='control-group'>
+        <label class='control-label'>{{"FW UPGRADE" | translate}}</label>
+        <div class='controls'>
+          <button  type='button' class="button2" ng-click="modal_open('fwupdate_nvr');">{{"UPGRADE" | translate}}</button>
+        </div>
+      </div>
+
+      <!-- FW Update(Camera) -->
+      <!-- <div class='control-group'>
+        <label class='control-label'>{{"FW UPDATE(IPCAM)" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-click="modal_open('fwupdate_ipcam');">{{"UPDATE" | translate}}</button>
+        </div>
+      </div> -->
+
+      <p><br></p>
+
+      <!-- Factory Default -->
+      <div class='control-group'>
+        <label class='control-label'>{{"FACTORY DEFAULT" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-click="modal_open('factory');">{{"LOAD" | translate}}</button>
+        </div>
+      </div>
+
+      <!-- System Log -->
+      <div class='control-group'>
+        <label ng_hide="isDayou" class='control-label'>{{"SYSTEM LOG" | translate}}</label>
+        <label ng_show="isDayou" class='control-label'>{{"ANALYSIS LOG" | translate}}</label>
+        <div class='controls motion-group'>
+          <button type='button' class='button2' ng-click="modal_open('syslog_create');">{{'CREATE' | translate}}</button>
+          <button type='button' class='button2' ng-click="syslog_load()">{{'SAVE' | translate}}</button>
+        </div>
+      </div>
+
+      <!-- System Data -->
+      <div class='control-group'>
+        <label class='control-label'>{{"SYSTEM DATA" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-click="modal_open('sysdata_save');">{{"SAVE" | translate}}</button>
+          <button type='button' class="button2" ng-click="modal_open('sysdata_load');">{{"LOAD" | translate}}</button>
+        </div>
+      </div>
+
+      <!-- NVR SELF-DIAGNOSIS -->
+      <!-- <div class='control-group'>
+        <label class='control-label'>{{"NVR SELF-DIAGNOSIS" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-click="modal_open('self_diagnosis');">{{"TEST" | translate}}</button>
+        </div>
+      </div> -->
+
+      <!-- NETWORK SETUP WIZARD -->
+      <!-- <div class='control-group'>
+        <label class='control-label'>{{"NETWORK SETUP WIZARD" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-click="modal_open('net_wizard');">{{"RUN" | translate}}</button>
+        </div>
+      </div> -->
+
+      <!-- REBOOT -->
+      <div class='control-group'>
+        <label class='control-label'>{{"REBOOT" | translate}}</label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-click="modal_open('reboot');">{{"REBOOT" | translate}}</button>
+        </div>
+      </div>
+
+      <p><br></p>
+
+      <!-- System ID -->
+      <div>
+        <label class='control-label'>{{"SYSTEM ID" | translate}}</label>
+        <div class='controls'>
+          <input type='text' class='input-box form-control' ng-model='data.systemid' ng-maxlength='16' ng-pattern='/^[a-zA-Z0-9]*$/' ng-trim='false' required>
+        </div>
+      </div>
+      <!-- <div input-Field type="systemname" ngname="systemid" ngmodel="data.systemid" label="SYSTEM ID" max="16"></div> -->
+
+      <!-- PASSWORD -->
+      <div class='control-group'>
+        <label class='control-label'>{{"PASSWORD" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.passwd_enable" integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Expired Term Of Password -->
+      <div class='control-group'>
+        <label class='control-label'>{{"EXPIRED TERM OF PASSWORD" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-disabled="!data.passwd_enable" ng-model="data.passwd_expired" integer>
+            <option value="0">{{"NOT USED" | translate}}</option>
+            <option value="1">{{"1 MONTH" | translate}}</option>
+            <option value="2">{{"2 MONTHS" | translate}}</option>
+            <option value="4">{{"4 MONTHS" | translate}}</option>
+            <option value="6">{{"6 MONTHS" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+
+      <!-- RENEW PASSWORD -->
+      <div class='control-group'>
+        <label class='control-label'>{{"RENEW PASSWORD" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.renew_password" integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- AUTO LOGOUT -->
+      <div class='control-group'>
+        <label class='control-label'>{{"AUTO LOGOUT" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.auto_logout" integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- WAIT TIME -->
+      <div class='control-group'>
+        <label class='control-label'>{{"WAIT TIME" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-disabled="!data.auto_logout" ng-model="data.auto_logout_min" integer>
+            <option value="1">{{"1 MINUTE" | translate}}</option>
+            <option value="2">{{"2 MINUTES" | translate}}</option>
+            <option value="3">{{"3 MINUTES" | translate}}</option>
+            <option value="5">{{"5 MINUTES" | translate}}</option>
+            <option value="10">{{"10 MINUTES" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+
+      <!-- POE POWER LIMIT -->
+      <div class='control-group' ng-show="is_support_poe_limit()">
+        <label class='control-label'>{{"POE POWER LIMIT" | translate}}</label>
+        <div class='controls'>
+          <select ng-if="!isSupportFixedPowerLimit()" class="dropdown-box form-control" ng-model="data.poe_limit" integer>
+            <option value="100" ng-if="isSupportFixedPowerLimit()">{{"100 W" | translate}}</option>
+            <option value="72">{{"72 W" | translate}}</option>
+            <option value="60">{{"60 W" | translate}}</option>
+            <option value="40">{{"40 W" | translate}}</option>
+            <option value="30">{{"30 W" | translate}}</option>
+
+          </select>
+          
+          <input type="text" ng-if="isSupportFixedPowerLimit()" class="input-box form-control" ng-disabled="is_disable_poe_power_limit" ng-value="data.poe_limit+' W'"/>
+        </div>
+      </div>
+
+      <!-- POE POWER LIMIT (HUB) -->
+      <div class='control-group' ng-show="is_support_poe_hub_limit()">
+        <label class='control-label'>{{"POE POWER LIMIT (HUB)" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.poe_hub_limit" integer>
+            <option value="40">{{"40 W" | translate}}</option>
+            <!-- <option value="72">{{"72 W" | translate}}</option> -->
+            <option value="90">{{"90 W" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- AC POWER FREQUENCY -->
+      <div class='control-group'>
+        <label class='control-label'>{{"AC POWER FREQUENCY" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.sig_type" disabled='disabled' integer>
+            <option value="0">{{"60 Hz" | translate}}</option>
+            <option value="1">{{"50 Hz" | translate}}</option>
+
+          </select>
+        </div>
+      </div>
+
+
+
+    </fieldset>
+  </div>
+</div>

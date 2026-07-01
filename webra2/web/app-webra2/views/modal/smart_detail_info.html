@@ -1,0 +1,127 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"S.M.A.R.T SETUP" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <tabset>
+    <tab heading="{{tabTitle | translate}}">
+
+      <div class="storage_table">
+
+        <table class='table table-bordered'>
+          <tr>
+            <td></td>
+            <td>{{ "DISK 1" | translate }}</td>
+            <td>{{ "DISK 2" | translate }}</td>
+            <td>{{ "DISK 3" | translate }}</td>
+            <td>{{ "DISK 4" | translate }}</td>
+            <td>{{ "DISK 5" | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "S.M.A.R.T STATUS" | translate }}</td>
+            <td>{{ disks[0].smart | translate }}</td>
+            <td>{{ disks[1].smart | translate }}</td>
+            <td>{{ disks[2].smart | translate }}</td>
+            <td>{{ disks[3].smart | translate }}</td>
+            <td>{{ disks[4].smart | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "HDD TEMPERATURE" | translate }}</td>
+            <td>{{ disks[0].hdd_temp | translate }}</td>
+            <td>{{ disks[1].hdd_temp | translate }}</td>
+            <td>{{ disks[2].hdd_temp | translate }}</td>
+            <td>{{ disks[3].hdd_temp | translate }}</td>
+            <td>{{ disks[4].hdd_temp | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "READ ERROR RATE" | translate }}</td>
+            <td>{{ disks[0].read_err | translate }}</td>
+            <td>{{ disks[1].read_err | translate }}</td>
+            <td>{{ disks[2].read_err | translate }}</td>
+            <td>{{ disks[3].read_err | translate }}</td>
+            <td>{{ disks[4].read_err | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "SEEK ERROR RATE" | translate }}</td>
+            <td>{{ disks[0].seek_err | translate }}</td>
+            <td>{{ disks[1].seek_err | translate }}</td>
+            <td>{{ disks[2].seek_err | translate }}</td>
+            <td>{{ disks[3].seek_err | translate }}</td>
+            <td>{{ disks[4].seek_err | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "BAD SECTOR COUNT" | translate }}</td>
+            <td>{{ disks[0].badsector | translate }}</td>
+            <td>{{ disks[1].badsector | translate }}</td>
+            <td>{{ disks[2].badsector | translate }}</td>
+            <td>{{ disks[3].badsector | translate }}</td>
+            <td>{{ disks[4].badsector | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "SPIN UP TIME" | translate }}</td>
+            <td>{{ disks[0].spin_up | translate }}</td>
+            <td>{{ disks[1].spin_up | translate }}</td>
+            <td>{{ disks[2].spin_up | translate }}</td>
+            <td>{{ disks[3].spin_up | translate }}</td>
+            <td>{{ disks[4].spin_up | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "SPIN RETRY COUNT" | translate }}</td>
+            <td>{{ disks[0].spin_retry | translate }}</td>
+            <td>{{ disks[1].spin_retry | translate }}</td>
+            <td>{{ disks[2].spin_retry | translate }}</td>
+            <td>{{ disks[3].spin_retry | translate }}</td>
+            <td>{{ disks[4].spin_retry | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "START/STOP COUNT" | translate }}</td>
+            <td>{{ disks[0].start_stop | translate }}</td>
+            <td>{{ disks[1].start_stop | translate }}</td>
+            <td>{{ disks[2].start_stop | translate }}</td>
+            <td>{{ disks[3].start_stop | translate }}</td>
+            <td>{{ disks[4].start_stop | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "POWER CYCLE COUNT" | translate }}</td>
+            <td>{{ disks[0].power_cycle | translate }}</td>
+            <td>{{ disks[1].power_cycle | translate }}</td>
+            <td>{{ disks[2].power_cycle | translate }}</td>
+            <td>{{ disks[3].power_cycle | translate }}</td>
+            <td>{{ disks[4].power_cycle | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "DISK POWER-ON HOURS" | translate }}</td>
+            <td>{{ disks[0].disk_power | translate }}</td>
+            <td>{{ disks[1].disk_power | translate }}</td>
+            <td>{{ disks[2].disk_power | translate }}</td>
+            <td>{{ disks[3].disk_power | translate }}</td>
+            <td>{{ disks[4].disk_power | translate }}</td>
+          </tr>
+
+          <tr>
+            <td>{{ "SERIAL NUMBER" | translate }}</td>
+            <td>{{ disks[0].serial | translate }}</td>
+            <td>{{ disks[1].serial | translate }}</td>
+            <td>{{ disks[2].serial | translate }}</td>
+            <td>{{ disks[3].serial | translate }}</td>
+            <td>{{ disks[4].serial | translate }}</td>
+          </tr>
+        </table>
+
+      </div>
+
+    </tab>
+  </tabset>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="close()">{{ "CLOSE" | translate }}</button>
+</div>

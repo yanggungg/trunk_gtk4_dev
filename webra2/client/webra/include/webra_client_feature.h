@@ -1,0 +1,34 @@
+#ifndef __WEBRA_CLIENT_FEATURE_H__
+#define __WEBRA_CLIENT_FEATURE_H__
+
+/* 제품 및 모델 상수 */
+#define PRODUCT_NVR         0x1000
+#define PRODUCT_CAMERA      0x2000
+
+#define MODEL_NVR_IPX       0x1001
+
+#define MODEL_CAMERA_DM368  0x2001
+#define MODEL_CAMERA_VA     0x2002
+#define MODEL_CAMERA_WIFI   0x2003
+
+/* 모델별 정의 */
+#if defined(_DM_368)
+  #define APP_FEATURE_PRODUCT       PRODUCT_CAMERA
+  #define APP_FEATURE_MODEL         MODEL_CAMERA_DM368
+  #define APP_FEATURE_MODEL_STRING  "CAMERA_DM368"
+
+#elif defined(_DM_VA)
+  #define APP_FEATURE_PRODUCT       PRODUCT_CAMERA
+  #define APP_FEATURE_MODEL         MODEL_CAMERA_VA
+  #define APP_FEATURE_MODEL_STRING  "CAMERA_VA"
+
+
+#elif defined(_DM_WIFI)
+  #define APP_FEATURE_PRODUCT       PRODUCT_CAMERA
+  #define APP_FEATURE_MODEL         MODEL_CAMERA_WIFI
+  #define APP_FEATURE_MODEL_STRING  "CAMERA_WIFI"
+
+
+#endif
+
+#endif //__WEBRA_CLIENT_FEATURE_H__

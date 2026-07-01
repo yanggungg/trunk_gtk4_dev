@@ -1,0 +1,198 @@
+{
+  "menu": [
+    {
+      "id": "camera",
+      "path": "/setup/camera",
+      "title": "CAMERA",
+      "submenu": [
+        {
+          "title": "CAMERA SETUP",
+          "path": "/setup/camera/camera",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "MOTION SENSOR",
+          "path": "/setup/camera/motion",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "PRIVACY MASK",
+          "path": "/setup/camera/mask",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "ANALOG OUTPUT",
+          "path": "/setup/camera/analogout",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "TAMPER DETECTION",
+          "path": "/setup/camera/tamper",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "display",
+      "path": "/setup/display",
+      "title": "DISPLAY",
+      "submenu": [
+        {
+          "title": "OSD",
+          "path": "/setup/display/osd",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "VIEWER SETUP",
+          "path": "/setup/display/viewer",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "path": "/setup/audio",
+      "title": "AUDIO",
+      "submenu": [
+        {
+          "title": "AUDIO",
+          "path": "/setup/audio/audio",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "user",
+      "path": "/setup/user",
+      "title": "USER",
+      "submenu": [
+        {
+          "title": "MANAGEMENT",
+          "path": "/setup/user/management",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "GROUP AUTHORITY",
+          "path": "/setup/user/authority",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "path": "/setup/network",
+      "title": "NETWORK",
+      "submenu": [
+        {
+          "title": "IP SETUP",
+          "path": "/setup/network/ip",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "RTP",
+          "path": "/setup/network/rtp",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "DDNS",
+          "path": "/setup/network/ddns",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "EMAIL",
+          "path": "/setup/network/email",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "FTP",
+          "path": "/setup/network/ftp",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SECURITY",
+          "path": "/setup/network/security",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "path": "/setup/system",
+      "title": "SYSTEM",
+      "submenu": [
+        {
+          "title": "DATE / TIME",
+          "path": "/setup/system/datetime",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SYSTEM MANAGEMENT",
+          "path": "/setup/system/management",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SYSTEM INFORMATION",
+          "path": "/setup/system/information",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SECURITY",
+          "path": "/setup/system/security",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "path": "/setup/storage",
+      "title": "STORAGE",
+      "submenu": [
+        {
+          "title": "SD CARD",
+          "path": "/setup/storage/sdcard",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "path": "/setup/event",
+      "title": "EVENT",
+      "submenu": [
+        {
+          "title": "Event Source",
+          "path": "/setup/event/source",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Event Handler",
+          "path": "/setup/event/handler",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    }
+  ]
+}

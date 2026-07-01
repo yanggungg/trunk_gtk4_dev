@@ -1,0 +1,281 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.sched_mode",
+        "param": "continuous/sched_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.CCNT",
+        "param": "continuous/CCNT"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C0.size",
+        "param": "continuous/C0/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C0.fps",
+        "param": "continuous/C0/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C0.quality",
+        "param": "continuous/C0/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C0.audio",
+        "param": "continuous/C0/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C0.mode",
+        "param": "continuous/C0/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C1.size",
+        "param": "continuous/C1/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C1.fps",
+        "param": "continuous/C1/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C1.quality",
+        "param": "continuous/C1/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C1.audio",
+        "param": "continuous/C1/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C1.mode",
+        "param": "continuous/C1/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C2.size",
+        "param": "continuous/C2/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C2.fps",
+        "param": "continuous/C2/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C2.quality",
+        "param": "continuous/C2/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C2.audio",
+        "param": "continuous/C2/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C2.mode",
+        "param": "continuous/C2/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C3.size",
+        "param": "continuous/C3/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C3.fps",
+        "param": "continuous/C3/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C3.quality",
+        "param": "continuous/C3/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C3.audio",
+        "param": "continuous/C3/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C3.mode",
+        "param": "continuous/C3/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C4.size",
+        "param": "continuous/C4/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C4.fps",
+        "param": "continuous/C4/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C4.quality",
+        "param": "continuous/C4/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C4.audio",
+        "param": "continuous/C4/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C4.mode",
+        "param": "continuous/C4/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C5.size",
+        "param": "continuous/C5/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C5.fps",
+        "param": "continuous/C5/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C5.quality",
+        "param": "continuous/C5/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C5.audio",
+        "param": "continuous/C5/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C5.mode",
+        "param": "continuous/C5/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C6.size",
+        "param": "continuous/C6/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C6.fps",
+        "param": "continuous/C6/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C6.quality",
+        "param": "continuous/C6/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C6.audio",
+        "param": "continuous/C6/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C6.mode",
+        "param": "continuous/C6/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C7.size",
+        "param": "continuous/C7/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C7.fps",
+        "param": "continuous/C7/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C7.quality",
+        "param": "continuous/C7/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C7.audio",
+        "param": "continuous/C7/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C7.mode",
+        "param": "continuous/C7/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C8.size",
+        "param": "continuous/C8/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C8.fps",
+        "param": "continuous/C8/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C8.quality",
+        "param": "continuous/C8/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C8.audio",
+        "param": "continuous/C8/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.continuous.C8.mode",
+        "param": "continuous/C8/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility_get_camprofile2",
+        "param": "camprofile"
+      },
+      {
+        "type": "API",
+        "id": "time/get_time_data",
+        "param": "time"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "rec.continuous.CCNT",
+        "param": "continuous/CCNT"
+      },
+      {
+        "type": "API",
+        "id": "record/set_continuous",
+        "param": "continuous"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "rec"
+      }
+    ]
+  }
+}

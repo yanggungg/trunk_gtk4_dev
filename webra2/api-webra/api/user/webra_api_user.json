@@ -1,0 +1,4 @@
+{
+  "auth": "#include user/webra_api_user_auth.json",
+  "manage": "#include user/webra_api_user_manage.json"
+}

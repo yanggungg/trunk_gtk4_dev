@@ -1,0 +1,7 @@
+{
+  "heater" : 0,
+  "fan_cpu" : 1,
+  "fan_system" : 1,
+  "temp_cpu" : 49,
+  "temp_system" : 50
+}

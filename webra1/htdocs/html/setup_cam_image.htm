@@ -1,0 +1,433 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html>
+
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+        <style type="text/css"> 
+            @import url("../styles/styles/global.css");
+            @import url("../styles/styles/setup.css");
+        </style>
+        <script type="text/javascript" src="../scripts/global.js"></script>
+
+        <script type="text/javascript">info_include();</script>
+
+        <script type="text/javascript" src="../scripts/libs.js"></script>
+        <script type="text/javascript" src="../scripts/top_menu.js"></script>
+        <script type="text/javascript" src="../scripts/left_menu.js"></script>
+        <script type="text/javascript" src="../scripts/Validator.js"></script>
+        <script type="text/javascript" src="../scripts/AuthorityCheck.js"></script>
+        <script type="text/javascript" src="../scripts/SchedWidget.js"></script>
+
+        <script type="text/javascript" src="../scripts/libs/json3.min.js"></script>
+
+        <script type="text/javascript">
+        passwordRenewCheck();
+        language_include();
+        </script>
+
+        <link href="../scripts/jquery/themes/ipx/jquery.ui.all.css" rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="../scripts/jquery/jquery-1.6.1.js"></script>
+        <script type="text/javascript" src="../scripts/jquery/jquery-ui-1.8.11.custom.min.js"></script>
+    </head>
+
+    <body>
+
+        <div id="c_g_div_wrapper">
+            <div id="title_layer">
+                <script type="text/javascript">print_top_menu(document, "SETUP");</script>
+            </div>
+            <div id="c_sp_div_menubar">
+                <div id="c_sp_div_menubar_sub">
+                    <ul style="padding-left:10px; padding-top:10px;">
+                        <script type="text/javascript">print_left_menu(document, "Camera", "Image");</script>
+                    </ul>
+                </div>
+
+                <form name="camsetting_image" id="camsetting_image" action='/cgi-bin/webra_fcgi.fcgi'>
+                    <div id="c_sp_div_contents">
+                        <div class="c_sp_div_frame c_sp_div_frame_dot">
+                            <h2>
+                            <span id='lang_CamImage'>
+                                Camera Image setting
+                            </span>
+                            </h2>
+                            <table class="c_sp_tb_cam_image4">
+                                <tbody>
+                                    <tr>
+                                        <td class="c_sp_tb_cam_image_head1">
+                                        <span id='lang_camCh'>
+                                            Ch.
+                                        </span>
+                                        </td>
+                                        <td class="c_sp_tb_cam_image_head2">
+                                        <span id='lang_camBrightness'>
+                                            Brightness
+                                        </span>
+                                        </td>
+                                        <td class="c_sp_tb_cam_image_head2">
+                                        <span id='lang_camContrast'>
+                                            Contrast
+                                        </span>
+                                        </td>
+                                        <td class="c_sp_tb_cam_image_head2">
+                                        <span id='lang_camTint'>
+                                            Tint
+                                        </span>
+                                        </td>
+                                        <td class="c_sp_tb_cam_image_head3">
+                                        <span id='lang_camColor'>
+                                            Color
+                                        </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch1">
+                                            1
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness0" id="brightness0" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast0" id="contrast0" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint0" id="tint0" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color0" id="color0" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch2">
+                                            2
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness1" id="brightness1" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast1" id="contrast1" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint1" id="tint1" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color1" id="color1" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch3">
+                                            3
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness2" id="brightness2" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast2" id="contrast2" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint2" id="tint2" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color2" id="color2" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch4">
+                                            4
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness3" id="brightness3" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast3" id="contrast3" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint3" id="tint3" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color3" id="color3" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody class='chenable8'>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch5">
+                                            5
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness4" id="brightness4" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast4" id="contrast4" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint4" id="tint4" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color4" id="color4" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch6">
+                                            6
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness5" id="brightness5" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast5" id="contrast5" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint5" id="tint5" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color5" id="color5" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch7">
+                                            7
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness6" id="brightness6" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast6" id="contrast6" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint6" id="tint6" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color6" id="color6" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch8">
+                                            8
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness7" id="brightness7" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast7" id="contrast7" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint7" id="tint7" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color7" id="color7" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody class='chenable16'>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch9">
+                                            9
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness8" id="brightness8" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast8" id="contrast8" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint8" id="tint8" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color8" id="color8" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch10">
+                                            10
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness9" id="brightness9" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast9" id="contrast9" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint9" id="tint9" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color9" id="color9" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch11">
+                                            11
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness10" id="brightness10" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast10" id="contrast10" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint10" id="tint10" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color10" id="color10" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch12">
+                                            12
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness11" id="brightness11" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast11" id="contrast11" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint11" id="tint11" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color11" id="color11" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch13">
+                                            13
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness12" id="brightness12" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast12" id="contrast12" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint12" id="tint12" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color12" id="color12" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch14">
+                                            14
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness13" id="brightness13" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast13" id="contrast13" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint13" id="tint13" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color13" id="color13" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch15">
+                                            15
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness14" id="brightness14" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast14" id="contrast14" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint14" id="tint14" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color14" id="color14" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="c_sp_td_cam_image1" >
+                                        <div id="ch16">
+                                            16
+                                        </div>
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="brightness15" id="brightness15" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="contrast15" id="contrast15" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image2" >
+                                        <input type="text" name="tint15" id="tint15" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                        <td class="c_sp_td_cam_image3" >
+                                        <input type="text" name="color15" id="color15" value="" class="c_sp_txt_cam_image" maxlength="3">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <input type="button" value="Advanced" id="goto_advanced" class="c_sp_btn_okcancel"/>
+                        </div>
+                        <div id="c_g_div_button">                        	
+                            <input type="submit" value="lang_OK" class="c_sp_btn_okcancel"/>
+                            <input type="button" value="lang_CANCEL" id="cancel" class="c_sp_btn_okcancel"/>
+                        </div>
+                        <div id="c_g_div_msg">
+                            <div id="errMsg">
+                            </div>
+                            <div id="printMsg">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="../scripts/init/CamInit.js"></script>
+        <script type="text/javascript">
+            ShowInit('CamImage');
+        </script>      
+
+        <script type="text/javascript" src="../scripts/zzmvc.js"></script>
+        <script type="text/javascript" src="../scripts/model/CamModel.js"></script>
+
+        <script type="text/javascript" src="../scripts/view/CamView.js"></script>
+        <script type="text/javascript" src="../scripts/controller/CamController.js"></script>
+
+        <script type="text/javascript">
+            zzmvc({
+                name: 'CamImage',
+                action: 'index',
+                debug: false
+            });
+
+            dvrpoke();
+        </script>
+    </body>
+</html>

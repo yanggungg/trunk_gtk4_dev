@@ -1,0 +1,46 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"AI BOX ALGORITHM SETTINGS" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <table class="table webra-table">
+    <tr>
+      <td>
+        {{"CHANNEL" | translate}}
+      </td>
+      <td>
+        {{"AI ENGINE" | translate}}
+      </td>
+      <td>
+        {{"AI BOX" | translate}} MAC
+      </td>
+      <td>
+        {{"ALGORITHM" | translate}} 
+      </td>
+    </tr>
+    <tr ng-repeat='cam in cam_data'>
+      <td>
+        <label>{{cam.label}}</label>
+      </td>
+      <td>
+        <label>{{getEngineLabel($index)}}</label>
+      </td>
+      <td>
+        <label>{{aibox_data[$index].mac || "-"}}</label>
+      </td>
+      <td>
+        <select ng-options="option.value as option.text for option in optionAlgorithm[$index] | filter:cantSelectableAlgorithm"
+                ng-model="aibox_data[$index].algorithm"
+                ng-disabled="isAlgorithmChange || !isAvailableChannel($index)"
+                style="width:230px; padding:4px; max-width:230px; margin-right:1px; height:32px;"
+                ng-change="algorithmChangeHandler($index)"
+                id="select_algorithm_{{$index}}">
+        </select>
+        <img ng-show="isAlgorithmChange" src="/img/progress/busy.gif" style="width:24px; height:24px;"/>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="modal-footer">
+  <button class="button1 normal2" ng-click="ok()">{{"OK" | translate}}</button>
+  <button class="button1 normal1" ng-click="close()">{{"CANCEL" | translate}}</button>
+</div>

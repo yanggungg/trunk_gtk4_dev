@@ -1,0 +1,62 @@
+<div class="video-holder" > 
+  <div class="layer-wrapper"> <!-- For absolute layer fixing -->
+    <div class="video-layer">
+      <canvas width="0" height="0" ></canvas>
+    </div>
+    <div class="osd osd-layer">
+      <div class="osd pannel play">
+        <div class="osd-top">
+          <div class="left-osd-group">
+            <span class="osd-text title"></span>
+            <span class="osd-img ai-event dir-positive"></span>
+            <span class="osd-img ai-event dir-negative"></span>
+            <span class="osd-img ai-event enter"></span>
+            <span class="osd-img ai-event exit"></span>
+            <span class="osd-img ai-event stop"></span>
+            <span class="osd-img ai-event abandon"></span>
+            <span class="osd-img ai-event remove"></span>
+            <span class="osd-img ai-event loitering"></span>
+            <span class="osd-img ai-event fall"></span>
+            <span class="osd-img ai-event count"></span>
+            <span class="osd-img ai-event temper"></span>
+            <span class="osd-img ai-event intrusion"></span>
+            <span class="osd-img ai-event generic"></span>
+          </div>
+          <div class="right-osd-group">
+            <span class="osd-img group record">
+              <span class="img-text panic">P</span>                          <!-- <img src="img/record/panic.png" class="record-panic"/> -->
+              <span class="img-text continue">C</span>                       <!-- <img src="img/record/continuous.png" class="record-continu"/> -->
+              <span class="img-text motion">M</span>                         <!-- <img src="img/record/motion.png" class="record-motion"/> -->
+              <span class="img-text alarm">A</span>                          <!-- <img src="img/record/alarm.png" class="record-alarm"/> -->
+              <span class="img-text pre"><!-- Make Css Square --></span>     <!-- <img src="img/record/pre.png" class="record-pre"/> -->
+            </span>
+            <span class="osd-text zoom-scale hide">x1.0</span>
+            <span class="osd-img audio hide"></span>
+            <span class="osd-img mic hide"></span>
+            <span class="osd-img motion hide"></span>
+            <span class="osd-img alarm hide"></span>
+          </div>
+        </div>
+        <div class="osd-center">
+          <span class="osd-text video-status hide"></span>
+          <img class="osd-img video-status hide"/>
+        </div>
+        <div class="osd-bottom">
+          <div class="left-osd-group">
+            <span class="osd-text timestamp"></span>
+          </div>
+          <div class="right-osd-group">
+            <span class="osd-text fps"></span>
+            <span class="osd-text speed hide">>1</span>
+            <span class="osd-text resolution"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-display-layer">
+      <canvas class="metadata-layer" width="0" height="0" ></canvas>
+      <canvas class="recorder-ruledata-layer" width="0" height="0" ></canvas>
+      <canvas class="aidevice-ruledata-layer" width="0" height="0" ></canvas>
+    </div>
+  </div>
+ </div>

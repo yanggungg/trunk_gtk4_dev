@@ -1,0 +1,22 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "storage/disk_count",
+        "param": "count"
+      },
+      {
+        "type": "API",
+        "id": "storage/disk_capacity",
+        "param": "capacity"
+      },
+      {
+        "type": "API",
+        "id": "storage/disk_usage",
+        "param": "usage"
+      }
+    ]
+  }
+}

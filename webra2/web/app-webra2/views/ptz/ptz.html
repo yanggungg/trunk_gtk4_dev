@@ -1,0 +1,93 @@
+<div ng-controller="PtzCtrl" class="container-fluid ptzControl" ng-init="init()">
+  <div class="left_menu">
+    <div>
+      <label>Channel : 
+        <select class='form-control' ng-model='selChannel' ng-change="changeChannel()" integer>
+          <option value="0">CAM 1</option>
+          <option value="1">CAM 2</option>
+          <option value="2">CAM 3</option>
+          <option value="3">CAM 4</option>
+          <option value="4" ng-if="MaxChannel > 4">CAM 5</option>
+          <option value="5" ng-if="MaxChannel > 4">CAM 6</option>
+          <option value="6" ng-if="MaxChannel > 4">CAM 7</option>
+          <option value="7" ng-if="MaxChannel > 4">CAM 8</option>
+          <option value="8" ng-if="MaxChannel > 8">CAM 9</option>
+          <option value="9" ng-if="MaxChannel > 8">CAM 10</option>
+          <option value="10" ng-if="MaxChannel > 8">CAM 11</option>
+          <option value="11" ng-if="MaxChannel > 8">CAM 12</option>
+          <option value="12" ng-if="MaxChannel > 8">CAM 13</option>
+          <option value="13" ng-if="MaxChannel > 8">CAM 14</option>
+          <option value="14" ng-if="MaxChannel > 8">CAM 15</option>
+          <option value="15" ng-if="MaxChannel > 8">CAM 16</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <label>PRESET</label>
+      <div>
+        <table>
+          <thead>
+            <th>NO.</th>
+            <th>NAME</th>
+          </thead>
+          <tr>
+            <td><input type="number" class="number" /></td>
+            <td><input type="text" class="text" /></td>
+          </tr>
+        </table>
+      </div>
+
+      <div>
+        <button type="button" class="btn btn-default">SET ▼</button>
+      </div>
+
+      <div>
+        <table>
+          <thead>
+            <th>NO.</th>
+            <th>NAME</th>
+            <th></th>
+            <th></th>
+          </thead>
+          <tr ng-repeat="preset in presetData">
+            <td>{{preset.no}}</td>
+            <td>{{preset.name}}</td>
+            <td>
+              <button type="button" class="btn btn-default"><i class="glyphicon glyphicon-share-alt" ng-click="goPreset($index)"></i></button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-default" ng-click="removePreset($index)"><i class="glyphicon glyphicon-remove"></i></button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <label>SCAN / TOUR</label>
+      <div>
+        <select>
+          <option>SCAN</option>
+          <option>TOUR</option>
+        </select>
+        <div class="btn-group">
+          <label class="btn btn-primary" ng-model="radioModel" btn-radio="1" integer>ON</label>
+          <label class="btn btn-primary" ng-model="radioModel" btn-radio="0" integer>OFF</label>
+        </div>
+
+        <button type="button" class="btn btn-default" ng-click="removePreset($index)"><i class="glyphicon glyphicon-cog"></i></button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="right_menu">
+    <div>Player</div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+</div>

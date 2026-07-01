@@ -1,0 +1,261 @@
+{
+  "query_start": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/query_start",
+          "param": "query_start"
+        }
+      ]
+    }
+  },
+  "query_end": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/query_end",
+          "param": "query_end"
+        }
+      ]
+    }
+  },
+  "burning_start": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/burning_start",
+          "param": "burning_start"
+        }
+      ]
+    }
+  },
+  "burning_cancel": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API", 
+          "id": "record/burning_cancel", 
+          "param": "burning_cancel"
+        }
+      ]
+    }
+  },
+  "burning_end": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/burning_end",
+          "param": "burning_end"
+        }
+      ]
+    }
+  },
+  "reserve_data": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/reserve_data",
+          "param": "reserve_data"
+        }
+      ]
+    }
+  },
+  "avi_info": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/avi_info",
+          "param": "avi_info"
+        }
+      ]
+    }
+  },
+  "snapshot_info": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/snapshot_info",
+          "param": "snapshot_info"
+        }
+      ]
+    }
+  },
+  "preserve_info": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/preserve_info",
+          "param": "preserve_info"
+        }
+      ]
+    }
+  },
+  "release_avi": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/release_avi",
+          "param": "release_avi"
+        }
+      ]
+    }
+  },
+  "release_avi_all": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/release_avi_all",
+          "param": "release_avi_all"
+        }
+      ]
+    }
+  },
+  "release_snapshot": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/release_snapshot",
+          "param": "release_snapshot"
+        }
+      ]
+    }
+  },
+  "release_snapshot_all": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/release_snapshot_all",
+          "param": "release_snapshot_all"
+        }
+      ]
+    }
+  },
+  "release_preserve": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/release_preserve",
+          "param": "release_preserve"
+        }
+      ]
+    }
+  },
+  "release_preserve_all": {
+    "POST": {
+      "permission": ["archive"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "record/release_preserve_all",
+          "param": "release_preserve_all"
+        }
+      ]
+    }
+  },
+  "device_setup": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "DBGET",
+          "id": "net.ftp.host",
+          "param": "device_setup/host"
+        },
+        {
+          "type": "DBGET",
+          "id": "net.ftp.port",
+          "param": "device_setup/port"
+        },
+        {
+          "type": "DBGET",
+          "id": "net.ftp.username",
+          "param": "device_setup/username"
+        },
+        {
+          "type": "DBGET",
+          "id": "net.ftp.passwd",
+          "param": "device_setup/passwd"
+        },
+        {
+          "type": "DBGET",
+          "id": "net.ftp.dir_path",
+          "param": "device_setup/dir_path"
+        }
+      ]
+    },
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "DBSET",
+          "id": "net.ftp.host",
+          "param": "device_setup/host"
+        },
+        {
+          "type": "DBSET",
+          "id": "net.ftp.port",
+          "param": "device_setup/port"
+        },
+        {
+          "type": "DBSET",
+          "id": "net.ftp.username",
+          "param": "device_setup/username"
+        },
+        {
+          "type": "DBSET",
+          "id": "net.ftp.passwd",
+          "param": "device_setup/passwd"
+        },
+        {
+          "type": "DBSET",
+          "id": "net.ftp.dir_path",
+          "param": "device_setup/dir_path"
+        },
+        {
+          "type": "SYSDBFIRE",
+          "id": "net"
+        }
+      ]
+    }
+  },
+  "ftp_connection_test": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API", 
+          "id": "record/ftp_connection_test", 
+          "param": "ftp_connection_test"
+        }
+      ]
+    }
+  }
+}
+

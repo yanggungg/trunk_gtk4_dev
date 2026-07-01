@@ -1,0 +1,395 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="initial-scale=1.0; maximum-scale=1.0; minimum-scale=1.0; user-scalable=no;" />
+
+	<style type="text/css">
+/**************************************************************************************************************************************/
+
+* { margin: 0; padding: 0; }
+
+body {
+width: 800px;
+margin: 0;
+padding: 0;
+background-repeat:repeat-x;
+}
+/**************************************************************************************************************************************/
+div,ul,li {margin:0; padding:0; font-size:14px; font-family:"Arial";}
+ul,ol {list-style:none;}
+img {border:none;}
+
+h2 {font-weight:bold; color:#373487; font-size:14px; font-family:Arial; letter-spacing:-1; text-decoration:none; line-height:24px;} 
+
+span.list {font-weight:normal; font-size:14px; color:#78ABCD; letter-spacing:-1; text-decoration:none; line-height:22px;}
+/**************************************************************************************************************************************/
+/* Button */
+input[type="button"] {background-image: url(bt_bg_n.gif); background-repeat:repeat-x; border:1px solid #7E9DB9; color:#ffffff; cursor:pointer; cursor:hand;}
+input[type="text"] {border:1px solid #91a8c1; color:#3d3d3d;}
+
+/* Select */
+select {width:100%; border:1px solid #91a8c1; color:#3d3d3d; font-size:14px; text-align:center; vertical-align: middle; cursor:pointer; cursor:hand;}
+/**************************************************************************************************************************************/
+
+/* Frame */
+#c_m_div_contents {clear:both; width:320px; height:249px; background-color:#ffffff; border:1px solid #C5D5E0;}
+/**************************************************************************************************************************************/
+/* DISPLAY */
+#c_m_div_live {width:320px; height:218px; background-color:#eeeeee; border:1px solid #3e4e58; margin:0px 0px auto 0px;}
+/**************************************************************************************************************************************/
+/* Tool Bar */
+#c_m_div_toolbar {width:322px; height:29px; background-image:url(live_control_bg.gif); margin:0px 0px auto 0px; color:#003363;}
+#c_m_div_toolbar ul.btn1 {float:left; width: 155px; margin-left:1px; margin-right:0;} 
+#c_m_div_toolbar ul.btn2 {float:left; margin:0 192px 0 20px; width:94px;}
+#c_m_div_toolbar li.divided {float:left; width:30px; margin:0;}
+#c_m_div_toolbar li.bar {float:left; width:1px; margin:0; width:1; height:29px;}
+#c_m_div_toolbar .ch_sel {
+	float:left;
+	position:relative;
+	top:3px;
+	width:159px;
+	height:21px;
+	border: 1px solid #A3BCD3;
+	font-size: 14px;
+	color: #373487;
+	text-align: center;
+}
+
+/**************************************************************************************************************************************/
+/* Live */
+.c_ml_jpg_jpeg1 {width:320px; height:218px; z-index:2000;}
+.c_ml_jpg_jpeg2 {width:320px; height:218px; margin-top:-218px; z-index:1000;}
+.c_ml_lst_channel {width:60px; margin:0px 10px auto 5px;}
+.c_ml_btn_auto {margin:0px 10px auto 5px;}
+.c_ml_btn_live {width:80px; height:19px; margin:5px 5px auto 5px; }
+.c_ml_btn_sysinfo {width:60px; height:19px; margin:5px 0px auto 0px;}
+/**************************************************************************************************************************************/
+/* Sysinfo */
+/**************************************************************************************************************************************/
+.c_ms_InfoTable {width:320px; height:198px; padding:0; table-layout:fixed; margin:12px auto 3px auto; border-collapse:collapse; font-size:12
+px; color:#373487; text-align:left;}
+.c_ms_InfoTable td.tdright {height:20px; padding-left:10px; background-color:#ffffff; font-weight:normal; letter-spacing:-1; text-decoration
+:none; border-bottom:1px solid #E6F0F9;}
+.c_ms_InfoTable td.tdleft {height:20px; padding-left:10px; border-right:1px solid #E6F0F9;background-color:#ffffff; font-weight:normal; lett
+er-spacing:-1; text-decoration:none; border-bottom:1px solid #E6F0F9;}
+
+.c_ms_btn_live {width:80px; height:19px; margin:5px 15px auto 125px;}
+
+	</style>
+	<script type="text/javascript" src="mlive.js"></script>
+</head>
+
+<body>
+	<div id="c_m_div_contents">
+		<div id="c_m_div_live"> 
+		    <img id="livejpeg1" class="c_ml_jpg_jpeg1" src="mobile_main.gif" onload="onLoadJpeg(0);">
+			<img id="livejpeg2" class="c_ml_jpg_jpeg2" src="mobile_main.gif" onload="onLoadJpeg(1);">
+		</div>
+		<div id="c_m_div_toolbar">
+			<select id="liveCh" class="c_ml_lst_channel" onchange="onClickLiveStart()" >
+				<option value="0 ">01 CH</option>
+				<option value="1 ">02 CH</option>
+				<option value="2 ">03 CH</option>
+				<option value="3 ">04 CH</option>
+				<option value="4 ">05 CH</option>
+				<option value="5 ">06 CH</option>
+				<option value="6 ">07 CH</option>
+				<option value="7 ">08 CH</option>
+				<option value="8 ">09 CH</option>
+				<option value="9 ">10 CH</option>
+				<option value="10">11 CH</option>
+				<option value="11">12 CH</option>
+				<option value="12">13 CH</option>
+				<option value="13">14 CH</option>
+				<option value="14">15 CH</option>
+				<option value="15">16 CH</option>
+			</select>Auto
+				<input type="checkbox" id="liveauto" class="c_ml_btn_auto" onClick="onClickAuto()" checked="0" >
+				<input type="button" id="livestart" value="Live Update" class="c_ml_btn_live" onClick="onClickLiveStart();" >
+				<input type="button" id="sysinfo" value="Info" class="c_ml_btn_sysinfo" onClick="onClickSysinfo();" >
+		</div>
+	</div>
+<script type="text/javascript">
+	
+var jpeglive1 = null;
+var jpeglive2 = null;
+var jpegliveelem = null;
+var mlivetimer = null;
+
+var livehidden = false; // livehidden : false -> jpeglive1 : visibility
+
+var autoelem = null;
+var chelem = null;
+
+var is_request = 0;
+
+function onLoadJpeg( idx )
+{	
+	is_request = 0;
+}
+
+function onClickSysinfo()
+{	
+	alert( "SYSTEM ID : " + SYSID + "\n" 
+			+ "SWVER : " + SWVER + "\n" 
+			+ "HWVER : " + HWVER + "\n" 			
+			+ "VIDEO TYPE : " + ((VSTYPE == 0) ? "NTSC" : "PAL")  + "\n" 			
+			+ "TOTAL DISK SIZE : " + (DISKCAP / 1024 / 1024) + " GB\n" 
+		 );	
+}
+
+var req_idx = 0;
+var is_run_timer = 0;
+
+var req_rnd_date = Date();
+function req_jpeg_image()
+{
+	if(	req_rnd_date != Date() ) 
+	{
+		if (chelem == null)
+			chelem = document.getElementById("liveCh");
+		
+		req_rnd_date = Date();			
+		Mlive_Jpeg_func ( "image.jpg?ch="+ escape(chelem.value) 
+							+"&rnd=" + req_rnd_date +"&idx="+ (req_idx++) );	
+	}	
+}
+
+function onClickLiveStart()
+{			
+	if( !is_run_timer )
+		onClickAuto();
+	else {
+		req_jpeg_image();
+	}
+}
+
+function onClickAuto()
+{
+	is_run_timer = 1;
+	
+	req_jpeg_image();
+
+ 	if (autoelem == null)
+    	autoelem = document.getElementById("liveauto");		
+	
+	if ( autoelem.checked == true)
+	{
+		mlivetimer = setTimeout(onClickAuto, 1000);				
+	}else{
+		is_run_timer = 0;
+	}	
+}
+
+function Mlive_browser()
+{
+    var ua=navigator.userAgent;	
+	if (ua == null)
+	{
+		return true;
+	}	
+	if (ua.indexOf('BlackBerry')>=0)
+	{
+		return true;
+	}	
+	return false;
+}
+
+function Mlive_Jpeg_func(jpegpath)
+{   
+    var blackberry = Mlive_browser();
+    if (blackberry == true)
+    {
+        if (jpeglive1 == null)
+    	{
+    		jpeglive1 = document.getElementById("livejpeg1");
+    	}
+    	if (jpeglive2 == null)
+    	{
+    		jpeglive2 = document.getElementById("livejpeg2");
+    	}
+    	
+        var livediv = document.getElementById("c_m_div_live");
+        var liveauto = document.getElementById("liveauto");
+        
+        if ( liveauto.checked != true )
+    	{
+    		jpeglive1.style.cssText = "visibility:visible; z-index:1000;";
+            jpeglive2.style.cssText = "visibility:hidden; z-index:2000;";
+            jpegliveelem = jpeglive1;
+            livehidden = false;
+    	}
+    	else
+    	{    
+            if ( livehidden )
+            {
+                jpeglive1.style.cssText = "visibility:hidden; z-index:2000;";
+                jpeglive2.style.cssText = "visibility:visible; z-index:1000;";
+                jpegliveelem = jpeglive1;
+                livehidden = false;
+            }
+            else
+            {  
+                jpeglive1.style.cssText = "visibility:visible; z-index:1000;";
+                jpeglive2.style.cssText = "visibility:hidden; z-index:2000;";
+                jpegliveelem = jpeglive2;
+                livehidden = true;
+            }
+        }
+    }
+    else
+    {
+        if (jpegliveelem == null)
+    	{
+    		jpegliveelem = document.getElementById("livejpeg1");
+    	}
+    }
+    
+	jpegliveelem.setAttribute("src", jpegpath);
+	
+}
+
+function delElemSelOption(pnode)
+{
+	if (!pnode)
+	{
+		return;
+	}
+	
+	for (var i = pnode.childNodes.length; i > 0; i--)
+	{
+		var childNode = pnode.childNodes[i-1];
+		pnode.removeChild(childNode);
+	}
+}
+
+function createElemSelOption3(pnode, start, end)
+{
+	if (!pnode)
+	{
+		return;
+	}
+	
+	delElemSelOption(pnode);
+	
+	for (var i = parseInt(start); i <= parseInt(end); i++)
+	{
+		var eleopt = document.createElement("option");
+		eleopt.setAttribute("value", parseInt(i)-1);
+		
+		var txtNode;
+		if ( parseInt(i) < 10 )
+		{
+			txtNode = document.createTextNode('0'+i+' '+'ch');
+		}
+		else
+		{
+			txtNode = document.createTextNode(i+' '+'ch');
+		}
+		eleopt.appendChild(txtNode);
+		pnode.appendChild(eleopt);
+	}
+}
+
+function Mlive_jpeg_init()
+{
+    var blackberry = Mlive_browser();  
+    
+    if (blackberry == false)
+    {
+        var jpegliveddiv = document.getElementById("c_m_div_live");
+        var livejpeg2 = document.getElementById("livejpeg2");
+	
+	    jpegliveddiv.removeChild(livejpeg2);
+    }
+    else
+    {
+        livejpeg1 = document.getElementById("livejpeg1");
+        livejpeg2 = document.getElementById("livejpeg2");
+        
+        jpeglive1.style.cssText = "visibility:visible;";
+        jpeglive2.style.cssText = "visibility:hidden;";
+       
+        livehidden = true;
+    }
+	
+	var elem = document.getElementById("liveCh");
+	
+	createElemSelOption3(elem, 1, NUM_ACTIVE_CH);   
+}
+
+function OnLiveMouseOver()
+{
+	var imgelem = this;		
+	imgelem.style.backgroundImage = "url(bt_bg_o.gif)";
+}
+function OnLiveMouseOut()
+{
+	var imgelem = this;	
+	imgelem.style.backgroundImage = "url(bt_bg_n.gif)";
+}
+function OnLiveMouseDown()
+{
+	var imgelem = this;	
+	imgelem.style.backgroundImage = "url(bt_bg_r.gif)";
+}
+
+function Mlive_btn_init()
+{
+	var livestart = document.getElementById("livestart");
+	var sysinfo = document.getElementById("sysinfo");
+	
+	livestart.onmouseover = OnLiveMouseOver;	
+	livestart.onmousedown = OnLiveMouseDown;	
+	livestart.onmouseout = OnLiveMouseOut;	
+	livestart.onmouseup = OnLiveMouseOver;
+
+	sysinfo.onmouseover = OnLiveMouseOver;
+	sysinfo.onmousedown = OnLiveMouseDown;
+	sysinfo.onmouseout = OnLiveMouseOut;
+	sysinfo.onmouseup = OnLiveMouseOver;
+
+}
+
+/*
+function system_update_manage(recvText)
+{
+
+	var swver = document.getElementById("swver");
+	replaceHTML(swver, recvdata["swver"]);
+	
+	var hwver = document.getElementById("hwver");
+	replaceHTML(hwver, recvdata["hwver"]);
+	
+	var vstype = document.getElementById("vstype");
+	replaceHTML(vstype, recvdata["vstype"]);
+	
+	var diskcap = document.getElementById("diskcap");
+	replaceHTML(diskcap, recvdata["diskcap"]);
+	
+	var ipaddr = document.getElementById("ipaddr");
+	replaceHTML(ipaddr, recvdata["ipaddr"]);
+	
+	var macaddr = document.getElementById("macaddr");
+	replaceHTML(macaddr, recvdata["macaddr"]);
+	
+	var ddnsdomain = document.getElementById("ddnsdomain");
+	replaceHTML(ddnsdomain, recvdata["ddnsdomain"]);
+	
+	var netclntport = document.getElementById("netclntport");
+	replaceHTML(netclntport, recvdata["netclntport"]);
+	
+	var webservport = document.getElementById("webservport");
+	replaceHTML(webservport, recvdata["webservport"]);
+}
+*/
+
+//Mlive_sel_ch_init();
+Mlive_jpeg_init();                  
+Mlive_btn_init();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"COPY SETTINGS TO" | translate}}</h3>
+</div>
+  <div class="modal-body">
+    <div class='camera_table'>
+      <table class='table webra-table'>
+        <tr>
+          <td><input type='checkbox' class='check-box' ng-model="flag_checkbox_all" ng-disabled="is_disabled_checkbox_all()" ng-change="change_checkbox_all()"></td>
+          <td>{{"CHANNEL" | translate}}</td>
+          <td>{{"MODEL" | translate}}</td>
+          <td>{{"F/W VERSION" | translate}}</td>
+        </tr>
+        <tr ng-repeat='cam in cams'>
+          <td><input type='checkbox' class='check-box' ng-model="flag_checkbox_channel[$index]" ng-disabled="!(data.copy_setting_info[$index].enable)" ng-change="change_checkbox_channel()"></td>
+          <td>{{cam.label | translate}}</td>
+          <td>{{data.copy_setting_info[$index].model | translate}}</td>
+          <td>{{data.copy_setting_info[$index].swver | translate}}</td>
+        </tr>
+      </table>
+    </div>
+    <alert ng-model='alert' type='info' ng-show='msg_copy_setting_process'>{{msg_copy_setting_process | translate}}</alert>
+  </div>
+<div class="modal-footer">
+  <button class="button2" ng-disabled="flag_copy_setting_process" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="button2" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

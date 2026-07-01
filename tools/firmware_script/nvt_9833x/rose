@@ -1,0 +1,62 @@
+#! /bin/bash
+
+_vflinecnt=`cat $1 | wc -l`
+_cnt=2
+
+ps aux | grep "sh rose" | grep packboy | wc -l
+_run=`ps aux | grep "sh rose" | grep packboy | wc -l`
+
+if [ $_run -gt 3 ]; then
+	echo "This tool is being already used by other user."
+	echo "Please check it"
+	echo "Bye"
+	exit 1
+fi
+
+if [ -f ../../../src/Makefile ]; then
+	make clean -f ../../../src/Makefile
+fi
+
+rm ./postrose.sh -f
+echo "#! /bin/bash" >> ./postrose.sh
+echo "# This script was written by the packaging system automatically." >> ./postrose.sh
+echo "" >> ./postrose.sh
+export FW_PROJECT_CP=$2
+export PKG_DATE=$3
+curdir=`pwd`
+
+clog="packinfo.log"
+rm -rf $clog
+touch $clog
+
+while [ $_cnt -le $_vflinecnt ]
+do
+	_param=`awk 'NR=='$_cnt'' $1`
+	temp=`awk 'NR=='$_cnt'' $1 | sed 's/\t/_/g' | sed 's/ /_/g'`	
+	echo "=================================================="
+	echo "parameter : " $_param
+	_cnt=$(($_cnt+1))
+
+	rm -rf error.mark
+	./rosekill $_param 2>&1 | tee ${temp}.log
+
+	if [ -f error.mark ]; then
+		echo "[ROSE : ERROR !!!]"
+		exit 1
+	fi
+
+	echo ""
+	echo ""
+done
+
+cd $curdir
+if [ "$FW_PROJECT_CP" != "" ]; then
+        chmod +x ./postrose.sh
+        ./postrose.sh
+        ./collect_packinfo.sh
+        ./insert_packinfo.sh
+fi
+
+
+echo ""
+echo "[ROSE end.........bye.]"

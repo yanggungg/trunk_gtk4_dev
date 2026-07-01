@@ -1,0 +1,268 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html>
+
+ <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+        <style type="text/css"> 
+            @import url("../styles/styles/global.css");
+            @import url("../styles/styles/setup.css");
+        </style>
+        
+        <script type="text/javascript" src="../scripts/global.js"></script>
+
+        <script type="text/javascript">info_include();</script>
+
+        <script type="text/javascript" src="../scripts/libs.js"></script>
+        <script type="text/javascript" src="../scripts/top_menu.js"></script>
+        <script type="text/javascript" src="../scripts/left_menu.js"></script>
+        <script type="text/javascript" src="../scripts/validate.js"></script>
+        <script type="text/javascript" src="../scripts/Validator.js"></script>
+        <script type="text/javascript" src="../scripts/AuthorityCheck.js"></script>
+
+        <script type="text/javascript" src="../scripts/libs/json3.min.js"></script>
+
+        <script type="text/javascript">
+        passwordRenewCheck();
+        language_include();</script>
+
+        <script type="text/javascript" src="../scripts/jquery/jquery-1.6.1.js"></script>
+        <script type="text/javascript" src="../scripts/jquery/jquery-ui-1.8.21.custom.min.js">
+        </script>
+        <link href="../scripts/jquery/themes/ipx/jquery.ui.all.css" rel="stylesheet" type="text/css"/>
+        <title></title>
+    </head>
+
+    <body>
+
+        <div id="c_g_div_wrapper">
+            <div id="title_layer">
+                <script type="text/javascript">print_top_menu(document, "SETUP");</script>
+            </div>
+            <div id="c_sp_div_menubar">
+                <div id="c_sp_div_menubar_sub">
+                    <ul style="padding-left:10px; padding-top:10px;">
+                        <script type="text/javascript">print_left_menu(document, "Camera", "AnalogType");</script>
+                    </ul>
+                </div>
+                <form name="camsetting_cam" id="camsetting_cam" action="/cgi-bin/webra_fcgi.fcgi">
+                    <div id="c_sp_div_contents">
+                        <div class="c_sp_div_frame c_sp_div_frame_dot">
+                            <h2>
+                            <span id='lang_AnalogType'>Analog Type</span>
+                            </h2>
+                            <table class="c_sp_tb_cam_covert">
+                                <thead>
+                                    <tr>
+                                        <th class="table-head c_sp_td_cam_head1"><span id='lang_camCh'> Ch. </span></th>
+                                        <th class="table-head c_sp_td_cam_head2"><span id='lang_CameraType'>TYPE</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                        <div id="ch1">
+                                            1
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype0" value="1" name="analogtype0">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch2">
+                                            2
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype1" value="1" name="analogtype1">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch3">
+                                            3
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype2" value="1" name="analogtype2">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch4">
+                                            4
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype3" value="1" name="analogtype3">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody class="chenable8">
+                                    <tr>
+                                        <td>
+                                        <div id="ch5">
+                                            5
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype4" value="1" name="analogtype4">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch6">
+                                            6
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype5" value="1" name="analogtype5">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch7">
+                                            7
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype6" value="1" name="analogtype6">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch8">
+                                            8
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype7" value="1" name="analogtype7">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody class="chenable16">
+                                    <tr>
+                                        <td>
+                                        <div id="ch9">
+                                            9
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype8" value="1" name="analogtype8">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch10">
+                                            10
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype9" value="1" name="analogtype9">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch11">
+                                            11
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype10" value="1" name="analogtype10">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch12">
+                                            12
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype11" value="1" name="analogtype11">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch13">
+                                            13
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype12" value="1" name="analogtype12">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch14">
+                                            14
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype13" value="1" name="analogtype13">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch15">
+                                            15
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype14" value="1" name="analogtype14">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        <div id="ch16">
+                                            16
+                                        </div>
+                                        </td>
+                                        <td>
+                                        <span id="analogtype15" value="1" name="analogtype15">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="c_g_div_button">
+                            <!-- <input type="submit" value="lang_OK" class="c_sp_btn_okcancel"/> -->
+                            <!-- <input type="button" value="lang_CANCEL" id="cancel" class="c_sp_btn_okcancel"/> -->
+                        </div>
+                        <div id="c_g_div_msg">
+                            <div id="errMsg">
+                            </div>
+                            <div id="printMsg">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="../scripts/init/CamInit.js"></script>
+        <script type="text/javascript">
+            ShowInit('AnalogType');
+        </script>      
+        
+        <script type="text/javascript" src="../scripts/zzmvc.js"></script>
+        <script type="text/javascript" src="../scripts/model/CamModel.js"></script>
+        <script type="text/javascript" src="../scripts/SchedWidget.js"></script>
+        <script type="text/javascript" src="../scripts/view/CamView.js"></script>
+        <script type="text/javascript" src="../scripts/controller/CamController.js"></script>
+
+        <script type="text/javascript">
+
+            zzmvc({
+                name: 'AnalogType',
+                action: 'index',
+                debug: false
+            });
+
+            dvrpoke();
+
+    </script>
+</body>
+</html>

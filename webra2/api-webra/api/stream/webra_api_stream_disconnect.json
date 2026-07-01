@@ -1,0 +1,12 @@
+{
+  "PUT": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "session/disconnect",
+        "param": "session_disconnect"
+      }
+    ]
+  }
+}

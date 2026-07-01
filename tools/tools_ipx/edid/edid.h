@@ -1,0 +1,9 @@
+#ifndef __EDID_TEST_APP_H__
+#define __EDID_TEST_APP_H__
+
+#define TI81XXHDMI_DEV_NAME				"/dev/TI81XX_HDMI"
+#define TI81XXHDMI_APP_IOCTL_MAGIC		'j'
+#define TI81XXHDMI_READ_EDID			_IOW(TI81XXHDMI_APP_IOCTL_MAGIC, 0, int)
+
+#endif
+

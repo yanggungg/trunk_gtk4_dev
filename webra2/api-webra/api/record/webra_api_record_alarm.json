@@ -1,0 +1,276 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.sched_mode",
+        "param": "alarm/sched_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.ACNT",
+        "param": "alarm/ACNT"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A0.size",
+        "param": "alarm/A0/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A0.fps",
+        "param": "alarm/A0/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A0.quality",
+        "param": "alarm/A0/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A0.audio",
+        "param": "alarm/A0/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A0.mode",
+        "param": "alarm/A0/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A1.size",
+        "param": "alarm/A1/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A1.fps",
+        "param": "alarm/A1/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A1.quality",
+        "param": "alarm/A1/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A1.audio",
+        "param": "alarm/A1/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A1.mode",
+        "param": "alarm/A1/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A2.size",
+        "param": "alarm/A2/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A2.fps",
+        "param": "alarm/A2/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A2.quality",
+        "param": "alarm/A2/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A2.audio",
+        "param": "alarm/A2/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A2.mode",
+        "param": "alarm/A2/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A3.size",
+        "param": "alarm/A3/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A3.fps",
+        "param": "alarm/A3/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A3.quality",
+        "param": "alarm/A3/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A3.audio",
+        "param": "alarm/A3/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A3.mode",
+        "param": "alarm/A3/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A4.size",
+        "param": "alarm/A4/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A4.fps",
+        "param": "alarm/A4/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A4.quality",
+        "param": "alarm/A4/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A4.audio",
+        "param": "alarm/A4/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A4.mode",
+        "param": "alarm/A4/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A5.size",
+        "param": "alarm/A5/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A5.fps",
+        "param": "alarm/A5/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A5.quality",
+        "param": "alarm/A5/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A5.audio",
+        "param": "alarm/A5/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A5.mode",
+        "param": "alarm/A5/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A6.size",
+        "param": "alarm/A6/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A6.fps",
+        "param": "alarm/A6/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A6.quality",
+        "param": "alarm/A6/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A6.audio",
+        "param": "alarm/A6/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A6.mode",
+        "param": "alarm/A6/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A7.size",
+        "param": "alarm/A7/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A7.fps",
+        "param": "alarm/A7/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A7.quality",
+        "param": "alarm/A7/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A7.audio",
+        "param": "alarm/A7/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A7.mode",
+        "param": "alarm/A7/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A8.size",
+        "param": "alarm/A8/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A8.fps",
+        "param": "alarm/A8/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A8.quality",
+        "param": "alarm/A8/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A8.audio",
+        "param": "alarm/A8/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.alarm.A8.mode",
+        "param": "alarm/A8/mode"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility_get_camprofile2",
+        "param": "camprofile"
+      },
+      {
+        "type": "API",
+        "id": "time/get_time_data",
+        "param": "time"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "rec.alarm.ACNT",
+        "param": "alarm/ACNT"
+      },
+      {
+        "type": "API",
+        "id": "record/set_alarm",
+        "param": "alarm"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "rec"
+      }
+    ]
+  }
+}

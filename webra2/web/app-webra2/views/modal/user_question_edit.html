@@ -1,0 +1,26 @@
+<div class="modal-header">
+    <h3 class="modal-title">{{"SET SECURITY QUESTIONS" | translate}}</h3>
+  </div>
+  <div class="modal-body">
+    <div class='control-group'>
+      <div alert ng-model='alert' type='{{alert.type}}' ng-show='alert.show'>{{alert.msg|translate}}</div>
+    </div>
+  
+    <div class='control-group'>
+      <span ng-style="styleByMode('QUE')">QUESTION</span>  
+      <span ng-style="styleByMode('ANS')">ANSWER</span>  
+      <span ng-style="styleByMode('CON_ANS')">CONFIRM ANSWER</span>  
+      <div ng-repeat="queBox in questionBox" class="new-question">
+          <select class="dropdown-box form-control" ng-style="styleByMode('SELECT_QUE')" style="width:53%; margin-bottom: 5px; margin-right: 1%;" ng-model="queBox.new_question" ng-options="item.question for item in questionList" name="new_question{{$index}}" id="new_question{{$index}}">
+              <option value="">{{"SELECT" | translate}}</option>
+          </select>
+          <input type="{{inputType}}" class='input-box form-control align-center' ng-style="styleByMode('INPUT_ANS')" style="margin-bottom: 5px;" id="new_answer{{$index}}" ng-model="queBox.new_answer" name="new_answer{{$index}}" maxlength="63"/>
+          <input type="{{inputType}}" class='input-box form-control align-center confrimAnswer' ng-style="styleByMode('INPUT_CON_ANS')" style="margin-bottom: 5px;" id="new_answer_confirm{{$index}}" ng-model="queBox.new_answer_confirm" name="new_answer_confirm{{$index}}" maxlength="63"/>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-primary" ng-click="ok()">{{"OK" | translate}}</button>
+    <button class="btn btn-default" ng-click="cancel()">{{"CANCEL" | translate}}</button>
+  </div>
+  

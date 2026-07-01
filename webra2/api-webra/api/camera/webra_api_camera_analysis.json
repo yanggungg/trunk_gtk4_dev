@@ -1,0 +1,918 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.dva.D$$.sched",
+            "param": "$$/dlva/sched"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.dva.D$$.roi",
+            "param": "$$/dlva/roi"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.vca.cfg.R$$.act",
+            "param": "$$/classicva/act"
+          },
+          {
+            "type" : "DBGET",
+            "id" : "cam.dvabx.cfg.R$$.en_engine",
+            "param": "$$/nvr/act"
+          },
+          {
+              "type": "DBGET",
+              "id": "cam.ai_box.A$$.mac",
+              "param": "aibox/$$/mac"
+          },
+          {
+              "type": "DBGET",
+              "id": "cam.ai_box.A$$.addr",
+              "param": "aibox/$$/addr"
+          }
+        ]
+      },
+      {
+        "type": "API",
+        "id": "camera/dlva/get",
+        "param": "dlva"
+      }, {
+        "type": "API",
+        "id": "analysis/enable/get",
+        "param": "enable"
+      }, {
+        "type": "API",
+        "id": "analysis/activate/get",
+        "param": "activate"
+      }, {
+        "type": "API",
+        "id": "analysis/schedule/get",
+        "param": "schedule"
+      }, {
+        "type": "API",
+        "id": "analysis/nvr_owner/get",
+        "param": "aibox"
+      }, {
+        "type": "API",
+        "id": "analysis/nvr_support_algorithm/get",
+        "param": "nvr_support_algorithm"
+      }, {
+        "type": "API",
+        "id": "analysis/fr_config/get",
+        "param": "fr_config"
+      }, {
+        "type": "API",
+        "id": "analysis/lpr_config/get",
+        "param": "lpr_config"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "cam.dva.D$$.roi",
+            "param": "$$/dlva/roi"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.vca.cfg.R$$.act",
+            "param": "$$/classicva/act"
+          }
+        ]
+      }, {
+        "type": "API",
+        "id": "camera/dlva/set",
+        "param": "dlva"
+      }, {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  },
+  "save_aibox_algorithm": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/set_algorithm",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "save_aibox_algorithm_all": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/aibox/set",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "load_aibox_algorithm": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/get_algorithm",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "load_aibox": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/aibox/get",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "save_activate_tab": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/activate/set",
+          "param": "activate"
+        },{
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "save_schedule_tab": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/schedule/set",
+          "param": "schedule"
+        }, {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "cancel_properties_tab": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/properties/cancel",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "search_aibox_list": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/search_aibox_list",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "get_aibox_info" : {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/info",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "get_ai_config_xml": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/ai_config_xml/get",
+          "param": "ruleSetupData"
+        },
+        {
+          "type": "API",
+          "id": "analysis/rule_setting_limit/get",
+          "param": "ruleSetupData"
+        },
+        {
+          "type": "API",
+          "id": "analysis/counter_count/get",
+          "param": "ruleSetupData"
+        },
+        {
+          "type": "API",
+          "id": "aibox/get_algorithm",
+          "param": "aibox"
+        },
+        {
+          "type": "API",
+          "id": "analysis/aicam_info/get",
+          "param": "aicam"
+        },
+        {
+          "type": "API",
+          "id": "aibox/get_rules",
+          "param": "rules"
+        },
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_rule",
+          "param": "lpr_rule_info"
+        },
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_group_list",
+          "param": "lpr_rule_info/group_list"
+        },
+        {
+          "type": "API",
+          "id": "aibox/fr/get_rule",
+          "param": "fr_rule_info"
+        }
+      ]
+    }
+  },
+  "get_ai_ruledata_xml": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/ai_config_xml/get",
+          "param": "ruleSetupData"
+        },
+        {
+          "type": "API",
+          "id": "analysis/rule_setting_limit/get",
+          "param": "ruleSetupData"
+        },
+        {
+          "type": "API",
+          "id": "analysis/counter_count/get",
+          "param": "ruleSetupData"
+        },
+        {
+          "type": "API",
+          "id": "aibox/get_rules",
+          "param": "rules"
+        }
+      ]
+    }
+  },
+  "get_va_config_xml": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/va_config_xml/get",
+          "param": "va_config_xml"
+        }
+      ]
+    }
+  },
+  "set_ai_config_xml": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/ai_config_xml/set",
+          "param": "ai_config_xml"
+        }
+      ]
+    }
+  },
+  "set_ai_cam_info" : {
+    "PUT" : {
+      "permission" :["system_setup"],
+      "proc" : [
+        {
+          "type": "API",
+          "id": "analysis/aicam_info/set",
+          "param": "aicam"
+        }
+      ]
+    }
+  },
+  "set_va_config_xml": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/va_config_xml/set",
+          "param": "va_config_xml"
+        }, {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "set_fr_config": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/fr_config/set",
+          "param": "fr_config"
+        }, {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "set_lpr_config": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/lpr_config/set",
+          "param": "lpr_config"
+        }, {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "switch_dlva": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/switch/dlva",
+          "param": "switch"
+        }
+      ]
+    }
+  },
+  "get_counter": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/counter/get",
+          "param": "counter"
+        }
+      ]
+    }
+  },
+  "reset_counter": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/counter/reset",
+          "param": "counter"
+        }
+      ]
+    }
+  },
+  "get_aibox_owner": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/get_owner",
+          "param": "owner"
+        }
+      ]
+    }
+  },
+  "init_aibox": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/aibox/init",
+          "param": "aibox"
+        }, {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "sync_aibox": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/aibox/sync",
+          "param": "aibox"
+        }
+      ]
+    }
+  },"nvr_activation":{
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/nvr/change_act",
+          "param": "nvr"
+        }
+      ]
+    }
+  },"aibox_trouble_info":{
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "CHANNEL",
+          "statement": [
+            {
+                "type": "DBGET",
+                "id": "cam.C$$.title",
+                "param": "cam/$$"
+            }
+          ]
+        },
+        {
+          "type": "API",
+          "id": "analysis/aibox/connection_info",
+          "param": "aibox"
+        },
+        {
+          "type": "API",
+          "id": "device/aibox_trouble",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "get_fr_group_list": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/get_fr_group_list",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "get_fr_face_list": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/get_fr_face_list",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "get_fr_face_list_page": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/get_fr_face_list_page",
+          "param": "fr_data"
+        }
+      ]
+    }
+  },
+  "get_fr_face_image": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/get_fr_face_image",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "fr_face_add": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr_face_add",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "fr_face_delete": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr_face_delete",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "fr_face_modify": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr_face_modify",
+          "param": "aibox"
+        },
+        {
+          "type": "API",
+          "id": "aibox/fr_group_bind",
+          "param": "aibox"
+        },
+        {
+          "type": "API",
+          "id": "aibox/fr_group_unbind",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "update_fr_data": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr/update_data",
+          "param": "fr_data"
+        }
+      ]
+    }
+  },
+  "fr_group_add": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr_group_add",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "fr_group_delete": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr_group_delete",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "fr_group_bind": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr_group_bind",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "fr_group_unbind": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr_group_unbind",
+          "param": "aibox"
+        }
+      ]
+    }
+  },
+  "aibox_login_check": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/aibox_login_check",
+          "param": "aibox"
+        },
+        {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "get_fr_groups": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R0.Z0.group_filter","param": "fr_group_0"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R1.Z0.group_filter","param": "fr_group_1"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R2.Z0.group_filter","param": "fr_group_2"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R3.Z0.group_filter","param": "fr_group_3"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R4.Z0.group_filter","param": "fr_group_4"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R5.Z0.group_filter","param": "fr_group_5"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R6.Z0.group_filter","param": "fr_group_6"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R7.Z0.group_filter","param": "fr_group_7"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R8.Z0.group_filter","param": "fr_group_8"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R9.Z0.group_filter","param": "fr_group_9"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R10.Z0.group_filter","param": "fr_group_10"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R11.Z0.group_filter","param": "fr_group_11"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R12.Z0.group_filter","param": "fr_group_12"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R13.Z0.group_filter","param": "fr_group_13"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R14.Z0.group_filter","param": "fr_group_14"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R15.Z0.group_filter","param": "fr_group_15"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R16.Z0.group_filter","param": "fr_group_16"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R17.Z0.group_filter","param": "fr_group_17"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R18.Z0.group_filter","param": "fr_group_18"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R19.Z0.group_filter","param": "fr_group_19"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R20.Z0.group_filter","param": "fr_group_20"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R21.Z0.group_filter","param": "fr_group_21"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R22.Z0.group_filter","param": "fr_group_22"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R23.Z0.group_filter","param": "fr_group_23"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R24.Z0.group_filter","param": "fr_group_24"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R25.Z0.group_filter","param": "fr_group_25"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R26.Z0.group_filter","param": "fr_group_26"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R27.Z0.group_filter","param": "fr_group_27"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R28.Z0.group_filter","param": "fr_group_28"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R29.Z0.group_filter","param": "fr_group_29"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R30.Z0.group_filter","param": "fr_group_30"},
+        {"type": "DBGET","id": "cam.dvabx.face.rule.R31.Z0.group_filter","param": "fr_group_31"}
+      ]
+    }
+  },
+  "get_lpr_groups": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_groups",
+          "param": "lpr_groups"
+        }
+      ]
+    }
+  },
+  "get_lpr_group_list": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_group_list",
+          "param": "lpr_group_list"
+        }
+      ]
+    }
+  },
+  "add_lpr_group": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/add_group",
+          "param": "lpr_group"
+        }
+      ]
+    }
+  },
+  "get_lpr_data": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_data",
+          "param": "lpr_data"
+        }
+      ]
+    }
+  },
+  "insert_lpr_data": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/insert_data",
+          "param": "lpr_data"
+        }
+      ]
+    }
+  },
+  "update_lpr_data": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/update_data",
+          "param": "lpr_data"
+        }
+      ]
+    }
+  },
+  "delete_lpr_data": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/delete_data",
+          "param": "lpr_data"
+        }
+      ]
+    }
+  },
+  "lpr_delete_all": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/deleta_all",
+          "param": "lpr_data"
+        }
+      ]
+    }
+  },
+  "lpr_bulk_example_data": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_bulk_csv_format",
+          "param": "example_data"
+        }
+      ]
+    }
+  },
+  "lpr_bulk_upload": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/bulk_upload",
+          "param": "lpr_data"
+        }
+      ]
+    }
+  },
+  "get_aibox_lpr_rule_info" : {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_rule",
+          "param": "lpr_rule_info"
+        },
+        {
+          "type": "API",
+          "id": "aibox/lpr/get_group_list",
+          "param": "lpr_rule_info/group_list"
+        }
+      ]
+    }
+  },
+  "add_aibox_lpr_rule" : {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/add_rule ",
+          "param": "lpr_rule_info"
+        }
+      ]
+    }
+  },
+  "modify_aibox_lpr_rule" : {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/modify_rule ",
+          "param": "lpr_rule_info"
+        }
+      ]
+    }
+  },
+  "delete_aibox_lpr_rule" : {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/lpr/delete_rule ",
+          "param": "lpr_rule_info"
+        }
+      ]
+    }
+  },
+  "get_aibox_fr_rule_info" : {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr/get_rule",
+          "param": "fr_rule_info"
+        }
+      ]
+    }
+  },
+  "set_aibox_fr_trigger" : {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "aibox/fr/set_trigger",
+          "param": "fr_rule_info"
+        }
+      ]
+    }
+  },
+  "set_embedded_mode" : {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "set_embedded_mode",
+          "param": "embedded_mode"
+        }
+      ]
+    }
+  },
+  "set_ipcam_sync" : {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "analysis/ipcam/sync",
+          "param": "ipcam_sync"
+        }
+      ]
+    }
+  }
+}

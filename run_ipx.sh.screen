@@ -1,0 +1,170 @@
+#! /bin/sh
+
+MODEL_TYPE=`awk '/TARGET_MODEL/{ print substr($0, length("TARGET_MODEL=")+1) }' ./make.env.model`
+VDNDOR_TYPE=`awk '/TARGET_VENDOR/{ print substr($0, length("TARGET_VENDOR=")+1) }' ./make.env.model`
+
+if [ $MODEL_TYPE != '_IPX_0824VE' ] && [ $MODEL_TYPE != '_IPX_0412VE' ] && [ $MODEL_TYPE != '_IPX_0824ECO' ] && [ $MODEL_TYPE != '_IPX_0412ECO' ]
+then
+
+	rm /tmp/ipx_wait_driver
+	rm /tmp/ipx_made_driver
+	rm /tmp/ipxhost_wait_driver
+	rm /tmp/ipxhost_made_driver
+fi
+
+if [ $MODEL_TYPE = '_IPX_0824VE' ] || [ $MODEL_TYPE = '_IPX_0412VE' ] || [ $MODEL_TYPE = '_IPX_0824ECO' ] || [ $MODEL_TYPE = '_IPX_0412ECO' ]
+then
+	NMF_TOOLS_PATH=/NFDVR/lib/nmf/nmf_tools
+else
+	NMF_TOOLS_PATH=/NFDVR/lib/nmf/tools
+fi
+NMF_DRIVER_PATH=/NFDVR/lib/nmf/driver
+
+#Watcgdig Kick
+/NFDVR/watchdog alive
+
+is_nfs=$(cat /proc/cmdline | grep "/dev/nfs" | wc -l)
+
+if [ $is_nfs -gt 0 ]
+then
+	echo "ldconfig"
+	ldconfig
+fi
+
+if [ $MODEL_TYPE != '_IPX_0824VE' ] && [ $MODEL_TYPE != '_IPX_0412VE' ] && [ $MODEL_TYPE != '_IPX_0824ECO' ] && [ $MODEL_TYPE != '_IPX_0412ECO' ]
+then
+Xfbdev -ac -mouse mouse -fp /usr/lib/X11/fonts/TTF -dpi 96 & 
+fi
+
+echo "vmstat"
+vmstat 1 &
+
+echo "## sysctl ##"
+
+if [ $MODEL_TYPE = '_IPX_1648P' ] || [ $MODEL_TYPE = '_IPX_0824P' ]
+then
+	/sbin/sysctl -w vm.min_free_kbytes=16384
+else
+/sbin/sysctl -w vm.min_free_kbytes=8192
+fi
+
+/sbin/sysctl -w vm.dirty_expire_centisecs=100
+/sbin/sysctl -w vm.dirty_writeback_centisecs=100
+
+/sbin/sysctl -w net.ipv4.tcp_max_syn_backlog=16
+/sbin/sysctl -w net.ipv4.tcp_synack_retries=2
+/sbin/sysctl -w net.ipv4.tcp_syn_retries=2
+
+/sbin/sysctl -w net.ipv4.tcp_tw_reuse=1
+/sbin/sysctl -w net.ipv4.tcp_tw_recycle=1
+
+/sbin/sysctl -w net.core.rmem_default=108544
+/sbin/sysctl -w net.core.wmem_default=108544
+
+if [ $MODEL_TYPE = '_IPX_1648P' ] || [ $MODEL_TYPE = '_IPX_0824P' ]
+then
+	/sbin/sysctl -w net.core.rmem_max=1048576
+	/sbin/sysctl -w net.core.wmem_max=1048576
+	/sbin/sysctl -w net.ipv4.tcp_rmem='4096 87380 1048576'
+	/sbin/sysctl -w net.ipv4.tcp_wmem='4096 65536 1048576'
+	/sbin/sysctl -w net.ipv4.tcp_mem='1048576 1048576 1048576'
+else
+/sbin/sysctl -w net.core.rmem_max=2097152
+/sbin/sysctl -w net.core.wmem_max=2097152
+/sbin/sysctl -w net.ipv4.tcp_rmem='4096 87380 2097152'
+/sbin/sysctl -w net.ipv4.tcp_wmem='4096 65536 2097152'
+/sbin/sysctl -w net.ipv4.tcp_mem='2097152 2097152 2097152'
+fi
+
+/sbin/sysctl -w net.ipv4.tcp_keepalive_intvl=15
+/sbin/sysctl -w net.ipv4.tcp_keepalive_probes=3
+/sbin/sysctl -w net.ipv4.tcp_keepalive_time=300
+/sbin/sysctl -w net.ipv4.tcp_fin_timeout=15
+/sbin/sysctl -w net.ipv4.tcp_retries1=3
+/sbin/sysctl -w net.ipv4.tcp_retries2=7
+/sbin/sysctl -w net.ipv4.tcp_max_syn_backlog=128
+
+if [ $MODEL_TYPE = '_IPX_1648P' ] || [ $MODEL_TYPE = '_IPX_0824P' ]
+then
+	echo "set stack size 1500"
+	ulimit -s 1500
+fi
+
+if [ $MODEL_TYPE = '_IPX_0824VE' ] || [ $MODEL_TYPE = '_IPX_0412VE' ] || [ $MODEL_TYPE = '_IPX_0824ECO' ] || [ $MODEL_TYPE = '_IPX_0412ECO' ]
+then
+	echo 7 > /sys/devices/platform/itx_sysfs_logo_device/lstatus
+	echo 8 > /sys/devices/platform/itx_sysfs_logo_device/lstatus
+
+	echo "init phase2 M3"
+	cd /NFDVR/lib/nmf/lib/ti810x
+	./init.sh
+
+	echo 9 > /sys/devices/platform/itx_sysfs_logo_device/lstatus
+
+	./load.sh
+	cd /NFDVR
+fi
+
+
+if [ $MODEL_TYPE = '_IPX_0824VE' ] || [ $MODEL_TYPE = '_IPX_0412VE' ] || [ $MODEL_TYPE = '_IPX_0824ECO' ] || [ $MODEL_TYPE = '_IPX_0412ECO' ]
+then
+	echo "sst_load.sh"
+	/NFDVR/driver/nfedma_load.sh $MODEL_TYPE
+	/NFDVR/driver/sst_load.sh $MODEL_TYPE $VDNDOR_TYPE
+
+	echo "spi_load.sh"
+	/NFDVR/driver/spi_load.sh $MODEL_TYPE
+else
+	echo "sst_load.sh"
+	/NFDVR/driver/nfedma_load.sh $MODEL_TYPE
+	/NFDVR/driver/sst_load.sh $MODEL_TYPE $VDNDOR_TYPE
+
+	echo "spi_load.sh"
+	/NFDVR/driver/spi_load.sh $MODEL_TYPE
+
+$NMF_TOOLS_PATH/netra_fb_set
+fi
+
+#sleep 1
+
+#QC
+/NFDVR/data/ipx_qc/ballboy
+if [ $MODEL_TYPE = '_IPX_0824VE' ] || [ $MODEL_TYPE = '_IPX_0412VE' ] || [ $MODEL_TYPE = '_IPX_0824ECO' ] || [ $MODEL_TYPE = '_IPX_0412ECO' ]
+then
+	#export DISPLAY=:0
+	echo "Xfbdev -ac -mouse mouse -fp /usr/lib/X11/fonts/TTF -dpi 96 &"
+	Xfbdev -ac -mouse mouse -fp /usr/lib/X11/fonts/TTF -dpi 96 &
+fi
+
+./nf_host &
+
+#pakkhman for last logo
+if [ $MODEL_TYPE != '_IPX_0824VE' ] && [ $MODEL_TYPE != '_IPX_0412VE' ] && [ $MODEL_TYPE != '_IPX_0824ECO' ] && [ $MODEL_TYPE != '_IPX_0412ECO' ]
+then
+	echo 8 > /sys/devices/platform/vpss/video0/lstatus
+	sleep 5
+	echo 9 > /sys/devices/platform/vpss/video0/lstatus
+fi
+
+sleep 60
+cd /home/root/cap
+watch -n 10 ./ipx_framebuffer_capture.sh &
+cd /NFDVR
+
+#echo "wait for /tmp/ipx_wait_driver"
+#while ! [ -f /tmp/ipx_wait_driver ]; do 
+#    echo "wait for /tmp/ipx_wait_driver"
+#    sleep 1
+#done 
+
+#touch /tmp/ipx_made_driver 
+
+#echo "wait for /tmp/ipxhost_wait_driver"
+#while ! [ -f /tmp/ipxhost_wait_driver ]; do 
+#    echo "wait for /tmp/ipxhost_wait_driver"
+#    sleep 1
+#done 
+
+
+#touch /tmp/ipxhost_made_driver 
+

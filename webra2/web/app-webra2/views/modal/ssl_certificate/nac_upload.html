@@ -1,0 +1,23 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{ title }}</h3>
+</div>
+<div class="modal-body">
+  <div>
+    <div>
+      <div class="add_margin_top_20px add_margin_left_10px"><span>{{"Please select file." | translate}}</span></div>
+    </div>
+
+    <div class="add_margin_top_10px">
+      <!-- <div ng-hide="disable">{{ "Please select file." | translate }} -->
+        <div>
+          <input type="file" ngf-select="onFileSelect($files)">
+        </div>
+      <!-- </div> -->
+    </div>
+  </div>
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="nacUpload()">{{ "UPLOAD" | translate }}</button>
+  <button class="btn btn-default" ng-click="close()">{{ "CLOSE" | translate }}</button>
+</div>

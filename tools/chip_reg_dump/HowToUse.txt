@@ -1,0 +1,38 @@
+최초 작업
+Camera DM368 에서 파생.
+
+<Driver Build>
+make               ? chipdump.ko 파일 생성
+
+<Application Build>
+make               ? app_dump 파일 생성
+
+<사용 방법>
+Device Driver Name
+	Driver dev/chipdump 파일로 생성
+?	Loading 방법
+	insmod chipdump.ko                                                          Module만 Loading 된다.
+                                                                                    Application으로 Debugging하고 싶을 때 사용하시면 됩니다.
+	insmod chipdump.ko start=0x01c40000 end=0x01c40040 debug=0               ? Timer를 Enbable 시키지만 메시지는 찍히지 않는다.
+                                                                                    Application으로 Debugging하고 싶을 때 사용하시면 됩니다. (위와 동일하지만 왜 만들었냐는 질문은 사양하겠습니다. 만들다 보니….)
+	insmod chipdump.ko start=0x01c40000 end=0x01c40040 debug=1               ? Timer를 Enbable 시키고, 주기적으로 메시지를 찍는다.
+                                                                                    주기적으로 찍히는 메시지를 Debugging 하고 싶을 때 사용하시면 됩니다.
+                      Ex)
+			[    8.214578] 0x01c40000 --> 0xfec40000    : 0x00010000 0x0043000c 0x00001980 0x615affff 
+			[    8.222706] 0x01c40010 --> 0xfec40010    : 0x5570c000 0x00000010 0x0003c404 0x00000003 
+			[    8.230810] 0x01c40020 --> 0xfec40020    : 0x00000000 0x00000000 0x8b83e02f 0x081141cf 
+			[    8.238900] 0x01c40030 --> 0xfec40030    : 0x00000000 0x000000c7 0x00000399 0x00440011 
+			[    8.246946] 
+			[    9.248281] Start[0xfec40000] End[0xfec40040] Dump Length[0x00000040]
+			[    9.254574] 0x01c40000 --> 0xfec40000    : 0x00010000 0x0043000c 0x00001980 0x615affff 
+			[    9.262708] 0x01c40010 --> 0xfec40010    : 0x5570c000 0x00000010 0x0003c404 0x00000003 
+			[    9.270810] 0x01c40020 --> 0xfec40020    : 0x00000000 0x00000000 0x8b83e02f 0x081141cf 
+			[    9.278903] 0x01c40030 --> 0xfec40030    : 0x00000000 0x000000c7 0x00000399 0x00440011
+
+Application 실행 방법
+1.	./app_dump rd_byte [Address]
+	Ex) ./app_dump rd_byte 0x01c40000
+
+2.	./app_dump rd_length [Address] [Length]
+	Ex) ./app_dump rd_length 0x01c40000 0x40
+           주의 사항          ? Length는 4Byte Align 단위로 넣어 주시기 바랍니다.

@@ -1,0 +1,671 @@
+/* Live right common */
+  .live .live-right {
+    position: fixed;
+    top: 45px;
+    bottom: 52px;
+    width: 271px;
+    right: 0;
+    background-color: #1c2431;
+    border-left: solid 2px #18191b;
+  }
+
+  .live .live-right .SystemEvent{
+  	color : #ffffff;
+  	margin-left: 20px;
+  }
+
+  .live .live-right .EventLog{
+  	margin-bottom: 10px;
+  	margin-top : 5px;
+  }
+
+  .live .live-right .TimeLine{
+  	margin-bottom: 10px;
+  	margin-top : 5px;
+  }
+
+  .live .live-right .MotionAlarm{
+  	margin-bottom: 10px;
+  	margin-top : 5px;
+
+  }
+
+  .live .live-right .btn_area {
+    width:150px;
+    margin-left: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    color : #ffffff;
+    text-align: left;
+
+  }
+
+  .live .live-right .alarm_btn {
+    width:30px;
+    height: 30px;
+    margin: 5px;
+    /*background-color: #000000;*/
+    color : #ffffff;
+    text-align: left;
+    line-height:1em;
+  }
+
+  .live .live-right .btn_area button{
+    margin-right: 10px;
+  }
+
+  .live .live-right .SystemStatus{
+  	padding-left: 5px;
+  }
+
+  .live .live-right .right-container {
+    position: fixed;
+    top: 74px;
+    bottom: 52px;
+    width: 271px;
+    right: 0;
+  }
+
+  .rightTable{
+    /*background-color: #ffffff;*/
+    color: #ffffff;
+    font-size: 12px;
+    line-height:1.5em;
+    border-color: #ffffff;
+    padding:0px;
+    vertical-align:middle;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .rightTable th{
+    /*border-top: 1px solid #ffffff;*/
+    border-bottom: 1px solid #ffffff;
+    text-align: left;
+
+  }
+  .Rightcell {
+    display:block;
+    overflow:hidden;
+    width:100px;
+    height:14px;
+    text-overflow:ellipsis;
+    -o-text-overflow:ellipsis;
+  }
+
+  .centerBtn {
+	text-align: center;
+  }
+
+  .right_select_btn {
+    background-color: rgb(57,63,72);
+    border-top:solid 1px #18191b;
+    border-bottom:solid 1px #18191b;
+    color: rgb(214,214,214);
+    text-align: center;
+    margin-bottom: 1px;
+  }
+
+  .AlarmEvent_1 {
+    background: rgb(255,0,0);
+  }
+  .AlarmEvent_0 {
+
+  }
+
+/* Live right timeline */
+.live .timeline {
+  width: 100%;
+  height: 100%;
+}
+
+.live .timeline .timeline-datepicker {
+  width:100%;
+  height: 24px;
+}
+.live .timeline .live-timeline-calendar {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.live .timeline .live-timeline-calendar-button {
+  padding:0;
+  border:none;
+  height: 100%;
+  width: 20%;
+  background-image: url(/img/tab/r_tab_title_01.png);
+}
+
+.live .timeline .live-timeline-calendar-input {
+  width: 80%;
+  height: 100%;
+  padding:0;
+  border:none;
+  vertical-align: top;
+  margin-left: -4px;
+  background-image: url(/img/tab/r_tab_title_01.png);
+  color: #d0dae3;
+  text-align: center;
+}
+
+.live .timeline .live-timeline-calendar-button:hover,
+.live .timeline .live-timeline-calendar-input:hover,
+.live .timeline .timeline-button button:hover {
+  background-image: url(/img/tab/r_tab_title_02.png);
+  outline: none;
+}
+.live .timeline .live-timeline-calendar-button:active,
+.live .timeline .live-timeline-calendar-button:focus,
+.live .timeline .live-timeline-calendar-input:active,
+.live .timeline .live-timeline-calendar-input:focus,
+.live .timeline .timeline-button button:active,
+.live .timeline .timeline-button button:focus {
+  background-image: url(/img/tab/r_tab_title_03.png);
+  outline: none;
+}
+.live .timeline .timeline-widget {
+  display:block;
+}
+
+.live .timeline .timeline-button {
+  width:100%;
+  height: 26px;
+}
+
+.live .timeline .timeline-button button {
+  height: 100%;
+  border-top: 1px solid #000000;
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  border-left: 1px solid transparent;
+  margin-top: 1px;
+  background-image: url(/img/tab/r_tab_title_01.png);
+}
+
+.live .timeline .timeline-context {
+  position: relative;
+  margin: 2px 0px;
+}
+
+.live .timeline .timeline-context button {
+  /*display:none;*/
+  width: 100%;
+}
+
+.live .timeline .timeline-context ul {
+  width: 100%;
+  padding: 2px;
+  background-color: #273b57;
+}
+
+.live.timeline .timeline-context ul li {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.live.timeline .timeline-context ul li a {
+  color: #ffffff;
+  font-weight: bold;
+}
+/* Live right live log */
+
+/* Live right alarm status */
+
+/* Live right system status */
+
+
+.live .live-right .right-container .dropdown-menu .btn.btn-default
+{
+  padding: 2px 5px;
+}
+
+.live .live-right .right-container .dropdown-menu .btn-sm
+{
+  padding: 2px 5px;
+}
+
+.live .live-right .right-container .dropdown-menu .btn-group-sm > .btn
+{
+  padding: 2px 5px;
+}
+
+/*////*/
+.tab_normal_background {
+  border:1px solid #364738;
+  width: 42px;
+  height: 29px;
+  background-image: url(/img/tab/r_tab_btn_n.png);
+  padding: 0px;
+}
+
+.tab_over_background {
+  border:1px solid #364738;
+  width: 42px;
+  height: 29px;
+  background-image: url(/img/tab/r_tab_btn_s.png);
+  padding: 0px;
+}
+
+.tab_push_background {
+  border:1px solid #364738;
+  width: 42px;
+  height: 29px;
+  background-image: url(/img/tab/r_tab_btn_s.png);
+  padding: 0px;
+}
+
+.tab_disabled_background {
+  border:1px solid #364738;
+  width: 42px;
+  height: 29px;
+  background-image: url(/img/tab/tool_btn_d.png);
+  padding: 0px;
+}
+
+.live-right .tab_background {
+  background-image: url(/img/tab/r_tab_btn_n.png);
+  height: 27px;
+}
+
+.live-right .tab_background button{
+  margin-left: -4px;
+  margin-top: -1px;
+
+  /*margin-bottom: 5px;*/
+  border-radius: 0px;
+
+}
+
+.live-right .categorytitle {
+  margin-top: 5px;
+  background-image: url(/img/tab/r_tab_title_02.png);
+  height: 24px;
+  font-size: 12px;
+  color: #d0dae3;
+  max-height: 24px;
+  vertical-align:middle;
+  line-height:2em;
+  text-align: center;
+
+}
+
+.live-right .categorysubtitle {
+  margin-bottom: 12px;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #d7d7d7;
+  padding-left: 8px;
+  padding-right: 7px;
+  text-align: left;
+  font-weight:bold;
+}
+
+.live-right .networkinfo_name {
+  height: 19px;
+  font-size: 12px;
+  color: #abacad;
+  padding-left: 8px;
+  padding-right: 7px;
+  text-align: left;
+}
+
+.live-right .networkinfo_value {
+  height: 19px;
+  font-size: 12px;
+  color: #c5e5fd;
+  padding-left: 8px;
+  padding-right: 7px;
+  text-align: left;
+}
+/*
+.live-right .client_area {
+  margin-left: 20px;
+  width: 180px;
+}*/
+
+.live-right .client_type {
+  height: 18px;
+  max-height: 18px;
+  width: 26px;
+  max-width: 26px;
+  /*display:inline-block;*/
+  padding-left: 6px;
+  color: #c5e5fd;
+  /*border-left: solid 1px #0f1319;*/
+}
+
+.live-right .client_name_addr {
+  height: 18px;
+  max-height: 18px;
+  width: 120px;
+  max-width: 120px;
+  text-align: left;
+  padding-left: 1px;
+  padding-right: 1px;
+  color: #c5e5fd;
+  overflow: hidden;
+  text-overflow:ellipsis ;
+  white-space:nowrap;
+  font-size: 12px;
+  /*border-left: solid 1px #0f1319;*/
+}
+
+.live-right .alarm-control-label {
+  width: 280px;
+  padding-top: 5px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 280px;
+  color: #d7d7d7;
+  float: left;
+  font-size:14px;
+}
+
+.live-right .alarm-control {
+  width: 271px;
+  padding-top: 5px;
+  margin-bottom: 10px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 271px;
+  float:left;
+}
+
+.live-right .session-list-control-label {
+  width: 150px;
+  padding-top: 12px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #d7d7d7;
+  font-weight:bold;
+}
+
+.live-right .session-list-icon {
+  margin-top:-2px;
+}
+
+.live-right .session-list-text {
+  width: 100px;
+  max-width: 100px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+
+}
+
+.live-right .session-list {
+  width: 157px;
+  margin-bottom: 4px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 157px;
+  color: #c5e5fd;
+  font-size: 11px;
+}
+
+.live-right .session-list button {
+  margin-left: 5px;
+}
+
+.live-right .net-status-label {
+  width: 150px;
+  padding-top: 5px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #d7d7d7;
+  font-weight:bold;
+}
+
+.live-right .net-status-control-label {
+  width: 150px;
+  margin-top: 12px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #abacad;
+  font-size: 14px;
+}
+
+.live-right .net-status-control {
+  width: 150px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #c5e5fd;
+  font-size: 14px;
+}
+
+.live-right .live-log-label {
+  width: 150px;
+  padding-top: 12px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #d7d7d7;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.live-right .live-log-control-label {
+  width: 150px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #abacad;
+  font-size: 14px;
+}
+
+.live-right .live-log-control {
+  width: 150px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #c5e5fd;
+  font-size: 14px;
+}
+
+.live-right .live-log-control-box {
+  border-bottom: solid 1px #000;
+  padding: 5px;
+}
+
+
+.live-right .live-log-btn-area {
+  /*border-bottom: solid 1px #000;*/
+  margin-top: 5px;
+  padding-left: 35px;
+  padding-right: 35px;
+}
+
+.live-right .live-log-right-btn {
+  /*border-bottom: solid 1px #000;*/
+  /*margin-left: 30px;*/
+  float:right;
+}
+
+.live-right .system-status-label {
+  width: 150px;
+  padding-top: 12px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #d7d7d7;
+  font-weight:bold;
+}
+
+.live-right .system-status-group {
+  margin-top: 12px;
+  width: 180px;
+  max-width: 180px;
+  font-size: 11px;
+}
+
+.live-right .system-status-control-icon {
+  margin-left: 10px;
+  color: #abacad;
+  float: left;
+  margin-top: -2px;
+}
+
+.live-right .system-status-control-label {
+  text-align: left;
+  width:140px;
+  max-width: 140px;
+  overflow: hidden;
+  color: #abacad;
+  font-size: 14px;
+}
+
+.live-right .system-status-control {
+  width: 30px;
+  max-width: 30px;
+  text-align: right;
+  color: #abacad;
+}
+
+
+.live-right .storage-status-label {
+  width: 150px;
+  padding-top: 12px;
+  margin-left: 10px;
+  text-align: left;
+  max-width: 150px;
+  color: #d7d7d7;
+  font-size:14px;
+}
+
+.live-right .storage-status-group {
+  margin-top: 12px;
+  width: 180px;
+  max-width: 180px;
+  font-size: 11px;
+}
+
+.live-right .storage-status-control-icon {
+  margin-left: 10px;
+  color: #abacad;
+  float: left;
+  margin-top: -2px;
+}
+
+.live-right .storage-status-control-label {
+  text-align: left;
+  margin-left: 10px;
+  width:150px;
+  max-width: 150px;
+  /* overflow: hidden; */
+  min-height: 16px;
+  overflow: visible;
+  color: #abacad;
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.live-right .storage-status-control {
+  color: #c5e5fd;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.live-right .client_disconnect {
+  height: 18px;
+  max-height: 18px;
+  width: 25px;
+  max-width: 25px;
+  /*border-left: solid 1px #0f1319;*/
+}
+
+.live-right .stroke_header {
+  border-top: solid 1px #0f1319;
+
+  width: 100%;
+  height: 1px;
+}
+
+.eventBtn_normal_background {
+  border: 0px;
+  width: 20px;
+  height: 20px;
+  background-image: url(/img/tab/ch_off_n.png);
+  padding: 0px;
+  background-color: #1c2431;
+  color: white;
+}
+
+.eventBtn_normal_on_background {
+  border: 0px;
+  width: 20px;
+  height: 20px;
+  background-image: url(/img/tab/ch_on_n.png);
+  padding: 0px;
+  background-color: #1c2431;
+  color: white;
+}
+
+.eventBtn_push_background {
+  border: 0px;
+  width: 20px;
+  height: 20px;
+  background-image: url(/img/tab/ch_off_s.png);
+  padding: 0px;
+  background-color: #1c2431;
+  color: white;
+}
+
+.eventBtn_push_on_background {
+  border: 0px;
+  width: 20px;
+  height: 20px;
+  background-image: url(/img/tab/ch_on_s.png);
+  padding: 0px;
+  background-color: #1c2431;
+  color: white;
+}
+
+.alarmBtn {
+  color: #eee;
+  float: left;
+  text-align: center;
+  padding-top: 1px;
+
+  width:20px;
+  height:20px;
+}
+
+.alarmBtn.ch_on_ie8 {
+  background-image: url(/img/tab/ch_on_n.png);
+}
+
+.alarmBtn.ch_off_ie8 {
+  background-image: url(/img/tab/ch_off_n.png);
+}
+/*
+  tab_disconnect_btn button
+ */
+.tab_disconnect_btn {
+  background-color: #1C2431;
+}

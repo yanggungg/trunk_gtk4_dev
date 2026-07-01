@@ -1,0 +1,262 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "openmode/get_mode",
+        "param": "openmode/get_mode"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "openmode/set_mode",
+        "param": "openmode/set_mode"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  },
+  "set_mode": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/set_mode",
+          "param": "openmode/set_mode"
+        },
+        {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "get_mode": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/get_mode",
+          "param": "openmode/get_mode"
+        }
+      ]
+    }
+  },
+  "set_cam": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/set_cam",
+          "param": "openmode/set_cam"
+        },
+        {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "chlist": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/chlist",
+          "param": "openmode/chlist"
+        }
+      ]
+    }
+  },
+  "list": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/list",
+          "param": "openmode/list"
+        }
+      ]
+    }
+  },
+  "stop_streaming": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/stop_streaming",
+          "param": "openmode/stop_streaming"
+        }
+      ]
+    }
+  },
+  "cancel": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/cancel",
+          "param": "openmode/cancel"
+        }
+      ]
+    }
+  },
+  "apply": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/apply",
+          "param": "openmode/apply"
+        }
+      ]
+    }
+  },
+  "finalize_installation": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/finalize_installation",
+          "param": "openmode/finalize_installation"
+        }
+      ]
+    }
+  },
+  "scan_camera": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/scan_camera",
+          "param": "openmode/scan_camera"
+        }
+      ]
+    }
+  },
+  "add_device_manual": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/add_device_manual",
+          "param": "openmode/add_device_manual"
+        }
+      ]
+    }
+  },
+  "add_virtual_camera": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/add_virtual_camera",
+          "param": "openmode/add_virtual_camera"
+        }
+      ]
+    }
+  },
+  "change_password": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/change_password",
+          "param": "openmode/change_password"
+        }
+      ]
+    }
+  },
+  "set_login_info": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/set_login_info",
+          "param": "openmode/set_login_info"
+        }
+      ]
+    }
+  },
+  "request_ip_assign": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/request_ip_assign",
+          "param": "openmode/request_ip_assign"
+        }
+      ]
+    }
+  },
+  "request_port_assign": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/request_port_assign",
+          "param": "openmode/request_port_assign"
+        }
+      ]
+    }
+  },
+  "set_preview": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/set_preview",
+          "param": "openmode/set_preview"
+        }
+      ]
+    }
+  },
+  "set_channel": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/set_channel",
+          "param": "openmode/set_channel"
+        }
+      ]
+    }
+  },
+  "ping_test": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "openmode/ping_test",
+          "param": "openmode/ping_test"
+        }
+      ]
+    }
+  }
+}

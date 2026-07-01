@@ -1,0 +1,95 @@
+<div ng-controller="OSDCtrl">
+  
+ <div  class="live" ng-init="init()">
+        
+        <div  >
+            <span  ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:</span>
+             <select style="width:auto;"  ng-model="channel.channelCountSelected" ng-options="c.num for c in channel.channelCount" ng-change="channelChange()" ng-show="dvrMaxCH!=1">
+
+        </select>
+            <span style="margin-left:10px;" ng-show="dvrMaxCH!=1">{{osdData['ch'+(channel.channelCountSelected.num-1)+'_title']}}</span>
+        </div>
+
+        <fieldset class="pelco-fieldset"> 
+          <legend class="pelco-legend">{{Lang["OSD configuration"] || "OSD configuration"}}</legend>
+
+        <div id="live_container" class="middle_live" >
+          <div class="live-left" >
+           <table class="pantilt_table" ng-hide="(auth_ptz!=0&&loginGroup=='LOGOFF')||loginGroup=='VIEWER'">
+              <tr>
+                <td></td>
+                <td>
+                  <input style="margin-left:5px;border:1px solid #fff;padding:1px;" class="ptzcontroller" id="TILT_UP_CON" type="image" src="img/ptz/up.png"></input>
+                </td>
+                <td>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <input type="image" style="border:1px solid #fff;padding:1px;margin-left:1px;" class="ptzcontroller" id="PAN_LEFT_CON" src="img/ptz/left.png"></input>
+                </td>
+                <td >
+                  <input type="image" style="margin-left:1px;" src="img/ptz/select.png" class="ptzcontroller" id="HOME"></input>
+                <td>
+                  <input type="image" style="border:1px solid #fff;padding:1px;" class="ptzcontroller" id="PAN_RIGHT_CON" src="img/ptz/right.png"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                </td>
+                <td>
+                  <input style="margin-left:5px;border:1px solid #fff;padding:1px;" class="ptzcontroller" id="TILT_DOWN_CON" type="image" src="img/ptz/down.png"></input>
+                </td>
+                <td>
+                </td>
+              </tr>
+            </table>
+
+            <table class="ptz_table" >
+              <tr >
+                <td>
+                  <input type="image" class="ptzcontroller" id="ZOOM_WIDE_CON" src="img/ptz/minus_sm.png"></input>
+                </td>
+                <td>
+                  <div class="img_zoom"></div>
+                </td>
+                <td>
+                  <input type="image" class="ptzcontroller" id="ZOOM_TELE_CON" src="img/ptz/plus_sm.png"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <input type="image" class="ptzcontroller" id="FOCUS_FAR_CON" src="img/ptz/minus_sm.png"></input>
+                </td>
+                <td >
+                  <div class="img_focus"></div>
+                <td>
+                  <input type="image" class="ptzcontroller" id="FOCUS_NEAR_CON" src="img/ptz/plus_sm.png"></input>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <input type="image" class="ptzcontroller" id="IRIS_CLOSE_CON" src="img/ptz/minus_sm.png"></input>
+                </td>
+                <td>
+                  <div class="img_iris"></div>
+                </td>
+                <td>
+                  <input type="image" class="ptzcontroller" id="IRIS_OPEN_CON" src="img/ptz/plus_sm.png"></input>
+                </td>
+              </tr>
+            </table>
+           
+        </div>
+
+    
+       <div id="JpegWindow" style="width:750px;height:615px;float:right;margin-right:20px;"><img ng-src="{{LiveJpeg}}" class="playerJpeg"></div>
+
+        </fieldset>
+      </div>
+
+       
+    
+    </div>
+</div>
+<!-- //live

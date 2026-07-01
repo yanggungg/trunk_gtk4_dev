@@ -1,0 +1,52 @@
+<div ng-controller="LiveRightTimelineCtrl" class="live timeline">
+  <!-- timeline calendar -->
+   <div class="timeline-datepicker"
+        webra-date-picker-popup=""
+        ng-model="timelineTime"
+        is-open="datepickerOpened"
+        recording-data="true">
+     <div class="live-timeline-calendar">
+       <button type="button" class="live-timeline-calendar-button" ng-click="btnDatepicker($event)"><div class="tab_btn_cal"></div></button>
+       <input type="text" class="live-timeline-calendar-input" value="{{timelineTime | webratimeDate}}" disabled/>
+     </div>
+   </div><!-- timeline calendar -->
+
+  <!-- timeline context menu-->
+  <div class="timeline-context" dropdown dropdown-append-to-body is-open="context.isOpen" ng-style="contextStyle" on-toggle="contextToggled(open)" >
+    <!-- <button type="button" class="dropdown-toggle" dropdown-toggle> -->
+      <!-- Context Menu <span class="caret"></span></button> -->
+    <ul class="dropdown-menu" role="menu">
+      <li><span>{{ "START :" | translate}}</span> {{context.startTime|date:format:short}}</li>
+      <li><span>{{ "END :" | translate}}</span> {{context.endTime|date:format:short}}</li>
+      <li class="divider"></li>
+      <li><button href type="button" class="button1 normal2" ng-click="contextEventSearch()" ng-disabled="!isIE">{{ "EVENT SEARCH" | translate}}</button></li>
+      <!-- <li><a href disabled>text-IN SEARCH</a></li> -->
+      <!-- <li><a href class="button1 normal2" ng-click="contextExportTo()">{{ "EXPORT TO" | translate}}</a></li>
+      <li><a href class="button1 normal2" ng-click="contextReserveData()">{{ "RESERVE DATA" | translate}}</a></li> -->
+    </ul>
+  </div><!-- // timeline context menu -->
+
+  <!-- timeline widget -->
+  <canvas  widget-timeline
+        class="timeline-widget"
+        ng-model="timelineTime"
+        ch="ch"
+        mode="mode"
+        playstick-time="playstickTime"
+        section-start-time="sectionStartTime"
+        section-end-time="sectionEndTime"
+
+        playstick-dclicked="timelinePlaystickDclicked(data)"
+        section-dclicked="timelineSectionDclicked(data)"
+        contextmenu-click="timelineContextmenuClick(context)"
+  ></canvas><!-- //timeline widget -->
+
+  <!-- timeline button set-->
+  <div class="timeline-button" ng-style="buttonsetStyle">
+    <button class="col-xs-3 btn-zoomout" ng-click="btnZoomOut()"><div class="tl_zoom_out"></button>
+    <button class="col-xs-3 btn-zoomin" ng-click="btnZoomIn()"><div class="tl_zoom_in"></button>
+    <button class="col-xs-3 btn-moveup" ng-click="btnMoveUp()"><div class="tl_move_up"></button>
+    <button class="col-xs-3 btn-movedown" ng-click="btnMoveDown()"><div class="tl_move_down"></button>
+  </div><!-- //timeline button set -->
+
+</div>

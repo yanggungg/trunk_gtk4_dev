@@ -1,0 +1,68 @@
+<section data-type="type">
+  <div class="name">
+    TYPE
+  </div>
+  <div class="item_contents">
+    <rule_type>TYPE</rule_type>
+    <color>COLOR</color>
+  </div>
+</section>
+
+<section data-type="operating">
+  <div class="name">
+    OPERATING
+  </div>
+  <div class="item_contents">
+    <rule_name>NAME</rule_name>
+    <div class="flex">
+      <active>ACTIVE</active>
+    </div>
+  </div>
+</section>
+
+<section data-type="notification_condition">
+  <div class="name">
+    ${lang("EVENT")}
+  </div>
+  <div class="item_contents">
+    <div>
+      <input type="checkbox" class="counter_event"/>
+      <span>${lang("EVENT COUNTING NUMBER TO MAKE EVENT NOTIFICATION")}</span>
+    </div>
+    <div>
+      <input type="number" class="counter_limit" min="${COUNT_LIMIT_RANGE.MIN}" max="${COUNT_LIMIT_RANGE.MAX}"/>
+    </div>
+    <div>
+      <input type="checkbox" class="counter_reset"/>
+      <span>${lang("RESET EVENT COUNTING NUMBER AFTER EVENT NOTIFICATION")}</span>
+    </div>
+
+  </div>
+</section>
+
+<section data-type="counter_src">
+  <div class="name">
+    ${lang("COUNTER SOURCE")}
+  </div>
+  <div class="item_contents">
+    <div class="rule_increase">
+      <span>${lang("INCREASE")}</span>
+      <select class="rule_select"></select>
+    </div>
+    <div class="rule_decrease">
+      <span>${lang("DECREASE")}</span>
+      <select class="rule_select"></select>
+    </div>
+  </div>
+</section>
+
+<section data-type="remove">
+  <div class="name">
+    REMOVE
+  </div>
+  <div class="item_contents">
+    <button type="button" class="rule_remove">${lang("DELETE")}</button>
+    <button type="button" class="menu_close">${lang("CLOSE")}</button>
+  </div>
+</section>
+

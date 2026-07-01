@@ -1,0 +1,170 @@
+ChangeLog:      * message-source.c
+ChangeLog:      * message-callbacks.c
+ChangeLog:      * message-source.c
+ChangeLog:      * message-source.c
+ChangeLog:      * message-callbacks.c libesmtp.h
+ChangeLog:      * message-source.c
+ChangeLog:      * base64.c message-source.c
+ChangeLog:      * message-source.c
+crammd5/md5.c: * This code implements the MD5 message-digest algorithm.
+crammd5/md5.h: * This code implements the MD5 message-digest algorithm.
+examples/mail-file.c:  /* The message-id is OPTIONAL but SHOULD be present.  By default
+examples/mail-file.c:          the message-id.  */
+headers.c:  vconcatenate (&message->hdr_buffer, header->header, ": ",
+headers.c:/* Print header-name ": <" message-id ">\r\n" */
+headers.c:		  getpid (), message->session->localhost);
+headers.c:      	        getpid (), message->session->localhost);
+headers.c:  vconcatenate (&message->hdr_buffer,
+headers.c:  vconcatenate (&message->hdr_buffer, header->header, ": ",
+headers.c:  vconcatenate (&message->hdr_buffer, header->header, ": ", NULL);
+headers.c:      mailbox = message->reverse_path_mailbox;
+headers.c:      vconcatenate (&message->hdr_buffer,
+headers.c:	  vconcatenate (&message->hdr_buffer,
+headers.c:	  vconcatenate (&message->hdr_buffer, "\"", mbox->phrase, "\""
+headers.c:	vconcatenate (&message->hdr_buffer,
+headers.c:  vconcatenate (&message->hdr_buffer, header->header, ": ", NULL);
+headers.c:    vconcatenate (&message->hdr_buffer,
+headers.c:    vconcatenate (&message->hdr_buffer, "\"", mbox->phrase, "\""
+headers.c:  vconcatenate (&message->hdr_buffer, header->header, ": ", NULL);
+headers.c:	vconcatenate (&message->hdr_buffer, mbox->mailbox, NULL);
+headers.c:	vconcatenate (&message->hdr_buffer,
+headers.c:      vconcatenate (&message->hdr_buffer,
+headers.c:  vconcatenate (&message->hdr_buffer, header->header, ": ", NULL);
+headers.c:  for (recipient = message->recipients;
+headers.c:    vconcatenate (&message->hdr_buffer, recipient->mailbox,
+headers.c:  if (message->hdr_action != NULL)
+headers.c:  message->hdr_action = h_create ();
+headers.c:  if (message->hdr_action == NULL)
+headers.c:	hi = h_insert (message->hdr_action, header_actions[i].name, -1,
+headers.c:  for (header = message->headers; header!= NULL; header = next)
+headers.c:  if (message->hdr_action != NULL)
+headers.c:      h_destroy (message->hdr_action, NULL, NULL);
+headers.c:      message->hdr_action = NULL;
+headers.c:  message->headers = message->end_headers = NULL;
+headers.c:  info = h_search (message->hdr_action, name, len);
+headers.c:    info = h_search (message->hdr_action, name, p - name + 1);
+headers.c:  info = h_insert (message->hdr_action, name, -1, sizeof (struct header_info));
+headers.c:  APPEND_LIST (message->headers, message->end_headers, hdr);
+headers.c:    h_enumerate (message->hdr_action, reset_headercb, NULL);
+headers.c:	      cat_reset (&message->hdr_buffer, 0);
+headers.c:	      header = cat_buffer (&message->hdr_buffer, len);
+headers.c:  if (message->current_header == NULL)
+headers.c:    message->current_header = message->headers;
+headers.c:    message->current_header = message->current_header->next;
+headers.c:  while (message->current_header != NULL)
+headers.c:      info = message->current_header->info;
+headers.c:      message->current_header = message->current_header->next;
+headers.c:  if (message->current_header == NULL)
+headers.c:      cat_free (&message->hdr_buffer);
+headers.c:  cat_reset (&message->hdr_buffer, 0);
+headers.c:  (*print) (message, message->current_header);
+headers.c:  return cat_buffer (&message->hdr_buffer, len);
+Binary file headers.o matches
+libesmtp-private.h:#include "message-source.h"
+Makefile:	errors.lo headers.lo htable.lo message-source.lo protocol.lo \
+Makefile:	smtp-tls.lo smtp-etrn.lo tokens.lo message-callbacks.lo
+Makefile:		      headers.c htable.c message-source.c protocol.c \
+Makefile:		      api.h base64.h message-callbacks.c \
+Makefile:		      libesmtp-private.h message-source.h protocol-states.h \
+Makefile:include ./$(DEPDIR)/message-callbacks.Plo
+Makefile:include ./$(DEPDIR)/message-source.Plo
+Makefile.am:		      headers.c htable.c message-source.c protocol.c \
+Makefile.am:		      api.h base64.h message-callbacks.c \
+Makefile.am:		      libesmtp-private.h message-source.h protocol-states.h \
+Makefile.in:	errors.lo headers.lo htable.lo message-source.lo protocol.lo \
+Makefile.in:	smtp-tls.lo smtp-etrn.lo tokens.lo message-callbacks.lo
+Makefile.in:		      headers.c htable.c message-source.c protocol.c \
+Makefile.in:		      api.h base64.h message-callbacks.c \
+Makefile.in:		      libesmtp-private.h message-source.h protocol-states.h \
+Makefile.in:@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/message-callbacks.Plo@am__quote@
+Makefile.in:@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/message-source.Plo@am__quote@
+message-callbacks.c:/* Standard callback functions for use by message-source.c
+message-callbacks.lo:# message-callbacks.lo - a libtool object file
+message-callbacks.lo:pic_object='.libs/message-callbacks.o'
+message-callbacks.lo:non_pic_object='message-callbacks.o'
+Binary file message-callbacks.o matches
+message-source.c:#include "message-source.h"
+message-source.lo:# message-source.lo - a libtool object file
+message-source.lo:pic_object='.libs/message-source.o'
+message-source.lo:non_pic_object='message-source.o'
+Binary file message-source.o matches
+protocol.c:#include "message-source.h"
+protocol.c:  for (recipient = session->current_message->recipients;
+protocol.c:  while ((session->current_message = session->current_message->next) != NULL)
+protocol.c:       session->current_message = session->current_message->next)
+protocol.c:  mailbox = message->reverse_path_mailbox;
+protocol.c:  /* SIZE: SIZE=message-size-estimate */
+protocol.c:  if ((session->extensions & EXT_SIZE) && message->size_estimate > 0)
+protocol.c:    sio_printf (conn, " SIZE=%lu", message->size_estimate);
+protocol.c:      if (message->dsn_ret != Ret_NOTSET)
+protocol.c:	sio_printf (conn, " RET=%s", ret[message->dsn_ret]);
+protocol.c:      if (message->dsn_envid != NULL)
+protocol.c:		    encode_xtext (xtext, sizeof xtext, message->dsn_envid));
+protocol.c:      && message->e8bitmime != E8bitmime_NOTSET)
+protocol.c:      if (message->e8bitmime == E8bitmime_8BITMIME)
+protocol.c:      else if (message->e8bitmime == E8bitmime_7BIT)
+protocol.c:      else if (message->e8bitmime == E8bitmime_BINARYMIME)
+protocol.c:  if ((session->extensions & EXT_DELIVERBY) && message->by_mode != By_NOTSET)
+protocol.c:      by_time = message->by_time;
+protocol.c:      		  mode[message->by_mode], (message->by_trace) ? "T" : "");
+protocol.c:  		             &message->reverse_path_status, NULL);
+protocol.c:  			  message->reverse_path_mailbox, message);
+protocol.c:      message->valid_recipients = 0;
+protocol.c:      message->failed_recipients = 0;
+protocol.c:    session->current_message->valid_recipients += 1;
+protocol.c:    session->current_message->failed_recipients += 1;
+protocol.c:           && session->current_message->failed_recipients > 0)
+protocol.c:      reset_status (&session->current_message->message_status);
+protocol.c:  code = read_smtp_response (conn, session, &message->message_status, NULL);
+protocol.c:  if (session->current_message->valid_recipients == 0)
+protocol.c:		     session->current_message->cb,
+protocol.c:		     session->current_message->cb_arg);
+protocol.c:			     &session->current_message->message_status,
+protocol.c:      for (recipient = session->current_message->recipients;
+protocol.c:      for (recipient = session->current_message->recipients;
+Binary file protocol.o matches
+smtp-api.c:  message->session = session;
+smtp-api.c:  for (message = session->messages; message != NULL; message = message->next)
+smtp-api.c:  return &message->message_status;
+smtp-api.c:  if (message->reverse_path_mailbox != NULL)
+smtp-api.c:    free (message->reverse_path_mailbox);
+smtp-api.c:    message->reverse_path_mailbox = NULL;
+smtp-api.c:  else if ((message->reverse_path_mailbox = strdup (mailbox)) == NULL)
+smtp-api.c:  return &message->reverse_path_status;
+smtp-api.c:  reset_status (&message->reverse_path_status);
+smtp-api.c:  reset_status (&message->message_status);
+smtp-api.c:  APPEND_LIST (message->recipients, message->end_recipients, recipient);
+smtp-api.c:  for (recipient = message->recipients;
+smtp-api.c:  message->dsn_ret = flags;
+smtp-api.c:    message->session->required_extensions |= EXT_DSN;
+smtp-api.c:  message->dsn_envid = strdup (envid);
+smtp-api.c:  if (message->dsn_envid == NULL)
+smtp-api.c:  message->session->required_extensions |= EXT_DSN;
+smtp-api.c:    recipient->message->session->required_extensions |= EXT_DSN;
+smtp-api.c:  recipient->message->session->required_extensions |= EXT_DSN;
+smtp-api.c:  message->size_estimate = size;
+smtp-api.c:  message->e8bitmime = body;
+smtp-api.c:    message->session->required_extensions |= (EXT_BINARYMIME | EXT_CHUNKING);
+smtp-api.c:    message->session->required_extensions |= EXT_8BITMIME;
+smtp-api.c:  message->by_time = time;
+smtp-api.c:  message->by_mode = mode;
+smtp-api.c:  message->by_trace = !!trace;
+smtp-api.c:  message->cb = cb;
+smtp-api.c:  message->cb_arg = arg;
+smtp-api.c:  for (message = session->messages; message != NULL; message = message->next)
+smtp-api.c:    if (message->cb == NULL)
+smtp-api.c:  old = message->application_data;
+smtp-api.c:  message->application_data = data;
+smtp-api.c:  return message->application_data;
+Binary file smtp-api.o matches
+smtp-auth.c:#include "message-source.h"
+Binary file smtp-auth.o matches
+smtp-bdat.c:#include "message-source.h"
+smtp-bdat.c:		     session->current_message->cb,
+smtp-bdat.c:		     session->current_message->cb_arg);
+smtp-bdat.c:  code = read_smtp_response (conn, session, &message->message_status, NULL);
+smtp-bdat.c:	  for (recipient = session->current_message->recipients;
+smtp-bdat.c:	    for (recipient = session->current_message->recipients;
+Binary file smtp-bdat.o matches
+Binary file smtp-etrn.o matches
+Binary file smtp-tls.o matches

@@ -1,0 +1,64 @@
+<!-- archivDeviceSetup.html -->
+<div ng-controller="ArchiveDeviceSetupCtrl" class="devicesetup-archive">
+
+  <!-- main panel -->
+  <div class="main-panel">
+    <form>
+      <div class="webra-form">
+        <label class="title-text">{{ "FTP" | translate}}</label>
+      </div>
+      <div alert ng-model='alert' type='{{alert.type}}' ng-show='alert.show'>{{alert.msg | translate}}</div>
+      <div class="webra-form">
+        <label>{{ "HOST NAME" | translate}}</label>
+        <div class="webra-form-input">
+          <input type="text" class="input-box" ng-model="data.device_setup.host" placeholder="" maxlength="31">
+        </div>
+      </div>
+
+      <div class="webra-form">
+        <label>{{ "PORT" | translate}}</label>
+        <div class="webra-form-input">
+          <input type="number" class="input-box" ng-model="data.device_setup.port" ng-change="check_ftp_port()" maxlength="5" placeholder="" integer>
+        </div>
+      </div>
+
+      <div class="webra-form">
+        <label>{{ "USER NAME" | translate}}</label>
+        <div class="webra-form-input">
+          <input type="text" class="input-box" ng-model="data.device_setup.username" placeholder="" maxlength="31">
+        </div>
+      </div>
+
+      <div class="webra-form">
+        <label>{{ "PASSWORD" | translate}}</label>
+        <div class="webra-form-input">
+          <input type="password" class="input-box" ng-model="data.device_setup.passwd" placeholder="" maxlength="15">
+        </div>
+      </div>
+
+      <div class="webra-form" ng-class="{'has-error': directoryError}">
+        <label>{{ "DIRECTORY" | translate}}</label>
+        <div class="webra-form-input">
+          <input type="text" class="input-box" ng-model="data.device_setup.dir_path" ng-change="dirPathChanged()" placeholder="" maxlength="31">
+        </div>
+        <span ng-show="directoryError">{{ "Directory contains invalid character!" | translate }}</span>
+      </div>
+
+      <div class="webra-form">
+        <label></label>
+        <div class="webra-form-input">
+          <button class="button3" ng-disabled="modalInstance" ng-click="connectionTest()">{{ "CONNECTION TEST" | translate}}</button>
+        </div>
+      </div>
+    </form>
+
+  </div> <!-- // main panel -->
+
+  <!-- bottom button set -->
+  <div class="bottom-panel-full-width">
+    <div class="archive-ctl-btn pull-right">
+      <button type="cancel" ng-click="reset()" class="button1 normal1" >{{ "CANCEL" | translate }}</button>
+      <button type="submit" ng-click="submit()" class="button1 normal2" >{{ "APPLY" | translate }}</button>
+    </div>
+  </div> <!-- // bottom button set -->
+</div> <!-- // archivDeviceSetup.html -->

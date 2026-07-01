@@ -1,0 +1,29 @@
+<div ng-controller="FirmwareCtrl" ng-init="init()">
+   <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Firmware Update"] || "Firmware Update"}}</legend>
+        <div >
+          <label class="control-label">{{Lang["Choose a ppm file to update Encoder"] || "Choose a ppm file to update Encoder"}}</label>
+           <div>
+            <div>
+              <form id='dbup' action="/upload" method="post" enctype="multipart/form-data">
+                <input type="file" id="fileupload" name="file0" />
+             
+               </form>
+            </div>
+            <!-- <p>Queue length: {{ uploader.queue.length }}</p>
+            <div ng-repeat="item in uploader.queue">
+              <td><strong>{{ item.file.name }}</strong></td>
+            </div> -->
+            <button id="fw_ok" ng-click="fileupload()">{{Lang["Upload"] || "Upload"}}</button>
+          </div>
+    </fieldset>
+</div>

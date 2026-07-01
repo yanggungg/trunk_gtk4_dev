@@ -1,0 +1,112 @@
+<html>
+  <head>
+    <script type="text/javascript" src="jquery/jquery-1.6.1.js"></script>
+    <script type="text/javascript" src="jquery/jquery-ui-1.8.21.custom.min.js"></script>
+    <script type="text/javascript" src="ai_search_test.js"></script>
+    <style type="text/css" src="ai_search_test.css">
+      @import url("ai_search_test.css");
+    </style>
+  </head>
+
+  <body>
+    <div class="c_div_event_list">
+      <dl>
+        <dt>
+          <span> Get search event list type </span>
+        </dt>
+        <dd>
+          <input type="button" id="button_event_search" value="search" onClick="search_event_list()"/>
+        </dd>
+      </dl>
+      <dl>
+        <dt>
+          <span> Event list </span>
+        </dt>
+        <dd>
+          <input type="text" id="event_list_type" value="" style="width:1000px;"" disabled/>
+        </dd>
+      </dl>
+    </div>
+    <div>
+      <dl>
+        <dt>
+          <span> channel mask </span>
+        </dt>
+        <dd>
+          <input type="text" id="input_chmask" value="1111" />
+        </dd>
+
+        <dt>
+          <span> search_logid </span>
+        </dt>
+        <dd>
+          <input type="text" id="input_logid" />
+        </dd>
+
+        <dt>
+          <span> start time </span>
+        </dt>
+        <dd>
+          <input type="text" id="input_start_time" value="1572666554" />
+        </dd>
+
+        <dt>
+          <span> end time </span>
+        </dt>
+        <dd>
+          <input type="text" id="input_end_time" value="1588549554" />
+        </dd>
+
+        <dt>
+          <span> keyword </span>
+        </dt>
+        <dd>
+          <input type="text" id="input_keyword" />
+        </dd>
+
+        <dt>
+          <span> search type </span>
+        </dt>
+        <dd>
+          <input type="text" id="input_search_type" />
+        </dd>
+
+        <dt>
+          <span> filter type </span>
+        </dt>
+        <dd>
+          <input type="text" id="input_filter_type" />
+        </dd>
+
+        <dt>
+          <span> sorting </span>
+        </dt>
+        <dd>
+          <select name="sorting" id="input_sorting">
+            <option value="1"> BACKWARD </option>
+            <option value="0"> FORWARD </option>
+          </select>
+        </dd>
+      </dl>
+      <dl>
+        <dt>
+          <span> search </span>
+        </dt>
+        <dd>
+          <input type="button" id="button_search" value="search" onClick="search_ai()"/>
+        </dd>
+      </dl>
+    </div>
+
+
+    <div>
+      <table id="tbl_search_result" border="1">
+        <tr style="background-color:yellow;"><td> No. </td><td> ch </td><td> log id </td><td> data </td></tr>
+        <tbody>
+          
+        </tbody>
+      </table>
+    </div>
+  </body>
+  
+</html>

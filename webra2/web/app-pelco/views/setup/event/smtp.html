@@ -1,0 +1,183 @@
+<div ng-controller="SMTPCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+   
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["SMTP Notification Handler"] || "SMTP Notification Handler"}}</legend>
+         <label class="control-label setup_event_smtp_marginleft" ng-show="dvrMaxCH!=1">
+          {{Lang["Video Channel"] || "Video Channel"}}:
+          <select style="width:auto;"  ng-model="channelCountSelected" ng-change="channelChange()" id="channel" ng-show="dvrMaxCH!=1">
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+            <option value="4">5</option>
+            <option value="5">6</option>
+            <option value="6">7</option>
+            <option value="7">8</option>
+            <option value="8">9</option>
+            <option value="9">10</option>
+            <option value="10">11</option>
+            <option value="11">12</option>
+            <option value="12">13</option>
+            <option value="13">14</option>
+            <option value="14">15</option>
+            <option value="15">16</option>
+          </select> {{data['ch'+channelCountSelected+'_title']}}
+        </label>
+        <div style="margin:30px;" ng-hide="dvrMaxCH!=1"></div>
+        <label class="checkbox setup_event_smtp_checkbox ">
+          <input type="checkbox" ng-checked="selectChannel_enable" ng-model="selectChannel_enable" ng-change="callbackData()" boolean />
+              {{Lang["Enabled"] || "Enabled"}}
+        </label>
+        <br>
+        <label class="control-label setup_event_smtp_text setup_label_area">
+          {{Lang["From"] || "From"}} : 
+          
+        </label>
+        <div class="setup_input_area">
+          <input type="text" class="setup_event_smtp_text1" ng-model="from" ng-change="callbackData()" ng-blur="$emit('settingChanged');"/>
+        </div>
+
+        <label class="control-label setup_event_smtp_text setup_label_area">
+          {{Lang["Subject"] || "Subject"}} : 
+          
+        </label>
+        <div class="setup_input_area">
+          <input type="text" id="subject" class="setup_event_smtp_text1" ng-model="subject" ng-blur="callbackData()" ng-blur="$emit('settingChanged');"/>
+        </div>
+
+        <br>
+        <br>
+        <div class="setup_event_smtp_textarea2">
+          {{Lang["Maximum of 512 characters allowed"] || "Maximum of 512 characters allowed"}}
+        </div>
+        <label class="control-label setup_event_smtp_textarea setup_event_smtp_marginleft">
+          {{Lang["Message"] || "Message"}} : 
+          <textarea  cols="2" id="textmessage" rows="5" class="setup_event_smtp_textarea1" ng-model="message"  ng-blur="$emit('settingChanged');callbackData();"/>
+        </label>
+        <label class="control-label checkbox setup_event_smtp_marginleft">
+          <input type="checkbox" ng-checked="attachjpeg" ng-model="attachjpeg" ng-blur="callbackData()" boolean />
+            {{Lang["Attach JPEG Snapshot"] || "Attach JPEG Snapshot"}}
+        </label>
+        <button class="setup_event_smtp_copy_btn" ng-click="copy_setting()">{{Lang["Copy Settings To"] || "Copy Settings To"}}</button>
+    </fieldset>
+
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["SMTP Server"] || "SMTP Server"}}</legend>
+      <div class="setup_event_smtp_server_table">
+        <span class="setup_event_smtp_server">
+          {{Lang["Host Address"] || "Host Address"}} : 
+        </span>
+        <span class="setup_event_smtp_server_input">
+          <input type="text" class="setup_event_smtp_server_input" ng-model="smtpsvr" ng-blur="callbackData();$emit('settingChanged');" />
+        </span>
+
+        <span class="setup_event_smtp_server">
+          {{Lang["Port"] || "Port"}} : 
+        </span>
+        <span class="setup_event_smtp_server_input">
+          <input type="number" class="setup_event_smtp_server_input" ng-model="smtpport" ng-change="callbackData()" ng-blur="$emit('settingChanged');" min="0" max="65535"/>
+        </span>
+
+        <span class="setup_event_smtp_server">
+          {{Lang["Username"] || "Username"}} : 
+        </span>
+        <span class="setup_event_smtp_server_input">
+          <input type="text" class="setup_event_smtp_server_input" ng-model="emailid" ng-change="callbackData()" ng-blur="$emit('settingChanged');" />
+        </span>
+      
+
+        <span class="setup_event_smtp_server">
+          {{Lang["Authentication"] || "Authentication"}} : 
+        </span>
+        <span class="setup_event_smtp_server_input">
+          <select ng-model="ssl" ng-change="callbackData();$emit('settingChanged');" class="setup_event_smtp_server_select" integer>
+            <option value="0">{{Lang["NO_AUTH"] || "NO_AUTH"}}</option>
+            <option value="1">{{Lang["SMTP_PLAIN"] || "SMTP_PLAIN"}}</option>
+            <option value="2">{{Lang["LOGIN"] || "LOGIN"}}</option>
+            <option value="3">{{Lang["TLS_TTLS"] || "TLS_TTLS"}}</option>
+          </select>
+        </span>
+
+        <span class="setup_event_smtp_server">
+        </span>
+        <span class="setup_event_smtp_server_input">
+          
+        </span>
+
+        <span class="setup_event_smtp_server">
+          {{Lang["Password"] || "Password"}} : 
+        </span>
+        <span class="setup_event_smtp_server_input">
+          <input type="password" class="setup_event_smtp_server_input" ng-model="passwd" ng-change="callbackData()" />
+        </span>
+
+
+      </div>
+
+
+    </fieldset>
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["E-mail Address List"] || "E-mail Address List"}}</legend>
+      <table class="custom-table">
+        <tr>
+          <td class="custom-table_checkbox">
+            <label>{{Lang["Enable"] || "Enable"}}</label>
+          </td>
+          <td class="custom-table_checkbox">
+            <label>{{Lang["No."] || "No."}}</label>
+          </td>
+          <td>
+            <label>{{Lang["Address"] || "Address"}}</label>
+          </td>
+          <td class="custom-table_checkbox">
+            <label>{{Lang["Alarm"] || "Alarm"}}</label>
+          </td>
+          <td class="custom-table_checkbox">
+            <label>{{Lang["Motion"] || "Motion"}}</label>
+          </td>
+          <td class="custom-table_checkbox">
+            <label>{{Lang["Sabotage"] || "Sabotage"}}</label>
+          </td>
+        </tr>
+        <tr ng-repeat="email in email_data">
+          <td class="custom-table_checkbox">
+            <input type="checkbox" style="margin:4px;" ng-model="email.enable"  ng-click="callbackData()" />
+          </td>
+          <td class="custom-table_checkbox">
+            <label>{{$index+1}}</label>
+          </td>
+          <td>
+            <input type="text" ng-model="email.addr" ng-change="callbackData()" />
+          </td>
+          <td class="custom-table_checkbox">
+            <input type="checkbox" style="margin:4px;" ng-model="email.alarm" ng-click="callbackData()"/>
+          </td>
+          <td class="custom-table_checkbox">
+            <input type="checkbox" style="margin:4px;" ng-model="email.motion" ng-click="callbackData()"/>
+          </td>
+          <td class="custom-table_checkbox">
+            <input type="checkbox" style="margin:4px;" ng-model="email.sabotage" ng-click="callbackData()"/>
+          </td>
+        </tr>
+        
+      </table>
+      
+    </fieldset>
+
+    
+    <div class="btn-div">
+      <Button class="setting-btn" ng-disabled="messagebox==2" ng-click="dbSet()">{{Lang["Save"] || "Save"}}</Button>
+      <Button class="setting-btn" ng-click="dbReset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

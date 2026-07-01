@@ -1,0 +1,257 @@
+<div ng-controller="VideoCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+    <div style="font-size:10pt;font-weight:bold;color:#4B496B">{{Lang["Video Stream Configuration"] || "Video Stream Configuration"}}</div>
+    <div>
+   <span style="vertical-align: baseline;"  ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:</span>
+        <select style="width:auto;"  ng-model="channelCountSelected" ng-options="c.num for c in channelCount" ng-change="channelChange()" ng-show="dvrMaxCH!=1">
+      </select> <span style="margin-left:10px;margin-right:10px;" ng-show="dvrMaxCH!=1">{{AllChannelStreamConfigData.camname["ch"+(channelCountSelected.num)+'_title']}}</span>
+      <button style="margin-top:0px;padding-top:0px;" ng-click="showAllConfig()" ng-show="dvrMaxCH!=1">{{Lang["Show all configuration"] || "Show all configuration"}}</button>
+    </div>
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Select Preset"] || "Select Preset"}}</legend>
+
+      <label class="control-label"  >{{Lang["Presets are fully-configured video configurations that offer a good balance of video performance to bandwidth. These presets may also be used as a starting point for a custom configuration."] || "Presets are fully-configured video configurations that offer a good balance of video performance to bandwidth. These presets may also be used as a starting point for a custom configuration."}}</label>
+        <table >
+          <tr>
+            <td >
+              <input type="radio" ng-model="preset" value="High" style="margin:4px;" ng-change="change_preset();$emit('settingChanged');">{{Lang["High"] || "High"}}</input>
+              
+            </td>
+            <td >
+               <label class="control-label" style="margin-left:30px;color:#aaaaaa;">:
+              {{Lang["Primary Stream"] || "Primary Stream"}} {{Lang["H264"] || "H264"}}, {{primary_text_IPS_High}}, {{primary_text_Res_High}}, 1,800 {{Lang["kbit/sec"] || "kbit/sec"}} | 
+              {{Lang["Secondary Stream"] || "Secondary Stream"}} {{Lang["H264"] || "H264"}}, {{secondary_text_IPS_High}}, {{secondary_text_Res_High}}, 900 {{Lang["kbit/sec"] || "kbit/sec"}}</label>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <input type="radio" ng-model="preset" value="Medium" style="margin:4px;" ng-change="change_preset();$emit('settingChanged');">{{Lang["Medium"] || "Medium"}}</input>
+              
+            </td>
+            <td >
+               <label class="control-label" style="margin-left:30px;color:#aaaaaa;">:
+              {{Lang["Primary Stream"] || "Primary Stream"}} {{Lang["H264"] || "H264"}}, {{primary_text_IPS_Mideum}}, {{primary_text_Res_Mideum}}, 1,350 {{Lang["kbit/sec"] || "kbit/sec"}} | {{Lang["Secondary Stream"] || "Secondary Stream"}} {{Lang["H264"] || "H264"}}, {{secondary_text_IPS_Mideum}}, {{secondary_text_Res_Mideum}}, 720 {{Lang["kbit/sec"] || "kbit/sec"}}</label>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <input type="radio" ng-model="preset" value="Low" style="margin:4px;" ng-change="change_preset();$emit('settingChanged');" >{{Lang["Low"] || "Low"}}</input>
+              
+            </td>
+            <td >
+               <label class="control-label" style="margin-left:30px;color:#aaaaaa;">:
+              {{Lang["Primary Stream"] || "Primary Stream"}} {{Lang["H264"] || "H264"}}, {{primary_text_IPS_Low}}, {{primary_text_Res_Low}}, 650 {{Lang["kbit/sec"] || "kbit/sec"}} | {{Lang["Secondary Stream"] || "Secondary Stream"}} {{Lang["H264"] || "H264"}}, {{secondary_text_IPS_Low}}, {{secondary_text_Res_Low}}, 700 {{Lang["kbit/sec"] || "kbit/sec"}}</label>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <input type="radio" ng-model="preset" value="Custom" style="margin:4px;" ng-change="change_preset();$emit('settingChanged');">{{Lang["Custom"] || "Custom"}}</input>
+            </td>
+            <td >
+               <label class="control-label" style="margin-left:30px;color:#aaaaaa;">:
+              {{Lang["User specified settings for Primary and Secondary Streams"] || "User specified settings for Primary and Secondary Streams"}}</label>
+            </td>
+          </tr>  
+        </table>
+        
+
+          
+    </fieldset>
+
+
+
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Primary Stream"] || "Primary Stream"}}</legend>
+      <span>{{compression_1st}}, {{imageRate_1st}} IPS, {{resolution_1st}}, {{primary_bitrate}} {{Lang["kbit/sec"] || "kbit/sec"}} </span><span ng-show="compression_1st == 'H264'">, {{profile_1st}}</span><button style="float:right;margin-right:10px;" ng-click="clear_blank_1st()" ng-disabled="preset != 'Custom'">{{Lang["Clear"] || "Clear"}}</button>
+      <form>
+        <table class= "stream_config_table">
+          <tr>
+            <td >
+              <label class="text-align-right"  >{{Lang["Name"] || "Name"}} : </label>
+              
+            </td>
+            <td >
+              <input type="text" ng-model = "primaryStreamName" ng-disabled="preset != 'Custom'" maxlength="32" ng-blur="$emit('settingChanged');"></input>
+            </td>
+            <td ng-show="compression_1st == 'H264'" style="padding-left:40px;">
+              <label class="text-align-right"  >{{Lang["QoS (DSCP) Codepoint"] || "QoS (DSCP) Codepoint"}} :</label>
+              
+            </td>
+            <td ng-show="compression_1st == 'H264'">
+              <input type="number" ng-model = "qos_1st" ng-disabled="preset != 'Custom'" style="width:70px;" ng-blur="qos_validate();$emit('settingChanged');"></input>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <label class="text-align-right"  >{{Lang["Compression Standard"] || "Compression Standard"}} :</label>
+            </td>
+            <td >
+              <select ng-model = "compression_1st" ng-disabled="preset != 'Custom'" style="width:auto;" ng-change="setDefaultValueBySettings(1);$emit('settingChanged');">
+                <option>{{Lang["H264"] || "H264"}}</option>
+                <option>{{Lang["MJPEG"] || "MJPEG"}}</option>
+                
+              </select>
+            </td>
+            <td ng-show="compression_1st == 'H264'" style="padding-left:40px;">
+              <label class="text-align-right"  >{{Lang["Endura Signing"] || "Endura Signing"}} :</label>
+              
+            </td>
+            <td ng-show="compression_1st == 'H264'">
+              <input type="checkbox"  ng-model="endurasign_1st" ng-disabled="preset != 'Custom'" ng-blur="$emit('settingChanged');"> ({{Lang["Lower framerate possible when Endura Signing ON"] || "Lower framerate possible when Endura Signing ON"}})</input>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <label class="text-align-right" >{{Lang["Resolution"] || "Resolution"}} :</label>
+            </td>
+            <td >
+              <select style="width:auto;"  ng-model="resolution_1st" ng-options="arr.resolution as arr.resolution for arr in resolutionArray_1st" ng-disabled="preset != 'Custom'" ng-change="setDefaultValueBySettings(1);$emit('settingChanged');"></select>
+            </td>
+            <td ng-show="compression_1st == 'H264'" style="padding-left:40px;">
+              <label class="text-align-right" >{{Lang["Profile"] || "Profile"}} :</label>
+              
+            </td>
+            <td ng-show="compression_1st == 'H264'">
+              <select style="width:auto;"  ng-model="profile_1st" ng-disabled="preset != 'Custom'" ng-change="$emit('settingChanged');">
+                <option value="Baseline">{{Lang["Baseline"] || "Baseline"}}</option>
+                <option value="Main">{{Lang["Main"] || "Main"}}</option>
+                <option value="High">{{Lang["High"] || "High"}}</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <label class="text-align-right" >{{Lang["Image Rate"] || "Image Rate"}} :</label>
+            </td>
+            <td >
+              <select style="width:auto;"  ng-model="imageRate_1st" ng-options="arr.rate as arr.rate for arr in imageRateArray_1st" ng-disabled="preset != 'Custom'" ng-change="setDefaultValueBySettings(1);$emit('settingChanged');"></select>
+            </td>
+          </tr>
+
+        </table>
+        <div class="margin_left_30px">
+          <span>{{Lang["Bit Rate (kbit/sec)"] || "Bit Rate (kbit/sec)"}}</span>
+          <input ng-model="primary_bitrate" type="number" style="width:60px;float:right;" ng-blur="change_slider(primary_bitrate,'primary_bitrate_slider')" ng-disabled="preset != 'Custom'"/>
+        </div>
+        <div class="margin_left_30px">
+          <div id="primary_bitrate_slider"></div>
+        </div>
+
+
+        <div class="margin_left_30px" ng-show="compression_1st == 'H264'">
+          <span>{{Lang["I-frame Interval"] || "I-frame Interval"}}</span>
+          <input ng-model="primary_interval" type="number"  style="width:60px;float:right;" ng-blur="change_slider(primary_interval,'primary_interval_slider');$emit('settingChanged');" ng-disabled="preset != 'Custom'"/>
+        </div>
+        <div class="margin_left_30px" ng-show="compression_1st == 'H264'">
+          <div id="primary_interval_slider" ></div>
+        </div>
+      </form>
+    </fieldset>
+
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Secondary Stream"] || "Secondary Stream"}}</legend>
+      <div><span >{{compression_2nd}}, {{imageRate_2nd}} IPS, {{resolution_2nd}}, {{secondary_bitrate}} {{Lang["kbit/sec"] || "kbit/sec"}} </span><span ng-show="compression_2nd =='H264'">, {{profile_2nd}}</span><button style="float:right;margin-right:10px;" ng-click = "clear_blank_2nd()" ng-disabled="preset != 'Custom'">{{Lang["Clear"] || "Clear"}}</button></div>
+      <form>
+        <table class = "stream_config_table">
+          <tr>
+            <td >
+              <label class="text-align-right"  >{{Lang["Name"] || "Name"}} : </label>
+              
+            </td>
+            <td >
+              <input type="text" ng-model = "secondaryStreamName" ng-disabled="preset != 'Custom'" maxlength="32" ng-blur="$emit('settingChanged');"></input>
+            </td>
+            <td ng-show="compression_2nd == 'H264'" style="padding-left:40px;">
+              <label class="text-align-right"  >{{Lang["QoS (DSCP) Codepoint"] || "QoS (DSCP) Codepoint"}} :</label>
+              
+            </td>
+            <td ng-show="compression_2nd == 'H264'">
+              <input type="number" ng-model = "qos_2nd" ng-disabled="preset != 'Custom'" style="width:70px;" ng-blur="qos_validate();$emit('settingChanged');"></input>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <label class="text-align-right"  >{{Lang["Compression Standard"] || "Compression Standard"}} :</label>
+            </td>
+            <td >
+              <select ng-model = "compression_2nd" ng-disabled="preset != 'Custom'" style="width:auto;" ng-change="setDefaultValueBySettings(2);$emit('settingChanged');">
+                <option>{{Lang["H264"] || "H264"}}</option>
+                <option>{{Lang["MJPEG"] || "MJPEG"}}</option>
+                
+              </select>
+            </td>
+            <td ng-show="compression_2nd == 'H264'" style="padding-left:40px;">
+              <label class="text-align-right"  >{{Lang["Endura Signing"] || "Endura Signing"}} :</label>
+              
+            </td>
+            <td ng-show="compression_2nd == 'H264'">
+              <input type="checkbox" ng-model="endurasign_2nd" ng-disabled="preset != 'Custom'"> ({{Lang["Lower framerate possible when Endura Signing ON"] || "Lower framerate possible when Endura Signing ON"}})</input>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <label class="text-align-right"  >{{Lang["Resolution"] || "Resolution"}} :</label>
+            </td>
+            <td >
+              <select style="width:auto;"  ng-model="resolution_2nd" ng-options="arr.resolution as arr.resolution for arr in resolutionArray_2nd" ng-disabled="preset != 'Custom'" ng-change="setDefaultValueBySettings(2);$emit('settingChanged');"></select>
+            </td>
+            <td ng-show="compression_2nd == 'H264'" style="padding-left:40px;">
+              <label class="text-align-right"  >{{Lang["Profile"] || "Profile"}} :</label>
+              
+            </td>
+            <td ng-show="compression_2nd == 'H264'">
+              <select style="width:auto;"  ng-model="profile_2nd" ng-disabled="preset != 'Custom'" ng-change="$emit('settingChanged');">
+                <option value="Baseline">{{Lang["Baseline"] || "Baseline"}}</option>
+                <option value="Main">{{Lang["Main"] || "Main"}}</option>
+                <option value="High">{{Lang["High"] || "High"}}</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td >
+              <label class="text-align-right"  >{{Lang["Image Rate"] || "Image Rate"}} :</label>
+            </td>
+            <td >
+              <select style="width:auto;"  ng-model="imageRate_2nd" ng-options="arr.rate as arr.rate for arr in imageRateArray_2nd" ng-disabled="preset != 'Custom'" ng-change="setDefaultValueBySettings(2);$emit('settingChanged');"></select>
+            </td>
+          </tr>
+        </table>
+        
+        <div class="margin_left_30px">
+          <span>{{Lang["Bit Rate (kbit/sec)"] || "Bit Rate (kbit/sec)"}}</span>
+          <input ng-model="secondary_bitrate" type="number" style="width:60px;float:right;" ng-blur="change_slider(secondary_bitrate,'secondary_bitrate_slider');$emit('settingChanged');" ng-disabled="preset != 'Custom'"/>
+        </div>
+        <div class="margin_left_30px">
+          <div id="secondary_bitrate_slider"></div>
+        </div>
+
+
+        <div class="margin_left_30px" ng-show="compression_2nd == 'H264'">
+          <span>{{Lang["I-frame Interval"] || "I-frame Interval"}}</span>
+          <input ng-model="secondary_interval" type="number" style="width:60px;float:right;" ng-blur="change_slider(secondary_interval,'secondary_interval_slider');$emit('settingChanged');" ng-disabled="preset != 'Custom'"/>
+        </div>
+        <div class="margin_left_30px" ng-show="compression_2nd == 'H264'">
+          <div id="secondary_interval_slider"></div>
+        </div>
+      </form>    
+    </fieldset>
+
+    
+    <div class="btn-div">
+              <Button class="setting-btn"  ng-click="save_setting()" ng-disabled = "primaryStreamName == '' || compression_1st == '' || resolution_1st ==''|| imageRate_1st == '' || primary_bitrate == null || secondaryStreamName == '' || compression_2nd == '' || resolution_2nd ==''|| imageRate_2nd == '' || secondary_bitrate == null">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click = "resetData()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    <div class="btn-div-right">
+      <Button class="setting-btn" ng-click="copy_setting()">{{Lang["Copy Settings To"] || "Copy Settings To"}}</Button>
+
+    </div>
+</div>

@@ -1,0 +1,276 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.sched_mode",
+        "param": "motion/sched_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.MCNT",
+        "param": "motion/MCNT"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M0.size",
+        "param": "motion/M0/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M0.fps",
+        "param": "motion/M0/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M0.quality",
+        "param": "motion/M0/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M0.audio",
+        "param": "motion/M0/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M0.mode",
+        "param": "motion/M0/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M1.size",
+        "param": "motion/M1/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M1.fps",
+        "param": "motion/M1/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M1.quality",
+        "param": "motion/M1/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M1.audio",
+        "param": "motion/M1/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M1.mode",
+        "param": "motion/M1/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M2.size",
+        "param": "motion/M2/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M2.fps",
+        "param": "motion/M2/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M2.quality",
+        "param": "motion/M2/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M2.audio",
+        "param": "motion/M2/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M2.mode",
+        "param": "motion/M2/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M3.size",
+        "param": "motion/M3/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M3.fps",
+        "param": "motion/M3/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M3.quality",
+        "param": "motion/M3/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M3.audio",
+        "param": "motion/M3/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M3.mode",
+        "param": "motion/M3/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M4.size",
+        "param": "motion/M4/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M4.fps",
+        "param": "motion/M4/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M4.quality",
+        "param": "motion/M4/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M4.audio",
+        "param": "motion/M4/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M4.mode",
+        "param": "motion/M4/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M5.size",
+        "param": "motion/M5/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M5.fps",
+        "param": "motion/M5/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M5.quality",
+        "param": "motion/M5/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M5.audio",
+        "param": "motion/M5/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M5.mode",
+        "param": "motion/M5/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M6.size",
+        "param": "motion/M6/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M6.fps",
+        "param": "motion/M6/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M6.quality",
+        "param": "motion/M6/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M6.audio",
+        "param": "motion/M6/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M6.mode",
+        "param": "motion/M6/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M7.size",
+        "param": "motion/M7/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M7.fps",
+        "param": "motion/M7/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M7.quality",
+        "param": "motion/M7/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M7.audio",
+        "param": "motion/M7/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M7.mode",
+        "param": "motion/M7/mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M8.size",
+        "param": "motion/M8/size"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M8.fps",
+        "param": "motion/M8/fps"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M8.quality",
+        "param": "motion/M8/quality"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M8.audio",
+        "param": "motion/M8/audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "rec.motion.M8.mode",
+        "param": "motion/M8/mode"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility_get_camprofile2",
+        "param": "camprofile"
+      },
+      {
+        "type": "API",
+        "id": "time/get_time_data",
+        "param": "time"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "rec.motion.MCNT",
+        "param": "motion/MCNT"
+      },
+      {
+        "type": "API",
+        "id": "record/set_motion",
+        "param": "motion"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "rec"
+      }
+    ]
+  }
+}

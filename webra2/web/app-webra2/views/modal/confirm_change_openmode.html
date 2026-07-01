@@ -1,0 +1,35 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"WARNING" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div ng-show="selectMode == 1">
+    {{ "Selecting 'OPEN MODE' opens all network ports, including camera connection ports." | translate }}
+  </div>
+
+  <div ng-show="selectMode == 1 && IEVersion > 8">
+    {{ "Therefore, the transmission quality of the camera and recording quality may be affected\nby other telecommunications equipment and/or the network environment." | translate }}
+  </div>
+  <div ng-show="selectMode == 1 && IEVersion <= 8">
+    {{ "Therefore, the transmission quality of the camera and recording quality may be affected by other telecommunications equipment and/or the network environment." | translate }}
+  </div>
+
+  <div ng-show="selectMode == 1 && IEVersion > 8">
+    {{ "Also, using this mode requires the user to have knowledge of network equipment\nand network building/operating experience." | translate }}
+  </div>
+  <div ng-show="selectMode == 1 && IEVersion <= 8">
+    {{ "Also, using this mode requires the user to have knowledge of network equipment and network building/operating experience." | translate }}
+  </div>
+
+  <div ng-show="IEVersion > 8">
+    {{ "Pressing 'CONTINUE' will restart the system and change network settings.\nDo you want to continue?" | translate}}
+  </div>
+  <div ng-show="IEVersion <= 8">
+    {{ "Pressing 'CONTINUE' will restart the system and change network settings. Do you want to continue?" | translate}}
+  </div>
+
+</div>
+<div class="modal-footer">
+  <button class="button1 normal2" ng-click="ok()" ng-disabled="disabled_ok_btn">{{"CONTINUE" | translate}}</button>
+  <button class="button1 normal1" ng-click="close()" ng-disabled="disabled_ok_btn">{{"CANCEL" | translate}}</button>
+</div>
+</div>

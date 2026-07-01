@@ -1,0 +1,628 @@
+<div ng-controller="SearchAIDetectCtrl" class="dva-search">
+    <div class="left-panel">
+      <!-- UI Widget 부분 시작 -->
+      <div class="dvalog-from webra-form">
+        <span class="webra-form-title align-left" style="width:50px">
+          {{ "FROM" | translate }}
+        </span>
+        <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="starttime" is-open="isOpenFromTimepicker" datepicker-append-to-body="true">
+          <input type="text" class="output-box input-time" value="{{starttime.toString()}}" disabled/>
+          <button type="button" class="button2 input-button" ng-click="openFromTimepicker($event)"><div class="search_datetime_icon"></div></button>
+        </div>
+      </div>
+  
+      <div class="dvalog-to webra-form">
+        <span class="webra-form-title align-left" style="width:50px">
+          {{ "TO" | translate }}
+        </span>
+        <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="endtime" is-open="isOpenToTimepicker" datepicker-append-to-body="true">
+          <input type="text" class="output-box input-time" value="{{endtime.toString()}}" disabled/>
+          <button type="button" class="button2 input-button" ng-click="openToTimepicker($event)"><div class="search_datetime_icon"></div></button>
+        </div>
+      </div>
+
+      <div class="aidetect-channel webra-form">
+        <span class="webra-form-title align-left" style="width:50px">
+          {{ "ENGINE" | translate }}
+        </span>
+        <div class="webra-form-input" style="width:200px">
+          <select ng-model="type_ai_engine" 
+                  ng-change="get_dvalog(2)" 
+                  class="form-control dropdown-box"
+                  ng-options=" option.title for option in aiEngineOptions">
+          </select>
+        </div>
+      </div>
+
+      <div class="aidetect-channel webra-form">
+        <span class="webra-form-title align-left" style="width:50px" ng-hide="type_ai_engine == engine.AI">
+          {{ "TYPE" | translate }}
+        </span>
+        <div class="webra-form-input" ng-hide="true" style="width:200px">
+          <select ng-model="type_ai_detection" class="form-control dropdown-box" ng-change="clearList()" integer>
+            <option value="0">{{"OBJECT DETECTION" | translate}}</option>
+            <option value="1">{{"FACE RECOGNITION" | translate}}</option>
+            <option value="2">{{"LICENSE PLATE RECOGNITION" | translate}}</option>
+            <option value="999">{{"GENERIC" | translate}}</option>
+
+          </select>
+        </div>
+        <div class="webra-form-input" ng-show="type_ai_engine == engine.BUILT_IN" style="width:200px">
+          <select ng-model="type_built_in_detection" class="form-control dropdown-box" integer>
+            <option value="0">{{"INTRUSION DETECTION" | translate}}</option>
+            <option value="1">{{"ILLEGAL PARKING" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="aidetect-channel webra-form">
+        <span class="webra-form-title align-left" style="width:50px">
+          
+        </span>
+        <div class="webra-form-input" style="width:200px">
+          <input type="checkbox" style="width:20px;vertical-align: middle" ng-model="show_thumbnail" ng-change="show_thumnail_change(show_thumbnail)"/>
+          <span style="vertical-align: middle">
+            {{ "View thumbnail together" | translate }}
+          </span>
+        </div>
+      </div>
+  
+      <fieldset class="group-box dvalog-channel">
+        <legend>{{ "CHANNEL" | translate }}</legend>
+        <div class="item item-12 item-border-bottom">
+          <input type="checkbox" ng-model="isAllChannelChecked" ng-checked="isAllChannelChecked" ng-change="changeHandlerChannel(-1, isAllChannelChecked)" boolean/>
+          <label for="allcheckbox">{{"ALL" | translate}}</label>
+        </div>
+        <div ng-repeat="option in option_channel track by $index">
+          <div class="item item-6">
+            <input type="checkbox" ng-model="option" ng-checked="option" ng-change="changeHandlerChannel($index, option)" boolean/>
+            <label>{{"CH"+($index+1) | translate}}</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="dvalog-search" >
+        <button type="button" class="button1" ng-click="get_dvalog(0);">{{"SEARCH" | translate}}</button>
+      </div>
+
+      <div class="preview-label">
+        {{ 'PREVIEW' | translate }}
+      </div>
+      <div activex-Player page="preview_search" class='preview-player' id='activexplayer' ng-show='show_player == playerType.ACTIVEX '></div>
+      <div embedded-Player page="preview_search" class='preview-player' ng-show='show_player == playerType.EMBEDDED'></div>
+      <span class="preview-time">{{previewTime | webratime}}</span>
+    </div>
+    
+    <div class="right-panel" ng-init="init_dvalog()" >
+  
+      <div class="group-box dvalog-option" style="height:150px"
+           ng-show="type_ai_engine==engine.BUILT_IN && type_built_in_detection == type.BUILT_IN.INTRUSION_DETECTION"
+           active="type_built_in_detection == 0">
+        <!-- MASTER CATEGORY -->
+        <div class="item item-4">
+          <input type="checkbox" ng-model="idz_human_detection" ng-checked="idz_human_detection" boolean ng-change="changeHandlerOption(idz_human_detection, 'idz_human')"/>
+          <label>{{"HUMAN DETECTION" | translate}}</label>
+        </div>
+        <div class="item item-4">
+          <input type="checkbox" ng-model="idz_vehicle_detection" ng-checked="idz_vehicle_detection" boolean ng-change="changeHandlerOption(idz_vehicle_detection, 'idz_vehicle')"/>
+          <label>{{"VEHICLE DETECTION" | translate}}</label>
+        </div>
+        <div class="item item-4">
+          <!-- <input type="checkbox" ng-model="idz_animal_detection" ng-checked="idz_animal_detection" boolean ng-change="changeHandlerOption(idz_animal_detection, 'idz_animal')"/>
+          <label>{{"ANIMAL DETECTION" | translate}}</label> -->
+        </div>
+
+        <!-- SUB CATEGORY 1 -->
+        <div style="margin-left:35px;">
+          <div class="item item-4">
+          </div>
+          <div class="item item-4">
+            <input type="checkbox" ng-model="idz_vehicle_detection_car" ng-checked="idz_vehicle_detection_car" boolean ng-change="changeHandlerOption(idz_vehicle_detection_car, 'idz_vehicle', 'car')"/>
+            <label>{{"CAR" | translate}}</label>
+          </div>
+          <div class="item item-4">
+          </div>
+        </div>
+
+        <!-- SUB CATEGORY 2 -->
+        <!-- <div style="margin-left:35px;">
+          <div class="item item-4">
+          </div>
+          <div class="item item-4">
+            <input type="checkbox" ng-model="idz_vehicle_detection_bus" ng-checked="idz_vehicle_detection_bus" boolean ng-change="changeHandlerOption(idz_vehicle_detection_bus, 'idz_vehicle', 'bus')"/>
+            <label ng-show="!isDayou">{{"BUS" | translate}}</label>
+            <label ng-show="isDayou">{{"BUS AND FULL-SIZE CAR" | translate}}</label>
+          </div>
+          <div class="item item-4">
+          </div>
+        </div> -->
+
+        <!-- SUB CATEGORY 3 -->
+        <div style="margin-left:35px;">
+          <div class="item item-4">
+          </div>
+          <div class="item item-4">
+            <input type="checkbox" ng-model="idz_vehicle_detection_bike" ng-checked="idz_vehicle_detection_bike" boolean ng-change="changeHandlerOption(idz_vehicle_detection_bike, 'idz_vehicle', 'bike')"/>
+            <label>{{"BIKE" | translate}}</label>
+          </div>
+          <div class="item item-4">
+          </div>
+        </div>
+      </div>
+
+      <div class="group-box dvalog-option" style="height:150px" ng-show="type_ai_engine==engine.BUILT_IN && type_built_in_detection == type.BUILT_IN.ILLEGAL_PARKING" active="type_built_in_detection == 1">
+        <!-- MASTER CATEGORY -->
+        <div class="add_margin_left_10px">
+          <div class="add_display_inline_block add_width_180px">
+            <input type="checkbox" ng-model="ipz_vehicle_detection" ng-checked="ipz_vehicle_detection" boolean ng-change="changeHandlerOption(ipz_vehicle_detection, 'ipz_vehicle')"/>
+            <label>{{"ALL" | translate}}</label>
+          </div>
+        </div>
+
+        <!-- SUB CATEGORY 1 -->
+        <div class="add_margin_left_10px">
+          <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+            <input type="checkbox" ng-model="ipz_vehicle_detection_car" ng-checked="ipz_vehicle_detection_car" boolean ng-change="changeHandlerOption(ipz_vehicle_detection_car, 'ipz_vehicle', 'car')"/>
+            <label>{{"CAR" | translate}}</label>
+          </div>
+          <!-- <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+            <input type="checkbox" ng-model="ipz_vehicle_detection_bus" ng-checked="ipz_vehicle_detection_bus" boolean ng-change="changeHandlerOption(ipz_vehicle_detection_bus, 'ipz_vehicle', 'bus')"/>
+            <label ng-show="!isDayou">{{"BUS" | translate}}</label>
+            <label ng-show="isDayou">{{"BUS AND FULL-SIZE CAR" | translate}}</label>
+          </div> -->
+          <div class="add_display_inline_block add_width_180px add_margin_left_10px">
+            <input type="checkbox" ng-model="ipz_vehicle_detection_bike" ng-checked="ipz_vehicle_detection_bike" boolean ng-change="changeHandlerOption(ipz_vehicle_detection_bike, 'ipz_vehicle', 'bike')"/>
+            <label>{{"BIKE" | translate}}</label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="group-box dvalog-option" style="height:150px; min-width:680px" ng-show="type_ai_engine==engine.AI && type_ai_detection == type.AI.DETECTOR">
+        <ul style="list-style-type: none; margin:0; padding:0;">
+          <li style="width: 19%; display:inline-block;">
+            <div>
+              <input type="checkbox" ng-model="filter.AI.DETECTOR.EVENT.ALL"
+                     ng-change="aiDetectorFilterAllChangeHandler('EVENT')" boolean/>
+              <label>{{"EVENT" | translate}}</label>
+            </div>
+            <ul style="list-style-type: none; margin-left:30px; padding:0;">
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.FORWARD"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"FORWARD" | translate}}</label>
+              </li>
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.REVERSE"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"REVERSE" | translate}}</label>
+              </li>
+              <li>
+                <label></label>
+              </li>
+            </ul>
+          </li>
+          <li style="width: 19%; display:inline-block;">
+            <label></label>
+            <ul style="list-style-type: none; margin-left:30px; padding:0;">
+              <!-- <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.ENTER"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"ENTER" | translate}}</label>
+              </li>
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.EXIT"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"EXIT" | translate}}</label>
+              </li> -->
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.INTRUSION"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"INTRUSION" | translate}}</label>
+              </li>
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.REMOVED"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"REMOVED" | translate}}</label>
+              </li>
+              <li>
+                <label></label>
+              </li>
+            </ul>
+          </li>
+          <li style="width: 19%; display:inline-block;">
+            <label></label>
+            <ul style="list-style-type: none; margin-left:30px; padding:0;">
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.LOITERING"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"LOITERING" | translate}}</label>
+              </li>
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.EVENT.STOPPED"
+                       ng-change="aiDetectorFilterChangeHandler('EVENT')" boolean/>
+                <label>{{"STOPPED" | translate}}</label>
+              </li>
+              <li>
+                <label></label>
+              </li>
+            </ul>
+          </li>
+          <li style="width: 19%; display:inline-block;">
+            <input type="checkbox" ng-model="filter.AI.DETECTOR.OBJECT.ALL" 
+                   ng-change="aiDetectorFilterAllChangeHandler('OBJECT')" boolean/>
+            <label>{{"OBJECT" | translate}}</label>
+            <ul style="list-style-type: none; margin-left:30px; padding:0;">
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.OBJECT.HUMAN"
+                       ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                <label>{{"HUMAN" | translate}}</label>
+              </li>
+              <!-- <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.OBJECT.BUS"
+                       ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                <label>{{"BUS" | translate}}</label>
+              </li> -->
+              <!-- <li>
+                  <input type="checkbox" style="display:inline-block"
+                  ng-model="filter.AI.DETECTOR.OBJECT.MOTORBIKE"
+                  ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                  <label>{{"MOTORBIKE" | translate}}</label>
+              </li> -->
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.OBJECT.CAR"
+                       ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                <label>{{"CAR" | translate}}</label>
+              </li>
+              <li>
+                <input type="checkbox" style="display:inline-block"
+                       ng-model="filter.AI.DETECTOR.OBJECT.BIKE"
+                       ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                <label>{{"BIKE" | translate}}</label>
+              </li>
+              <li>
+                <input type="checkbox" style="display:inline-block;"
+                       ng-model="filter.AI.DETECTOR.OBJECT.TEXT"
+                       ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                <input type="text" class="input-box search-text" ng-model="search_text" maxlength='' size='' style="" disabled/> <!--css 변경할 것-->
+                <button type="button" class="button1" ng-click="modal_open('OBJECT_EDIT')">{{"ADD" | translate}}</button>
+              </li>
+            </ul>
+          </li>
+          <!-- <li style="width: 19%; display:inline-block;">
+              <ul style="list-style-type: none; margin-left:30px; padding:0;">
+                <li>
+                  <input type="checkbox" style="display:inline-block"
+                         ng-model="filter.AI.DETECTOR.OBJECT.CAR"
+                         ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                  <label>{{"CAR" | translate}}</label>
+                </li>
+                <li>
+                  <input type="checkbox" style="display:inline-block"
+                         ng-model="filter.AI.DETECTOR.OBJECT.TRUCK"
+                         ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                  <label>{{"TRUCK" | translate}}</label>
+                </li>
+                <li>
+                    <input type="checkbox" style="display:inline-block"
+                    ng-model="filter.AI.DETECTOR.OBJECT.BICYCLE"
+                    ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+                    <label>{{"BICYCLE" | translate}}</label>
+                </li>
+              </ul>
+            </li> -->
+        </ul>
+        
+      </div>
+      
+      <div class="group-box generic_option none_detection_option" style="height:150px; min-width:680px" ng-show="type_ai_engine==engine.AI && type_ai_detection == type.AI.GENERIC">
+        <div>
+          <label>
+            <input type="checkbox" ng-change="genericAlgorithmAllCheck(filter.AI.GENERIC.EVENT_ALL)" ng-model="filter.AI.GENERIC.EVENT_ALL"/>{{"EVENT" | translate}} 
+          </label>
+          <ul class="group_list">
+            <li ng-repeat="evt in filter.AI.GENERIC.EVENT">
+              <input type="checkbox" ng-model="evt.selected"  ng-change="aiGenericFilterChangeHandler()"/><span>{{evt.name}}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div style="margin-left:120px">
+          <label>
+            {{"ITEM KEYWORD" | translate}} 
+          </label>
+            <div>
+              <lable class="item-12">
+                <input type="text" class="input-box ng-pristine ng-valid" ng-model="filter.AI.GENERIC.KEYWORD.keyword0" maxlength="16" size="10" kr-input>
+              </lable>
+            </div>
+            <div>
+              <lable>
+                <select class="dropdown-box ng-pristine ng-valid" ng-model="filter.AI.GENERIC.KEYWORD.operation0" ng-disabled="!filter.AI.GENERIC.KEYWORD.keyword0" integer="" disabled="disabled">
+                  <option value="0" class="ng-binding">AND</option>
+                  <option value="1" class="ng-binding">OR</option>
+                </select>
+                <input type="text" class="input-box ng-pristine ng-valid" ng-model="filter.AI.GENERIC.KEYWORD.keyword1" maxlength="16" size="10" ng-disabled="!filter.AI.GENERIC.KEYWORD.keyword0" disabled="disabled" kr-input>
+              </lable>
+            </div>
+            <div>
+              <lable>
+                <select class="dropdown-box ng-pristine ng-valid" ng-model="filter.AI.GENERIC.KEYWORD.operation1" ng-disabled="!filter.AI.GENERIC.KEYWORD.keyword0 || !filter.AI.GENERIC.KEYWORD.keyword1" integer="" disabled="disabled">
+                  <option value="0" class="ng-binding">AND</option>
+                  <option value="1" class="ng-binding">OR</option>
+                </select>
+                <input type="text" class="input-box ng-pristine ng-valid" ng-model="filter.AI.GENERIC.KEYWORD.keyword2" maxlength="16" size="10" ng-disabled="!filter.AI.GENERIC.KEYWORD.keyword0 || !filter.AI.GENERIC.KEYWORD.keyword1" disabled="disabled">
+              </lable>
+            </div>
+            <div style="margin-top:5px">
+              <lable style="margin-right:10px">
+                <input type="checkbox" ng-model="filter.AI.GENERIC.KEYWORD.match_case">
+                <span>{{"MATCH CASE" | translate}}</span>
+              </lable>
+              <lable>
+                <input type="checkbox" ng-model="filter.AI.GENERIC.KEYWORD.match_whole">
+                <span>{{"MATCH WHOLE WORD ONLY" | translate}}</span>
+              </lable>
+            </div>
+        </div>
+      </div>
+
+      <div class="group-box dvalog-option fr_option" style="height:160px; min-width:680px" 
+      ng-show="type_ai_engine==engine.AI && type_ai_detection == type.AI.FR">
+        <!-- <div style="height: 1.5em; margin-left: 0px; float: none;">
+          <input type="checkbox" style="margin-left:10px" ng-model="filter.AI.FR.UNREGISTERED_ONLY"/> {{ "UNREGISTERED ONLY" | translate }}
+        </div> -->
+        <div class="another_option_wrapper">
+            <div >
+              <label>
+                <span>{{ "NAME" | translate }}</span>
+              </label>
+              <input  type="text" class="input-box" ng-model="filter.AI.FR.NAME" id="fr_search_name" placeholder="Search for..."  kr-input/>
+            </div>
+            <div >
+              <label>
+                <span>{{ "GENDER" | translate }}</span>
+              </label>
+              <select ng-model="filter.AI.FR.GENDER" class="form-control dropdown-box" style="height: 25px;" integer>
+                <option ng-repeat="gender in gender_text" value="{{$index}}">{{gender | translate}}</option>
+              </select>
+            </div>
+            <!-- <div>
+              <button ng-click="printtest()">TEST</button>
+            </div> -->
+            <div>
+              
+            </div>
+        </div>
+        
+        <div style="margin-left:30px;"  >
+          <label>
+            <input type="checkbox" ng-model="filter.AI.FR.GROUP_ENABLE"/>{{"GROUP FILTER" | translate}} 
+          </label>
+          <button type="button" class="button1" ng-click="modal_open('FR_GROUP_EDIT')" style="margin-left:5px;">{{"ADD"|translate}}</button>
+          <div class="fr_group_list_wrapper" ng-class="turn_grey_items(!filter.AI.FR.GROUP_ENABLE)">
+            
+            <label>
+              <input type="checkbox" ng-model="filter.AI.FR.GROUP_ALL" ng-change="frGroupAllCheck(filter.AI.FR.GROUP_ALL)" ng-disabled="!filter.AI.FR.GROUP_ENABLE"/>{{"ALL" | translate}}
+            </label>
+            
+            <ul class="group_list">
+              <li>
+                <input type="checkbox" ng-model="filter.AI.FR.UNREGISTERED.selected"  ng-change="aiFRFilterChangeHandler()" ng-disabled="!filter.AI.FR.GROUP_ENABLE"/><span>{{filter.AI.FR.UNREGISTERED.name}}</span>
+              </li>    
+              <li>
+                <input type="checkbox" ng-model="filter.AI.FR.GROUP_UNASSIGNED.selected"  ng-change="aiFRFilterChangeHandler()" ng-disabled="!filter.AI.FR.GROUP_ENABLE"/><span>{{filter.AI.FR.GROUP_UNASSIGNED.name}}</span>
+              </li>
+              <li ng-repeat="group in filter.AI.FR.GROUP">
+                <input type="checkbox" ng-model="group.selected"  ng-change="aiFRFilterChangeHandler()" ng-disabled="!filter.AI.FR.GROUP_ENABLE"/><span>{{group.name}}</span>
+              </li>
+              <li ng-repeat="group in filter.AI.FR.CUSTOM_GROUP">
+                <input type="checkbox" ng-model="group.selected"  ng-change="aiFRFilterChangeHandler()" ng-disabled="!filter.AI.FR.GROUP_ENABLE"/><span>{{group.name}}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- <div>
+          <label>{{"SELECTED GROUP" || translate}}</label>
+          <ul class="selected_group_list">
+            <li ng-repeat="group in filter.AI.FR.GROUP" ng-show="group.selected">
+              <span>{{group.name}}</span>
+            </li>
+            <li ng-show="filter.AI.FR.GROUP_UNASSIGNED.selected">
+              <span>{{filter.AI.FR.GROUP_UNASSIGNED.name}}</span>
+            </li>
+            <li class="fr_group_not_selected" ng-show="fr_group_not_selected">
+              {{"GROUP NOT SELECTED" || translate}}
+            </li>
+          </ul>
+        </div> -->
+        
+      </div>
+
+
+      <div class="group-box dvalog-option lpr_option" style="height:150px; min-width:680px" 
+      ng-show="type_ai_engine==engine.AI && type_ai_detection == type.AI.LPR" >  
+        <div>
+          <div>
+              <!-- <input type="checkbox" ng-model="filter.AI.LPR.GROUP_ENABLE" ng-disabled="filter.AI.LPR.UNREGISTERED_ONLY"/> --><label>{{"GROUP FILTER" | translate}}</label>
+          </div>
+          <div class="group_wrapper">
+            <input type="checkbox" ng-model="filter.AI.LPR.GROUP_ALL" ng-change="lprGroupAllCheck(filter.AI.LPR.GROUP_ALL)" boolean/>
+            <label>{{"ALL" | translate}}</label>
+            <ol class="group_list">
+              <li ng-repeat="group in filter.AI.LPR.GROUP">
+                <input type="checkbox" style="display:inline-block"
+                        ng-model="group.selected"
+                        ng-change="aiLPRFilterChangeHandler" 
+                        boolean/>
+                <label>{{group.name | translate}}</label>
+              </li>
+              <li>
+                <input type="checkbox" ng-model="filter.AI.LPR.UNREGISTERED.selected"  ng-change="aiFRFilterChangeHandler()"/><span>{{filter.AI.FR.UNREGISTERED.name}}</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="another_option_wrapper">
+            <div>
+              <label>
+                {{ "LICENSE PLATE" | translate }}
+              </label>
+              <input type="text" class="input-box" ng-model="filter.AI.LPR.LICENSE_PLATE_NUMBER" id="lpr_search_license" placeholder="Search for..."/>
+            </div>
+            <!-- <div>
+              <input type="checkbox" ng-model="filter.AI.LPR.COUNTRY.selected"
+              ng-change="aiLPRFilterChangeHandler()" boolean/>
+              <label>{{ "COUNTRY" | translate }}</label>
+              <input type="text" class="input-box" ng-model="search_country" ng-disabled="!filter.AI.LPR.COUNTRY.selected"/>
+            </div> -->
+            <!-- <div>
+              <input type="checkbox" style="display:inline-block;"
+                      ng-model="filter.AI.DETECTOR.OBJECT.TEXT"
+                      ng-change="aiDetectorFilterChangeHandler('OBJECT')" boolean/>
+              <input type="text" class="input-box search-text" ng-model="search_text" maxlength='' size='' style="" disabled/>
+              <button type="button" class="button1" ng-click="modal_open('OBJECT_EDIT')">{{"ADD" | translate}}</button>
+            </div> -->
+            
+        </div>
+      </div>
+
+
+      <!-- <div class="webra-table-warpper" ng-show="type_ai_engine == engine.AI">
+        <table class="webra-table webra-table-hover webra-table-border" ng-style="tableheight">
+          <thead>
+            <tr>
+              <th class="webra-dvalog-thtable-col">{{ "RESULT" | translate }}</th>
+              <th class="webra-dvalog-thtable-col"></th>
+              <th class="webra-dvalog-thtable-col"></th>
+              <th class="webra-dvalog-thtable-col"></th>
+              <th class="webra-dvalog-thtable-col"></th>
+              <th class="webra-dvalog-thtable-col"></th>
+              <th class="webra-dvalog-thtable-col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr >
+              <td ng-repeat="data1 in thdata1 track by $index" class="webra-dvalog-thtable-col"><img data-ng-src="data:image/jpg;base64,{{data1}}" data-error-src="img/logo/ITX/logo_login_b.png" style="width:150px; height:150px;" /></td>
+            </tr>
+            <tr >
+              <td ng-repeat="data2 in thdata2 track by $index" class="webra-dvalog-thtable-col"><img data-ng-src="data:image/jpg;base64,{{data2}}" data-error-src="img/logo/ITX/logo_login_b.png" style="width:150px; height:150px;" /></td>
+            </tr>
+            <tr >
+              <td ng-repeat="data3 in thdata3 track by $index" class="webra-dvalog-thtable-col"><img data-ng-src="data:image/jpg;base64,{{data3}}" data-error-src="img/logo/ITX/logo_login_b.png" style="width:150px; height:150px;" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div> -->
+
+      <div class="webra-table-warpper">
+          <table class="webra-table webra-table-hover webra-table-border" ng-style="tableheight">
+            <thead>
+              <tr>
+                <th class="webra-dvalog-table-col1">{{ "NO" | translate }}</th>
+                <th class="webra-dvalog-table-col1">{{ "CH" | translate }}</th>
+                <th class="webra-dvalog-table-col3">{{ "TIME" | translate }}</th>
+                <th ng-if="type_ai_engine == engine.AI && type_ai_detection" class="webra-dvalog-table-col3">{{ "EVENT" | translate }}</th>
+                <th ng-if="type_ai_engine == engine.BUILT_IN" class="align-left webra-dvalog-table-col2" ng-style="getTypeStyle()">{{ "TYPE" | translate }}</th>
+                <th ng-if="type_ai_engine == engine.AI && type_ai_detection"class="align-left webra-dvalog-table-col4">{{ "TITLE" | translate }}</th>
+                <th ng-if="type_ai_engine == engine.BUILT_IN" class="align-left webra-dvalog-table-col4">{{ "CONTENTS" | translate }}</th>
+               <th class="webra-dvalog-thtable-col" ng-show="show_thumbnail">{{ "THUMBNAIL" | translate }}</th>
+                <th class="webra-dvalog-table-col1">{{ "ZOOM" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="dvadata in filtereddvalog" ng-click="setPlaybackTime(dvadata.timestamp, 0, dvadata.ch, $index)" ng-dblclick="goPlaybackTime(dvadata.timestamp, 0)" ng-class="{'active': selectedIndex == $index}">
+                <td class="webra-dvalog-table-col1">{{($index+1) + ((currentPage-1) * itemsPerPage)}}</td>
+                <td class="webra-dvalog-table-col1">{{(dvadata.ch+1) + "CH"}}</td>
+                <td class="webra-dvalog-table-col3">{{dvadata.time | webratime}}</td>
+                <td ng-if="type_ai_engine == engine.AI" class="webra-dvalog-table-col3">{{dvadata.topic}}</td>
+                <td ng-if="type_ai_engine == engine.AI" class="align-left webra-dvalog-table-col4"><span class="webra-dvalog-table-contents">{{dvadata.title}}</span></td>
+                <td ng-if="type_ai_engine == engine.BUILT_IN" class="align-left webra-dvalog-table-col2" ng-style="getTypeStyle()">{{dvadata.typename}}</td>
+                <td ng-if="type_ai_engine == engine.BUILT_IN" class="align-left webra-dvalog-table-col4"><span class="webra-dvalog-table-contents">{{dvadata.contents}}</span></td>
+                <td class="webra-dvalog-thtable-col" ng-show="show_thumbnail">
+                  <canvas id="canvas{{$index}}" width="320px" height="160px" style="background:black;"></canvas>  
+                </td>
+                <td class="webra-dvalog-table-col1">
+                  <!-- <button type='button' class='button2' ng-click="modal_open('THUMBNAIL_ZOOM_IN', $index);"><div class="thumbnail_zoom_in"></div></button>/*ptz_icon_zoom_in_d*/ -->
+                  <button type='button' class='button2' ng-click="modal_open('THUMBNAIL_ZOOM_IN', $index);"><img src="img/ptz/ptz_icon_zoom_in_d.png"></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      <!-- <div class="webra-table-warpper" ng-show="type_ai_engine == engine.BUILT_IN">
+        <table class="webra-table webra-table-hover webra-table-border" ng-style="tableheight">
+          <thead>
+            <tr>
+              <th class="webra-dvalog-table-col1">{{ "No" | translate }}</th>
+              <th class="webra-dvalog-table-col1">{{ "CH" | translate }}</th>
+              <th class="align-left webra-dvalog-table-col2" ng-style="getTypeStyle()">{{ "TYPE" | translate }}</th>
+              <th class="webra-dvalog-table-col3">{{ "TIME" | translate }}</th>
+              <th class="align-left webra-dvalog-table-col4">{{ "CONTENTS" | translate }}</th>
+              <th class="webra-dvalog-thtable-col">{{ "THUMBNAIL" | translate }}</th>
+              <th class="webra-dvalog-table-col1">{{ "ZOOM" | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="dvadata in filtereddvalog" ng-click="setPlaybackTime(dvadata.timestamp, 0, previewCh, $index)" ng-dblclick="goPlaybackTime(dvadata.timestamp, 0)" ng-class="{'active': selectedIndex == $index}">
+              <td class="webra-dvalog-table-col1">{{($index+1) + ((currentPage-1) * itemsPerPage)}}</td>
+              <td class="webra-dvalog-table-col1">{{(dvadata.param1+1) + "CH"}}</td>
+              <td class="align-left webra-dvalog-table-col2" ng-style="getTypeStyle()">{{dvadata.typename}}</td>
+              <td class="webra-dvalog-table-col3">{{dvadata.time | webratime}}</td>
+              <td class="align-left webra-dvalog-table-col4"><span class="webra-dvalog-table-contents">{{dvadata.contents}}</span></td>
+              <td class="webra-dvalog-thtable-col"><img data-ng-src="data:image/jpg;base64,{{dvadata.thumbnail}}" data-error-src="img/logo/ITX/logo_login_b.png" style="width:200px; height:150px;"/></td>
+              <td class="webra-dvalog-thtable-col">
+                <canvas id="bt_canvas{{$index}}" ng-bind="crop_bind('bt', $index)" style="background:black;"></canvas>  
+              </td>
+              <td class="webra-dvalog-table-col1">
+                <button type='button' class='button2' ng-click="modal_open('THUMBNAIL_ZOOM_IN', $index);"><div class="thumbnail_zoom_in"></div></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div> -->
+
+      <div class="search-table-ctl">
+        <div class="dvalog-orderby webra-form pull-left">
+          <span class="webra-form-title">
+            {{ "ORDER BY" | translate }}
+          </span>
+          <div class="webra-form-input">
+            <select class="form-control dropdown-box" ng-model="sort_option" ng-change="sort_option_change()" ng-init="sort_option=1" integer>
+              <option value=0>{{"OLDEST" | translate}}</option>
+              <option value=1>{{"LATEST" | translate}}</option>
+            </select>
+          </div>
+        </div>
+  
+        <webra-pager
+          class="pagination-sm reserved-pagenation pull-right"
+          ng-model="currentPage"
+          total-items="totalItems"
+          items-per-page="itemsPerPage"
+          boundary-links="true"
+          rotate="false">
+        </webra-pager>
+      </div>
+    </div>
+  
+    <!-- bottom button set -->
+    <div class="bottom-panel">
+      <div class="search-ctl-btn pull-right">
+        <button class="button1 normal1" type="button" ng-disabled="pb_starttime == 0" ng-click="goPlaybackTime(pb_starttime, 0)">{{ "PLAYBACK" | translate }}</button>
+      </div>
+    </div> <!-- // bottom button set -->
+  </div>
+  

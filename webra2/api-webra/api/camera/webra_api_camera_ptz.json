@@ -1,0 +1,83 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.addr",
+            "param": "$$/addr"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.protocol",
+            "param": "$$/protocol"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.baud",
+            "param": "$$/baud"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.rs485",
+            "param": "$$/rs485"
+          }
+        ]
+      },
+      {
+        "type": "API",
+        "id": "camera/ptz_protocol",
+        "param": "ptz_protocol"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "cam.ptz.P$$.addr",
+            "param": "$$/addr"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.ptz.P$$.protocol",
+            "param": "$$/protocol"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.ptz.P$$.baud",
+            "param": "$$/baud"
+          },
+          {
+            "type": "DBSET",
+            "id": "cam.ptz.P$$.rs485",
+            "param": "$$/rs485"
+          }
+        ]
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  },
+  "tour_status": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "ptz/get_tour",
+          "param": "data"
+        }
+      ]
+    }
+  }
+}

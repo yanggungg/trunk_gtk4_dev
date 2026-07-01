@@ -1,0 +1,37 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"EDIT" | translate}}</h3>
+</div>
+
+<div class="modal-body">
+  <div class='control-group'>
+    <div alert ng-model='alert' type='{{alert.type}}' ng-show='alert.show'>{{alert.msg | translate}}</div>
+    <label>{{"EMAIL" | translate}}</label>
+    <button class='button2 glyphicon glyphicon-plus' style='float: right;' ng-click='add(newEmail)'></button>
+    <input type='text' ng-model='newEmail' class='form-control input-box' style="width:180px" ng-trim='false'/>
+  </div>
+  <div class='control-group'>
+    <label>{{"LIST" | translate}}</label>
+  </div>
+  <div class='control-group'>
+    <!--email lists-->
+    <table class='webra-table-border email-add'>
+      <tr>
+        <td></td>
+        <td class="mail-address">{{"Email" | translate}}</td>
+        <td></td>
+      </tr>
+      <tr ng-repeat='list in emaillist'>
+        <td>{{$index + 1}}</td>
+        <td>
+          <input type='text' class='form-control' ng-value="emaillist[$index].address" style="width:180px" disabled>
+        </td>
+        <td><button class='button2 btn-sm glyphicon glyphicon-minus' ng-click='delete_item($index)'></button></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button class="button1" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="button1" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

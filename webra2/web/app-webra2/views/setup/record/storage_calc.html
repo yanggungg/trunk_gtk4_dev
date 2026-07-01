@@ -1,0 +1,38 @@
+<!-- <div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/title'})"> -->
+  <div id="ViewController" ng-controller="SetupRecordStorageCalcCtrl">
+    <fieldset>
+      <div class='control-group record_div'>
+        <label class='control-label record_calc_label'>{{"CURRENT RECORDING MODE: CONTINUOUS RECORDING" | translate}}</label>
+      </div>
+      <div class='controls'></div>
+      <div class='control-group record_div'>
+        <label class='control-label record_calc_label'>{{"AVERAGE MOTION EVENT RATIO PER HOUR" | translate}}</label>
+        <select class='form-control' ng-model='myMotionRatio' ng-options='p.motion_ratio for p in motion_ratios'></select>
+      </div>
+      <div class='control-group record_div'>
+        <label class='control-label record_calc_label'>{{"AVERAGE ALARM EVENT RATIO PER HOUR" | translate}}</label>
+        <select class='form-control' ng-model='myAlarmRatio' ng-options='p.alarm_ratio for p in alarm_ratios'></select>
+      </div>
+      <div class='control-group record_div'>
+        <label class='control-label record_calc_label'>{{}}</label>
+        <button type='button' class='btn btn-default btn-sm record_btn_right'>{{"CALCULATE" | translate}}</button>
+      </div>
+      <div class='controls record_space'></div>
+      <div class='control-group record_div'>
+        <label class='control-label record_calc_label'>{{"ESTIMATED STORAGE PERIOD IN CURRENT SETTING: DAYS" | translate}}</label>
+      </div>
+      <div class='controls record_space'></div>
+      <div class='controls record_space'></div>
+      <div class='controls record_space'></div>
+      <div class='control-group record_div'>
+        <label class='control-label record_warn'>{{"WARNING!" | translate}}</label>
+      </div>
+      <div class='control-group record_div'>
+        <label class='control-label record_warn'>{{"All of the cameras should be connected." | translate}}</label>
+      </div>
+      <div class='control-group record_div'>
+        <label class='control-label record_warn'>{{"This test result may have a different actual recording period from installation environment or connected camera model." | translate}}</label>
+      </div>
+    </fieldset>
+  </div>
+<!-- </div> -->

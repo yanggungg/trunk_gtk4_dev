@@ -1,0 +1,87 @@
+.angular-range-slider {
+  display: inline-block;
+  position: relative;
+  height: 10px;
+  width: 130px;
+  margin: 25px 5px 25px 5px;
+  vertical-align: middle; 
+}
+
+.angular-range-slider div {
+  white-space: nowrap;
+  position: absolute; 
+}
+
+.angular-range-slider div.bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 10px;
+  background: #444;
+  overflow: hidden; 
+}
+
+.angular-range-slider div.bar .selection {
+  width: 0;
+  height: 100%;
+  background: #13b6ff; 
+}
+
+.angular-range-slider div.handle {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  top: -5px;
+  z-index: 2;
+  border: 1px solid #a3bcd3;
+  border-radius: 4px;
+  background: #eff4fa; /* Old browsers */
+  background: -moz-linear-gradient(top,  #ffffff 0%, #eff4fa 44%, #d1dde6 100%); /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(44%,#eff4fa), color-stop(100%,#d1dde6)); /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top,  #ffffff 0%,#eff4fa 44%,#d1dde6 100%); /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top,  #ffffff 0%,#eff4fa 44%,#d1dde6 100%); /* Opera 11.10+ */
+  background: -ms-linear-gradient(top,  #ffffff 0%,#eff4fa 44%,#d1dde6 100%); /* IE10+ */
+  background: linear-gradient(to bottom,  #ffffff 0%,#eff4fa 44%,#d1dde6 100%); /* W3C */
+  /*background-image: url("/img/widget/ptz_control_slider_n.png");*/
+}
+
+.angular-range-slider div.handle:hover
+.angular-range-slider div.handle:focus {
+  /*background-image: url("/img/widget/ptz_control_slider_o.png");*/
+  background: #F7EDDE; /* Old browsers */
+  background: -moz-linear-gradient(top,  #ffffff 0%, #F7EDDE 44%, #ffffff 100%); /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(44%,#F7EDDE), color-stop(100%,#ffffff)); /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top,  #ffffff 0%,#F7EDDE 44%,#ffffff 100%); /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top,  #ffffff 0%,#F7EDDE 44%,#ffffff 100%); /* Opera 11.10+ */
+  background: -ms-linear-gradient(top,  #ffffff 0%,#F7EDDE 44%,#ffffff 100%); /* IE10+ */
+  background: linear-gradient(to bottom,  #ffffff 0%,#F7EDDE 44%,#ffffff 100%); /* W3C */
+}
+
+.angular-range-slider div.handle.active {
+  /*background-image: url("/img/widget/ptz_control_slider_p.png");*/
+  background: #eff4fa; /* Old browsers */
+  background: -moz-linear-gradient(top,  #FCC58B 0%, #ffffff 100%); /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FCC58B), color-stop(100%,#ffffff)); /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top,  #FCC58B 0%,#ffffff 100%); /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top,  #FCC58B 0%,#ffffff 100%); /* Opera 11.10+ */
+  background: -ms-linear-gradient(top,  #FCC58B 0%,#ffffff 100%); /* IE10+ */
+  background: linear-gradient(to bottom,  #FCC58B 0%,#ffffff 100%); /* W3C */
+}
+
+.angular-range-slider div.bubble {
+  display: none;
+  cursor: default;
+  top: -20px;
+  padding: 1px 3px 1px 3px;
+  font-size: 0.7em;
+  font-family: sans-serif; 
+}
+
+.angular-range-slider div.bubble.active {
+  display: inline-block; 
+}
+
+.angular-range-slider div.bubble.limit {
+  color: #777; 
+}
+
+/*# sourceMappingURL=angular-range-slider.css.map */

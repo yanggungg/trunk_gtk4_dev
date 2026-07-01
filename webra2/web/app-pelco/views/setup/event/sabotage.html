@@ -1,0 +1,129 @@
+<div ng-controller="SabotageCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+  
+  <fieldset >
+  <div id="main" class="setup_event_width100">
+    <div class="setup_event_width50">
+      <div class="setup_event_width_subject">
+        {{Lang["Sabotage Detection"] || "Sabotage Detection"}}
+      </div>
+      <div class="setup_event_width_cont">
+      
+      <div class="setup_event_leftbox_right_area">
+        <img src="/img/setup/event/event_selected.png" class="setup_event_selected_img">
+        <label>{{Lang["selected"] || "selected"}}</label>
+        <button class="setup_event_button" ng-click="selectAll()">{{Lang["Select All"] || "Select All"}}</button>
+        <p></p>
+        <button class="setup_event_button" ng-click="deselectAll()">{{Lang["Deselect All"] || "Deselect All"}}</button>
+      </div>
+
+        <label class="control-label" ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:
+          <select style="width:auto;"  ng-model="channelCountSelected" ng-change="channelChange();" id="channel" ng-show="dvrMaxCH!=1">
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+            <option value="4">5</option>
+            <option value="5">6</option>
+            <option value="6">7</option>
+            <option value="7">8</option>
+            <option value="8">9</option>
+            <option value="9">10</option>
+            <option value="10">11</option>
+            <option value="11">12</option>
+            <option value="12">13</option>
+            <option value="13">14</option>
+            <option value="14">15</option>
+            <option value="15">16</option>
+            
+        </select> {{data['ch'+channelCountSelected+'_title']}}</label>
+
+        <table class="sabotage-table">
+          <tr>
+            <td class="sabotage-table-td">
+              <span >
+                <input type="checkbox" style="margin:4px;"  ng-model="data[channelCountSelected].enable" ng-change="$emit('settingChanged');" boolean>
+                   {{Lang["Enabled"] || "Enabled"}}
+              </span>
+              <span style="padding-left:20px;">
+                {{Lang["Sensitivity"] || "Sensitivity"}} :
+              </span>
+            </td>
+            <td >
+              <select style="width:auto;margin-top:0px;" ng-model="data[channelCountSelected].sens" ng-change="$emit('settingChanged');" integer>
+                 <option value="5">{{Lang["Low"] || "Low"}}</option>
+                <option value="15">{{Lang["Medium"] || "Medium"}}</option>
+                <option value="25">{{Lang["High"] || "High"}}</option>
+                
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="sabotage-table-td">
+              {{Lang["Event logging (Profile) name"]||"Event logging (Profile) name"}} :
+            </td>
+            <td>
+              <input type="text" style="margin-top:0px;width:150px;" maxlength="32" ng-model="data[channelCountSelected].profile_name" />
+            </td>
+          </tr>
+          <tr>
+            <td class="sabotage-table-td">
+              {{Lang["Delay before alarm"] || "Delay before alarm"}} :
+            </td>
+            <td>
+              <input type="number" ng-model="data[channelCountSelected].delay" style="width:50px;margin-top:0px;" ng-change="validate();$emit('settingChanged');" ng-keypress="onlyNumber()"/> {{Lang["seconds"] || "seconds"}}
+            </td>
+          </tr>
+          <tr>
+            <td class="sabotage-table-td">
+              {{Lang["Alarm severity"]|| "Alarm severity"}} :  
+            </td>
+            <td>
+              <select style="width:auto;margin-top:0px;" ng-model="data[channelCountSelected].severity" ng-change="$emit('settingChanged');" integer>
+                <option value="1">{{Lang["Critical"]||"Critical"}}</option>
+                <option value="2">{{Lang["Major"]||"Major"}}</option>
+                <option value="3">{{Lang["Normal"]||"Normal"}}</option>
+                <option value="4">{{Lang["Minor"]||"Minor"}}</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+
+        
+          
+        <br>
+      
+        <br>
+      </div>
+
+      <div class="btn-div setup_event_save_btn">
+        <Button class="setting-btn" ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+        <Button class="setting-btn" ng-click="reset_setting()">{{Lang["Reset"] || "Reset"}}</Button>
+      </div>
+
+    </div>
+    
+
+
+    <div class="setup_event_width50">
+      <div class="setup_event_width_subject">
+        {{Lang["Live Preview"] || "Live Preview"}}
+      </div>
+      <div class="setup_event_width_cont">
+        <img ng-src="{{LiveJpeg}}" ng-init="initGetJpeg(0)" class="setup_event_live_img"/>
+        <table id="mblock" class="motion" ng-init="initBlock()" />
+      </div>
+    </div>
+
+  </div>
+  </fieldset>
+
+</div>

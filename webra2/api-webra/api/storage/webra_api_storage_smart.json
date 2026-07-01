@@ -1,0 +1,27 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "disk.smart_chk",
+        "param": "smart_chk"
+      },
+      {
+        "type": "API",
+        "id": "storage/disk_smart",
+        "param": "smart"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "disk.smart_chk",
+        "param": "smart_chk"
+      }
+    ]
+  }
+}

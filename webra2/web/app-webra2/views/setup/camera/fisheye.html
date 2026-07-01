@@ -1,0 +1,63 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/fisheye'})">
+  <div id="ViewController" ng-controller="SetupCameraFisheyeCtrl">
+    <fieldset>
+      <div class='control-group'>
+        <div activex-Player page="preview_fisheye" id='activexplayer' class="new-fisheye-player"></div>
+      <div class='controls'></div>
+      <div class='control-group'>
+        <label class='control-label'>{{"CHANNEL" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box camera_channels' ng-model='current_ch' ng-options='c.value as c.label for c in cams' ng-change="changeChannel()">
+          </select>
+        </div>
+      </div>
+      <!-- <div class='control-group'>
+        <label class='control-label'>{{"ACTIVATION" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-disabled ="!isSupportFisheyeChannel" ng-model="data[current_ch].act" ng-change="update()" ng-options="onoff.val as onoff.name for onoff in option_onoff">
+          </select>
+        </div>
+      </div> -->
+    </div>
+      <div class='control-group'>
+        <div class='control-group'>
+          <h4 class="titleText"><span>|</span> {{"MOUNT TYPE" | translate}}</h4>
+        </div>
+        <div class="motion-radio-group-left">
+          <li class="motion-radio-button">
+            <input type="radio" ng-disabled="!isSupportFisheyeChannel" ng-model="data[current_ch].mount_mode" ng-change="update(data[current_ch].mount_mode)" ng-value="0" name="mount_mode" style="margin-right:10px;"/>{{"CEILING" | translate}}
+          </li>
+          <div class='control-group'>
+            <img ng-src="{{path1}}" >
+          </div>
+        </div>
+        <div class="motion-radio-group-left">
+          <li class="motion-radio-button">
+            <input type="radio" ng-disabled="!isSupportFisheyeChannel" ng-model="data[current_ch].mount_mode" ng-change="update(data[current_ch].mount_mode)" ng-value="1" name="mount_mode" style="margin-right:10px;"/>{{"WALL" | translate}}
+          </li>
+          <div class='control-group' style="margin-left:20px">
+            <img ng-src="{{path2}}" >
+          </div>
+        </div>
+        <div class="motion-radio-group-left">
+          <li class="motion-radio-button">
+            <input type="radio" ng-disabled="!isSupportFisheyeChannel" ng-model="data[current_ch].mount_mode" ng-change="update(data[current_ch].mount_mode)" ng-value="2" name="mount_mode" style="margin-right:10px;"/>{{"GROUND" | translate}}
+          </li>
+          <div class='control-group' style="margin-left:20px">
+            <img ng-src="{{path3}}" >
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <p><br></p>
+
+      <div>
+        <div class="alert alert-warning" role="note">
+          <label>{{"FISHEYE function in WEBRA can be used simultaneously with DLVA unlike local. Only the settings of MOUNT TYPE are shared with local." | translate}}
+          </label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>

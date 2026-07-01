@@ -1,0 +1,124 @@
+.search .aidetect-search .aidetect-channel span {
+  width: 40px;
+  line-height: 24px;
+}
+
+.search .event-search {
+}
+
+.search .event-search .eventlog-from {
+  margin-top: 25px;
+}
+
+.search .event-search .eventlog-to {
+  margin-top: 0px;
+}
+
+.search .event-search .eventlog-from span,
+.search .event-search .eventlog-to span {
+  width: 40px;
+  height: 24px;
+  line-height: 24px;
+  overflow: hidden;
+}
+
+.search .event-search .eventlog-from .webra-form-input,
+.search .event-search .eventlog-to .webra-form-input{
+  width: auto;
+}
+
+.search .event-search .eventlog-from .input-time,
+.search .event-search .eventlog-to .input-time {
+  width: 172px;
+}
+
+.search .event-search .eventlog-from .input-button,
+.search .event-search .eventlog-to .input-button {
+  width: 25px;
+  padding: 0px;
+}
+
+.search .event-search .eventlog-channel {
+  margin-top: 10px;
+}
+
+.search .event-search .eventlog-channel .webra-form-input{
+  width: auto;
+}
+
+.search .event-search .eventlog-channel span {
+  width: 115px;
+  line-height: 24px;
+}
+
+.search .event-search .eventlog-channel select {
+  width: 125px;
+}
+
+.search .event-search .eventlog-option {
+  margin-top: 15px;
+  height: 284px;
+}
+
+.search .event-search .eventlog-orderby {
+  margin-top: 4px;
+
+}
+.search .event-search .eventlog-orderby select{
+  height:24px;
+}
+
+.search .event-search .eventlog-search {
+  margin-top: 4px;
+  margin-bottom: 35px;
+}
+
+.search .event-search .eventlog-search button {
+  width: 100%;
+}
+
+.search .event-search .preview-label {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 10px;
+  line-height: 10px;
+  color: #444c55;
+  margin-bottom:8px;
+}
+
+.search .event-search .preview-player {
+  width: 100%;
+  height:170px;
+  background-color: black;
+  margin-bottom: 6px;
+  border: 1px solid #273b57
+}
+
+.search .event-search .right-panel .webra-table-warpper {
+  height: auto;
+  /*overflow-y: auto;*/
+}
+.search .event-search .right-panel table {
+  width: 100%;
+}
+
+.search .event-search .right-panel table tr {
+  width: 100%;
+}
+
+.search .event-search .right-panel table .webra-eventlog-table-col1 {width: 100px;}
+.search .event-search .right-panel table .webra-eventlog-table-col2 {width: 125px;}
+.search .event-search .right-panel table .webra-eventlog-table-col3 {width: 200px;}
+.search .event-search .right-panel table .webra-eventlog-table-col4 {width: auto;}
+
+.search .event-search .right-panel table .webra-eventlog-table-contents {
+  width: 100%;
+  overflow: hidden;
+}
+
+.search .event-search .search-table-ctl .webra-form {
+  width: 40%;
+}
+
+.search .event-search .search-table-ctl .webra-pager {
+  margin-top: 7px;
+}

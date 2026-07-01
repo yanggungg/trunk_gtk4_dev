@@ -1,0 +1,10 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": []
+  },
+  "POST": {
+    "permission": [],
+    "proc": []
+  }
+}

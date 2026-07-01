@@ -1,0 +1,166 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'storage/info'})">
+  <div id="ViewController" ng-controller="SetupStorageDiskInformationCtrl">
+    <ul tabset>
+      <!--  INTERNAL  -->
+      <li tab heading="{{'INTERNAL' | translate}}">
+        <table class="webra-table storage-diskinfo">
+          <thead>
+            <tr>
+              <tH>
+                
+              </tH>
+              <th>
+                {{ "START TIME" | translate }}
+              </th>
+              <th>
+                {{ "END TIME" | translate }}
+              </th>
+              <th class="status">
+                {{ "STATUS" | translate }}
+              </th>
+              <th class="status">
+                {{ "CAPACITY" | translate }}
+              </th>
+              <th class="status">
+                {{ "MODEL" | translate }}
+              </th>
+              <th class="smart-status">
+                {{ "S.M.A.R.T STATUS" | translate }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class='disk-number'>
+                {{ "ALL" | translate }}
+              </td>
+              <td class="date">
+                {{ data.capacity.total_start_time_0 | translate }}
+              </td>
+              <td class="date">
+                {{ data.capacity.total_end_time_0 | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+            </tr>
+            <tr ng-repeat='in_disk in in_disks'>
+              <td class='disk-number'>
+                {{ "DISK" | translate }} {{($index + 1)}}
+              </td>
+              <td class="date">
+                {{ in_disk.start | translate }}
+              </td>
+              <td class="date">
+                {{ in_disk.end | translate }}
+              </td>
+              <td class="status">
+                {{ in_disk.status | translate }}
+              </td>
+              <td class="status">
+                {{ in_disk.capacity | translate }}
+              </td>
+              <td class="status">
+                {{ in_disk.model | translate }}
+              </td>
+              <td>
+                {{ in_disk.smart | translate }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </li>
+
+      <!--EXTERNAL-->
+      <li tab heading="{{'EXTERNAL' | translate}}" ng-hide="true || notSupportExternalDisk">
+        <table class="webra-table storage-diskinfo">
+          <thead>
+            <tr>
+              <tH>
+                
+              </tH>
+              <th>
+                {{ "START TIME" | translate }}
+              </th>
+              <th>
+                {{ "END TIME" | translate }}
+              </th>
+              <th class="status">
+                {{ "STATUS" | translate }}
+              </th>
+              <th class="status">
+                {{ "CAPACITY" | translate }}
+              </th>
+              <th class="status">
+                {{ "MODEL" | translate }}
+              </th>
+              <th class="smart-status">
+                {{ "S.M.A.R.T STATUS" | translate }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {{ "ALL" | translate }}
+              </td>
+              <td class="date">
+                {{ data.capacity.total_start_time_1 | translate }}
+              </td>
+              <td class="date">
+                {{ data.capacity.total_end_time_1 | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+              <td>
+                {{ "-" | translate }}
+              </td>
+            </tr>
+            <tr ng-repeat='ex_disk in ex_disks'>
+              <td class='disk-number'>
+                {{ "DISK" | translate }} {{($index + 1)}}
+              </td>
+              <td class="date">
+                {{ ex_disk.start | translate }}
+              </td>
+              <td class="date">
+                {{ ex_disk.end | translate }}
+              </td>
+              <td class="status">
+                {{ ex_disk.status | translate }}
+              </td>
+              <td class="status">
+                {{ ex_disk.capacity | translate }}
+              </td>
+              <td class="status">
+                {{ ex_disk.model | translate }}
+              </td>
+              <td>
+                {{ ex_disk.smart | translate }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </li>
+    </ul>
+
+  </div>
+</div>

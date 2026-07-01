@@ -1,0 +1,227 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'event/noti'})">
+  <div id="ViewController" ng-controller="SetupEventNotificationCtrl">
+    <ul tabset>
+      <li tab heading='{{"BUZZER"|translate}}'>
+        <div>
+          <h4 class="titleText"><span>|</span> {{"BUZZER" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"DURATION" | translate}}</label>
+          <select class='dropdown-box form-control event_select_noti dropdown-box' ng-model='data.event.buzzer.duration' ng-options='t.val as (t.duration|translate) for t in durations'></select>
+          <!-- <button type='button' class='btn btn-default btn-sm event_btn'>{{"TEST" | translate}}</button> -->
+        </div>
+      </li>
+
+      <li tab heading='{{"DISPLAY"|translate}}'>
+        <div>
+          <h4 class="titleText"><span>|</span> {{"VIDEO POPUP" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"DURATION" | translate}}</label>
+          <select class='dropdown-box form-control event_select_noti dropdown-box' ng-model='data.event.display.vpopup.duration' ng-options='t.val as (t.duration|translate) for t in durations'></select>
+        </div>
+
+        <div class='controls'></div>
+
+        <div>
+          <h4 class="titleText"><span>|</span> {{"OSD POPUP" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"DURATION" | translate}}</label>
+          <select class='dropdown-box form-control event_select_noti dropdown-box' ng-model='data.event.display.duration.popup' ng-options='t.val as (t.duration|translate) for t in durations'></select>
+        </div>
+      </li>
+
+      <li tab heading='{{"EMAIL"|translate}}'>
+        <div>
+          <h4 class="titleText"><span>|</span> {{"E-MAIL NOTIFICATION" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"ADD NEW E-MAIL" | translate}}</label>
+          <button type='button' class='button2' ng-click="modal_open('add_email')">{{"EDIT" | translate}}</button>
+        </div>
+
+        <div class='control-group' ng-show="Vendor.indexOf('VIDECON') >= 0">
+          <label class='control-label event_label'>{{"MAIL SERVER" | translate}}</label>
+          <span>
+            <input type='radio' name='mail_svr' value='0' ng-model='data.event.email.serv' integer/> {{1}}
+            <input type='radio' name='mail_svr' value='1' ng-model='data.event.email.serv' integer/> {{2}}
+          </span>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"MINIMUM E-MAIL FREQUENCY" | translate}}</label>
+          <select class='dropdown-box form-control align-text dropdown-box' ng-model='data.event.email.freq' ng-options='t.val as (t.freq|translate) for t in email'></select>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"INCLUDE SNAPSHOT IMAGE" | translate}}</label>
+          <input type='checkbox' ng-model='email_snapshot' class='event_checkbox check-box' ng-change="set_snapshot('email', email_snapshot)" ng-disabled='!data.snapshot_support'>
+        </div>
+
+        <div class='control-group' ng-show="is_show_arm_disarm_feature">
+          <label class='control-label event_label'>{{"ARM/DISARM SWITCH" | translate}}</label>
+          <select class='dropdown-box form-control align-text dropdown-box' ng-model='data.event.al_switch' ng-change='changeArmDisarmSwitch()' integer>
+            <option value=0>{{"NOT USED" | translate}}</option>
+            <option value=1>{{"USE" | translate}}</option>
+          </select>
+        </div>
+
+        <div class='control-group' ng-show="is_show_arm_disarm_feature">
+          <label class='control-label event_label'>{{"ARM/DISARM PORT" | translate}}</label>
+          <select class='dropdown-box form-control align-text dropdown-box' ng-model='data.event.al_switch_port' ng-options='t.val as t.label for t in arm_disarm_port' ng-disabled="data.event.al_switch==0" integer></select>
+        </div>
+
+        <div>
+          <h4 class="titleText"><span>|</span> {{"RECEIVING EMAIL SETUP" | translate}}</h4>
+        </div>
+
+        <div class='control-group'>
+          <table class='webra-table'>
+            <thead>
+              <tr>
+                <th></th>
+                <th>
+                  {{"ALL" | translate}}
+                </th>
+                <th>
+                  {{"Sun" | translate}}
+                </th>
+                <th>
+                  {{"Mon" | translate}}
+                </th>
+                <th>
+                  {{"Tue" | translate}}
+                </th>
+                <th>
+                  {{"Wed" | translate}}
+                </th>
+                <th>
+                  {{"Thu" | translate}}
+                </th>
+                <th>
+                  {{"Fri" | translate}}
+                </th>
+                <th>
+                  {{"Sat" | translate}}
+                </th>
+                <th>
+                  {{"FROM" | translate}}
+                  ~
+                  {{"TO" | translate}}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="schedule in data.email.sched">
+                <td>
+                  <span>{{"SCHEDULE" | translate}} {{$index + 1}}</span>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='all_checked[$index]' class='check-box' ng-checked='wday[$index][0] == 1 && wday[$index][1] == 1 && wday[$index][2] == 1 && wday[$index][3] == 1 && wday[$index][4] == 1 && wday[$index][5] == 1 && wday[$index][6] == 1' ng-true-value='1' ng-false-value='0' ng-change='changeEmailScheduleAllDays($index, -1)'>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='wday[$index][0]' class='check-box' ng-checked='wday[$index][0]==1' ng-true-value='1' ng-false-value='0' ng-change='changeEmailScheduleSingleDay($index, 0)'>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='wday[$index][1]' class='check-box' ng-checked='wday[$index][1]==1' ng-true-value='1' ng-false-value='0'  ng-change='changeEmailScheduleSingleDay($index, 1)'>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='wday[$index][2]' class='check-box' ng-checked='wday[$index][2]==1' ng-true-value='1' ng-false-value='0'  ng-change='changeEmailScheduleSingleDay($index, 2)'>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='wday[$index][3]' class='check-box' ng-checked='wday[$index][3]==1' ng-true-value='1' ng-false-value='0'  ng-change='changeEmailScheduleSingleDay($index, 3)'>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='wday[$index][4]' class='check-box' ng-checked='wday[$index][4]==1' ng-true-value='1' ng-false-value='0'  ng-change='changeEmailScheduleSingleDay($index, 4)'>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='wday[$index][5]' class='check-box' ng-checked='wday[$index][5]==1' ng-true-value='1' ng-false-value='0'  ng-change='changeEmailScheduleSingleDay($index, 5)'>
+                </td>
+                <td style="width:60px">
+                  <input type='checkbox' ng-model='wday[$index][6]' class='check-box' ng-checked='wday[$index][6]==1' ng-true-value='1' ng-false-value='0'  ng-change='changeEmailScheduleSingleDay($index, 6)'>
+                </td>
+                <td>
+                  <select ng-disabled="check_all_days_unchecked($index)" ng-model="schedule.from_h" ng-options="opt.val as opt.label for opt in hour_options" style="width:60px"></select>
+                    :
+                  <select ng-disabled="check_all_days_unchecked($index)" ng-model="schedule.from_m" ng-options="opt.val as opt.label for opt in min_options" style="width:60px"></select>
+                    ~
+                  <select ng-disabled="check_all_days_unchecked($index)" ng-model="schedule.to_h" ng-options="opt.val as opt.label for opt in hour_options" style="width:60px"></select>
+                    :
+                  <select ng-disabled="check_all_days_unchecked($index)" ng-model="schedule.to_m" ng-options="opt.val as opt.label for opt in min_options" style="width:60px"></select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </li>
+
+      <li tab heading='{{"FTP"|translate}}'>
+        <div>
+          <h4 class="titleText"><span>|</span> {{"FTP NOTIFICATION" | translate}}</h4>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"FTP SERVER" | translate}}</label>
+          <button type='button' class='button2' ng-click="modal_open('edit_ftp')">{{"EDIT" | translate}}</button>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"DIRECTORY" | translate}}</label>
+          <div class='controls motion-group'>
+            <select class='dropdown-box form-control float-left dropdown-box' ng-model='data.event.ftp.dir_mode' ng-change='valid_dir(data.event.ftp.dir_mode)' integer>
+              <option value=0>{{"MANUAL2" | translate}}</option>
+              <option value=1>{{"MANUAL_DATE" | translate}}</option>
+              <option value=2>{{"SYSTEM ID" | translate}}</option>
+              <option value=3>{{"SYSTEM ID_DATE" | translate}}</option>
+            </select>
+            <input type='text' ng-model='data.event.ftp.dir_path' class='form-control event_input input-box' ng-disabled='directory'>
+          </div>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"FILE NAME" | translate}}</label>
+          <div class='controls motion-group'>
+            <select class='dropdown-box form-control float-left dropdown-box' ng-model='data.event.ftp.fname_mode' ng-change='valid_fname(data.event.ftp.fname_mode)' integer>
+              <option value=0>{{"MANUAL2" | translate}}</option>
+              <option value=1>{{"MANUAL_DATE" | translate}}</option>
+              <option value=2>{{"SYSTEM ID" | translate}}</option>
+              <option value=3>{{"SYSTEM ID_DATE" | translate}}</option>
+            </select>
+            <input type='text' ng-model='data.event.ftp.fname_prefix' class='form-control event_input input-box' ng-disabled='filename'>
+          </div>
+        </div>
+
+        <div class='controls'></div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"MINIMUM FREQUENCY" | translate}}</label>
+          <select class='dropdown-box form-control dropdown-box' ng-model='data.event.ftp.freq' ng-options='t.val as (t.freq|translate) for t in email' integer>
+          </select>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"INCLUDE WEBRA LINK" | translate}}</label>
+          <input type='checkbox' ng-model='weblink' class='event_checkbox check-box' ng-click ='setWebLink(!weblink)'>
+        </div>
+
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"INCLUDE SNAPSHOT IMAGE" | translate}}</label>
+          <input type='checkbox' ng-model='ftp_snapshot' ng-checked='ftp_snapshot' class='event_checkbox check-box' ng-change="set_snapshot('ftp', ftp_snapshot)" ng-disabled='!data.snapshot_support'>
+        </div>
+      </li>
+
+      <li tab heading='{{"MOBILE PUSH"|translate}}' ng-show='sequrinet'>
+        <div>
+          <h4 class="titleText"><span>|</span> {{"MOBILE PUSH" | translate}}</h4>
+        </div>
+        <div class='control-group'>
+          <label class='control-label event_label'>{{"MINIMUM FREQUENCY" | translate}}</label>
+          <select class='dropdown-box form-control dropdown-box' ng-model='data.event.mobilepush.freq' ng-options='m.val as (m.push|translate) for m in mobilepush'></select>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</div>

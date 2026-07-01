@@ -1,0 +1,11 @@
+<moduleCatalog>
+<modelName>NVS2G</modelName>
+<hardwareFamily>04</hardwareFamily>
+<failInterval>600</failInterval>
+<platform>arm</platform>
+<forceUpdate>1</forceUpdate>
+<os>Linux</os>
+<packageVersion>0</packageVersion>
+<modules>
+</modules>
+</moduleCatalog>

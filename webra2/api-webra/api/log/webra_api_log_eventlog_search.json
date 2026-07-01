@@ -1,0 +1,12 @@
+{
+  "PUT": {
+    "permission": ["search"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "search/eventlog",
+        "param": "event"
+      }
+    ]
+  }
+}

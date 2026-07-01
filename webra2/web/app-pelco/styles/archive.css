@@ -1,0 +1,35 @@
+@media (min-width: 980px) {
+  .archive .left-panel {
+    position: fixed;
+    top: 80px;
+    bottom: 40px;
+    left: 0px;
+    width: 292px;
+  }
+
+  .archive .right-panel {
+    position: fixed;
+    top: 80px;
+    bottom: 40px;
+    left: 300px;
+    right: 0px;
+    min-width: 680px;
+  }
+
+  .archive .box {
+    top: 80px;
+  }
+
+  .archive .archive-menu {
+    position: fixed;
+    top: 40px;
+    right: 0;
+    left: 0;
+    height: 40px;
+  }
+
+  .archive .archive-menu .nav {
+    margin-left: 10px;
+    margin-top: 2px;
+  }
+}

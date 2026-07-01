@@ -1,0 +1,192 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'system/datetime'})">
+  <div id="ViewController" ng-controller="SetupSystemDateTimeCtrl">
+    <fieldset>
+      <div>
+        <ul tabset class="datetime-setup-menutab">
+          <li tab heading="{{'DATE/TIME' | translate}}">
+            <div>
+              <h4 class="titleText"><span>|</span> {{"TIME SETTING" | translate}}</h4>
+            </div>
+            <div class='control-group'>
+              <!-- DATE PICKER -->
+              <label class='control-label'>{{"DATE/TIME" | translate}}</label>
+              
+              
+      
+              <div class="input-group network_datetime_div controls">
+                <input type="text" class="input-box form-control network_margin_input" ng-model="datetime_string" ng-disabled="true">
+                <span class="input-group-btn network_span">
+                  <button class="btn btn-default network_datetime_btn" type="button" ng-click="datetime_open();">
+                    <i class="glyphicon glyphicon-time"></i>
+                  </button>
+                </span>
+              </div>
+            </div>
+      
+            <div class='control-group'>
+              <label class='control-label'>{{"DATE FORMAT" | translate}}</label>
+              <div class='controls'>
+                <select class="dropdown-box form-control" ng-model="data.dateform" integer>
+                  <option value="0">{{"YYYY/MM/DD" | translate}}</option>
+                  <option value="1">{{"MM/DD/YYYY" | translate}}</option>
+                  <option value="2">{{"DD/MM/YYYY" | translate}}</option>
+                </select>
+              </div>
+            </div>
+      
+            <div class='control-group'>
+              <label class='control-label'>{{"TIME FORMAT" | translate}}</label>
+              <div class='controls'>
+                <select class='dropdown-box form-control' ng-model="data.timeform" integer>
+                  <option value='0'>{{"24 HOUR" | translate}}</option>
+                  <option value='1'>{{"AM / PM" | translate}}</option>
+                </select>
+              </div>
+            </div>
+      
+            <div class='controls'></div>
+      
+            <div>
+              <h4 class="titleText"><span>|</span> {{"NETWORK TIME SYNC" | translate}}</h4>
+            </div>
+            <div class='control-group'>
+              <label class='control-label'>{{"TIME SERVER" | translate}}</label>
+              <div class='controls'>
+                <input type='text' class='input-box form-control network_input_txt' ng-model='data.time.timesvr'>
+                <button type="button" class="button2 network_time_btn" ng-click="npt_sync()">{{"SYNC" | translate}}</button> 
+              </div>
+            </div>
+      
+            <div class='control-group'>
+              <label class='control-label'>{{"AUTO TIME SYNC" | translate}}</label>
+              <div class='controls'>
+                <select class='dropdown-box form-control' ng-model='$parent.auto_sync_opt' ng-change='change_auto_sync(auto_sync_opt)' integer>
+                  <option value='0'>{{"OFF" | translate}}</option>
+                  <option value='1'>{{"SMART NTP SYNC" | translate}}</option>
+                  <option value='2'>{{"SCHEDULED NTP SYNC" | translate}}</option>
+                </select>
+              </div>
+            </div>
+      
+            <div class='control-group'>
+              <label class='control-label'>{{"SYNC CYCLE" | translate}}</label>
+              <div class='controls'>
+                <select class='dropdown-box form-control' ng-model='data.sync_freq' ng-disabled='auto_sync_opt != 2' integer>
+                  <option value='86400'>{{"EVERY DAY" | translate}}</option>
+                  <option value='604800'>{{"7 DAYS" | translate}}</option>
+                  <option value='2592000'>{{"30 DAYS" | translate}}</option>
+                  <option value='5184000'>{{"60 DAYS" | translate}}</option>
+                  <option value='15552000'>{{"180 DAYS" | translate}}</option>
+                </select>
+              </div>
+            </div>
+      
+            <div class='control-group'>
+              <label class='control-label'>{{"Sync At" | translate}}</label>
+              <div class='controls'>
+                <select class='dropdown-box form-control' ng-model='data.time.sync_time' ng-disabled='auto_sync_opt != 2' integer>
+                  <option value="0">00:00</option>
+                  <option value="1">01:00</option>
+                  <option value="2">02:00</option>
+                  <option value="3">03:00</option>
+                  <option value="4">04:00</option>
+                  <option value="5">05:00</option>
+                  <option value="6">06:00</option>
+                  <option value="7">07:00</option>
+                  <option value="8">08:00</option>
+                  <option value="9">09:00</option>
+                  <option value="10">10:00</option>
+                  <option value="11">11:00</option>
+                  <option value="12">12:00</option>
+                  <option value="13">13:00</option>
+                  <option value="14">14:00</option>
+                  <option value="15">15:00</option>
+                  <option value="16">16:00</option>
+                  <option value="17">17:00</option>
+                  <option value="18">18:00</option>
+                  <option value="19">19:00</option>
+                  <option value="20">20:00</option>
+                  <option value="21">21:00</option>
+                  <option value="22">22:00</option>
+                  <option value="23">23:00</option>
+                </select>
+              </div>
+            </div>
+      
+            <div class='control-group'>
+              <label class='control-label'>{{"SCHEDULED SYNC TIME" | translate}}</label>
+              <div class='control'>
+                <input type='text' class='system_input form-control' ng-model='next_sync_time' disabled="disabled">
+              </div>
+            </div>
+      
+            <div class='controls'></div>
+      
+            <div>
+              <h4 class="titleText"><span>|</span> {{"TIMEZONE / DST" | translate}}</h4>
+            </div>
+            <div class='control-group'>
+              <label class='control-label'>{{"TIMEZONE" | translate}}</label>
+              <div class='controls'>
+                <select class='dropdown-box form-control' ng-model='data.timezone.tz_index' ng-options='option.getValue() as option.getName() for option in tz_options' integer>
+                </select>
+              </div>
+            </div>
+            <div class='control-group'>
+              <label class='control-label'>{{"DST" | translate}}</label>
+              <div class='controls'>
+                <select class='dropdown-box form-control' ng-model='data.daylight' integer>
+                  <option value='1'>{{"ON" | translate}}</option>
+                  <option value='0'>{{"OFF" | translate}}</option>
+                </select>
+                <button type="button" class="button2 network_time_btn" ng-click="usr_def_dst_open()" ng-hide="true">{{"USER DEFINED DST" | translate}}</button> 
+              </div>
+            </div>
+          </li>
+          <li tab heading="{{'HOLIDAY' | translate}}" ng-show="data.time.is_support_holiday==1">
+            
+            <div style="min-width:690px; width:690px;">
+              <div style="display:inline-block;">
+                <div webra-date-picker
+                ng-model="selected_date_for_holiday"
+                recording-data="false"
+                show-bottom-btn-set="false"
+                holiday-mode=true;
+                select-callback="datepickerSelectCallback(selected_date_for_holiday)"
+                ></div>
+              </div>
+  
+              <div style="float:right;">
+                <div style="background-color:#405571; width:420px; height:310px; border-radius:5px;">
+                  <div style="width:100%; font-size:18px; text-align:center;color:white;">
+                    <span>{{"HOLIDAY DATA LIST" | translate}}</span>
+                  </div>
+                  <select style="max-width:420px; width:410px; height:240px; margin-left:5px; margin-right:5px;"
+                          ng-model="selected_date_in_holiday_list"
+                          ng-options="holiday.real_val as holiday.parsed_val for holiday in holiday_list"
+                          ng-multiple="true"
+                          multiple>
+                  </select>
+                  <div style="margin-top:5px;">
+                    <!-- <button type="button" class="btn button2" style="width:72px; height:25px; margin-left:5px;" ng-click="holiday_add_open(selected_date_for_holiday)">ADD</button> -->
+                    <button type="button" class="btn button2" style="width:72px; height:25px; margin-left:5px;" ng-click="holiday_delete(selected_date_in_holiday_list)">DELETE</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <pre class="alert alert-danger" ng-show="holiday_error_msg">{{holiday_error_msg}}</pre>
+            </div>
+      
+            <!-- <div>
+              <pre class="alert alert-info">{{selected_date_for_holiday.dateString()}}</pre>
+            </div> -->
+          </li>
+        </ul>
+      </div>
+
+
+    </fieldset>
+  </div>
+</div>

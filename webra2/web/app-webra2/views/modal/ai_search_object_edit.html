@@ -1,0 +1,68 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"EDIT" | translate}}</h3>
+</div>
+
+<div class="modal-body">
+
+  <div class='control-group'>
+    <div alert ng-model='alert' type='{{alert.type}}' ng-show='alert.show'>{{alert.msg | translate}}</div>
+    <label style="margin-right:10px;">{{"OBJECT" | translate}}</label>
+    <button class='button2 glyphicon glyphicon-plus' style='float: right;' ng-click='add(newObject)'></button>
+    <input type='text' ng-model='newObject' class='form-control input-box' maxlength="32" style="width:180px"/>
+  </div>
+  <div class='control-group'>
+    <label>{{"LIST" | translate}}</label>
+  </div>
+  <div class='control-group'>
+    <!--email lists-->
+    <table class='webra-table-border email-add'>
+      <!-- <tr>
+        <td></td>
+        <td class="mail-address">{{"Email" | translate}}</td>
+        <td></td>
+      </tr> -->
+      <tr ng-repeat='list in objectlist'>
+        <td>{{$index + 1}}</td>
+        <td>
+          <input type='text' class='form-control' ng-value="objectlist[$index].name" style="width:180px" disabled>
+        </td>
+        <td><button class='button2 btn-sm glyphicon glyphicon-minus' ng-click='delete_item($index)'></button></td>
+      </tr>
+    </table>
+  </div>
+  <!-- <div class="" style="width:40%;float:left; margin-right:10px;">
+    <table class='webra-table2' style="width:100%">
+        <thead>
+          <tr>
+            <th>
+                {{ "LIST" | translate }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>
+                <span>{{ "LIST" | translate }}</span>
+            </td>
+          </tr>
+          
+        </tbody>
+    </table>
+  </div>
+  <div>
+    <input type="text" class="input-box" ng-model="object_edit_text"  maxlength='16' size='10' style="width:50%; height:25px; float: right;" />
+  </div>
+  <div>
+
+  </div>
+  <div style="clear:both;"></div> -->
+
+  
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="apply()">{{ "APPLY" | translate }}</button>
+  <button class="btn btn-default" ng-click="close()">{{ "CLOSE" | translate }}</button>
+</div>
+

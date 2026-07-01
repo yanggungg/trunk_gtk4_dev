@@ -1,0 +1,35 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'record/netstream'})">
+  <div id="ViewController" ng-controller="SetupRecordStreamingCtrl">
+    <fieldset>
+      <table class="webra-table">
+        <thead>
+          <tr>
+            <th>
+              
+            </th>
+            <th>
+              {{ "FPS" | translate }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat='ch in chs'>
+            <td>
+              {{ch.title}}
+            </td>
+            <td>
+              <select class='form-control record_table_li record_streaming dropdown-box' ng-model='current_fps[$index]' ng-options='o.val as o.name for o in fps_option[$index]' ng-change='setFPS($index, current_fps[$index])'></select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class='control-group'>
+        <p>
+          <input type='checkbox' ng-model='data.netstream.enable_stream_contr' class='float: left;' ng-checked='data.netstream.enable_stream_contr' ng-change='streamControl()'>
+          {{"ENABLE ADAPTIVE STREAMING CONTROL FOR REMOTE CLIENTS." | translate}}
+        </p>
+      </div>
+    </fieldset>
+  </div>
+</div>

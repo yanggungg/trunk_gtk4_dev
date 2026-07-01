@@ -1,0 +1,58 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'record/panic'})">
+  <div id="ViewController" ng-controller="SetupRecordPanicCtrl">
+    <fieldset>
+      <table class="webra-table panic-rec">
+        <thead>
+          <tr>
+            <th class="camera-number">
+              
+            </th>
+            <th>
+              {{ "RESOLUTION" | translate }}
+            </th>
+            <th>
+              {{ "FPS" | translate }}
+            </th>
+            <th>
+              {{ "QUALITY" | translate }}
+            </th>
+            <th>
+              {{ "AUDIO" | translate }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat='ch in chs'>
+            <td class="camera-number">
+              {{ch.title}}
+            </td>
+            <td>
+              <select class='form-control record_table_li record_li dropdown-box' ng-model='current_resol[$index]' ng-options='o.val as o.name for o in resol_option[$index]' ng-change='setSize($index, current_resol[$index])'>
+              </select>
+            </td>
+            <td>
+              <select class='form-control record_table_li record_li dropdown-box' ng-model='current_fps[$index]' ng-options='o.val as o.name for o in fps_option[$index]' ng-change='setFPS($index, current_fps[$index])'>
+              </select>
+            </td>
+            <td>
+              <select class='form-control record_table_li record_li dropdown-box' ng-model='init_quality[$index]' ng-change='setQuality($index, init_quality[$index])'>
+                <option value='A' label="{{ 'HIGHEST' | translate}}"></option>
+                <option value='B' label="{{ 'HIGH' | translate}}"></option>
+                <option value='C' label="{{ 'STANDARD' | translate}}"></option>
+                <option value='D' label="{{ 'LOW' | translate}}"></option>
+                <option value='E' label="{{ 'LOWEST' | translate}}"></option>
+              </select>
+            </td>
+            <td>
+              <select class='form-control record_table_li record_li dropdown-box' ng-model='init_audio[$index]' ng-change='setAudio($index, init_audio[$index])' ng-disabled='!data.support_audio'>
+                <option value='0' label="{{ 'OFF' | translate}}"></option>
+                <option value='1' label="{{ 'ON' | translate}}"></option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </fieldset>
+  </div>
+</div>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>
+<html class="no-js lt-ie9 lt-ie8 lt-ie7">
+<![endif]-->
+<!--[if IE 7]>
+<html class="no-js lt-ie9 lt-ie8" xmlns:ng="http://angularjs.org">
+<![endif]-->
+<!--[if IE 8]>
+<html class="no-js lt-ie9" xmlns:ng="http://angularjs.org">
+<![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" style="width:100%;height:100%;" class="mainbody">
+<!--<![endif]-->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="description" content="">
+    <title>Endura™</title>
+    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+    <!-- build:css styles/bootstrap.css?ver=1.0.0 -->
+   
+    <link rel="stylesheet" href="components/bootstrap.css/css/bootstrap.css?ver=1.0.0">
+    <!-- <line rel="stylesheet" href="components/bootstrap-3.1.1-dist/css/bootstrap.css?ver=1.0.0"> -->
+    <link rel="stylesheet" href="components/datetimepicker/css/bootstrap-datetimepicker.min.css?ver=1.0.0">
+    
+    <!-- endbuild -->
+    <!-- <link rel="stylesheet" href="components/bootstrap.css/css/bootstrap-responsive.css?ver=1.0.0"> -->
+    <!-- build:css styles/main.css?ver=1.0.0 -->
+    <link rel="stylesheet" href="styles/main.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/header.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/live.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/live-left.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/live-right.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/search.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/archive.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/setup.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/info.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/help.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/setup-menu.css?ver=1.0.0">
+    <link rel="stylesheet" href="../styles/login.css?ver=1.0.0">
+    <link rel="stylesheet" href="styles/module/player/player.css?ver=1.0.0">
+
+    <link href="components/jquery/jquery-ui-1.10.4.custom.css?ver=1.0.0" rel="stylesheet">
+    <!-- endbuild -->
+    <link href="components/dialog/css/bootstrap-dialog.min.css?ver=1.0.0" rel="stylesheet" type="text/css" />
+
+  </head>
+  <body id="ng-app" ng-app="webraApp" ng-controller="AppCtrl" style="width:100%;height:100%;margin-top: -10px;">
+    <!--[if lt IE 7]>
+      <p class="chromeframe">You are using an outdated browser. <a href="http://browsehappy.com/">Upgrade your browser today</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to better experience this site.</p>
+      <script src="components/css3/PIE_IE678.js?ver=1.0.0"></script>
+      <script src="components/json3/lib/json3.min.js?ver=1.0.0"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+      <script src="components/json3/lib/json3.min.js?ver=1.0.0"></script>
+    <![endif]-->
+    <!--[if lt IE 9]>
+      <script src="components/css3/PIE_IE678.js?ver=1.0.0"></script>
+      <script src="components/html5shiv/html5shiv.min.js?ver=1.0.0"></script>
+      <script src="components/respond/respond.min.js?ver=1.0.0"></script>
+      <script src="components/es5-shim/es5-shim.js?ver=1.0.0"></script>
+      <script src="components/json3/lib/json3.min.js?ver=1.0.0"></script>
+    <![endif]-->
+
+
+    <!-- build:js scripts/libs.js?ver=1.0.0 -->
+    
+    <script src="components/jquery/jquery-1.10.2.js?ver=1.0.0"></script>
+    <script src="components/jquery/jquery-ui-1.10.4.custom.js?ver=1.0.0"></script>
+    <script src="components/jquery-form/jquery.form.js?ver=1.0.0"></script>
+
+    
+    <script src="components/angular/angular.js?ver=1.0.0"></script>
+    <script src="components/angular/angular-route.min.js?ver=1.0.0"></script>
+    <script src="components/angular-fileupload/angular-file-upload.js?ver=1.0.0"></script>
+
+    <script src="components/angular-resource/angular-resource.js?ver=1.0.0"></script>
+    <script src="components/angular-cookies/angular-cookies.js?ver=1.0.0"></script>
+    <script src="components/angular-sanitize/angular-sanitize.js?ver=1.0.0"></script>
+    <script src="components/breezeJS/q.min.js?ver=1.0.0"></script>
+    <script src="components/breezeJS/breeze.debug.js?ver=1.0.0"></script>
+    <script src="components/bootstrap.css/js/bootstrap.js?ver=1.0.0"></script>
+    
+    <script src="components/dialog/js/bootstrap-dialog.min.js?ver=1.0.0"></script>
+    <!-- // <script src="components/bootstrap-3.1.1-dist/js/bootstrap.js?ver=1.0.0"></script> -->
+    <script src="components/bootstrap.css/js/ui-bootstrap-custom-0.10.0.js?ver=1.0.0"></script>
+    <script src="components/datetimepicker/js/bootstrap-datetimepicker.min.js?ver=1.0.0"></script>
+    
+
+    
+   
+    <!-- endbuild -->
+
+    <!--
+    <script src="components/class-js/class.js?ver=1.0.0"></script>
+    <script src="components/class-js/namespace.js?ver=1.0.0"></script>
+    -->
+
+    <!-- build:js scripts/scripts.js?ver=1.0.0 -->
+    <script src="scripts/App.js?ver=1.0.0"></script>
+    <script src="scripts/pmp.js?ver=1.0.0"></script>
+    <script src="scripts/header/HeaderController.js?ver=1.0.0"></script>
+    <script src="scripts/footer/FooterController.js?ver=1.0.0"></script>
+    <script src="scripts/module/http/HttpService.js?ver=1.0.0"></script>
+    <script src="scripts/module/ptz/ptz.js?ver=1.0.0"></script>
+    <!-- Module -->
+    <script src="scripts/module/player/PlayerDirective.js?ver=1.0.0"></script>
+    
+    <script src="scripts/module/player/AC_QuickTime.js?ver=1.0.0"></script>
+    <script src="scripts/module/ip/ipService.js?ver=1.0.0"></script>
+    <script src="scripts/module/db/get_db.js?ver=1.0.0"></script>
+    <script src="scripts/module/db/set_db.js?ver=1.0.0"></script>
+    <script src="scripts/module/validate/validate.js?ver=1.0.0"></script>
+    <script src="scripts/module/modal_window/modal.js?ver=1.0.0"></script>
+    <script src="scripts/module/iecheck/iecheck.js?ver=1.0.0"></script>
+    <script src="scripts/module/nf_api/api.js?ver=1.0.0"></script>
+    <script src="scripts/module/mjpeg/mjpeg.js?ver=1.0.0"></script>
+    <script src="scripts/module/block/block.js?ver=1.0.0"></script>
+    <script src="scripts/module/language/multilanguage.js?ver=1.0.0"></script>
+    <script src="scripts/module/login/login.js?ver=1.0.0"></script>
+    <!-- Live -->
+    <script src="scripts/live/LiveController.js?ver=1.0.0"></script>
+    
+    <!-- setting -->
+    <script src="scripts/setting/system/analoginputController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/system/backupController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/system/firmwareController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/system/informationController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/system/systemController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/network/802.1xController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/network/networkController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/network/sshController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/network/sslController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/network/snmpController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/camconfig/camconfigController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/camconfig/osdController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/camconfig/ptzController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/camconfig/videolossController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/stream/audioController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/stream/videoController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/user/userController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/user/usermanageController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/event/alarmController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/event/motionController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/event/relayopenController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/event/sabotageController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/event/smtpController.js?ver=1.0.0"></script>
+
+    <!-- Setup -->
+    <script src="scripts/setting/SetupController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/SetupPageController.js?ver=1.0.0"></script>
+    <script src="scripts/setting/SetupService.js?ver=1.0.0"></script>
+    
+    <script src="scripts/info/InfoController.js?ver=1.0.0"></script>
+    <script src="scripts/help/HelpController.js?ver=1.0.0"></script>
+    <script src="scripts/login/LoginController.js?ver=1.0.0"></script>
+    <script src="scripts/login/passwdcgController.js?ver=1.0.0"></script>
+    <!-- test -->
+    <script src="scripts/test/TestController.js?ver=1.0.0"></script>
+
+
+    <div id="wrap" class="wrap" >
+      <header ng-include src="'views/pelco_header.html?ver=1.0.0'" ></header>
+      <div id="entire-live" class="entire-live"  ng-view ></div>
+      <footer  ng-include src="'views/footer.html?ver=1.0.0'" ></footer>
+    </div>
+
+    <!-- endbuild -->
+    <!--
+    <script src="scripts/setup/SetupModel.js?ver=1.0.0"></script>
+    <script src="scripts/setup/SetupDirective.js?ver=1.0.0"></script>
+    <script src="scripts/setup/SetupService.js?ver=1.0.0"></script>
+    <script src="scripts/setup/SetupFilter.js?ver=1.0.0"></script>
+    <script src="scripts/base/BaseController.js?ver=1.0.0"></script>
+    <script src="scripts/base/EventDispatcher.js?ver=1.0.0"></script>
+    <script src="scripts/base/Notifications.js?ver=1.0.0"></script>
+    <script src="scripts/setup/SetupNavDirective.js?ver=1.0.0"></script>
+    <script src="scripts/setup/SetupCommonController.js?ver=1.0.0"></script>
+    <script src="scripts/setup/PageModel.js?ver=1.0.0"></script>
+    <script src="scripts/setup/PageService.js?ver=1.0.0"></script>
+    <script src="scripts/setup/display/OsdController.js?ver=1.0.0"></script>
+    <script src="scripts/search/SearchController.js?ver=1.0.0"></script>
+    <script src="scripts/archive/ArchiveController.js?ver=1.0.0"></script>
+    <script src="scripts/info/InfoController.js?ver=1.0.0"></script>
+    <script src="scripts/login/LoginController.js?ver=1.0.0"></script>
+    <script src="scripts/test/TestController.js?ver=1.0.0"></script>
+    -->
+  </body>
+</html>

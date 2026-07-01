@@ -1,0 +1,9 @@
+{
+  "management": "#include system/webra_api_system_management.json",
+  "datetime": "#include system/webra_api_system_datetime.json",
+  "security": "#include system/webra_api_system_security.json",
+  "controldev": "#include system/webra_api_system_control_dev.json",
+  "information": "#include system/webra_api_system_information.json",
+  "time": "#include system/webra_api_system_time.json",
+  "license": "#include system/webra_api_system_license.json"
+}

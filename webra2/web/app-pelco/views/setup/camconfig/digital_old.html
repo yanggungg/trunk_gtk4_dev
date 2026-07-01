@@ -1,0 +1,554 @@
+<div ng-controller="SetupPageCtrl" ng-init="
+  init({url: 'a', get: '/cgi/q.fcgi?camera.S0.codec&camera.S0.resolution&camera.S0.fps&camera.S0.bfps&camera.S0.gop_lenght&camera.S0.jpegqual&camera.S0.bitctl&camera.S0.avrbit&camera.S0.bgop&camera.S1.codec&camera.S1.resolution&camera.S1.fps&camera.S1.bfps&camera.S1.gop_lenght&camera.S1.jpegqual&camera.S1.bitctl&camera.S1.avrbit&camera.S1.bgop&camera.func.ff&camera.ext.mirror&camera.client.bw_on&camera.func.boost_mode&camera.client.bw&camera.S2.codec&camera.S2.resolution&camera.S2.fps&camera.S2.bfps&camera.S2.gop_lenght&camera.S2.jpegqual&camera.S2.bitctl&camera.S2.avrbit&camera.S2.bgop&camera.func.ae&camera.func.me_agc&camera.func.me_shutter&camera.func.ss&camera.func.max_agc&camera.func.iris&camera.func.blc&camera.func.dnn&camera.func.det_time&camera.func.awb&camera.func.mwb&camera.image.sharpness&camera.image.brightness&camera.image.contrast&camera.image.saturation&camera.image.hue', set: 'c', db: 'cam_setup'})
+">
+
+  <div ng-controller="SetupCameraCtrl">
+    <div class="tabbable">
+      <ul class="nav nav-tabs">
+    <li class="active">
+      <a href="#image_setup" data-toggle="tab">IMAGE SETUP</a>
+    </li>
+    <li>
+      <a href="#exposure_setup" data-toggle="tab">EXPOSURE</a>
+    </li>
+    <li>
+      <a href="#stream_setup" data-toggle="tab">STREAM SETUP</a>
+    </li>
+    <li class="disabled">
+      <!-- <a href="#direct_configure" data-toggle="tab">DIRECT CONFIGURE</a> -->
+      <a data-toggle="tab">DIRECT CONFIGURE</a>
+    </li>
+      </ul>
+
+      <div class="tab-content well">
+    <div id="image_setup" class="tab-pane active">
+      <div class="span20" ng-init="Init()">
+        <fieldset>
+
+          <legend><h5>IMAGE SETUP</h5></legend>
+          <div class="control-group">
+        <label class="control-label" for="image_brightness">BRIGHTNESS</label>
+        <div class="controls">
+          <input id="brightness" type="text" ng-model="data.camerasetup.brightness" min="0" max="30" step="1" class="input-range" class="ng-pristine ng-valid" data-slider-tooltip="hide"><span style="padding-left:10px;">{{data.camerasetup.brightness}}</span>
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="image_contrast">CONTRAST</label>
+        <div class="controls">
+          <input id="contrast" type="text" ng-model="data.camerasetup.contrast" min="0" max="30" step="1" class="input-range" class="ng-pristine ng-valid" data-slider-tooltip="hide"><span style="padding-left:10px;">{{data.camerasetup.contrast}}</span>
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="image_hue">HUE</label>
+        <div class="controls">
+          <input id="hue" type="text" ng-model="data.camerasetup.hue" min="0" max="30" step="1" class="input-range" class="ng-pristine ng-valid" data-slider-tooltip="hide"><span style="padding-left:10px;">{{data.camerasetup.hue}}</span>
+        </div>
+          </div>
+          <div class="control-group" >
+        <label class="control-label" for="image_color">COLOR</label>
+        <div class="controls">
+          <input id="color" type="text" ng-model="data.camerasetup.color" min="0" max="30" step="1" class="input-range" class="ng-pristine ng-valid" data-slider-tooltip="hide"><span style="padding-left:10px;">{{data.camerasetup.color}}</span>
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="image_sharpness">SHARPNESS</label>
+        <div class="controls">
+          <input id="sharpness" type="text" ng-model="data.camerasetup.sharpness" min="1" max="30" step="1" class="input-range" class="ng-pristine ng-valid" data-slider-tooltip="hide"><span style="padding-left:10px;">{{data.camerasetup.sharpness}}</span>
+        </div>
+          </div>
+
+        <legend><h5>White Balance Control</h5></legend>
+        <div class="control-group">
+          <label class="control-label" for="whitebalance_wbmode">WB Mode</label>
+          <div class="controls">
+        <select id="wbmode" type="text" ng-model="data.camerasetup.wbmode" ng-click="wb_evt()">
+          <option value="0">MANUAL</option>
+          <option value="1">AUTO</option>
+          <option value="2">AUTO (WIDE MODE)</option>
+        </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="whitebalance_mwbmode">MWB Mode</label>
+          <div class="controls">
+        <select id="mwbmode" type="text" ng-model="data.camerasetup.mwbmode" ng-disabled="data.camerasetup.wbmode">
+          <option value="0">FIXED INDOOR</option>
+          <option value="1">FIXED OUTDOOR</option>
+          <option value="2">FIXED FLUORESCENT</option>
+        </select>
+        
+          </div>
+        </div>
+        </fieldset>
+    </div>
+    </div>
+
+    <div id="exposure_setup" class="tab-pane">
+      <fieldset>
+        <legend><h5>Exposure Control</h5></legend>
+        <div class="control-group">
+          <label class="control-label" for="exposure_mode">Exposure Mode</label>
+          <div class="controls">
+        <select id="mode" type="text" ng-model="data.exposuremode" ng-click="Exposure_evt()">
+          <option value="0">MANUAL</option>
+          <option value="1">AUTO</option>
+        </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="exposure_agcgain">AGC Gain</label>
+          <div class="controls">
+        <input id="agcgain" type="text" ng-model="data.agc" ng-disabled="data.exposuremode">dB [0 ~ 36]
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="exposure_eshutter">e-Shutter Speed</label>
+          <div class="controls">
+        <input id="eshutter" type="text" ng-model="data.eshutter"  ng-disabled="data.exposuremode">1/(
+    Value) [4 ~ 2000]
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="exposure_slowshutter">Slow Shutter</label>
+          <div class="controls">
+        <select id="slowshutter" type="text" ng-model="data.slow" ng-disabled="!data.exposuremode">
+          <option value="0">OFF</option>
+          <option value="1">x2</option>
+          <option value="2">x4</option>
+          <option value="3">x8</option>
+        </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="exposure_maxagc">MAX AGC</label>
+          <div class="controls">
+        <select id="maxagc" type="text" ng-model="data.maxagc" ng-disabled="!data.exposuremode">
+          <option value="0">LOW</option>
+          <option value="1">HIGH</option>
+        </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="exposure_iris">DC-Iris Control</label>
+          <div class="controls">
+        <select id="iris" type="text" ng-model="data.dciris" ng-disabled="!data.exposuremode">
+          <option value="0">OFF</option>
+          <option value="1">ON</option>
+        </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="exposure_blc">BLC Control</label>
+          <div class="controls">
+        <select id="blc" type="text" ng-model="data.blc" ng-disabled="!data.exposuremode">
+          <option value="0">OFF</option>
+          <option value="1">ON</option>
+        </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="exposure_daynnight">Day & Night Mode</label>
+          <div class="controls">
+        <select id="daynnight" type="text" ng-model="data.daynnight" ng-click="daynnight_evt()">
+          <option value="0">AUTO</option>
+          <option value="1">DAY</option>
+          <option value="2">NIGHT</option>
+        </select>
+        <select id="" type="text" ng-model="data.daynnight_sec" ng-disabled="data.daynnight">
+          <option value="0">0 sec</option>
+          <option value="1">5 sec</option>
+          <option value="2">10 sec</option>
+          <option value="3">15 sec</option>
+          <option value="4">30 sec</option>
+          <option value="5">60 sec</option>
+        </select>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div id="stream_setup" class="tab-pane">
+        <div class="span20">
+        <fieldset>
+          <legend><h5>Video Codec</h5></legend>
+          
+
+          <div class="control-group">
+        <label class="control-label" for="">Stream</label>
+        <div class="controls">
+
+          <span style="margin-right:205px;">1st</span>
+          <span style="margin-right:205px;">2nd</span>
+          <span>3rd</span>
+
+        </div>
+          </div>
+
+          <div class="control-group">
+        <label class="control-label" for="">Codec</label>
+        <div class="controls">
+          <select id="first_codec" type="text" ng-model="data.first.codec" ng-click="codec_evt()">
+            <option value="1">H.264</option>
+            <option value="0" ng-hide="hide_mjpeg1">MJPEG</option>
+          </select>
+         
+          <select id="second_codec" type="text" ng-model="data.second.codec" ng-click="codec_evt()">
+            <option value="0">NONE</option>
+            <option value="1">H.264</option>
+            <option value="2" ng-hide="hide_mjpeg2">MJPEG</option>
+          </select>
+          
+          <select id="third_codec" type="text" ng-model="data.third.codec" ng-click="codec_evt()">
+            <option value="0">NONE</option>
+            <option value="1">H.264</option>
+            <option value="2" ng-hide="hide_mjpeg3">MJPEG</option>
+          </select>
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="">Size</label>
+        <div class="controls">
+          <select id="first_size" type="text" ng-model="data.first.size" ng-click="resolution_evt()" ng-disabled="data.first.codec == 0">
+            <option value="0">2560x1920</option>
+            <option value="1">2304x1296</option>
+            <option value="2">2048x1536</option>
+            <option value="3">1920x1080</option>
+            <option value="4">1280x1024</option>
+            <option value="5">1024x768</option>
+            <option value="6">1280x720</option>
+            <option value="7">704x576</option>
+            <option value="8">704x480</option>
+            <option value="9">640x480</option>
+            <option value="10">640x360</option>
+            <option value="11">352x288</option>
+            <option value="12">352x240</option>
+            <option value="13">320x240</option>
+          </select>
+          <select id="second_size" ng-model="data.second.size" type="text" ng-disabled="(data.second.codec == 2 && data.second.codec != 0) || data.second.codec == 0" ng-click="resolution_evt()">
+            <option value="0" ng-hide="first_resolution0">2560x1920</option>
+            <option value="1" ng-hide="first_resolution1">2304x1296</option>
+            <option value="2" ng-hide="first_resolution2">2048x1536</option>
+            <option value="3" ng-hide="first_resolution3">1920x1080</option>
+            <option value="4" ng-hide="first_resolution4">1280x1024</option>
+            <option value="5" ng-hide="first_resolution5">1024x768</option>
+            <option value="6" ng-hide="first_resolution6">1280x720</option>
+            <option value="7" ng-hide="first_resolution7">704x576</option>
+            <option value="8" ng-hide="first_resolution8">704x480</option>
+            <option value="9" ng-hide="first_resolution9">640x480</option>
+            <option value="10" ng-hide="first_resolution10">640x360</option>
+            <option value="11" ng-hide="first_resolution11">352x288</option>
+            <option value="12" ng-hide="first_resolution12">352x240</option>
+            <option value="13" ng-hide="first_resolution13">320x240</option>
+          </select>
+          <select id="third_size" ng-model="data.third.size" type="text" ng-disabled="(data.third.codec == 2 && data.third.codec != 0) || data.third.codec == 0"  ng-click="resolution_evt()">
+            <option value="0" ng-hide="second_resolution0">2560x1920</option>
+            <option value="1" ng-hide="second_resolution1">2304x1296</option>
+            <option value="2" ng-hide="second_resolution2">2048x1536</option>
+            <option value="3" ng-hide="second_resolution3">1920x1080</option>
+            <option value="4" ng-hide="second_resolution4">1280x1024</option>
+            <option value="5" ng-hide="second_resolution5">1024x768</option>
+            <option value="6" ng-hide="second_resolution6">1280x720</option>
+            <option value="7" ng-hide="second_resolution7">704x576</option>
+            <option value="8" ng-hide="second_resolution8">704x480</option>
+            <option value="9" ng-hide="second_resolution9">640x480</option>
+            <option value="10" ng-hide="second_resolution10">640x360</option>
+            <option value="11" ng-hide="second_resolution11">352x288</option>
+            <option value="12" ng-hide="second_resolution12">352x240</option>
+            <option value="13" ng-hide="second_resolution13">320x240</option>
+          </select>
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="">Frame Rate(FPS)</label>
+        <div class="controls">
+          <select id="" type="text" ng-model="data.first.framerate" ng-disabled="data.first.codec == 0">
+            <option value="0">30</option>
+            <option value="1">29</option>
+            <option value="2">28</option>
+            <option value="3">27</option>
+            <option value="4">26</option>
+            <option value="5">25</option>
+            <option value="6">24</option>
+            <option value="7">23</option>
+            <option value="8">22</option>
+            <option value="9">21</option>
+            <option value="10">20</option>
+            <option value="11">19</option>
+            <option value="12">18</option>
+            <option value="13">17</option>
+            <option value="14">16</option>
+            <option value="15">15</option>
+            <option value="16">14</option>
+            <option value="17">13</option>
+            <option value="18">12</option>
+            <option value="19">11</option>
+            <option value="20">10</option>
+            <option value="21">9</option>
+            <option value="22">8</option>
+            <option value="23">7</option>
+            <option value="24">6</option>
+            <option value="25">5</option>
+            <option value="26">4</option>
+            <option value="27">3</option>
+            <option value="28">2</option>
+            <option value="29">1</option>
+          </select>
+          <select id="second_fps" type="text" ng-model="data.second.framerate" ng-disabled="(data.second.codec == 2 && data.second.codec != 0) || data.second.codec == 0">
+            <option value="0">30</option>
+            <option value="1">29</option>
+            <option value="2">28</option>
+            <option value="3">27</option>
+            <option value="4">26</option>
+            <option value="5">25</option>
+            <option value="6">24</option>
+            <option value="7">23</option>
+            <option value="8">22</option>
+            <option value="9">21</option>
+            <option value="10">20</option>
+            <option value="11">19</option>
+            <option value="12">18</option>
+            <option value="13">17</option>
+            <option value="14">16</option>
+            <option value="15">15</option>
+            <option value="16">14</option>
+            <option value="17">13</option>
+            <option value="18">12</option>
+            <option value="19">11</option>
+            <option value="20">10</option>
+            <option value="21">9</option>
+            <option value="22">8</option>
+            <option value="23">7</option>
+            <option value="24">6</option>
+            <option value="25">5</option>
+            <option value="26">4</option>
+            <option value="27">3</option>
+            <option value="28">2</option>
+            <option value="29">1</option>
+          </select>
+          <select id="third_fps" type="text" ng-model="data.third.framerate" ng-disabled="(data.third.codec == 2 && data.third.codec != 0) || data.third.codec == 0">
+            <option value="0">30</option>
+            <option value="1">29</option>
+            <option value="2">28</option>
+            <option value="3">27</option>
+            <option value="4">26</option>
+            <option value="5">25</option>
+            <option value="6">24</option>
+            <option value="7">23</option>
+            <option value="8">22</option>
+            <option value="9">21</option>
+            <option value="10">20</option>
+            <option value="11">19</option>
+            <option value="12">18</option>
+            <option value="13">17</option>
+            <option value="14">16</option>
+            <option value="15">15</option>
+            <option value="16">14</option>
+            <option value="17">13</option>
+            <option value="18">12</option>
+            <option value="19">11</option>
+            <option value="20">10</option>
+            <option value="21">9</option>
+            <option value="22">8</option>
+            <option value="23">7</option>
+            <option value="24">6</option>
+            <option value="25">5</option>
+            <option value="26">4</option>
+            <option value="27">3</option>
+            <option value="28">2</option>
+            <option value="29">1</option>
+          </select>
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="">GOP Size</label>
+        <div class="controls">
+          <input id="" type="text" ng-model="data.first.gop" ng-disabled="data.first.codec == 0">
+          <input id="second_gop" type="text" ng-model="data.second.gop" ng-disabled="(data.second.codec == 2 && data.second.codec != 0) || data.second.codec == 0">
+          <input id="third_gop" type="text" ng-model="data.third.gop" ng-disabled="(data.third.codec == 2 && data.third.codec != 0) || data.third.codec == 0">
+          Frames[1~60]
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="">Bit-rate Control</label>
+        <div class="controls">
+          <select id="" type="text" ng-model="data.first.bitrate" ng-disabled="data.first.codec == 0">
+            <option value="0">CBR</option>
+            <option value="1">VBR</option>
+          </select>
+          <select id="second_bitrate" type="text" ng-model="data.second.bitrate" ng-disabled="(data.second.codec == 2 && data.second.codec != 0) || data.second.codec == 0">
+            <option value="0">CBR</option>
+            <option value="1">VBR</option>
+          </select>
+          <select id="third_bitrate" type="text" ng-model="data.third.bitrate" ng-disabled="(data.third.codec == 2 && data.third.codec != 0) || data.third.codec == 0">
+            <option value="0">CBR</option>
+            <option value="1">VBR</option>
+          </select>
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="">Average Bit-rate</label>
+        <div class="controls">
+          <input id="" type="text" ng-model="data.first.average" ng-disabled="data.first.codec == 0">
+          <input id="second_average" type="text" ng-model="data.second.average" ng-disabled="(data.second.codec == 2 && data.second.codec != 0) || data.second.codec == 0"">
+          <input id="third_average" type="text" ng-model="data.third.average" ng-disabled="(data.third.codec == 2 && data.third.codec != 0) || data.third.codec == 0">
+          kbps [512kbps~10000kbps]
+        </div>
+          </div>
+          <div class="control-group">
+        <label class="control-label" for="">MJPEG Quality</label>
+        <div class="controls">
+          <input id="" type="text" ng-model="data.first.mjpegquality" ng-disabled="data.first.codec != 0">
+          <input id="second_mjq" type="text" ng-model="data.second.mjpegquality" ng-disabled="(data.second.codec != 2 && data.second.codec != 0) || data.second.codec == 0">
+          <input id="third_mjq" type="text" ng-model="data.third.mjpegquality" ng-disabled="(data.third.codec != 2 && data.third.codec != 0) || data.third.codec == 0">
+          [1~100]
+        </div>
+          </div>
+
+          <div class="control-group">
+        <label class="control-label" for="">Boost Quality</label>
+        <div class="controls">
+          <select id="" type="text" ng-model="data.boostquality" ng-click="boost_evt()">
+            <option value="0">OFF</option>
+            <option value="1">ON</option>
+          </select>
+        </div>
+          </div>
+
+          <div class="control-group">
+        <label class="control-label" for="" ng-hide="!data.boostquality">Boost FPS</label>
+        <div class="controls">
+          <select id="" type="text" ng-model="data.first.boostfps" ng-hide="!data.boostquality">
+            <option value="0">30</option>
+            <option value="1">29</option>
+            <option value="2">28</option>
+            <option value="3">27</option>
+            <option value="4">26</option>
+            <option value="5">25</option>
+            <option value="6">24</option>
+            <option value="7">23</option>
+            <option value="8">22</option>
+            <option value="9">21</option>
+            <option value="10">20</option>
+            <option value="11">19</option>
+            <option value="12">18</option>
+            <option value="13">17</option>
+            <option value="14">16</option>
+            <option value="15">15</option>
+            <option value="16">14</option>
+            <option value="17">13</option>
+            <option value="18">12</option>
+            <option value="19">11</option>
+            <option value="20">10</option>
+            <option value="21">9</option>
+            <option value="22">8</option>
+            <option value="23">7</option>
+            <option value="24">6</option>
+            <option value="25">5</option>
+            <option value="26">4</option>
+            <option value="27">3</option>
+            <option value="28">2</option>
+            <option value="29">1</option>
+          </select>
+          <select id="" type="text" ng-model="data.second.boostfps" ng-hide="!data.boostquality" ng-disabled="!data.second.codec">
+            <option value="0">30</option>
+            <option value="1">29</option>
+            <option value="2">28</option>
+            <option value="3">27</option>
+            <option value="4">26</option>
+            <option value="5">25</option>
+            <option value="6">24</option>
+            <option value="7">23</option>
+            <option value="8">22</option>
+            <option value="9">21</option>
+            <option value="10">20</option>
+            <option value="11">19</option>
+            <option value="12">18</option>
+            <option value="13">17</option>
+            <option value="14">16</option>
+            <option value="15">15</option>
+            <option value="16">14</option>
+            <option value="17">13</option>
+            <option value="18">12</option>
+            <option value="19">11</option>
+            <option value="20">10</option>
+            <option value="21">9</option>
+            <option value="22">8</option>
+            <option value="23">7</option>
+            <option value="24">6</option>
+            <option value="25">5</option>
+            <option value="26">4</option>
+            <option value="27">3</option>
+            <option value="28">2</option>
+            <option value="29">1</option>
+          </select>
+          
+        </div>
+          </div>
+
+          <div class="control-group">
+        <label class="control-label" for="" ng-hide="!data.boostquality">Boost GOP Size</label>
+        <div class="controls">
+          <input id="" type="text" ng-model="data.first.boostgop" ng-hide="!data.boostquality">
+          <input id="" type="text" ng-model="data.second.boostgop" ng-hide="!data.boostquality" ng-disabled="!data.second.codec">
+          <a:hover ng-hide="!data.boostquality">Frames[1~60]</a>
+        </div>
+          </div>
+
+          
+          <div class="control-group">
+        <label class="control-label" for="">Anti-Flicker Mode</label>
+        <div class="controls">
+          <select id="" type="text" ng-model="data.antiflicker">
+            <option value="0">50Hz</option>
+            <option value="1">60Hz</option>
+          </select>
+        </div>
+          </div>
+
+          
+          <div class="control-group">
+        <label class="control-label" for="">Video Mirroring</label>
+        <div class="controls">
+          <select id="" type="text" ng-model="data.videomirr">
+            <option value="0">NONE</option>
+            <option value="1">HORIZONTAL</option>
+            <option value="2">VERTICAL</option>
+            <option value="3">FLIP(H+V)</option>
+          </select>
+        </div>
+          </div>
+
+          
+          <div class="control-group">
+        <label class="control-label" for="">Bandwidth Limit</label>
+        <div class="controls">
+          <select id="" type="text" ng-model="data.bandwidth" ng-click="bandwidth_evt()">
+            <option value="0">OFF</option>
+            <option value="1">ON</option>
+          </select>
+        </div>
+          </div>
+
+          
+          <div class="control-group">
+        <label class="control-label" for="">MAX Bandwidth</label>
+        <div class="controls">
+          <input id="" type="text" ng-model="data.maxbandwidth" ng-disabled="!data.bandwidth">
+          kbps [1000kbps ~ 30Mbps] 
+        </div>
+          </div>
+
+
+        </fieldset>
+      </div>
+    </div>
+
+    <div id="direct_configure" class="tab-pane">
+      <fieldset>
+        
+      </fieldset>
+    </div>
+      </div>
+    </div>
+  </div>
+</div>

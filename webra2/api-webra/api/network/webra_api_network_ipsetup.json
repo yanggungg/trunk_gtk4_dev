@@ -1,0 +1,196 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "net.proto.webport",
+        "param": "webport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtspport",
+        "param": "rtspport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.dhcpon",
+        "param": "data/ipv4/dhcpon"
+      },
+			{
+				"type": "DBGET",
+				"id": "net.ipv6.using",
+				"param": "data/ipv6/using"
+			},
+			{
+        "type": "API",
+        "id": "network/ipsetup/get",
+        "param": "data"
+      },
+			{
+				"type": "DBGET",
+				"id": "net.proto.maxtxspeed",
+				"param": "maxtxspeed"
+			},
+			{
+				"type": "DBGET",
+				"id": "net.proto.autoport",
+				"param": "autoport"
+			},
+      {
+        "type": "API",
+        "id": "network/check_port",
+        "param": "check_port"
+      },
+      {
+        "type": "API",
+        "id": "openmode/get_mode",
+        "param": "openmode/get_mode"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "net.proto.webport",
+        "param": "webport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.rtspport",
+        "param": "rtspport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.rtspport",
+        "param": "rtspport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.dhcpon",
+        "param": "data/ipv4/dhcpon"
+      },
+			{
+				"type": "DBSET",
+				"id": "net.ipv6.using",
+				"param": "data/ipv6/using"
+			},
+			{
+        "type": "API",
+        "id": "network/ipv6/set",
+        "param": "data/ipv6"
+      },
+			{
+        "type": "API",
+        "id": "network/ipv4/set",
+        "param": "data/ipv4"
+      },
+      {
+        "type": "API",
+        "id": "network/lan2/set",
+        "param": "data/lan2"
+      },
+			{
+        "type": "DBSET",
+        "id": "net.proto.maxtxspeed",
+        "param": "maxtxspeed"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.autoport",
+        "param": "autoport"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "net"
+      },
+      {
+        "type": "API",
+        "id": "network/update_ip",
+        "param": "renewIp"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_NET_IPSETUP"
+      }
+    ]
+  },
+  "auto_port_forward": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/auto_port_forward",
+          "param": "auto_port_forward"
+        }
+      ]
+    }
+  },
+  "remove_port_forward": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/remove_port_forward",
+          "param": "remove_port_forward"
+        }
+      ]
+    }
+  },
+  "check_port": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/check_port",
+          "param": "check_port"
+        }
+      ]
+    }
+  },
+  "confirm_conflict": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/confirm_conflict",
+          "param": "check_port"
+        }
+      ]
+    }
+  },
+  "renew_ip": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/renew_ip",
+          "param": "renew_ip"
+        }
+      ]
+    }
+  },
+  "set_agr_policy": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/set_agr_policy",
+          "param": "agr_policy"
+        },
+        {
+          "type": "SYSDBFIRE",
+          "id": "sys"
+        }
+      ]
+    }
+  }
+}

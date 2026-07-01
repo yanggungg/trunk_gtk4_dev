@@ -1,0 +1,51 @@
+ <div class="activeX" ng-init="initStreamSelection()">
+            <fieldset class="pelco-fieldset" style="margin-left:5px;margin-right:5px;">
+              <legend class="pelco-legend">{{Lang["Select Stream"] || "Select Stream"}}</legend>
+              <input type="radio" ng-model="stream" value="primary" style="margin:4px;">{{primaryStreamName}} ({{AllChannelStreamConfigData['ch'+channel.channelCountSelected.num].stream1.codec}}, {{AllChannelStreamConfigData['ch'+channel.channelCountSelected.num].stream1.size}}, {{IPS_1st}}IPS, {{AllChannelStreamConfigData['ch'+channel.channelCountSelected.num].stream1.bitrate}}kbit/sec)</input><br>
+              <input type="radio" ng-model="stream" value="secondary" style="margin:4px;">{{secondaryStreamName}} ({{AllChannelStreamConfigData['ch'+channel.channelCountSelected.num].stream2.codec}}, {{AllChannelStreamConfigData['ch'+channel.channelCountSelected.num].stream2.size}}, {{IPS_2nd}}IPS, {{AllChannelStreamConfigData['ch'+channel.channelCountSelected.num].stream2.bitrate}}kbit/sec)</input><br>
+              <input type="radio" ng-model="stream" value="quick" style="margin:4px;">{{Lang["QuickView Stream"] || "QuickView Stream"}} (JPEG, {{quickviewStream_resolution}}, {{trottle}}IPS, 500kbit/sec)</input><br>
+            </fieldset>
+            <fieldset class="pelco-fieldset" style="margin-left:5px;margin-right:5px;">
+              <legend class="pelco-legend">{{Lang["Display Settings"] || "Display Settings"}}</legend>
+              <table class="network-table">
+                <tr ng-show="stream != 'quick'">
+                  <td>
+                    {{Lang["Transmission"] || "Transmission"}}:
+                  </td>
+                  <td>
+                    <select ng-model="transmission">
+                      <option value="u">{{Lang["Unicast"] || "Unicast"}}</option>
+                      <option value="m">{{Lang["Multicast"] || "Multicast"}}</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr ng-show="stream != 'quick'&&IE_check" >
+                  <td>
+                    {{Lang["Player"] || "Player"}}:
+                  </td>
+                  <td>
+                    <select ng-model="player" >
+                      <option value="PMP">{{Lang["Pelco Media Player"] || "Pelco Media Player"}}</option>
+                      <option value="quick">{{Lang["Quick Time"] || "Quick Time"}}</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr ng-show="stream == 'quick'">
+                  <td>
+                    {{Lang["Throttle"] || "Throttle"}}:
+                  </td>
+                  <td>
+                    <select ng-model="trottle">
+                      <option value="1">1 IPS</option>
+                      <option value="2">2 IPS</option>
+                    </select>
+                  </td>
+                </tr>
+              </table>
+             
+            </fieldset>
+            <div class="btn-div" style="margin-left:5px;">
+              <button class="setting-btn" ng-click="selectStream(1,stream,transmission,player,trottle)">{{Lang["Select"] || "Select"}}</button>
+              <button class="setting-btn" ng-click="selectStream(2,stream,transmission,player,trottle)">{{Lang["Cancel"] || "Cancel"}}</button>
+            </div>
+          </div>  

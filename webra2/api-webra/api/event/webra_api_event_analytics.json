@@ -1,0 +1,27 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "event/analytics/get",
+        "param": "analytics"
+      }
+    ]
+  },
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "event/analytics/set",
+        "param": "analytics"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "act"
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,39 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"NETWORK F/W UPGRADE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div id="nand_information">
+    <!-- nand firmawre upgrade information -->
+    <div id="nand_info_note" class="align_center_with_5per_space add_border_1px">
+      <div class="add_margin_top_20px add_margin_left_10px"><span "nand_info_note"><{{"NOTE" | translate}}></span></div>
+      <div class="add_margin_left_20px"><span "nand_info_dont_close_browser">- {{"Please do not close the current browser window." | translate}}</span></div>
+      <div class="add_margin_left_20px"><span "nand_info_dont_close_server">- {{"Do not close the firmware server." | translate}}</span></div>
+      <div class="add_margin_left_20px add_margin_bottom_20px"><span "nand_info_dont_close_network">- {{"Do not remove any device power or network cables." | translate}}</span></div>
+    </div>
+
+    <!-- nand firmware url input -->
+    <div id="nand_location" class="add_margin_top_10px">
+      <div>
+        <span>{{"F/W LOCATION" | translate}}</span>
+      </div>
+      <div>
+        <input type="text" id="urlName" ng-disabled="isFirmwareUpdateProgressing" ng-model="firmwarePath" class="align_center_with_5per_space"/>
+      </div>
+    </div>
+
+    <!-- nand firmware status -->
+    <div id="nand_info_status" class="add_margin_top_10px red_font" ng-show="guide_show">
+      <div>
+        <span id="nand_info_status">{{guide_msg | translate}}</span>
+      </div>
+      <div ng-show="isFirmwareUpdateProgressing">
+        <img class="align_center_with_10per_width" src="../img/progress/busy.gif" id='nand_progress_image'>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-disabled="isFirmwareUpdateProgressing" ng-click="onClickNandUpgrade()">{{"FW UPGRADE" | translate }}</button>
+  <button class="btn btn-default" ng-disabled="isFirmwareUpdateProgressing" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

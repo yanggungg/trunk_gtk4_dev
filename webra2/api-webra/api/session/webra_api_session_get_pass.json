@@ -1,0 +1,22 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "get_pass",
+        "param": "get_pass"
+      }
+    ]
+  },
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "get_pass",
+        "param": "get_pass"
+      }
+    ]
+  }
+}

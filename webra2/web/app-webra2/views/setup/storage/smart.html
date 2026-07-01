@@ -1,0 +1,92 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'storage/smart'})">
+  <div id="ViewController" ng-controller="SetupStorageSmartCtrl">
+    <ul tabset>
+      <!-- INTERNAL -->
+      <li tab heading="{{'INTERNAL' | translate}}">
+        <table class="webra-table storage-smart">
+          <thead>
+            <tr>
+              <th class='menu'>
+                
+              </th>
+              <th>
+                {{ "DISK 1" | translate }}
+              </th>
+              <th>
+                {{ "DISK 2" | translate }}
+              </th>
+              <th>
+                {{ "DISK 3" | translate }}
+              </th>
+              <th>
+                {{ "DISK 4" | translate }}
+              </th>
+              <th>
+                {{ "DISK 5" | translate }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {{ "S.M.A.R.T SETUP" | translate }}
+              </td>
+              <td ng-repeat="in_disk in in_disks">
+                {{ in_disk.smart | translate }}
+              </td>
+              <td class="detail-button">
+                <button type='button' class='button2 storage_btn' ng-click="modal_open('smart_detail_info_internal')">{{ "DETAIL INFO" | translate }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </li>
+
+      <!-- EXTERNAL -->
+      <li tab heading="{{'EXTERNAL' | translate}}" ng-hide="true || notSupportExternalDisk">
+        <table class="webra-table storage-smart">
+          <thead>
+            <tr>
+              <th class='menu'>
+                
+              </th>
+              <th>
+                {{ "DISK 1" | translate }}
+              </th>
+              <th>
+                {{ "DISK 2" | translate }}
+              </th>
+              <th>
+                {{ "DISK 3" | translate }}
+              </th>
+              <th>
+                {{ "DISK 4" | translate }}
+              </th>
+              <th>
+                {{ "DISK 5" | translate }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {{ "S.M.A.R.T SETUP" | translate }}
+              </td>
+              <td ng-repeat="ex_disk in ex_disks">
+                {{ ex_disk.smart | translate }}
+              </td>
+              <td class="detail-button">
+                <button type='button' class='button2 storage_btn' ng-click="modal_open('smart_detail_info_external')">{{ "DETAIL INFO" | translate }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </li>
+
+    </ul>
+  </div>
+</div>

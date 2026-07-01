@@ -1,0 +1,98 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'record/continuous'})">
+  <div id="ViewController" ng-controller="SetupRecordContinuousCtrl">
+    <ul tabset>
+      <li tab heading='{{"SIZE/FPS/QUALITY"|translate}}'>
+        
+        <div class='record_table'>
+          <ul>
+            <li class='record_table_header record_header_empty'></li>
+            <li class='record_table_header record_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+          </ul>
+
+          <ul>
+            <li class='record_table_header record_header_empty'>
+              <select class='record_time_select dropdown-box' ng-show='sched_mode==1' ng-model='tmp_day' ng-options='c.num as (c.day|translate) for c in days' ng-change='init_current(tmp_day)'></select>
+            </li>
+            <li>
+              <div multiple-selection-zone pagetype="record_mode_schedule" selectable-callback="test_callback_mode_func" selectable-hover-callback="test_callback_mode_hover_func">
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class='controls'></div>
+
+        <table class="webra-table cont-rec">
+          <thead>
+            <tr>
+              <th class="camera-number">
+                
+              </th>
+              <th>
+                {{ "RESOLUTION" | translate }}
+              </th>
+              <th>
+                {{ "FPS" | translate }}
+              </th>
+              <th>
+                {{ "QUALITY" | translate }}
+              </th>
+              <th>
+                {{ "AUDIO" | translate }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat='ch in chs'>
+              <td class="camera-number">
+                {{ch.title}}
+              </td>
+              <td>
+                <select class='form-control record_table_li record_li dropdown-box' ng-model='current_resol[$index]' ng-options='o.val as o.name for o in resol_option[$index]' ng-change='setSize($index, current_resol[$index])' disabled>
+                </select>
+              </td>
+              <td>
+                <select class='form-control record_table_li record_li dropdown-box' ng-model='current_fps[$index]' ng-options='o.val as o.name for o in fps_option[$index]' ng-change='setFPS($index, current_fps[$index])' disabled>
+                </select>
+              </td>
+              <td>
+                <select class='form-control record_table_li record_li dropdown-box' ng-model='init_quality[$index]' ng-change='setQuality($index, init_quality[$index])' disabled>
+                  <option value='A' label="{{ 'HIGHEST' | translate}}"></option>
+                  <option value='B' label="{{ 'HIGH' | translate}}"></option>
+                  <option value='C' label="{{ 'STANDARD' | translate}}"></option>
+                  <option value='D' label="{{ 'LOW' | translate}}"></option>
+                  <option value='E' label="{{ 'LOWEST' | translate}}"></option>
+                </select>
+              </td>
+              <td>
+                <select class='form-control record_table_li record_li dropdown-box' ng-model='init_audio[$index]' ng-change='setAudio($index, init_audio[$index])' disabled>
+                  <option value='0' label="{{ 'OFF' | translate}}"></option>
+                  <option value='1' label="{{ 'ON' | translate}}"></option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </li>
+
+      <li tab heading='{{"SCHEDULE"|translate}}'>
+        <div class='record_table'>
+          <ul>
+            <li class='record_table_header record_header_empty'>
+              <select class='record_time_select dropdown-box' ng-model='tmp_day2' ng-show='sched_mode==1' ng-options='c.num as (c.day|translate) for c in days' ng-change='getdate(tmp_day2)'></select>
+            </li>
+            <li class='record_table_header record_time' ng-repeat='n in ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]'>{{n}}</li>
+          </ul>
+          <ul>
+            <div class='record_div_style'>
+              <li class='record_table_header record_header record_schedule_cam' ng-class="{odd:$index % 2 == 0}" ng-repeat='ch in chs'>{{ch.title}}</li>
+            </div>
+          </ul>
+          <div class='record_schedule' multiple-selection-zone pagetype="record_schedule" selectable-callback="test_callback_func">
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

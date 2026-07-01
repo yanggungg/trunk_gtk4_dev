@@ -1,0 +1,341 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "disp.osd.cam_title",
+        "param": "cam_title"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.event_icon",
+        "param": "event_icon"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.audio",
+        "param": "audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.status_bar",
+        "param": "status_bar"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.timeline",
+        "param": "timeline"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.border",
+        "param": "border"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.border_color",
+        "param": "border_color"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.user_name",
+        "param": "user_name"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.lang",
+        "param": "lang"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.cnt_lang",
+        "param": "cnt_lang"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L0",
+        "param": "L0"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L1",
+        "param": "L1"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L2",
+        "param": "L2"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L3",
+        "param": "L3"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L4",
+        "param": "L4"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L5",
+        "param": "L5"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L6",
+        "param": "L6"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L7",
+        "param": "L7"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L8",
+        "param": "L8"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L9",
+        "param": "L9"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L10",
+        "param": "L10"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L11",
+        "param": "L11"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L12",
+        "param": "L12"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L13",
+        "param": "L13"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L14",
+        "param": "L14"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L15",
+        "param": "L15"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L16",
+        "param": "L16"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L17",
+        "param": "L17"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L18",
+        "param": "L18"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L19",
+        "param": "L19"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L20",
+        "param": "L20"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L21",
+        "param": "L21"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.L22",
+        "param": "L22"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A0",
+        "param": "A0"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A1",
+        "param": "A1"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A2",
+        "param": "A2"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A3",
+        "param": "A3"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A4",
+        "param": "A4"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A5",
+        "param": "A5"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A6",
+        "param": "A6"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A7",
+        "param": "A7"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A8",
+        "param": "A8"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A9",
+        "param": "A9"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A10",
+        "param": "A10"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A11",
+        "param": "A11"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A12",
+        "param": "A12"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A13",
+        "param": "A13"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A14",
+        "param": "A14"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A15",
+        "param": "A15"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A16",
+        "param": "A16"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A17",
+        "param": "A17"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A18",
+        "param": "A18"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A19",
+        "param": "A19"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A20",
+        "param": "A20"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A21",
+        "param": "A21"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.A22",
+        "param": "A22"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "disp.osd.cam_title",
+        "param": "cam_title"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.event_icon",
+        "param": "event_icon"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.audio",
+        "param": "audio"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.status_bar",
+        "param": "status_bar"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.timeline",
+        "param": "timeline"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.border",
+        "param": "border"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.border_color",
+        "param": "border_color"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.user_name",
+        "param": "user_name"
+      },
+      {
+        "type": "DBSET",
+        "id": "disp.osd.lang",
+        "param": "lang"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "disp"
+      }
+    ]
+  }
+}

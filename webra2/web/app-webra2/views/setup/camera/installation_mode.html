@@ -1,0 +1,57 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/openmode'})">
+  <div id="ViewController" ng-controller="SetupCameraInstallationModeCtrl">
+    <fieldset style='overflow: hidden;'>
+      <div>
+        <h4 class="titleText"><span>|</span> {{"INSTALLATION MODE" | translate}}</h4>
+      </div>
+      <div class='control-group'>
+        <select class='dropdown-box form-control camera_select_style' ng-model='data.openmode.get_mode.mode' ng-change='changeMode(data.openmode.get_mode.mode)' integer>
+          <option ng-if="!isSupportDualLan" value=0>{{"CCTV MODE (Recommended)" | translate}}</option>
+          <option value=1>{{"OPEN MODE (Advanced)" | translate}}</option>
+          <option ng-if="isSupportDualLan" value=2>{{"DUAL NETWORK MODE (Configurable LAN2 Network)" | translate}}</option>
+        </select>
+      </div>
+
+      <div class='controls'></div>
+
+      <div>
+        <h4 class="titleText-map"><span>|</span> {{"EXAMPLE NETWORK MAP" | translate}}</h4>
+      </div>
+      <div class='control-group' ng-show="data.openmode.get_mode.mode == 0">
+        <img ng-src="{{path1}}" class='camera_img_style'>
+        <p class='cctv_lan'>{{"LAN" | translate}}</p>
+        <p class='cctv_net'>{{"PROTECTED NETWORK" | translate}}</p>
+      </div>
+      <div class='control-group' ng-show="data.openmode.get_mode.mode == 1">
+        <img ng-src="{{path2}}" class='camera_img_style'>
+        <p class='open_word_lan'>{{"LAN / WAN  (OPEN NETWORK)" | translate}}</p>
+        <p class='open_word_pc1'>{{"PC" | translate}}</p>
+        <p class='open_word_internet'>{{"INTERNET" | translate}}</p>
+        <p class='open_word_gateway'>{{"GATEWAY" | translate}}</p>
+        <p class='open_word_pc2'>{{"PC" | translate}}</p>
+        <p class='open_word_switch'>{{"GENERAL SWITCH" | translate}}</p>
+      </div>
+      <div class='control-group' ng-show="data.openmode.get_mode.mode == 2">
+        <img ng-src="{{path3}}" class='camera_img_style'>
+        <p class='dual_lan_lan'>{{"LAN" | translate}}</p>
+        <p class='dual_lan_net'>{{"PROTECTED NETWORK" | translate}}</p>
+        <p class='dual_lan_pc1'>{{"PC" | translate}}</p>
+        <p class='dual_lan_internet'>{{"INTERNET" | translate}}</p>
+        <p class='dual_lan_gateway'>{{"GATEWAY" | translate}}</p>
+        <p class='dual_lan_pc2'>{{"PC" | translate}}</p>
+        <p class='dual_lan_switch1'>{{"GENERAL SWITCH" | translate}}</p>
+        <p class='dual_lan_switch2'>{{"GENERAL SWITCH" | translate}}</p>
+        <p class='dual_lan_switch3'>{{"GENERAL SWITCH" | translate}}</p>
+      </div>
+    </fieldset>
+    <div class="help_group" ng-show="showHelpBtn">
+      <a class="help_btn" ng-click="changeHelp()">{{"HELP" | translate}}
+        <div class="popover" ng-show="showHelpDesc">
+          <div class="help_desc" ng-show="data.openmode.get_mode.mode == 1">{{"The recorder can scan LAN1 network for cameras. All Network ports on the recorder (WAN, LAN & POE) are ports\non the existing LAN network." | translate}} </div>
+          <div class="help_desc" ng-show="data.openmode.get_mode.mode == 2">{{"The recorder can scan the existing LAN1 network for cameras as well as creating its own LAN2 network on\na customised IP range. In this mode the recorder can distribute up to 253 DHCP IP addresses to any IP equipment.\nTo find this menu navigate to Menu > System Setup > Network > IP setup > LAN2v4." | translate}}</div>
+        </div>
+      </a>
+    </div>
+    </div>
+  </div>
+</div>

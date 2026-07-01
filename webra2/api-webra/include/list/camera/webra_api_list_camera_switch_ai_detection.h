@@ -1,0 +1,73 @@
+#ifndef __WEBRA_API_LIST_CAMERA_SWITCH_AI_DETECTION_H__
+#define __WEBRA_API_LIST_CAMERA_SWITCH_AI_DETECTION_H__
+
+////////////////////////////////////////////////////////////////////////////////
+WEBRA_HOST_RETURN_CODE webra_api_camera_switch_dlva_func();
+WEBRA_HOST_RETURN_CODE webra_api_camera_switch_dlva_in_analysis_func();
+
+////////////////////////////////////////////////////////////////////////////////
+WEBRA_API_PARAM webra_api_camera_switch_dlva_param[] = {
+  {"channel", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 64, WEBRA_VALID_NONE},
+  {"fisheye_act", WEBRA_PARAM_BOOLEAN, WEBRA_NOT_OPTIONAL, 0, 1, WEBRA_VALID_NONE},
+  {"dlva_act", WEBRA_PARAM_BOOLEAN, WEBRA_NOT_OPTIONAL, 0, 1, WEBRA_VALID_NONE},
+  {NULL,}
+};
+
+WEBRA_API_PARAM webra_api_camera_switch_dlva_in_analysis_param[] = {
+  {"0/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"1/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"2/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"3/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+#if WEBRA_FEATURE_CH>=8  
+  {"4/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"5/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"6/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"7/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+#endif
+#if WEBRA_FEATURE_CH>=16
+  {"8/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"9/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"10/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"11/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"12/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"13/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"14/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"15/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+#endif
+#if WEBRA_FEATURE_CH>=32
+  {"16/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"17/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"18/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"19/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"20/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"21/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"22/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"23/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"24/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"25/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"26/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"27/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"28/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"29/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"30/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+  {"31/type", WEBRA_PARAM_UINT, WEBRA_NOT_OPTIONAL, 0, 5, WEBRA_VALID_NONE},
+#endif
+  {NULL,}
+};
+
+////////////////////////////////////////////////////////////////////////////////
+WEBRA_API_PROC webra_api_camera_switch_dlva_proc = {
+  webra_api_camera_switch_dlva_param,
+  &webra_api_camera_switch_dlva_func,
+  WEBRA_DONT_SAVE_DB,
+  WEBRA_AUTH_NONE
+};
+
+WEBRA_API_PROC webra_api_camera_switch_dlva_in_analysis_proc = {
+  webra_api_camera_switch_dlva_in_analysis_param,
+  &webra_api_camera_switch_dlva_in_analysis_func,
+  WEBRA_DONT_SAVE_DB,
+  WEBRA_AUTH_NONE
+};
+
+#endif // __WEBRA_API_LIST_CAMERA_SWITCH_AI_DETECTION_H__

@@ -1,0 +1,39 @@
+{
+  "POST": {
+    "permission": ["open"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "notify",
+        "param": "notify"
+      },
+      {
+        "type": "API",
+        "id": "time/get_time",
+        "param": "time"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.tz_index",
+        "param": "time/tz_index"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.daylight",
+        "param": "time/daylight"
+      }
+    ]
+  },
+  "system": {
+    "POST": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "notify/system",
+          "param": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <script type="text/javascript" src="scripts/global.js"></script>
+  <script type="text/javascript">
+  <!--
+  function to_str(obj)
+  {
+    var temp = parseInt(obj);
+    if(temp < 10) return '0' + temp;
+    return obj;
+  }
+  var d = new Date();
+  var wString = "<script type=\"text/javascript\" src=\"/info/info.js?"+to_str(d.getHours())+to_str(d.getMinutes())+to_str(d.getSeconds())+"\"><\/script>";
+  document.write(wString);
+  d = null;
+  -->
+  </script>
+</head>
+
+<body>
+</body>
+
+</html>
+
+<script type="text/javascript">
+addLoadEvent(function () {
+  if (MobileBrowserCheck() == false) {
+    self.location='html/mlive.htm';
+  } else {
+    if ( browerIE == true ) {
+      var request_os = window.navigator.appVersion;
+          request_os = request_os.toLowerCase();
+
+      if ( request_os.indexOf('nt 6.') > 0 ) {
+        self.location='html/trustsite.htm';
+      }
+    }
+
+    self.location='html/live.htm';
+  }
+});
+</script>

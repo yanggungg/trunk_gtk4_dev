@@ -1,0 +1,80 @@
+<div class="row-fluid box">
+  <section class="span3 well column">
+    <div class="accordion" id="accordion2">
+      <div class="accordion-group">
+        <div class="accordion-heading">
+          <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion2" href="#collapseOne">
+            Collapsible Group Item #1
+          </a>
+        </div>
+        <div id="collapseOne" class="accordion-body collapse in">
+          <div class="accordion-inner">
+            Anim pariatur cliche...
+          </div>
+        </div>
+      </div>
+      <div class="accordion-group">
+        <div class="accordion-heading">
+          <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion2" href="#collapseTwo">
+            Collapsible Group Item #2
+          </a>
+        </div>
+        <div id="collapseTwo" class="accordion-body collapse">
+          <div class="accordion-inner">
+            Anim pariatur cliche...
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="span9 well column">
+    <article class="hero-unit">
+      <h1>Hello, WebRA 2.0!!</h1>
+      <p>WebRA 2.0 use open source libraries.</p>
+      <ul>
+        <li><a href="http://docs.angularjs.org/">Angular JS</a> for MVC structure</li>
+        <li><a href="http://twitter.github.io/">twitter bootstrap</a> for style</li>
+        <li><a href="http://jquery.com/">jquery</a> for twitter bootstrap</li>
+      </ul>
+      <p>WebRA 2.0 use <a href="http://yeoman.io/">YEOMAN</a>.</p>
+      <ul>
+        <li><a href="https://github.com/yeoman/yo">Yo</a> - scaffolds out a new application</li>
+        <li><a href="http://gruntjs.com/">Grunt</a> - build and test WebRA 2.0</li>
+        <li><a href="http://bower.io/">Bower</a> - libraries dependency management</li>
+      </ul>
+      <p>Useful informations</p>
+      <ul>
+        <li><a href="http://trochette.github.io/Angular-Design-Patterns-Best-Practices/">AngularJS's Design patterns</a></li>
+      </ul>
+    </article>
+  </section>
+  <div>
+    <div ng-controller="FirstCtrl">
+      <input type="text" ng-model="query">
+      <input type="button" value="GET" ng-click="click_get()">
+      <input type="button" value="POST" ng-click="click_post()">
+      <h3>{{query_return}}</h3>
+      <h3>{{status}}</h3>
+      <h3>{{headers}}</h3>
+      <h3>{{config}}</h3>
+      
+    </div>
+
+    <div ng-controller="SecondCtrl" class="hide">
+      <input type="text" ng-model="data.message">
+      <h1>{{data.message}}</h1>
+      <div enter="well" leave="well" addnum='addNumber()'>element</div>
+      <h1>{{number}}aa</h1>
+    </div>
+
+    <div class="hide">
+      <hero1 flight speed strength>superman</hero1>
+      <hero1 speed strength>batman</hero1>
+    </div>
+
+    <br/>
+
+    <span my-current-time="format"></span>
+  </div>
+</div>

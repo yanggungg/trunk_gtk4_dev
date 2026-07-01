@@ -1,0 +1,36 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "audio.keybuzzer",
+        "param": "keybuzzer"
+      },
+      {
+        "type": "DBGET",
+        "id": "audio.remote",
+        "param": "remote"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "audio.keybuzzer",
+        "param": "keybuzzer"
+      },
+      {
+        "type": "DBSET",
+        "id": "audio.remote",
+        "param": "remote"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "audio"
+      }
+    ]
+  }
+}

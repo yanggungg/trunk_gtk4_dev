@@ -1,0 +1,154 @@
+<!-- <div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/title'})"> -->
+  <div id="ViewController" ng-controller="SetupCameraInstallationCtrl" ng-init="initOpenmode()">
+    <fieldset>
+      <div ng-show="show_disp == 0" class="installation_view">
+        <button type='button' class='btn btn-default btn-sm' ng-click="modal_open('warn')">{{"CAMERA ADD/DELETE" | translate}}</button>
+        <div class='camera_table camera_div_padding'>
+          <ul class='camera_installation_ul'>
+            <li class='camera_table_header'>{{"CHANNEL" | translate}}</li>
+            <li class='camera_table_header camera_install_item'>{{"MODEL" | translate}}</li>
+            <li class='camera_table_header camera_install_item'>{{"ADDRESS" | translate}}</li>
+            <!-- <li class='camera_table_header camera_install_item' ng-show="dualLanStatus">{{"ETHERNET" | translate}}</li> -->
+            <li class='camera_table_header camera_install_item'>{{"STATUS" | translate}}</li>
+            <li class='camera_table_header camera_install_item empty_header'></li>
+          </ul>
+          <ul class='camera_installation_ul' ng-repeat='item in channel_list'>
+            <li class='camera_table_li'>{{"CAM" | translate}}{{$index + 1}}</li>
+            <li class='camera_table_li camera_install_item'>{{item.model}}</li>
+            <li class='camera_table_li camera_install_item' title="{{item.hostname}}" >{{item.hostname}}</li>
+            <!-- <li class='camera_table_li camera_install_item' ng-show="dualLanStatus">{{item.eth_str | translate}}</li> -->
+            <li class='camera_table_li camera_install_item'>{{item.state_str | translate}}</li>
+            <button type='button' class='btn btn-default btn-sm camera_btn_icon' ng-disabled="item.hostname == '-' || (item.state != 3 && item.state != 4 && item.state != 6 && item.state != 10)" ng-click="ipCameraChannelConfiguration($index,item)"><i class="glyphicon glyphicon-cog"></i></button>
+          </ul>
+        </div>
+
+        <p>[!] {{"You need to set up the network properties on this device for adding cameras." | translate}}</p>
+        <p>{{"If you didn't set up the network properties before, then you need to set up the network properties." | translate}}</p>
+        <div class='control-group'>
+          <button class='btn btn-default goto_net_setup' ng-click="go('/setup/network/ip')">{{"GO TO NETWORK SETUP" | translate}}</button>
+        </div>
+      </div>
+
+      <div ng-show="show_disp == 1" class="add_camera_disp">
+        <div>
+          <span>
+            <button type="button" class="btn btn-default btn-sm" ng-click="search_event()" ng-disabled="search_btn">{{search_msg | translate}}</button>
+          </span>
+          <span>
+            <select class="form-control padding0" ng-model="search_option" ng-change="search_option_change()" integer>
+              <option value="0">{{"AUTO SCAN (LAN)" | translate }}</option>
+              <option value="1">{{"SPECIFIC IP / HOST NAME" | translate}}</option>
+              <option value="2">{{"VIRTUAL CAMERA" | translate}}</option>
+            </select>
+          </span>
+          <span ng-show="showAutoAssign">
+            <button type="button" class="btn btn-default btn-sm" ng-click="auto_assign()" ng-disabled="ipcam_auto_assign_btn">{{"IPCAM AUTO ASSIGN" | translate}}</button>
+          </span>
+          <span ng-hide="search_option != 1">
+            {{"IP / HOST NAME" | translate}}
+            <input type="text" ng-model="manual_ipaddr" ng-checked="search_option_change('ADDR')" maxlength="255"/>
+          </span>
+          <span ng-hide="search_option != 1">
+            {{"HTTP PORT" | translate}}
+            <input type="number" ng-model="manual_port" ng-checked="search_option_change('PORT')" />
+          </span>
+        </div>
+
+        <div class="installation_table" ng-style="dualLanStatus ? get_style_for_dual_lan() : {}">
+          <table class="table table-bordered">
+            <tr>
+              <th ng-repeat="type in types" ng-style="type.style" ng-show="type.isSupport">
+                {{type.title | translate}}
+                <button type="button" class="btn_dropdown_operation" ng-click="toggleDropdown(type); $event.stopPropagation();" ng-show="show_sub_menu_btn && type.isSupport">
+                  ▼
+                </button>
+                <ul class="th_dropdown_menu" ng-show="type.isShow">
+                  <li class="dropdown_item" ng-repeat="menu in type.supportMenu"  ng-show="menu.isSupport">
+                    <button type="button" ng-click="menu.onClick(type.id); toggleDropdown()">{{menu.text}}</button>
+                  </li>
+                </ul>
+              </th>
+              
+              <th style="width:5%"></th>
+            </tr>
+            <tr ng-repeat="item in add_device_list" ng-show="show_page_num == item.page_num">
+              <td>{{item.model}}</td>
+              <td  title="{{item.hostname}}">{{item.hostname}}</td>
+              <td ng-show="dualLanStatus">{{item.eth_str | translate}}</td>
+              <td>{{item.state_str | translate}}</td>
+              <!--<td>{{item.page_num | translate}}</td> -->
+              <td>
+                <span ng-show="item.ch < -1">-</span>
+
+                <select ng-model="item.ch" ng-hide="item.ch < -1" ng-change="changeChannel(item.index, item.ori_ch, item.ch)" integer>
+                  <option value="-1">{{"NOT ASSIGNED" | translate}}</option>
+                  <option value="0">CAM 1</option>
+                  <option value="1">CAM 2</option>
+                  <option value="2">CAM 3</option>
+                  <option value="3">CAM 4</option>
+                  <option value="4" ng-if="MaxChannel > 4">CAM 5</option>
+                  <option value="5" ng-if="MaxChannel > 4">CAM 6</option>
+                  <option value="6" ng-if="MaxChannel > 4">CAM 7</option>
+                  <option value="7" ng-if="MaxChannel > 4">CAM 8</option>
+                  <option value="8" ng-if="MaxChannel > 8">CAM 9</option>
+                  <option value="9" ng-if="MaxChannel > 8">CAM 10</option>
+                  <option value="10" ng-if="MaxChannel > 8">CAM 11</option>
+                  <option value="11" ng-if="MaxChannel > 8">CAM 12</option>
+                  <option value="12" ng-if="MaxChannel > 8">CAM 13</option>
+                  <option value="13" ng-if="MaxChannel > 8">CAM 14</option>
+                  <option value="14" ng-if="MaxChannel > 8">CAM 15</option>
+                  <option value="15" ng-if="MaxChannel > 8">CAM 16</option>
+                  <option value="16" ng-if="MaxChannel > 16">CAM 17</option>
+                  <option value="17" ng-if="MaxChannel > 16">CAM 18</option>
+                  <option value="18" ng-if="MaxChannel > 16">CAM 19</option>
+                  <option value="19" ng-if="MaxChannel > 16">CAM 20</option>
+                  <option value="20" ng-if="MaxChannel > 16">CAM 21</option>
+                  <option value="21" ng-if="MaxChannel > 16">CAM 22</option>
+                  <option value="22" ng-if="MaxChannel > 16">CAM 23</option>
+                  <option value="23" ng-if="MaxChannel > 16">CAM 24</option>
+                  <option value="24" ng-if="MaxChannel > 16">CAM 25</option>
+                  <option value="25" ng-if="MaxChannel > 16">CAM 26</option>
+                  <option value="26" ng-if="MaxChannel > 16">CAM 27</option>
+                  <option value="27" ng-if="MaxChannel > 16">CAM 28</option>
+                  <option value="28" ng-if="MaxChannel > 16">CAM 29</option>
+                  <option value="29" ng-if="MaxChannel > 16">CAM 30</option>
+                  <option value="30" ng-if="MaxChannel > 16">CAM 31</option>
+                  <option value="31" ng-if="MaxChannel > 16">CAM 32</option>
+                </select>
+              </td>
+              <td>
+                <button type='button' class='btn btn-default btn-sm camera_btn_icon' ng-disabled="item.state_str=='-'"  ng-click="ipCameraConfiguration($index,item)"><i class="glyphicon glyphicon-cog"></i></button>
+                <!-- <button type='button' class='btn btn-default btn-sm camera_btn_icon' ng-disabled="item.state_str=='-' || item.state != 3" ng-click="ipCameraPlay($index,item)" ><i class="glyphicon glyphicon-play"></i></button> -->
+              </td>
+              
+            </tr>
+          </table>
+
+          <center>
+            <button type="button" class="btn btn-default" ng-click="pageDown()"><</button>
+            <button type="button" class="btn btn-default" ng-click="pageUp()">></button>
+          </center>
+          
+        </div>
+
+        <div class="search_result">
+          <label>{{"SEARCH RESULT" | translate}}</label>
+          <div>
+            {{ list_assigned_cnt }} <br>
+            {{ list_entry_cnt }}<br>
+            {{ list_setup_needed_cnt }}<br>
+          </div>
+        </div>
+
+        <div class="add_camera_preview" ng-hide="true">
+          <label>{{"PREVIEW" | translate}}</label>
+          <div>
+            <!-- <div activex-Player page="preview_openmode" id='ActivexPlayerObject' ng-class='show_player != 0 ? "hide-session-player" : "new-player"' hide='{{show_player != 0 ? 1 : 0}}'></div> -->
+          </div>
+        </div>
+
+      </div>
+
+    </fieldset>
+  </div>
+<!-- </div> -->

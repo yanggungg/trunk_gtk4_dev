@@ -1,0 +1,134 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'user/auth'})">
+  <div id="ViewController" ng-controller="SetupUserAuthorityCtrl">
+    <fieldset>
+      <table class='webra-table'>
+        <thead>
+          <tr>
+            <th>
+              
+            </th>
+            <th>
+              MANAGER
+            </th>
+            <th>
+              USER
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              {{"SEARCH" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='search_manager' ng-checked='data.searchman' ng-model='data.searchman' ng-click='convertIntegerToBool(data.searchman)'/>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='search_user' ng-checked='data.searchusr' ng-model='data.searchusr'/>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"ARCHIVING" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='archiving_manager' ng-checked='data.archman' ng-model='data.archman'/>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='archiving_user' ng-checked='data.archusr' ng-model='data.archusr'/>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"SYSTEM SETUP" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='system_manager' ng-checked='data.setupman' ng-model='data.setupman'/>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='system_user' ng-checked='data.setupusr' ng-model='data.setupusr'/>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"RECORD SETUP" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='record_manager' ng-checked='data.recman' ng-model='data.recman'/>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='record_user' ng-checked='data.recusr' ng-model='data.recusr'/>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"EVENT ACTION CONTROL" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='action_manager' ng-checked='data.eventman' ng-model='data.eventman'/>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='action_user' ng-checked='data.eventusr' ng-model='data.eventusr'/>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"LISTEN TO AUDIO" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='audio_manager' ng-checked='data.audioman' ng-model='data.audioman' ng-disabled='!(data.support_audio)'/>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='audio_user' ng-checked='data.audiousr' ng-model='data.audiousr' ng-disabled='!(data.support_audio)'/>
+            </td>
+          </tr>
+          <tr ng-if="!isNotSupportMic">
+            <td>
+              {{"MICROPHONE" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='micro_manager' ng-checked='data.micman' ng-model='data.micman' ng-disabled='!(data.support_audio)'/>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='micro_user' ng-checked='data.micusr' ng-model='data.micusr' ng-disabled='!(data.support_audio)'/>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"REMOTE LOG IN" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='remote_manager' ng-checked='data.remoteman' ng-model='data.remoteman'>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='remote_user' ng-checked='data.remoteusr' ng-model='data.remoteusr'>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"PTZ CONTROL" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='ptzcontrol_manager' ng-checked='data.ptzman' ng-model='data.ptzman'>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='ptzcontrol_user' ng-checked='data.ptzusr' ng-model='data.ptzusr'>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{"SHUTDOWN" | translate}}
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='shitdown_manager' ng-checked='data.shutman' ng-model='data.shutman'>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' name='shutdown_user' ng-checked='data.shutusr' ng-model='data.shutusr'>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </fieldset>
+  </div>
+</div>

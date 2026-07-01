@@ -1,0 +1,134 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"IP CAMERA CONFIGURATION" | translate}}</h3>
+</div>
+  <div class="modal-body">
+    <div class="camera_configuration">
+      <div class="camera_configuration_configuration">
+        <div class="main_label"><label>{{"CONFIGURATION" | translate}}</label></div>
+        <div class="sub_control">
+          <label>{{"CAMERA NAME" | translate}}</label>
+          <div class="control_1">
+            <input type="text" class="form-control" ng-model="buff.model" ng-disabled="true"/>
+          </div>
+          <div class="control_2">
+          </div>
+
+        </div>
+
+        <div class="sub_control">
+          <label>{{"IP ADDRESS" | translate}}</label>
+          <div class="control_1">
+            <input type="text" class="form-control" ng-model="buff.hostname" ng-disabled="true"/>
+          </div>
+          <div class="control_2">
+            <button type="button" class='btn btn-default' ng-disabled="true">{{"IP SETUP" | translate}}</button>
+          </div>
+        </div>
+
+        <div class="sub_control">
+          <label>{{"HTTP PORT" | translate}}</label>
+          <div class="control_1">
+            <input type="text" class="form-control" ng-model="buff.http_port" ng-disabled="true"/>
+          </div>
+          <div class="control_2">
+          </div>
+        </div>
+
+        <div class="sub_control">
+          <label>{{"RTSP PORT" | translate}}</label>
+          <div class="control_1">
+            <input type="text" class="form-control" ng-model="buff.rtsp_port" ng-disabled="true"/>
+          </div>
+          <div class="control_2">
+            <button type="button" class='btn btn-default' ng-disabled="true">{{"PORT SETUP" | translate}}</button>
+          </div>
+        </div>
+
+        <div class="sub_control">
+          <label>{{"USER ID" | translate}}</label>
+          <div class="control_1">
+            <input type="text" class="form-control" ng-model="buff.u" ng-disabled="buff.state != 10" maxlength="64" string />
+          </div>
+          <div class="control_2">
+          </div>
+
+        </div>
+
+        <div class="sub_control">
+          <label>{{"PASSWORD" | translate}}</label>
+          <div class="control_1">
+            <input type="password" class="form-control" ng-model="buff.p" ng-disabled="buff.state != 10" maxlength="64" string />
+          </div>
+          <div class="control_2">
+            <button type="button" class='btn btn-default' ng-disabled="true" ng-hide="buff.state == 10">{{"CHANGE PASSWORD" | translate}}</button>
+            <button type="button" class='btn btn-default' ng-show="buff.state == 10" ng-click="cameraLogin(buff)" >{{"LOG IN" | translate}}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="camera_configuration_preview" >
+        <div class="main_label"><label>{{"PREVIEW" | translate}}</label></div>
+        <div class="preview_sub_control">
+          <div activex-Player page="preview_openmode" id='activexplayer' ng-class='show_player != 0 ? "setup-hide-openmode-player" : "setup-openmode-player"' ng-hide='{{show_player != 0 ? 1 : 0}}'></div>
+          <div jpeg-Player class='setup-openmode-jpeg-player' ng-hide='{{show_player != 0 ? 0 : 1}}'  path="openmode"></div>
+        </div>
+        <div class="sub_control">
+          <label>{{"CONNECTION TEST" | translate}}</label>
+          <div class="control_1">
+            <button type="button" class='btn btn-default'>{{"TEST" | translate}}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="camera_configuration_diagnostic_tools">
+        <div class="main_label"><label>{{"DIAGNOSTIC TOOLS" | translate}}</label></div>
+        <div class="sub_control">
+          <label>{{"IP CAMERA RESET" | translate}}</label>
+          <div class="control_1">
+            <button type="button" class='btn btn-default' ng-disabled="true">{{"RESET" | translate}}</button>
+          </div>
+          <div class="control_2">
+          </div>
+        </div>
+
+        <div class="sub_control">
+          <label>{{"NETWORK TEST" | translate}}</label>
+          <div class="control_1">
+            <button type="button" class='btn btn-default' ng-click="pingTest(buff.hostname)">{{"PING TEST" | translate}}</button>
+          </div>
+          <div class="control_2">
+          </div>
+        </div>
+      </div>
+
+      <div class="camera_configuration_diagnostic_info">
+        <div class="main_label"><label>{{"CAMERA INFO" | translate}}</label></div>
+        <div class="sub_control">
+          <label>{{"MAC ADDRESS" | translate}} : </label>
+          <div class="control_1">
+            <label class="control_label">{{buff.macaddr}}</label>
+          </div>
+          <div class="control_2">
+          </div>
+        </div>
+        <div class="sub_control">
+          <label>{{"F/W VERSION" | translate}} : </label>
+          <div class="control_1">
+            <label class="control_label">{{buff.firmware_version}}</label>
+            <!-- <input type="text" class="form-control" ng-model="buff.firmware_version"/> -->
+          </div>
+          <div class="control_2">
+          </div>
+
+        </div>
+      </div>
+
+
+    </div>
+
+    
+  </div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

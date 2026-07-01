@@ -1,0 +1,72 @@
+<div ng-controller="AudioCtrl" ng-init="init()">
+   <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+   
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Audio Configuration"] || "Audio Configuration"}}</legend>
+      
+      
+        <table class="network-table">
+          <tr>
+            <td>
+              <span class="control-label" style="margin-left:30px;" ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:
+              </span>
+            </td>
+            <td style="float:left;" ng-show="dvrMaxCH!=1">
+               <select style="width:auto;"  ng-model="channelCountSelected" ng-options="c.num for c in channelCount" ng-change="change_slider(audioData[channelCountSelected.num-1].volume,'audio_volume_slider');audio_onoff();">
+        <option>1</option>
+      </select> 
+               {{' '+audioData.camname['ch'+channelCountSelected.num+'_title']}}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label class="control-label" style="margin-left:30px;">{{Lang["Audio"] || "Audio"}} :
+              </label>
+            </td>
+            <td style="float:left;">
+              <input type="radio" ng-model="audioData[channelCountSelected.num-1].enable" value="1" style="margin:4px;" ng-change="audio_onoff();$emit('settingChanged');">{{Lang["Enabled"] || "Enabled"}}</input>
+              <input type="radio" ng-model="audioData[channelCountSelected.num-1].enable" value="0" style="margin:4px;" ng-change="audio_onoff();$emit('settingChanged');">{{Lang["Disabled"] || "Disabled"}}</input>
+            </td>
+          </tr>
+         
+           <tr>
+            <td>
+              <label class="control-label" style="margin-left:30px;">{{Lang["Mute"] || "Mute"}} :</label>
+            </td>
+            <td style="float:left;">
+              <input type="checkbox" ng-model="audioData[channelCountSelected.num-1].mute" ng-disabled="audioData[channelCountSelected.num-1].enable != '1'" ng-change="$emit('settingChanged');"></input>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span>{{Lang["Input Level"] || "Input Level"}} :</span>
+            </td>
+            <td>
+               <input ng-model="audioData[channelCountSelected.num-1].volume" type="number"  style="width:60px;float:bottom;" ng-change="change_slider(audioData[channelCountSelected.num-1].volume,'audio_volume_slider')" ng-disabled="audioData[channelCountSelected.num-1].enable != '1'" ng-keypress="onlyNumber()"/>
+               <div id="audio_volume_slider"></div>
+        </div>
+            </td>
+          </tr>
+
+        </table>
+
+         
+    </fieldset>
+
+
+    
+    <div class="btn-div">
+              <Button class="setting-btn" ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset();">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

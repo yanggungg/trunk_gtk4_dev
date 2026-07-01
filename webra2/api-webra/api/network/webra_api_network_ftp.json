@@ -1,0 +1,14 @@
+{
+  "connection_test": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/ftp_connection_test",
+          "param": "connection_test"
+        }
+      ]
+    }
+  }
+}

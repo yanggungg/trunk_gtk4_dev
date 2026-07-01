@@ -1,0 +1,16 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"PASSWORD EXPIRATION NOTICE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  {{ "User password is expired! \n Please change the password." | translate }}
+  <br>
+  {{ "If you don't want to see this message, set the Expiration Term configuration to NOT USED." | translate }}
+  <div>
+    <input type="checkbox" ng-model="expiredshow" ng-checked="expiredshow" boolean> 
+    {{ "Don't show this message for a day." | translate }}
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-primary" ng-click="ok()">{{"RENEW PW" | translate}}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{"CLOSE" | translate}}</button>
+</div>

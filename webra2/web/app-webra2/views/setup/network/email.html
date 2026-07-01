@@ -1,0 +1,124 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'network/email'})">
+  <div id="ViewController" ng-controller="SetupNetworkEmailCtrl">
+    <fieldset>
+      <div class="control-group network_input network_div_float_left">
+        <div>
+          <h4 ng-show="Vendor.indexOf('VIDECON') >= 0">{{"MAIL SERVER 1" | translate}}</h4>
+        </div>
+        <label class='control-label'>{{ "SERVER" | translate }}</label>
+        <div class='controls'>
+          <input type='text' class='input-box form-control' maxlength='63' ng-model='data.smtpsvr' ng-change='validsvr = !server_valid()'>
+        </div>
+
+        <label class='control-label'>{{ "PORT" | translate }}</label>
+        <div class='controls'>
+          <input type='number' class='input-box form-control' min='0' max='65535' ng-model='data.smtpport'>
+        </div>
+
+        <label class='control-label'>{{ "SECURITY" | translate }}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model='data.ssl' integer>
+            <option value="0">{{ "OFF" | translate }}</option>
+            <option value="1">{{ "ON" | translate }}</option>
+          </select>
+        </div>
+
+        <div class='controls'></div>
+
+        <label class='control-label'>{{ "USER" | translate }}</label>
+        <div class='controls'>
+          <input type='text' class='input-box form-control' maxlength='63' ng-model='data.emailid'>
+        </div>
+
+        <label class='control-label'>{{ "PASSWORD" | translate }}</label>
+        <div class='controls'>
+          <input type='password' class='input-box form-control' maxlength='16' ng-model='data.emailpwd' ng-change='validpwd = !pwd_check()'>
+        </div>
+
+        <div ng-show="Vendor.indexOf('VIDECON') >= 0">
+          <label class='control-label'>{{"SENDING INDIVIDUAL EMAILS" | translate}}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.individual" integer>
+              <option value="1">{{"ON" | translate}}</option>
+              <option value="0">{{"OFF" | translate}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class='controls'></div>
+
+        <label class='control-label'>{{ "TEST E-MAIL ADDRESS" | translate }}</label>
+        <div class='controls'>
+          <input type='email' class='input-box form-control' ng-model='data.testmail'>
+        </div>
+
+        <div class='controls'>
+          <button type='button' class="button2" ng-click='checkNow(0)'>
+            {{"TEST" | translate}}
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group network_input network_div_float_left">
+        <div>
+            <h4 ng-show="Vendor.indexOf('VIDECON') >= 0">{{"MAIL SERVER 2" | translate}}</h4>
+        </div>
+        <div class="control-group network_input network_div_float_left" ng-show="Vendor.indexOf('VIDECON') >= 0">
+          <label class='control-label'>{{ "SERVER" | translate }}</label>
+          <div class='controls'>
+            <input type='text' class='input-box form-control' maxlength='63' ng-model='data.2nd_smtpsvr' ng-change='server_valid()'>
+          </div>
+
+          <label class='control-label'>{{ "PORT" | translate }}</label>
+          <div class='controls'>
+            <input type='number' class='input-box form-control' min='0' ng-model='data.2nd_smtpport'>
+          </div>
+
+          <label class='control-label'>{{ "SECURITY" | translate }}</label>
+          <div class='controls'>
+            <select class="dropdown-box form-control" ng-model='data.2nd_ssl' integer>
+              <option value="0">{{ "OFF" | translate }}</option>
+              <option value="1">{{ "ON" | translate }}</option>
+            </select>
+          </div>
+
+          <div class='controls'></div>
+
+          <label class='control-label'>{{ "USER" | translate }}</label>
+          <div class='controls'>
+            <input type='text' class='input-box form-control' ng-model='data.2nd_emailid'>
+          </div>
+
+          <label class='control-label'>{{ "PASSWORD" | translate }}</label>
+          <div class='controls'>
+            <input type='password' class='input-box form-control' ng-model='data.2nd_emailpwd' maxlength='16' ng-change='validpwd = !pwd_check()'>
+          </div>
+
+          <div ng-show="Vendor.indexOf('VIDECON') >= 0">
+            <label class='control-label'>{{"SENDING INDIVIDUAL EMAILS" | translate}}</label>
+            <div class='controls'>
+              <select class="dropdown-box form-control" ng-model="data.2nd_individual" integer>
+                <option value="1">{{"ON" | translate}}</option>
+                <option value="0">{{"OFF" | translate}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class='controls'></div>
+
+          <label class='control-label'>{{ "TEST E-MAIL ADDRESS" | translate }}</label>
+          <div class='controls'>
+            <input type='email' class='input-box form-control' ng-model='data.2nd_testmail'>
+          </div>
+
+          <div class='controls'>
+            <button type='button' class="button2" ng-click='checkNow(1)'>
+              {{"TEST" | translate}}
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </fieldset>
+  </div>
+</div>

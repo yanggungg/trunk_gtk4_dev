@@ -1,0 +1,290 @@
+<!-- search -->
+<div ng-controller="SessionSetupCtrl">
+  <div class="session">
+    <div class="session_body" ng-init="initPage()">
+      <div class="hide-session-player">
+        <div activex-Player page="live" class='hide-session-player'></div>
+      </div>
+
+      <div class="session_group_50">
+        <div class="session_label"><span >{{"Player Selection" | translate }}</span></div>
+        <div class="session_control">
+          <label class="radio">
+            <input type="radio" value=" {{playerType.ACTIVEX}} " ng-model='cookieData.player' ng-change="changePlayer()" ng-disabled="!isIE" integer>
+              {{"Active X" | translate }}
+          </label>
+          <label class="radio">
+            <input type="radio" value=" {{playerType.EMBEDDED}} " ng-model='cookieData.player' ng-change="changePlayer()" ng-disabled="!isNonActivexSupportBrowser" integer>
+              {{"Embedded( Non Activex )" | translate }}
+          </label>
+          <label class="radio">
+            <input type="radio" value=" {{playerType.JPEG}} " ng-model='cookieData.player' ng-change="changePlayer()" integer>
+              {{"No Plugin(JPEG only)" | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="session_group_50" ng-show="isIE">
+        <div class="session_label"><span >{{"Viewer Render" | translate }}</span></div>
+        <div class="session_control">
+          <label class="radio">
+            <input type="radio" value="0" ng-model='cookieData.render' ng-disabled="!isAxPlayer" integer>
+              {{"DirectDraw" | translate }}
+          </label>
+          <label class="radio">
+            <input type="radio" value="1" ng-model='cookieData.render' ng-disabled="!isAxPlayer" integer>
+              {{"GDI" | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="session_group_50" ng-show="isIE">
+        <div class="session_label"><span >{{"Viewer Capture Type" | translate }}</span></div>
+        <div class="session_control">
+          <label class="radio">
+            <input type="radio" value="0" ng-model='cookieData.file_format' ng-disabled="!isAxPlayer" integer>
+              {{"JPG" | translate }}
+          </label>
+          <label class="radio">
+            <input type="radio" value="1" ng-model='cookieData.file_format' ng-disabled="!isAxPlayer" integer>
+              {{"BMP" | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="session_group_50">
+        <div class="session_label"><span >{{"Viewer Audio Setup" | translate }}</span></div>
+        <div class="session_control">
+
+          <div class="control_group">
+            <div class="col-xs-5 label_text">{{"Sync" | translate }}</div>
+            <div class="col-xs-7 control">
+              <input type="checkbox" ng-disabled="!isAxPlayer" ng-model='cookieData.audio_sync' boolean>
+            </div>
+          </div>
+
+          <div class="control_group">
+            <div class="col-xs-5 label_text">{{"Live CH" | translate }}</div>
+            <div class="col-xs-7 control">
+              <select class="form-control"  ng-model='cookieData.audio_channel' ng-change="changeAudioChannel()" ng-disabled="!isAxPlayer" integer>
+                <option value="0">CAM 1</option>
+                <option value="1">CAM 2</option>
+                <option value="2">CAM 3</option>
+                <option value="3">CAM 4</option>
+                <option value="4" ng-if="MaxChannel > 4">CAM 5</option>
+                <option value="5" ng-if="MaxChannel > 4">CAM 6</option>
+                <option value="6" ng-if="MaxChannel > 4">CAM 7</option>
+                <option value="7" ng-if="MaxChannel > 4">CAM 8</option>
+                <option value="8" ng-if="MaxChannel > 8">CAM 9</option>
+                <option value="9" ng-if="MaxChannel > 8">CAM 10</option>
+                <option value="10" ng-if="MaxChannel > 8">CAM 11</option>
+                <option value="11" ng-if="MaxChannel > 8">CAM 12</option>
+                <option value="12" ng-if="MaxChannel > 8">CAM 13</option>
+                <option value="13" ng-if="MaxChannel > 8">CAM 14</option>
+                <option value="14" ng-if="MaxChannel > 8">CAM 15</option>
+                <option value="15" ng-if="MaxChannel > 8">CAM 16</option>
+                <option value="16" ng-if="MaxChannel > 16">CAM 17</option>
+                <option value="17" ng-if="MaxChannel > 16">CAM 18</option>
+                <option value="18" ng-if="MaxChannel > 16">CAM 19</option>
+                <option value="19" ng-if="MaxChannel > 16">CAM 20</option>
+                <option value="20" ng-if="MaxChannel > 16">CAM 21</option>
+                <option value="21" ng-if="MaxChannel > 16">CAM 22</option>
+                <option value="22" ng-if="MaxChannel > 16">CAM 23</option>
+                <option value="23" ng-if="MaxChannel > 16">CAM 24</option>
+                <option value="24" ng-if="MaxChannel > 16">CAM 25</option>
+                <option value="25" ng-if="MaxChannel > 16">CAM 26</option>
+                <option value="26" ng-if="MaxChannel > 16">CAM 27</option>
+                <option value="27" ng-if="MaxChannel > 16">CAM 28</option>
+                <option value="28" ng-if="MaxChannel > 16">CAM 29</option>
+                <option value="29" ng-if="MaxChannel > 16">CAM 30</option>
+                <option value="30" ng-if="MaxChannel > 16">CAM 31</option>
+                <option value="31" ng-if="MaxChannel > 16">CAM 32</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="session_group_50">
+        <div class="session_label"><span >{{"Viewer Aspect Ratio" | translate }}</span></div>
+        <div class="session_control">
+          <label class="radio">
+            <input type="radio" value="0" ng-model='cookieData.AspectRatio' ng-disabled="!isAxPlayer && !isNonActivexSupportBrowser" integer>
+              {{"Adjust the aspect ratio to window size" | translate }}
+          </label>
+          <label class="radio">
+            <input type="radio" value="1" ng-model='cookieData.AspectRatio' ng-disabled="!isAxPlayer && !isNonActivexSupportBrowser" integer>
+              {{"Keep the aspect ratio of the original video" | translate }}
+          </label>
+
+        </div>
+      </div>
+
+
+      <div class="session_group_50">
+        <div class="session_label"><span >{{"Stream" | translate }}</span></div>
+        <div class="session_control">
+
+          <div class="control_group">
+            <div class="col-xs-5 label_text">{{"I Frame only" | translate }}</div>
+            <div class="col-xs-7 control">
+              <input type="checkbox" ng-model='cookieData.iframe' ng-disabled="!isAxPlayer && !isNonActivexSupportBrowser" boolean>
+            </div>
+          </div>
+
+          <!-- <div class="control_group">
+            <div class="col-xs-5 label_text">{{"Type" | translate }}</div>
+            <div class="col-xs-7 control">
+              <select class="form-control" ng-model='cookieData.stream' ng-disabled="!isAxPlayer" integer>
+                <option value="0">{{"AUTO" | translate }}</option>
+                <option value="1">{{"HIGH QUALITY" | translate }}</option>
+                <option value="2">{{"LOW QUALITY" | translate }}</option>
+              </select>
+            </div>
+          </div> -->
+
+        </div>
+      </div>
+
+      <div class="session_group" ng-show="isIE" >
+          <div class="session_label"><span >{{"Download Location" | translate }}</span></div>
+          <div class="session_control">
+
+            <div class="control_group">
+              <div class="col-xs-4 label_text">{{"Default Snapshot Download Location" | translate }}</div>
+              <div class="col-xs-8 control">
+                <p class="input-group">
+                  <input type="text" class="form-control" ng-model='cookieData.snapshotLocation' ng-disabled="true">
+                  <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-disabled="!isAxPlayer" ng-click="setDownloadLocation_snapshot();"><i class="glyphicon glyphicon-folder-open"></i></button>
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <div class="control_group">
+              <div class="col-xs-4 label_text">{{"Default Video Download Location" | translate }}</div>
+              <div class="col-xs-8 control">
+                <p class="input-group">
+                  <input type="text" class="form-control" ng-model='cookieData.videoLocation' ng-disabled="true">
+                  <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-disabled="!isAxPlayer" ng-click="setDownloadLocation_video();"><i class="glyphicon glyphicon-folder-open"></i></button>
+                  </span>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+      <div class="session_group_50">
+        <div class="session_label"><span >{{"Sidebar" | translate }}</span></div>
+        <div class="session_control">
+
+          <div class="control_group">
+            <div class="col-xs-5 label_text">{{"PTZ" | translate }}</div>
+            <div class="col-xs-7 control">
+              <select class="form-control" ng-model='cookieData.ptz' ng-disabled="!isAxPlayer" integer>
+                <option value=0>{{"OFF" | translate }}</option>
+                <option value=1>{{"ON" | translate }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control_group">
+            <div class="col-xs-5 label_text">{{"TimeLine" | translate }}</div>
+            <div class="col-xs-7 control">
+              <select class="form-control" ng-model='cookieData.timeline' ng-disabled="!isAxPlayer" integer>
+                <option value=0>{{"OFF" | translate }}</option>
+                <option value=1>{{"ON" | translate }}</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="session_group_50">
+        <div class="session_label"><span >{{"Language" | translate }}</span></div>
+        <div class="session_control">
+
+          <div class="control_group">
+            <div class="col-xs-5 label_text">{{"System Language" | translate }}</div>
+            <div class="col-xs-7 control">
+              <select class='form-control' ng-model='systemLang' ng-options="Language.key as Language.value for Language in LanguageList" ng-disabled="true">
+              </select>
+            </div>
+          </div>
+
+          <div class="control_group">
+            <div class="col-xs-5 label_text">{{"Session Language" | translate }}</div>
+            <div class="col-xs-7 control">
+              <select class='form-control' ng-model='cookieData.sessionLang' ng-options="Language.key as Language.value for Language in LanguageList">
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="session_group_50_pos">
+          <div class="session_label"><span >{{"POS" | translate }}</span></div>
+          <div class="session_control_pos">
+
+            <div class="control_group_pos">
+              <div class="col-xs-5 label_text_pos">{{"On / Off" | translate }}</div>
+              <div class="col-xs-7 control_pos">
+                <select class="form-control" ng-model='cookieData.pos_display' ng-disabled="!isAxPlayer" integer>
+                  <option value="1">On</option>
+                  <option value="0">Off</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control_group_pos">
+              <div class="col-xs-5 label_text_pos">{{"Display Time" | translate }}</div>
+              <div class="col-xs-7 control_pos">
+                <select class="form-control" ng-model='cookieData.pos_display_time' ng-disabled="!isAxPlayer" integer>
+                  <option value="3000">3</option>
+                  <option value="5000">5</option>
+                  <option value="7000">7</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control_group_pos">
+              <div class="col-xs-5 label_text_pos">{{"Font Size" | translate }}</div>
+              <div class="col-xs-7 control_pos">
+                <select class="form-control" ng-model='cookieData.pos_font_size' ng-disabled="!isAxPlayer" integer>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+      <div class="session_group_50_dummy">
+
+      </div>
+
+      <div class="session_submit">
+        <button type="button" class="button1 normal1" ng-click="submit()">{{"APPLY" | translate}}</button>
+        <button type="button" class="button1 normal1" ng-click="initPage()">{{"CANCEL" | translate}}</button>
+      </div>
+
+
+    </div>
+
+  </div>
+</div>

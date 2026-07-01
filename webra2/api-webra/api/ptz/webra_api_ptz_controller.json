@@ -1,0 +1,12 @@
+{
+  "PUT": {
+    "permission": ["ptz"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "ptz/control",
+        "param": "ptz_control"
+      }
+    ]
+  }
+}

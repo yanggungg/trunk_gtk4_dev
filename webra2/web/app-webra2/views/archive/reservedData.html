@@ -1,0 +1,132 @@
+<!-- archiveReserveData.html -->
+<div ng-controller="ArchiveReservedDataCtrl" class="reserved-archive">
+  <!-- main panel -->
+  <div class="main-panel">
+    <div>
+      <select ng-model="reservedType" class="dropdown-box reserved-type" ng-change="get()">
+        <option value="avi">{{ "AVI" | translate }}</option>
+        <option value="snapshot">{{ "SNAPSHOT" | translate }}</option>
+        <option value="preserve">{{ "PRESERVE" | translate }}</option>
+      </select>
+    </div>
+
+    <!-- AVI -->
+    <table class="webra-table webra-table-hover webra-table-border reserved-table" ng-show="reservedType=='avi'">
+      <thead>
+        <tr>
+          <th class="align-left">{{ "NAME" | translate }}</th>
+          <th class="align-left">{{ "START" | translate }}</th>
+          <th class="align-left">{{ "END" | translate }}</th>
+          <th class="align-left">{{ "SIZE" | translate }}</th>
+          <th class="align-left">{{ "SET BY" | translate }}</th>
+          <th class="align-left">{{ "RELEASE" | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="data in aviData" ng-hide="hideData($index)" ng-click="tableClick($index)" ng-dblclick="playback()" ng-class="{'active': selectedIndex == $index}">
+          <td class="align-left">{{data.tag}}</td>
+          <td class="align-left">{{data.startTime | webratime}}</td>
+          <td class="align-left">{{data.endTime | webratime}}</td>
+          <td class="align-left">{{data.total_size}}</td>
+          <td class="align-left">{{data.user}}</td>
+          <td class="align-left">
+            <button class="button2" ng-click="release($index)"><div class="arch_release_icon"></div></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SNAPSHOT -->
+    <table class="webra-table webra-table-hover webra-table-border reserved-table" ng-show="reservedType=='snapshot'">
+      <thead>
+        <tr>
+          <th class="align-left">{{ "NAME" | translate }}</th>
+          <th class="align-left">{{ "TIME" | translate }}</th>
+          <th class="align-left">{{ "SIZE" | translate }}</th>
+          <th class="align-left">{{ "SET BY" | translate }}</th>
+          <th class="align-left">{{ "RELEASE" | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="data in snapshotData" ng-hide="hideData($index)" ng-click="tableClick($index)" ng-class="{'active': selectedIndex == $index}">
+          <td class="align-left">{{data.tag}}</td>
+          <td class="align-left">{{data.time | webratime}}</td>
+          <td class="align-left">{{data.total_size}}</td>
+          <td class="align-left">{{data.user}}</td>
+          <td class="align-left">
+            <button class="button2" ng-click="release($index)"><div class="arch_release_icon"></div></button>
+          </td>
+        </tr>
+    </table>
+
+    <!-- PRESERVED -->
+    <table class="webra-table webra-table-hover webra-table-border reserved-table" ng-show="reservedType=='preserve'">
+      <thead>
+        <tr>
+          <th class="align-left">{{ "NO." | translate }}</th>
+          <th class="align-left">{{ "START" | translate }}</th>
+          <th class="align-left">{{ "END" | translate }}</th>
+          <th class="align-left">{{ "SIZE" | translate }}</th>
+          <th class="align-left">{{ "STATUS" | translate }}</th>
+          <th class="align-left">{{ "RELEASE" | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="data in preserveData" ng-hide="hideData($index)" ng-click="tableClick($index)" ng-class="{'active': selectedIndex == $index}">
+          <td class="align-left">{{data.no + 1}}</td>
+          <td class="align-left">{{data.startTime | webratime}}</td>
+          <td class="align-left">{{data.endTime | webratime}}</td>
+          <td class="align-left">{{data.total_size}}</td>
+          <td class="align-left">{{data.status}}</td>
+          <td class="align-left">
+            <button class="button2" ng-click="release($index)" disabled><div class="arch_release_icon"></div></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="reserved-table-ctl">
+      <tr>
+        <td>
+          <a href="../bplayer.zip" class="pull-left">
+            <span>
+              {{"DOWNLOAD BACKUP PLAYER" | translate}}
+            </span>
+          </a>
+        </td>
+        <td>
+          <webra-pagination
+            class="pagination-sm reserved-pagenation"
+            ng-model="currentPage"
+            total-items="totalItems"
+            items-per-page="itemsPerPage"
+            boundary-links="true"
+            rotate="false">
+          </webra-pagination>
+        </td>
+        <td>
+          <button class="button2 pull-right" ng-disabled="totalItems <= 0 || reservedType == 'preserve'" ng-click="releaseAll()"> {{ "RELEASE PAGE" | translate }}</button>
+        </td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <td>
+          <a href="http://remotebackup.sequrinet.com" target="_blank">
+            <span>
+              {{"DOWNLOAD REMOTE BACKUP TOOL" | translate}}
+            </span>
+          </a>
+        </td>
+      </tr>
+    </table>
+  </div> <!-- // main panel -->
+
+  <!-- bottom button set -->
+  <div class="bottom-panel-full-width">
+    <div class="archive-ctl-btn pull-right">
+      <button class="button1 normal1" ng-click="exportEvt()" ng-disabled="reservedType == 'preserve'" ng-hide="hideExport">{{ "EXPORT" | translate }}</button>
+      <button class="button1 normal2" ng-click="playbackEvt()" ng-disabled="reservedType == 'snapshot' || !isIE">{{ "PLAYBACK" | translate }}</button>
+    </div>
+  </div> <!-- // bottom button set -->
+</div> <!-- // archiveReserveData.html -->

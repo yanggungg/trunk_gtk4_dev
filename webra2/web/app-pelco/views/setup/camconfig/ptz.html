@@ -1,0 +1,65 @@
+<div ng-controller="PTZCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+   <span class="control-label" ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:</span>
+      <select style="width :auto;"  ng-model="channelCountSelected" ng-options="c.num for c in channelCount" ng-change="channelChange()" ng-show="dvrMaxCH!=1">
+        
+      </select> <span style="margin :6px;" ng-show="dvrMaxCH!=1">{{ptzSettingData.camname['ch'+(channelCountSelected.num)+'_title']}}</span>
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["PTZ Settings"] || "PTZ Settings"}}</legend>
+        <table class="network-table">
+          <tr>
+            <td>
+              <label class="control-label" style="margin-left :30px;">{{Lang["Protocol"] || "Protocol"}} :
+              </label>
+            </td>
+            <td style="float :left;">
+               <select ng-model="protocol" style="width :auto;" ng-options="d.ptzlist for d in protocollist" ng-change="set_protocol();$emit('settingChanged');" >
+               
+               </select>
+            </td>
+          </tr>
+          
+          <tr ng-show="ptzSettingData[channelCountSelected.num-1].protocol == 3||ptzSettingData[channelCountSelected.num-1].protocol == 4">
+            <td >
+              <label class="control-label" style="margin-left :30px;">{{Lang["Address"] || "Address"}}  :
+              </label>
+            </td>
+            <td style="float :left;">
+              <input type="number" style="width :auto;" ng-model="ptzSettingData[channelCountSelected.num-1].address" ng-change="validate();$emit('settingChanged');" ng-keypress="onlyNumber()"></input>
+              
+            </td>
+          </tr>
+          <tr ng-show="ptzSettingData[channelCountSelected.num-1].protocol == 3||ptzSettingData[channelCountSelected.num-1].protocol == 4">
+            <td>
+              <label class="control-label" style="margin-left :30px;">{{Lang["Baud Rate"] || "Baud Rate"}} :</label>
+            </td>
+            <td style="float :left;">
+              <select ng-model="baudRate" style="width :auto;" ng-change="set_baud();$emit('settingChanged');">
+                <option value="19200">19,200</option>
+                <option value="9600">9,600</option>
+                <option value="4800">4,800</option>
+                <option value="2400">2,400</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+     
+    </fieldset>
+
+
+    
+    <div class="btn-div">
+              <Button  class="setting-btn" ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

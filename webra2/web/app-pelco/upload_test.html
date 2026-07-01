@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" >
+<!-------------------------------------------------------------->
+<!-- The qDecoder Project             http://www.qdecoder.org -->
+<!--                                                          -->
+<!--      Copyright (C) 2000-2010 The qDecoder Project        -->
+<!-------------------------------------------------------------->
+
+<html>
+<head>
+  <title>The qDecoder Project: qDecoder Examples</title>
+</head>
+
+<body>
+<p><h1>qDecoder CGI Examples</h1>
+
+<i>
+<p>qDecoder is a CGI/FastCGI library for C/C++.
+<p>The qDecoder Project
+<br><a href="http://www.qdecoder.org/">http://www.qdecoder.org</a>
+</i>
+
+<!-- ex) upload.cgi -->
+<hr size="1" noshade>
+<h3>Example: <a href="upload.c">upload.c</a></h3>
+<form method="post" action="/" enctype="multipart/form-data">
+  Input text: <input type="text" name="text">
+  <br>Select file: <input type="file" name="binary">
+  <br><input type="submit" value="UPLOAD FILE">
+</form>
+qDecoder stores the binary data of uploaded file into memory.
+Then upload.c saves it into disk. All most case this is useful.
+And also this is default mode for multipart/form-data decoding.
+
+<!-- ex) uploadfile.cgi -->
+<hr size="1" noshade>
+<h3>Example: <a href="uploadfile.c">uploadfile.c</a></h3>
+<h4>file mode example</h4>
+<form method="post" action="/upload" enctype="multipart/form-data">
+  Input text: <input type="text" name="text">
+  <br>Select file: <input type="file" name="file0">
+  <br>Select file: <input type="file" name="file1">
+  <br>Select file: <input type="file" name="file2">
+  <br><input type="submit" value="UPLOAD FILE">
+</form>
+qDecoder stores the binary data of uploaded file into disk directly on the fly.
+So qDecoder uses smaller memory to handle huge size of file.
+
+<!-- ex) session.cgi -->
+<hr size="1" noshade>
+<h3>Example: <a href="session.c">session.c</a></h3>
+<form method="post" action="session.cgi">
+  <input type="hidden" name="mode" value="set">
+  <input type="text" name="name" value="Name" size="10">
+  <input type="text" name="value" value="Value">
+  <select name="expire">
+    <option value="5">5 sec
+    <option value="10">10 sec
+    <option value="30">30 sec
+    <option value="60">1 min
+    <option value="1800" selected>default (30 min)
+    <option value="3600">1 hour
+    <option value="86400">1 day
+    <option value="604800">1 week
+    <option value="2592000">1 month
+  </select>
+  <input type="submit" value="SET">
+</form>
+
+<form method="post" action="session.cgi">
+  <input type="hidden" name="mode" value="remove">
+  <input type="text" name="name" value="Name" size="10">
+  <input type="submit" value="REMOVE">
+</form>
+
+<form method="post" action="session.cgi">
+  <input type="hidden" name="mode" value="destroy">
+  <input type="submit" value="DESTROY/CLEAR SESSION">
+</form>
+
+<form method="post" action="session.cgi">
+  <input type="hidden" name="mode" value="view">
+  <input type="submit" value="VIEW SESSION">
+</form>
+
+</body>
+</html>

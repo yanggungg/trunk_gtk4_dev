@@ -1,0 +1,61 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "audio.live",
+        "param": "live"
+      },
+      {
+        "type": "DBGET",
+        "id": "audio.ch",
+        "param": "ch"
+      },
+      {
+        "type": "DBGET",
+        "id": "audio.tx",
+        "param": "tx"
+      },
+      {
+        "type": "DBGET",
+        "id": "audio.rx",
+        "param": "rx"
+      },
+      {
+        "type": "DBGET", 
+        "id": "sys.security.support_audio", 
+        "param": "support_audio"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "audio.live",
+        "param": "live"
+      },
+      {
+        "type": "DBSET",
+        "id": "audio.ch",
+        "param": "ch"
+      },
+      {
+        "type": "DBSET",
+        "id": "audio.tx",
+        "param": "tx"
+      },
+      {
+        "type": "DBSET",
+        "id": "audio.rx",
+        "param": "rx"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "audio"
+      }
+    ]
+  }
+}

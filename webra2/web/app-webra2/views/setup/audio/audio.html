@@ -1,0 +1,70 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'audio/audiosetup'})"> 
+  <div id="ViewController" ng-controller="SetupAudioAudioCtrl">
+    <fieldset>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"DEFAULT LIVE AUDIO CHANNEL" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model='data.live' ng-disabled="!data.support_audio" integer>
+            <option value="255">{{"OFF" | translate}}</option>
+            <option value="0">{{"AUDIO 1" | translate}}</option>
+            <option value="1">{{"AUDIO 2" | translate}}</option>
+            <option value="2">{{"AUDIO 3" | translate}}</option>
+            <option value="3">{{"AUDIO 4" | translate}}</option>
+            <option value="4" ng-if="MaxChannel >= 8">{{"AUDIO 5" | translate}}</option>
+            <option value="5" ng-if="MaxChannel >= 8">{{"AUDIO 6" | translate}}</option>
+            <option value="6" ng-if="MaxChannel >= 8">{{"AUDIO 7" | translate}}</option>
+            <option value="7" ng-if="MaxChannel >= 8">{{"AUDIO 8" | translate}}</option>
+            <option value="8" ng-if="MaxChannel >= 16">{{"AUDIO 9" | translate}}</option>
+            <option value="9" ng-if="MaxChannel >= 16">{{"AUDIO 10" | translate}}</option>
+            <option value="10" ng-if="MaxChannel >= 16">{{"AUDIO 11" | translate}}</option>
+            <option value="11" ng-if="MaxChannel >= 16">{{"AUDIO 12" | translate}}</option>
+            <option value="12" ng-if="MaxChannel >= 16">{{"AUDIO 13" | translate}}</option>
+            <option value="13" ng-if="MaxChannel >= 16">{{"AUDIO 14" | translate}}</option>
+            <option value="14" ng-if="MaxChannel >= 16">{{"AUDIO 15" | translate}}</option>
+            <option value="15" ng-if="MaxChannel >= 16">{{"AUDIO 16" | translate}}</option>
+            <option value="16" ng-if="MaxChannel >= 32">{{"AUDIO 17" | translate}}</option>
+            <option value="17" ng-if="MaxChannel >= 32">{{"AUDIO 18" | translate}}</option>
+            <option value="18" ng-if="MaxChannel >= 32">{{"AUDIO 19" | translate}}</option>
+            <option value="19" ng-if="MaxChannel >= 32">{{"AUDIO 20" | translate}}</option>
+            <option value="20" ng-if="MaxChannel >= 32">{{"AUDIO 21" | translate}}</option>
+            <option value="21" ng-if="MaxChannel >= 32">{{"AUDIO 22" | translate}}</option>
+            <option value="22" ng-if="MaxChannel >= 32">{{"AUDIO 23" | translate}}</option>
+            <option value="23" ng-if="MaxChannel >= 32">{{"AUDIO 24" | translate}}</option>
+            <option value="24" ng-if="MaxChannel >= 32">{{"AUDIO 25" | translate}}</option>
+            <option value="25" ng-if="MaxChannel >= 32">{{"AUDIO 26" | translate}}</option>
+            <option value="26" ng-if="MaxChannel >= 32">{{"AUDIO 27" | translate}}</option>
+            <option value="27" ng-if="MaxChannel >= 32">{{"AUDIO 28" | translate}}</option>
+            <option value="28" ng-if="MaxChannel >= 32">{{"AUDIO 29" | translate}}</option>
+            <option value="29" ng-if="MaxChannel >= 32">{{"AUDIO 30" | translate}}</option>
+            <option value="30" ng-if="MaxChannel >= 32">{{"AUDIO 31" | translate}}</option>
+            <option value="31" ng-if="MaxChannel >= 32">{{"AUDIO 32" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!--NETWORK AUDIO TRANSMISSION-->
+      <div class='control-group'>
+        <label class='control-label'>{{"NETWORK AUDIO TRANSMISSION" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model='data.tx' ng-disabled="!data.support_audio" boolean>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!--RECEIVE NETWORK AUDIO-->
+      <div class='control-group'>
+        <label class='control-label'>{{"NETWORK AUDIO RECEIVE" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model='data.rx' ng-disabled="!data.support_audio" boolean>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+    </fieldset>
+  </div>
+</div>

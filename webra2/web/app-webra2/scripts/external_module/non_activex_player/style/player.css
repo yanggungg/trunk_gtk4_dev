@@ -1,0 +1,252 @@
+  .video-layout *{
+    user-select:none;
+  }
+
+  .video-layout, .layer-wrapper, .video-layer, .osd-layer, .ai-display-layer{
+    width : 100%;
+    height : 100%;
+  }
+
+  .video-layout *.hide{
+    display:none !important;
+  }
+    
+  .video-layout {
+    position:relative;
+  
+    margin: auto;
+    
+    background-color: transparent; /* layout border color */ 
+  }
+  
+  .video-layout.loading::after {
+    position:absolute;
+    z-index:10;
+    left : 0; 
+    top  : 0;
+    
+    width  :100%;
+    height :100%;
+    display:block;
+  
+    content:'';
+    background-color:#1c2431;
+    background-image:url("../../../img/progress/ajax_loader_blue_128.gif");
+    background-position:center;
+    background-repeat: no-repeat;
+  }
+
+  .video-layout video-status-bar{
+    position: absolute;
+    left : 0;
+    bottom : -25px;
+
+    display:flex;
+    justify-content: left;
+    align-items: center;
+
+    height: 25px;
+    padding-right:5px;
+    
+    background-color:#777777EE;
+    border-bottom-left-radius : 5px;
+    border-bottom-right-radius: 5px;
+  }
+
+  video-status-bar>*{
+    margin-left:5px;
+  }
+  
+  .video-layout .player-layout-row::after{
+    content : '';
+    display : inline-block;
+    clear   : both;
+  }
+  /* Video Holder Style*/
+  .video-layout .video-holder{
+    position: relative;
+    box-sizing: border-box;
+    float             : left;
+    
+    padding : 0 1px 1px 0; /* layout border */
+  }
+
+  .video-holder.active::after{
+    position:absolute;
+    left:-2px;
+    top:-2px;
+
+    content:'';
+
+    display:block;
+    width: calc( 100% + 2px ); 
+    height: calc( 100% + 2px );
+    border:2.5px solid rgba( 0, 255, 255, 1 );
+  }
+  
+  /* Layer Wrapper Style */
+  .layer-wrapper {
+    position          : relative;
+  }
+  
+  /* Video Layer Style */
+  .video-layer{
+    background-color: black;
+    
+    position:relative;
+    overflow:hidden
+  }
+  .video-layer canvas{
+    display:block; 
+  
+    position: absolute;
+    left : 0;
+    top : 0;
+  }
+
+  /* AI Display Layer Style */
+  .ai-display-layer{
+    background-color: transparent;
+
+    position:absolute;
+    overflow:hidden;
+    left:0px;
+    top:0px;
+  }
+
+  .ai-display-layer canvas{
+    display:block; 
+  
+    position: absolute;
+    left : 0;
+    top : 0;
+  }
+  
+  /* OSD Layer Style */
+  .osd-layer{
+    position: absolute;
+    left: 0px;
+    top : 0px;
+
+    font-size : 1vh;
+    color:white;
+    overflow: hidden;
+  }
+
+  .osd-layer .pannel{
+    position:absolute;
+    left:0px;
+    top:0px;
+
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width:100%;
+    height:100%;
+  }
+
+  .osd-layer .osd-top,
+  .osd-layer .osd-bottom{
+    display:flex;
+    justify-content: space-between;
+  }
+
+  .osd-layer .osd-top{
+    max-height:80%;
+  }
+
+  .osd-layer .left-osd-group,
+  .osd-layer .right-osd-group{
+    display:flex;
+    flex-direction: column;
+
+    flex-wrap: wrap;
+    max-width: 95%;
+    overflow: hidden;
+  }
+
+  .osd-layer .left-osd-group{
+    justify-content: left;
+
+    padding-left:1px;
+    padding-top : 1px;
+  }
+  .osd-layer .right-osd-group{
+    justify-content: right;
+
+    padding-right:1px;
+    padding-top : 1px;
+
+    text-align: right;
+  }
+
+  .osd-layer .osd-bottom .left-osd-group,
+  .osd-layer .osd-bottom .right-osd-group{
+    justify-content: end;
+  }
+  
+  .osd-layer .osd-center{
+    position:absolute;
+    left:0px;
+    top:0px;
+    
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    width:100%;
+    height:100%;
+  }
+  
+  .osd-layer .osd-text{
+    display:block;
+    text-shadow: -2px 0 black, 0 2px black, 2px 0 black, 0 -2px black;
+
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .osd-layer .osd-img{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    
+    width : 4vh;
+    height : 4vh;
+
+    background-size: cover;
+  }
+  
+  .osd-layer .osd-img>.img-text{
+    font-size: 2.5vh;
+    font-weight: 900;
+    text-shadow: -3px 0 black, 0 3px black, 3px 0 black, 0 -3px black;
+    overflow:visible;
+  }
+  
+  .osd-layer .record .panic   { color : #fbfe00 } 
+  .osd-layer .record .continue{ color : #2c5a27 } 
+  .osd-layer .record .motion  { color : #00befe }
+  .osd-layer .record .alarm   { color : #fe0000 }
+  .osd-layer .record .pre    {
+    /* Special icon */
+    background-color : #0f0;
+    border : 3px solid black;
+    width: 3vh; 
+    height:3vh;
+  }
+  
+  .osd-layer .osd-img.video-status{
+    object-fit: contain;
+    width:30%;
+    height:30%;
+  }
+  
+  .osd-layer .debugging{
+    text-align : left;
+    padding-top : 10px;
+    padding-left : 10px;
+  }
+  

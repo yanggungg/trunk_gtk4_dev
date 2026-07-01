@@ -1,0 +1,78 @@
+<div ng-controller="UsermanageCtrl" ng-init="init()">
+   <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+    <div class="user_userbox" >
+      <h5>{{Lang["Users"] || "Users"}}</h5>
+      <select size="32" ng-model="userlistSelect" ng-options="list.user for list in userlist" ng-change="selectedUserinList()" ng-click="selectedUserinList()">
+      </select>
+      <p></p>
+      <button class="user_userbox_btn" ng-click="newUser()" ng-disabled="userlist.length==20">{{Lang["New User"] || "New User"}}</button>
+      <button class="user_userbox_btn" ng-click="delete_user()" ng-disabled="userlist[userlistSelect.num].user == 'admin'">{{Lang["Delete User"] || "Delete User"}}</button>
+    </div>
+    <div class="user_edituser">
+      <fieldset class="pelco-fieldset" style="height:484px;">
+        <legend class="pelco-legend">{{user_title}}</legend>
+          <table>
+            <tr>
+              <td>
+                <label class="text-align-right" style="margin-left:30px;">{{Lang["Access Level"] || "Access Level"}} :
+                </label>
+              </td>
+              <td style="float:left;">
+                 <input type="radio" ng-model="userlevel" value="0" style="margin:4px;" >{{Lang["Admins"] || "Admins"}}</input>
+                 <input type="radio" ng-model="userlevel" value="1" style="margin:4px;" ng-disabled="userlist[userlistSelect.num].user == 'admin'">{{Lang["Managers"] || "Managers"}}</input>
+                 <input type="radio" ng-model="userlevel" value="2" style="margin:4px;" ng-disabled="userlist[userlistSelect.num].user == 'admin'">{{Lang["Operators"] || "Operators"}}</input>
+                 <input type="radio" ng-model="userlevel" value="3" style="margin:4px;" ng-disabled="userlist[userlistSelect.num].user == 'admin'">{{Lang["Viewers"] || "Viewers"}}</input>
+                 <p>
+                  <span class="grey" ng-show="userlevel == 0||userlevel==''">{{Lang["Admins are able to use all functionality of the encoder"] || "Admins are able to use all functionality of the encoder"}}</span>
+                  <span class="grey" ng-show="userlevel == 1">{{Lang["Managers are allowed full access to the encoder except Users and restoring factory defaults"] || "Managers are allowed full access to the encoder except Users and restoring factory defaults"}}</span>
+                  <span class="grey" ng-show="userlevel == 2">{{Lang["Operators are allowed access to view video, use PTZ, and use the API"] || "Operators are allowed access to view video, use PTZ, and use the API"}}</span>
+                 <span class="grey" ng-show="userlevel == 3">{{Lang["Viewers are allowed access to view video and use the API"] || "Viewers are allowed access to view video and use the API"}}</span>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <label class="text-align-right" style="margin-left:30px;">{{Lang["Username"] || "Username"}} :
+                </label>
+              </td>
+              <td style="float:left;">
+                <input type="text" ng-model="username" ng-disabled="username == 'admin'||mode == 1" ng-blur="validate()" ></input>
+                
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right" style="margin-left:30px;" >{{Lang["Password"] || "Password"}} :</label>
+              </td>
+              <td>
+                <input type="password" ng-model="password" ng-blur="validate()"></input>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label class="text-align-right"  >{{Lang["Re-type Password"] || "Re-type Password"}} :</label>
+              </td>
+              <td>
+                <input type="password" ng-model="retrypassword" ng-blur="validate()"></input>
+              </td>
+            </tr>
+          </table>
+          
+         
+      </fieldset>
+      <div class="btn-div">
+              <Button class="setting-btn" ng-click = "save_newUser()" ng-disabled="username=='' || password==''|| retrypassword==''">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+      </div>
+    </div>
+
+</div>

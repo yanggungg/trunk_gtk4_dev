@@ -1,0 +1,28 @@
+<div class="modal-header">
+  <h3 class="modal-title">
+    <span style="vertical-align: middle; display:inline-block; width:30%">{{"NETWORK STATUS" | translate}}</span>
+    <span style="vertical-align: middle; display:inline-block; width:68%; text-align: right;"><span style="cursor:pointer" ng-click="close()">X</span></span>
+  </h3>
+</div>
+<div class="modal-body" id="network_status">
+  
+    <div class="network_status_wrapper">
+      <div class="on_wait" ng-show="is_loading && !is_loaded">
+        <span class="on_loading_message">{{ error_msg | translate }}</span>
+      </div>
+      <!-- <canvas id="network_status_image">
+
+      </canvas> -->
+      <img id="network_status_image" ng-hide="is_loading && !is_loaded"/>
+    </div>
+    <div class="info_wrapper">
+      <div class="network_info_wrapper" toolbar-Noti notitype="network"></div>
+      <div class="session_info_wrapper" toolbar-Noti notitype="session"></div>
+    </div>
+  
+</div>
+<div class="modal-footer" id="network_status_footer">
+  <img width="30" height="30" src="../../img/progress/busy.gif" ng-show="is_loading"/>
+  <button class="btn btn-primary refresh" ng-disabled="is_loading && error_status == 0" ng-click="refresh()"><span>{{"REFRESH" | translate}}</span><span ng-show="showRemainTime">({{remainTime}}{{"Sec" | translate }})</sapn></button>
+  <button class="btn btn-default" ng-click="close()">{{"CLOSE" | translate}}</button>
+</div>

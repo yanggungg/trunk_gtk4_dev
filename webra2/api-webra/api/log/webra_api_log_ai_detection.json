@@ -1,0 +1,12 @@
+{
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "search/dva",
+        "param": "dva_search"
+      }
+    ]
+  }
+}

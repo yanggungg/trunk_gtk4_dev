@@ -1,0 +1,45 @@
+<div class="modal-header align-center">
+  <h3 class="modal-title">{{"NOTICE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div class="agr_top">
+    {{ "If you do not agree to provide device information in the network setup\nwizard, DDNS, remote access, and other network-related services may be\nlimited in functionality." | translate }}
+  </div>
+
+  <div class="alert agr_content" role="note">
+    <p>{{ "This device will send some information in order to provide additional \nservices, including use of the DDNS server." | translate }}</p>
+    <br>
+    <p class="p1"><b>{{ "Type of information that device is sending" | translate }}</b></p>
+    <p class="p2">{{ "IP address, MAC address, FW version, DDNS address, HTTP/RTSP Port." | translate }}</p>
+    <br>
+    <p class="p1"><b>{{ "How this information is used" | translate }}</b></p>
+    <p class="p2">{{ "Collected information of device is used for DDNS, mobile remote access,\ncounterfeit identification and used to maintain and improve current\nservices." | translate }}</p>
+    <br>
+    <p class="p1"><b>{{ "Retention period of collected information" | translate }}</b></p>
+    <p class="p2">{{ "Unless we no longer need the device information to provide the service,\nthe collected information will be kept until the customer's request." | translate }}</p>
+    <p class="p2">{{ "The information collected can be permanently destroyed at the request\nof the customer." | translate }}</p>
+    <br>
+    <p class="p1"><b>{{ "How this information is protected" | translate }}</b></p>
+    <p class="p2">{{ "Information collected from the device may be forwarded to an outside\nof country for the purposes described in this agreement." | translate }}</p>
+    <p class="p2">{{ "All information is securely transmitted using SSL during transmission." | translate }}</p>
+    <p class="p2">{{ "Personal information, such as passwords or identifying information, \nis not collected." | translate }}</p>
+    <p class="p2">{{ "We are committed to protecting this information from unauthorized \naccess, modification, disclosure, or deletion. This strict confidentiality also\nextends to the authorized employees who have the authority to review \ninformation." | translate }}</p>
+    <p class="p2">{{ "However, as it does not fully meet requirements of the appropriate\nsafeguards, such as standard privacy provisions, device information\ntransmitted outside of the country may be at risk." | translate }}</p>
+    <br>
+    <p class="p1"><b>{{ "Withdraw consent" | translate }}</b></p>
+    <p class="p2">{{ "You can revoke consent by\n[Menu - System Settings - System Management - Factory Reset]." | translate }}</p>
+    <br>
+    <p class="p2">{{ "In order to utilize this information for any other purpose outside of the \nstated purpose in this policy user consent must first be obtained." | translate }}</p>
+    <br>
+    <p class="p2">{{ "If you refuse to accept this request for information, remote functionality may be limited." | translate }}</p>
+  </div>
+
+  <div class="agr_bottom">
+    <input type="checkbox" ng-model='arg_policy' ng-checked='arg_policy'>
+    <label>{{ "I agree to provide device information." | translate }}</label>
+  </div>
+
+</div>
+<div class="modal-footer">
+  <button class="button1 normal1" ng-click="close()" ng-disabled="disabled_ok_btn">{{"CLOSE" | translate}}</button>
+</div>

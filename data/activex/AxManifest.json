@@ -1,0 +1,19 @@
+{
+  "description": "activex version",
+  "modified": "2015-11-12",
+  "data": {
+    "WebViewer":
+    {
+      "Version": "1.0.1.103",
+      "VersionString": "1,0,1,103",
+      "ClassId": "64CE6B42-667D-403d-B123-535E5664317B"
+    },
+    "regtrustsite":
+    {
+      "Version": "1.0.0.1", 
+      "VersionString": "1,0,0,1",
+      "ClassId": "A60F51BE-9C8D-4719-91F4-491F65121FD2"
+    }
+  }
+}
+

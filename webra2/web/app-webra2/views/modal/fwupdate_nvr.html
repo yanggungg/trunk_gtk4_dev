@@ -1,0 +1,50 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"NETWORK F/W UPGRADE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  
+  <!-- <div ng-hide="disable">{{ "Please select a file." | translate }}
+    <input type="file" ngf-select="onFileSelect($files)">
+    <button type="button" class="btn btn-default" ng-click="send()" ng-disabled="selectedFile == undefined">{{ "UPLOAD" | translate }}</button>
+  </div>
+
+  <div ng-hide="!disable" >
+    {{ msg | translate }}
+  </div>
+
+</div> -->
+<div>
+  <div ng-show="(!flag_confrim_fwupgrade) && (!flag_upgrade_progress)">
+    {{"F/W LOCATION" | translate}}
+    <div>
+      <input ng-model='fileurl' ng-disabled="!btn_upgrade_lock" value="http://" style='width:100%'>
+    </div>
+    <div>
+      <button type="button" ng-disabled="!btn_upgrade_lock || flag_verifying" ng-click="onClickVerify()">{{"VERIFY INTEGRITY" | translate}}</button>  
+    </div>  
+  </div>
+	
+  <div ng-show="flag_confrim_fwupgrade">
+    {{"FW UPGRADE" | translate}}  {{"["+currentVersion+"] -> ["+targetVersion+"]"}}
+    <div>
+      <button type="button" ng-click="onclickUpgradeConfrim()">{{"OK" | translate}}</button>
+      <button type="button" ng-click="cancel()">{{"CANCEL" | translate}}</button>
+    </div>
+  </div>
+
+  <div ng-show="flag_upgrade_progress">
+    <div class="progress progress-striped active">
+      <progressbar class="progress-striped active" value="value_progress"></progressbar>
+    </div>
+  </div>
+
+  <div>
+    <label style='color:red' ng-show='flag_warning'>{{msg | translate}}</label>
+    <label style='color:black' ng-show='flag_notice'>{{msg | translate}}</label>
+  </div>
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-disabled="btn_upgrade_lock" ng-click="onClickUpgrade()">{{"FW UPGRADE" | translate }}</button>
+  <button class="btn btn-default" ng-disabled="btn_cancel_lock" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

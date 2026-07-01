@@ -1,0 +1,16 @@
+<div class="modal-header">
+    <h3 class="modal-title">{{ "ADD LICENSE" | translate }}</h3>
+</div>
+<div class="modal-body">
+    <div>
+        <h4 class="titleText"><span>|</span> {{"LICENSE KEY" | translate}}</h4>
+    </div>
+    <div alert ng-model='alert' type='{{alert.type}}' ng-show='alert.show'>{{alert.msg | translate}}</div>
+    <div>
+        <input type="text" ng-model="data.license_data.license_key" ng-change="changedLicenseKey(data.license_key)" style="width: 100%">
+    </div>
+</div>
+<div class="modal-footer">
+    <button class="button1" ng-click="ok()" >{{ "OK" | translate }}</button>
+    <button class="button1" ng-click="close()">{{ "CLOSE" | translate }}</button>
+</div>

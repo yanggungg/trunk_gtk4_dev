@@ -1,0 +1,169 @@
+.session {
+  position: fixed;
+  top: 45px;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  overflow: auto;
+  padding-bottom: 20px;
+  /*margin-top: 50px;*/
+  background-color: #EDEFF1;
+}
+
+.session .session_body {
+  width: 900px;
+  margin: auto;
+}
+
+.session .session_group_50 {
+  border: 1px solid #a3bcd3;
+  margin-top: 20px;
+  margin-bottom: 0px;
+  margin-left: 10px;
+  margin-right: 10px;
+  min-height: 120px;
+  height: 120px;
+  padding: 10px;
+  width: 430px;
+  float: left;
+  background-color: #e9eff4;
+  border-radius: 5px;
+  color: #2E466B;
+}
+
+.session .session_group_50_pos {
+  border: 1px solid #a3bcd3;
+  margin-top: 20px;
+  margin-bottom: 0px;
+  margin-left: 10px;
+  margin-right: 10px;
+  min-height: 120px;
+  height: 135px;
+  padding: 5px;
+  width: 430px;
+  float: left;
+  background-color: #e9eff4;
+  border-radius: 5px;
+  color: #2E466B;
+}
+
+.session .session_group_50_dummy {
+
+  margin-top: 20px;
+  margin-bottom: 0px;
+  margin-left: 10px;
+  margin-right: 10px;
+  min-height: 120px;
+  padding: 10px;
+  width: 430px;
+  float: left;
+}
+
+.session .session_group {
+  border: 1px solid #a3bcd3;
+  margin-top: 20px;
+  margin-bottom: 0px;
+  margin-left: 10px;
+  margin-right: 10px;
+  padding: 10px;
+  min-height: 120px;
+  background-color: #e9eff4;
+  border-radius: 5px;
+  color: #2E466B;
+  float: left;
+  width: 880px;
+}
+
+.session .session_label {
+  margin-top: -20px;
+  margin-left: 10px;
+}
+
+.session .session_label span {
+  background-color: #edeff1;
+  font-weight: bold;
+  padding-left: 10px;
+  padding-right: 10px;
+  font-size: 14px;
+  color:#ec7a00;
+}
+
+.session .radio {
+  margin-left: 20px;
+}
+
+.session .checkbox {
+  margin-left: 20px;
+}
+
+.session .session_control {
+  padding: 10px;
+}
+
+.session .session_control .control_group {
+  height: 40px;
+  margin-top: 0px;
+}
+
+.session .session_control .control_group .label_text {
+  padding-top: 6px;
+  text-align: right;
+}
+
+.session .session_control .control_group .control {
+
+}
+
+.session .session_control .control_group input[type=checkbox] {
+  margin-top: 10px;
+}
+
+.session .session_control_pos {
+  padding: 1px;
+}
+
+.session .session_control_pos .control_group_pos {
+  height: 40px;
+  margin-top: 0px;
+}
+
+.session .session_control_pos .control_group_pos .label_text_pos {
+  padding-top: 6px;
+  text-align: right;
+}
+
+.session .session_control_pos .control_group_pos .control_pos {
+  
+}
+
+.session .session_control_pos .control_group_pos input[type=checkbox] {
+  margin-top: 10px;
+}
+
+.session .session_control select {
+  /*padding-top: 10px;*/
+}
+
+.session .session_submit {
+  text-align: right;
+  /*position: absolute;*/
+  bottom: 0px;
+  /*width: 900px;*/
+  height: 65px;
+  padding-top: 7px;
+  background-color: #EDEFF1;
+  /*border-top:2px solid #d3d4d6;*/
+  margin: auto;
+}
+
+.session .session_submit button{
+  border:1px solid #44597B;
+  width: 100px;
+  height: 22px;
+  background-color: #31699B;
+  padding: 0px;
+  color: #fff;
+  margin-left: 10px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}

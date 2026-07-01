@@ -1,0 +1,71 @@
+<section data-type="type">
+  <div class="name">
+    TYPE
+  </div>
+  <div class="item_contents">
+    <rule_type>TYPE</rule_type>
+    <color>COLOR</color>
+  </div>
+</section>
+
+<section data-type="operating">
+  <div class="name">
+    OPERATING
+  </div>
+  <div class="item_contents">
+    <rule_name>${lang("NAME")}</rule_name>
+    <div class="flex">
+      <active>ACTIVE</active>
+    </div>
+  </div>
+</section>
+
+<section data-type="threshold">
+  <div class="name">
+    THRESHOLD
+  </div>
+  <div class="item_contents">
+    <span>${lang("CONFIDENCE THRESHOLD")}</span>
+    <div>
+      <input class="threshold_value" type="number" min="1" max="100" maxlength="3"/>
+      <span>%</span>
+    </div>
+  </div>
+</section>
+
+<section data-type="event">
+  <div class="name">
+    ${lang("EVENT")}
+  </div>
+  <div class="item_contents">
+    <div class="detect_event_list"></div>
+    <div class="warnning_msg hide">${lang("Please select at least one event.")}</div>
+  </div>
+</section>
+
+<section data-type="object">
+  <div class="name">
+    ${lang("OBJECT")}
+  </div>
+  <div class="item_contents">
+    <div>
+      <div class="detect_object_list"></div>
+    </div>
+    <div class="warnning_msg hide">${lang("Please select at least one object.")}</div>
+  </div>
+</section>
+
+<section data-type="counter"></section>
+
+<section data-type="remove">
+  <div class="name">
+    DELETE
+  </div>
+  <div class="item_contents">
+    <button type="button" class="rule_remove">${lang("DELETE")}</button>
+    <button type="button" class="menu_close">${lang("CLOSE")}</button>
+  </div>
+</section>
+
+
+

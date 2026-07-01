@@ -1,0 +1,7 @@
+{
+  "live": "#include log/webra_api_log_live.json",
+  "eventlog_search": "#include log/webra_api_log_eventlog_search.json",
+  "pos_search": "#include log/webra_api_pos_event.json",
+  "dva_search": "#include log/webra_api_log_ai_detection.json",
+  "ai_search": "#include log/webra_api_log_ai.json"
+}

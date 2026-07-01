@@ -1,0 +1,9 @@
+.devicesetup-archive form {
+}
+.devicesetup-archive form .webra-form label {
+  width: 200px;
+}
+.devicesetup-archive form .webra-form input,
+.devicesetup-archive form .webra-form button {
+  width: 250px;
+}

@@ -1,0 +1,30 @@
+[ req ]
+  default_bits            = 1024
+  # default_keyfile       =
+  distinguished_name      = req_distinguished_name
+  attributes              = req_attributes
+
+  [ req_distinguished_name ]
+  countryName                  = Country Name (2 letter code)
+  stateOrProvinceName          = State or Province Name (full name)
+  localityName                 = Locality Name (eg, city)
+  organizationName             = Organization Name (eg, company)
+  organizationalUnitName       = Organizational Unit Name (eg, section)
+  commonName                   = Common Name (eg, YOUR name)
+  emailAddress                 = Email Address
+
+  countryName_value            = KR
+  stateOrProvinceName_value    = Default
+  localityName_value           = Default
+  organizationName_value       = Default
+  organizationalUnitName_value = Default
+  commonName_value             = Default
+  emailAddress_value           = Default@Default.Default
+
+  [ req_attributes ]
+  challengePassword            = A challenge password
+  unstructuredName             = An optional company name
+
+  challengePassword_value      =                  # omit
+  unstructuredName_value       =                  # omit
+  

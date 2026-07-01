@@ -1,0 +1,59 @@
+<div ng-controller="CamconfigCtrl" ng-init="init()">
+<span style="margin:8px;" ng-show="dvrMaxCH!=1">{{Lang["Video Channel"] || "Video Channel"}}:</span>
+    <select style="width:auto;"  ng-model="channelCountSelected" ng-options="c.num for c in channelCount" ng-change="channelChange()" ng-show="dvrMaxCH!=1">
+    </select> 
+    <span style="margin:6px;" ng-show="dvrMaxCH!=1">{{camconfigData.camname['ch'+(channelCountSelected.num)+'_title']}}</span>
+ 
+  <div>
+    <fieldset class="pelco-fieldset" style="width:380px;float:left;">
+      <legend class="pelco-legend" >{{Lang["Digital Processing"] || "Digital Processing"}}</legend>
+      <form>
+      <div class="digital-row">
+        <span class="column-name">{{Lang["Saturation Adjust"] || "Saturation Adjust"}}</span>
+        <input type="number" class="digital-val" ng-model="camconfigData[channelCountSelected.num-1].color" ng-change="change_slider(camconfigData[channelCountSelected.num-1].color,'saturation_slider')" ng-blur="changeProcessing()" ng-keypress="onlyNumber()"/>
+      </div>
+      <div class="digital-row">
+        <div id="saturation_slider">
+        </div>
+      </div>
+
+      <div class="digital-row">
+        <span class="column-name">{{Lang["Contrast Adjust"] || "Contrast Adjust"}}</span>
+        <input type="number" class="digital-val" ng-model="camconfigData[channelCountSelected.num-1].contrast" ng-change="change_slider(camconfigData[channelCountSelected.num-1].contrast,'contrast_slider')" ng-blur="changeProcessing()" ng-keypress="onlyNumber()"/>
+      </div>
+      <div class="digital-row">
+         <div id="contrast_slider">
+        </div>
+      </div>
+
+      <div class="digital-row">
+        <span class="column-name">{{Lang["Brightness Adjust"] || "Brightness Adjust"}}</span>
+        <input type="number" class="digital-val" ng-model="camconfigData[channelCountSelected.num-1].bright" ng-change="change_slider(camconfigData[channelCountSelected.num-1].bright,'brightness_slider')" ng-blur="changeProcessing()" ng-keypress="onlyNumber()"/>
+      </div>
+      <div class="digital-row">
+        <div id="brightness_slider">
+        </div>
+      </div>
+
+      <div class="digital-row">
+        <span class="column-name">{{Lang["Hue Adjust"] || "Hue Adjust"}}</span>
+        <input type="number" class="digital-val" ng-model="camconfigData[channelCountSelected.num-1].tint" ng-change="change_slider(camconfigData[channelCountSelected.num-1].tint,'hue_slider')" ng-blur="changeProcessing()" ng-keypress="onlyNumber()"/>
+      </div>
+      <div class="digital-row">
+        <div id="hue_slider">
+        </div>
+      </div>
+        
+      </form>
+          
+      <button ng-hide="true" focus-On="camconfigfocus">test</button>
+      <button ng-click="change_default()">{{Lang["Restore Settings to Defaults"] || "Restore Settings to Defaults"}}</button>
+    </fieldset>
+    <fieldset class="pelco-fieldset" style="width:440px;height:330px;float:right;">
+      <legend class="pelco-legend">{{Lang["Live Preview"] || "Live Preview"}}</legend>
+       <div id="JpegWindow" style="width:420px;height:300px"><img ng-src="{{LiveJpeg}}" class="playerJpeg"></div>
+
+    </fieldset>
+  
+  </div>
+</div>

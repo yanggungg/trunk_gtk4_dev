@@ -1,0 +1,1 @@
+export const AI_EVENT_TIMEOUT_MS = 5000

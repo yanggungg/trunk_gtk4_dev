@@ -1,0 +1,110 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'event/video_loss'})">
+  <div id="ViewController" ng-controller="SetupEventVideoLossCtrl">
+    <fieldset>
+
+      <table class="webra-table video-loss">
+        <thead>
+          <tr>
+            <th>
+
+            </th>
+            <th colspan="6">
+              {{"ACTION" | translate}}
+            </th>
+          </tr>
+          <tr>
+            <th>
+              {{"CAM" | translate}}
+            </th>
+            <th>
+              {{"ALARM OUT" | translate}}
+            </th>
+            <th class='preset'>
+              {{"PRESET" | translate}}
+            </th>
+            <th class='buzzer'>
+              {{"BUZZER" | translate}}
+            </th>
+            <th class='mail'>
+              {{"EMAIL" | translate}}
+            </th>
+            <th>
+              {{"FTP" | translate}}
+            </th>
+            <th ng-show="sequrinet">
+              {{"MOBILE PUSH" | translate}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+
+            <td>
+              {{"ALL" | translate}}
+            </td>
+            <td>
+              <button type='button' class='button2 form-control event_table_header event_vl_toggle_btn' ng-click='alarm_header_toggle()'>{{all_num_arout_num}}</button>
+              <div ng-hide='alarm_header_multipopup($index)' class='form-control event_multiselect' ng-style='get_arout_header_style_multipop()'>
+                <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+                <button type='button' ng-repeat='ch in chs' ng-click="get_class_cam_button_all($index)" ng-class="get_class_cam_toggle_button_all($index)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{$index + 1}}</button>
+                <p></p>
+                <button type='button' ng-repeat='arout in arout_nvr' ng-click="get_class_alarm_out_button_all($index+32)" ng-class="get_class_alarm_out_toggle_button_all($index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{getNvrAlarmOutString($index+1)}}</button>
+                <p></p>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_arout_all()'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_header_toggle()'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+
+            </td>
+            <td>
+              <input type='checkbox' class='event_vl_input' ng-model='buzzer' ng-change="change_all('buzzer', buzzer)">
+            </td>
+            <td>
+              <input type='checkbox' class='event_vl_input' ng-model='email' ng-change="change_all('email', email)">
+            </td>
+            <td>
+              <input type='checkbox' class='event_vl_input' ng-model='ftp' ng-change="change_all('ftp', ftp)">
+            </td>
+            <td ng-show="sequrinet">
+              <input type='checkbox' class='event_vl_input' ng-model='mobilepush'  ng-change="change_all('mobilepush', mobilepush)">
+            </td>
+          </tr>
+          <tr ng-repeat='ch in chs'>
+            <td>
+              {{$index + 1}}
+            </td>
+            <td>
+              <button type='button' class='button2 form-control event_table_li event_vl_toggle_btn' ng-click='alarm_togglepopup($index)'>{{ch.arout_num}}</button>
+              <div ng-hide="alarm_visibleMultiPopup($index)" class='form-control event_multiselect' ng-style="get_style_alarm_multipop($index)">
+                <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+                <button type='button' ng-repeat='ch in chs' ng-click="get_class_alarm_out_button($parent.$index,$index)"ng-class="get_class_alarm_toggle_button($parent.$index,$index)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{$index + 1}}</button>
+                <p></p>
+                <button type='button' ng-repeat='arout in arout_nvr' ng-click="get_class_alarm_out_button_nvr($parent.$index,$index+32)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,$index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{getNvrAlarmOutString($index+1)}}</button>
+                <P></P>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup($index)'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_togglepopup($index)'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+              <input type='checkbox' class='event_preset_checkbox' ng-model='ch.preset' ng-checked='ch.preset' ng-change='set_preset($index, ch.preset)' ng-disabled="not_support_ptz">
+							<input type='button' class='button4' ng-disabled='!ch.preset || not_support_ptz' ng-click="modal_open('preset', $index)" ></input>
+            </td>
+            <td>
+              <input type='checkbox' class='event_preset_checkbox' ng-model='ch.buzzer' ng-checked='ch.buzzer' ng-change=' set_buzzer($index, ch.buzzer)'>
+            </td>
+            <td>
+              <input type='checkbox' class='event_preset_checkbox' ng-model='ch.email' ng-checked='ch.email' ng-change=' set_email($index, ch.email)'>
+            </td>
+            <td>
+              <input type='checkbox' class='event_preset_checkbox' ng-model='ch.ftp' ng-checked='ch.ftp' ng-change='set_ftp($index, ch.ftp)'>
+            </td>
+            <td ng-show="sequrinet">
+              <input type='checkbox' class='event_preset_checkbox' ng-model='ch.mobilepush' ng-checked='ch.mobilepush' ng-change='set_mobilepush($index, ch.mobilepush)'>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </fieldset>
+  </div>
+</div>

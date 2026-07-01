@@ -1,0 +1,38 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "event/get_arout",
+        "param": "arout"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "event/set_arout",
+        "param": "arout"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "act"
+      }
+    ]
+  },
+  "relay_toggle": {
+    "POST": {
+      "permission": ["event_control"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "event/relay_toggle",
+          "param": "relay"
+        }
+      ]
+    }
+  }
+}

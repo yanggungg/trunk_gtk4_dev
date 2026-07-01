@@ -1,0 +1,4 @@
+{
+  "session_list": "#include stream/webra_api_stream_list.json",
+  "session_disconnect": "#include stream/webra_api_stream_disconnect.json"
+}

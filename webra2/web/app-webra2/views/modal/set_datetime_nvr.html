@@ -1,0 +1,25 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"DATE/TIME" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div webra-time-picker show-date="true" show-time="true" ng-model="dt"></div>
+
+  <br><br>
+  <div>
+    <label>{{"PASSWORD CHECK" | translate}}</label>
+    <input type="password" ng-model="passwd" string></input>
+    <label ng-show="check_passwd" class="red_font">{{"Please input valid password." | translate}}</label>
+  </div>
+
+  <br><br>
+
+  <div>
+    <label ng-show="check_warning" class="red_font">
+      {{msg_warning}}
+    </label>
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-primary" ng-click="ok()">{{"OK" | translate}}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{"CLOSE" | translate}}</button>
+</div>

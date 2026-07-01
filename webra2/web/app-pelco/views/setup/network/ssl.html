@@ -1,0 +1,289 @@
+<div ng-controller="SSLCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+  
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["SSL Configuration"] || "SSL Configuration"}}</legend>
+        <span style="margin-left:30px;">{{Lang["Mode"] || "Mode"}} : 
+          
+        </span>
+        <input type="radio" ng-model="sslData.mode" value="0" style="margin:4px;" ng-change="$emit('settingChanged');">{{Lang["Disabled"] || "Disabled"}}</input>
+          <input type="radio" ng-model="sslData.mode" value="1" style="margin:4px;" ng-change="$emit('settingChanged');">{{Lang["Optional"] || "Optional"}}</input>
+          <input type="radio" ng-model="sslData.mode" value="2" style="margin:4px;" ng-change="$emit('settingChanged');" ng-disabled="true">{{Lang["Required"] || "Required"}}</input>
+    </fieldset>
+    <fieldset class="pelco-fieldset" style="background:#f8f8f8;">
+      <legend class="pelco-legend">{{Lang["Certificate"] || "Certificate"}}</legend>
+
+      <!-- page1 -->
+      <div id = "nocertificatepage" ng-show="viewPage == 0 &&sslData.cert.result == 'no certification file'">
+        <label class="control-label" style="margin-left:30px;">{{Lang["No certificate has been installed"] || "No certificate has been installed"}}</label>
+      </div>
+
+      <!-- page2 -->
+      <div id="selectpage" ng-show="viewPage == 1">
+        <label>{{Lang["Select Certificate Install Method"] || "Select Certificate Install Method"}}</label><p></p>
+        <input style="margin:4px;" type="radio" ng-model="certificateMethod" value="self">{{Lang["Generate Self-signed Certificate"] || "Generate Self-signed Certificate"}}</input><p></p>
+        <input style="margin:4px;" type="radio" ng-model="certificateMethod" value="request">{{Lang["Generate Certificate Request"] || "Generate Certificate Request"}}</input><p></p>
+        <input style="margin:4px;" type="radio" ng-model="certificateMethod" value="upload">{{Lang["Upload Certificate"] || "Upload Certificate"}}</input><p></p>
+        <button ng-click="certificateNextPage()">{{Lang["Next"] || "Next"}}</button>
+        <button ng-click="viewPage = 0">{{Lang["Cancel"] || "Cancel"}}</button>
+      </div>
+
+      <!-- page3 -->
+      <div id = "selectedpage1" ng-show="viewPage == 2 && certificateMethod != 'upload'">
+        <label>{{certificateMessage}}</label>
+        <table class="network-table">
+          <tr>
+            <td>
+              {{Lang["Country Code"] || "Country Code"}}:
+
+            </td>
+            <td style="float:left;">
+              <input ng-model="country" ng-blur="validate()"/>
+            </td>
+            <td>
+              {{Lang["Organization Name"] || "Organization Name"}}:
+            </td>
+            <td>
+              <input ng-model="organization" />
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td class="font-color-grey" style="float:left;">
+              {{Lang["2-letter country code, e.g; US"] || "2-letter country code, e.g; US"}}
+            </td><td></td>
+            <td class="font-color-grey" style="float:left;">
+              {{Lang["e.g; Your company name."] || "e.g; Your company name."}}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{Lang["State/Province Name"] || "State/Province Name"}}:
+            </td>
+            <td style="float:left;">
+              <input ng-model="state"/>
+            </td>
+            <td>
+              {{Lang["Organizational Unit Name"] || "Organizational Unit Name"}}:
+            </td>
+            <td>
+              <input ng-model="organizationUnit"/>
+            </td>
+          </tr>
+           <tr>
+            <td></td>
+            <td class="font-color-grey" style="float:left;">
+              {{Lang["Full name of your state or province."] || "Full name of your state or province."}}
+            </td><td></td>
+            <td class="font-color-grey" style="float:left;">
+              {{Lang["e.g; Your department or section."] || "e.g; Your department or section."}}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              {{Lang["City Name"] || "City Name"}}:
+            </td>
+            <td style="float:left;">
+              <input ng-model="city"/>
+            </td>
+            <td>
+              {{Lang["Email Address"] || "Email Address"}}:
+            </td>
+            <td>
+              <input ng-model="email" ng-blur="validate_email()"/>
+            </td>
+          </tr>
+          <tr >
+            <td >
+              <label style="margin-top:20px;">{{Lang["Common Name"] || "Common Name"}}:</label>
+            </td>
+            <td style="float:left;">
+              <input style="margin-top:20px;" ng-model="host"/>
+            </td>
+          </tr>
+          <tr>
+            <td>
+            </td>
+            <td class="font-color-grey" style="float:left;">
+              {{Lang["Hostname or IP address of this device."] || "Hostname or IP address of this device."}}
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td style="float:left;">
+              <button ng-click="generate()">{{btnMessageGenerate}}</button>
+              <button ng-click="viewPage = 0">{{Lang["Cancel"] || "Cancel"}}</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- page4 -->
+      <div id="selectedpage2" ng-show="viewPage == 2 && certificateMethod == 'upload'">
+        <label>{{Lang["Upload Certificate"] || "Upload Certificate"}}</label>
+        <form style="margin-bottom:0px" id='dbup' action="/upload" method="post" enctype="multipart/form-data">
+          <div >
+            <label class="8021x-tag" style="float:left;width:150px;text-align:right;">{{Lang["Certificate"] || "Certificate"}} :</label>
+            <input type="file" id="fileupload" name="file0" />
+            <span style="color:#bbbbbb;">PEM-encoded file</span> 
+          </div>
+          <div>
+            <label class="8021x-tag" style="float:left;width:150px;text-align:right;">{{Lang["CA Certificate (optional)"] || "CA Certificate (optional)"}}:</label>
+            <input type="file" id="fileupload1" name="file1" />
+            <span style="color:#bbbbbb;">PEM-encoded file</span> 
+          </div>
+        </form> 
+        <div style="margin-left:150px;">
+          <div class="font-color-grey" >
+           {{Lang["If you wish to use chained certificates, provide the authority certificate here."] || "If you wish to use chained certificates, provide the authority certificate here."}}
+          </div>
+          <button ng-click="fileupload()">{{Lang["Upload"] || "Upload"}}</button>
+          <button ng-click="viewPage = 0">{{Lang["Cancel"] || "Cancel"}}</button>  
+        </div>
+         
+        
+       <!--  <table class="network-table">
+
+          <tr>
+            <td>
+              {{Lang["Certificate"] || "Certificate"}}
+            </td>
+            <td style="float:left;" >
+             
+                   
+                   <input type="file" id="fileupload" name="file0" />
+                  <span style="color:#bbbbbb;">PEM-encoded file</span> 
+                  
+              
+            </td>
+          </tr>  
+          <tr>
+            <td>
+              {{Lang["CA Certificate (optional)"] || "CA Certificate (optional)"}}:
+            </td>
+            <td style="float:left;">
+              
+                  <input type="file" id="fileupload1" name="file1" />
+                  <span style="color:#bbbbbb;">PEM-encoded file</span> 
+                  
+            </td>
+          </tr>      
+
+          <tr>
+            <td>
+            </td>
+            <td class="font-color-grey" style="float:left;">
+              {{Lang["If you wish to use chained certificates, provide the authority certificate here."] || "If you wish to use chained certificates, provide the authority certificate here."}}
+            </td>
+          </tr>  
+           <tr>
+            <td>
+            </td>
+            <td style="float:left;">
+              <button ng-click="fileupload()">{{Lang["Upload"] || "Upload"}}</button>
+              <button ng-click="viewPage = 0">{{Lang["Cancel"] || "Cancel"}}</button>
+            </td>
+          </tr>  
+        </table> -->
+          
+      </div>
+
+      <!-- page5 -->
+      <div id="certificatetable" ng-show="viewPage == 0 && sslData.cert.result == 'success'">
+        <table class="ssl-table">
+          <tr>
+            <td class="ssl-table-td">
+              {{Lang["Common Name"] || "Common Name"}}:
+            </td>
+            <td class= "ssl-table-content">
+              {{sslData.cert.organization}}
+              
+            </td>
+            <td></td><td></td>
+          </tr>
+          <tr>
+            <td class="ssl-table-td">
+              {{Lang["Organization"] || "Organization"}}:
+            </td>
+            <td class= "ssl-table-content">
+              
+              {{sslData.cert.organizationUnit}}
+            </td>
+            <td class="ssl-table-td">
+              Org.Unit:
+            </td>
+            <td class= "ssl-table-content">
+              {{sslData.cert.host}}
+            </td>
+          </tr>
+          <tr>
+            <td class="ssl-table-td">
+              {{Lang["Locality"] || "Locality"}}:
+            </td>
+            <td class= "ssl-table-content">
+              {{sslData.cert.city}},{{sslData.cert.state}}
+            </td>
+            <td class="ssl-table-td">
+              {{Lang["Country"] || "Country"}}:
+            </td>
+            <td>
+              {{sslData.cert.country}}
+            </td>
+          </tr>
+          <tr>
+            <td class="ssl-table-td">
+              {{Lang["Valid from"] || "Valid from"}}:
+            </td>
+            <td>
+              {{sslData.cert.startDate}}
+            </td>
+            <td class="ssl-table-td">
+              {{Lang["To"] || "To"}}:          
+            </td>
+            <td>
+              {{sslData.cert.endDate}}
+            </td>
+          </tr>
+          <tr>
+            <td class="ssl-table-td">
+              {{Lang["Issuer"] || "Issuer"}}:
+            </td>
+            <td>
+              {{sslData.cert.organizationUnit+'('+sslData.cert.host+')'}}
+            </td><td></td><td></td>
+          </tr>
+        </table>
+
+      </div>
+      <!-- page6 -->
+      <div ng-show="viewPage==3">
+        <label style="font-size:10pt;">{{Lang["Generate Certificate Signing Request"] || "Generate Certificate Signing Request"}}</label>
+        <pre style="background-color:#f8f8f8;border:none;margin:0px;">
+        {{signData.sign.contents}}
+        </pre>
+        <label style="font-size:10pt;">{{Lang["Provide this certificate request (CSR) to your certificate authority for signing. Once signed, upload the resultant certificate to this device."] || "Provide this certificate request (CSR) to your certificate authority for signing. Once signed, upload the resultant certificate to this device."}}</label>
+        <button ng-click="uploadCertificate()">{{Lang["Upload Certificate"] || "Upload Certificate"}}</button>
+        <button ng-click="viewPage = 0">{{Lang["Cancel"] || "Cancel"}}</button>
+      </div>
+    </fieldset>
+  
+    <div  class="btn-div">
+              <Button  class="setting-btn" ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    <div  class="btn-div-right">
+      
+      <Button class="setting-btn" ng-click="viewPage = 1">{{Lang["Install New Certificate"] || "Install New Certificate"}}</Button>
+      <Button class="setting-btn" ng-click="deleteCert()" ng-hide="sslData.cert.result == 'no certification file'">{{Lang["Delete Certificate"] || "Delete Certificate"}}</Button>
+
+    </div>
+</div>

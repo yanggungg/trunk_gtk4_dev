@@ -1,0 +1,57 @@
+<div ng-controller="InformationCtrl" ng-init="init()" >
+  <form name="information">
+	  <fieldset class="pelco-fieldset" >
+	     	<legend class="pelco-legend">{{Lang["System Information"] || "System Information"}}</legend>
+	         <table class="network-table">
+	         	<tr>
+	         	  <td>
+	         	  	<label>
+	         	  		{{Lang["Firmware Version"] || "Firmware Version"}}:
+	       			</label>
+	         	  </td>
+	         	  <td>
+	         	  	<label style="float:left;">
+	         	  		{{infoData.swver}}
+	         	  	</label>
+	         	  </td>
+	         	</tr>
+	         	<tr>
+	         	  <td>
+	         	  	<label>
+	         	  		{{Lang["Hardware Version"] || "Hardware Version"}}:
+	       			</label>
+	         	  </td>
+	         	  <td>
+	         	  	<label style="float:left;">
+	         	  		{{infoData.hwver}}
+	         	  	</label>
+	         	  </td>
+	         	</tr>
+	         	<tr>
+	         	  <td>
+	         	  	<label>
+	         	  		{{Lang["Model Number"] || "Model Number"}}:
+	       			</label>
+	         	  </td>
+	         	  <td>
+	         	  	<label style="float:left;">
+	         	  		{{infoData.model}}
+	         	  	</label>
+	         	  </td>
+	         	</tr>
+	         	<tr>
+	         	  <td>
+	         	  	<label>
+	         	  		{{Lang["Serial Number"] || "Serial Number"}}:
+	       			</label>
+	         	  </td>
+	         	  <td>
+	         	  	<label style="float:left;">
+	         	  		{{infoData.mac}}
+	         	  	</label>
+	         	  </td>
+	         	</tr>
+	         </table>
+	  </fieldset>
+  </form>
+</div>

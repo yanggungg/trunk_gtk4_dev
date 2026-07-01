@@ -1,0 +1,125 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'display/osd'})">
+  <div id="ViewController" ng-controller="SetupDisplayOsdCtrl">
+    <fieldset>
+      <!-- DISPLAY -->
+      <div>
+        <h4 class="titleText"><span>|</span> {{"DISPLAY" | translate}}</h4>
+      </div>
+      
+      <div class='control-group'>
+        <label class='control-label'>{{"CAMERA TITLE" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.cam_title' integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"RECORDING MODE ICON" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.event_icon' integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"AUDIO ICON" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.audio' integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SCREEN MODE -->
+      <div>
+        <h4 class="titleText"><span>|</span> {{"SCREEN MODE" | translate}}</h4>   
+      </div>
+      
+      <div class='control-group'>
+        <label class='control-label'>{{"STATUS BAR ON FULL SCREEN MODE" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.status_bar' integer>
+            <option value="0">{{"ALWAYS ON" | translate}}</option>
+            <option value="1">{{"AUTO HIDE" | translate}}</option>
+            <option value="5">{{"5 SEC" | translate}}</option>
+            <option value="10">{{"10 SEC" | translate}}</option>
+            <option value="15">{{"15 SEC" | translate}}</option>
+            <option value="20">{{"20 SEC" | translate}}</option>
+            <option value="30">{{"30 SEC" | translate}}</option>
+            <option value="60">{{"1 MINUTE" | translate}}</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class='control-group'>
+        <label class='control-label'>{{"TIMELINE ON FULL SCREEN MODE" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.timeline' integer>
+            <option value="0">{{"AUTO HIDE" | translate}}</option>
+            <option value="1">{{"ALWAYS OFF" | translate}}</option>
+            <option value="2">{{"ALWAYS ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class='control-group'>
+        <label class='control-label'>{{"BORDER LINE" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.border' integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class='control-group'>
+        <label class='control-label'>{{"BORDER COLOR" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-class="{'gray' : data.border_color==1, 'yellow' : data.border_color==2, 'blue' : data.border_color==3, 'green':data.border_color==4, 'red':data.border_color==5}" ng-model='data.border_color' integer>
+            <option value="0" class="white">{{"WHITE" | translate}}</option>
+            <option value="1" class="gray">{{"DARK GRAY" | translate}}</option>
+            <option value="2" class="yellow">{{"YELLOW" | translate}}</option>
+            <option value="3" class="blue">{{"BLUE" | translate}}</option>
+            <option value="4" class="green">{{"GREEN" | translate}}</option>
+            <option value="5" class="red">{{"RED" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"USER NAME" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.user_name' integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- LANGUAGE -->
+      <div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"LANGUAGE" | translate}}</label>
+        <div class='controls'>
+          <select class='dropdown-box form-control' ng-model='data.lang' ng-options='l.key as l.value for l in language_list' ng-change='set_lang(data.lang)' ng-disabled="true"></select>
+        </div>
+      </div>
+      <div>
+        <div class="alert alert-warning" role="note">
+          <label>{{"Language settings can only be changed via the local UI. Please set the language in the Session Setup window in the remote WebRA." | translate}}
+          </label>
+          <a href='#/sessionSetup'>{{"LINK" | translate}}</a>
+        </div>
+      </div>
+
+    </fieldset>
+  </div>
+<!-- </div> -->

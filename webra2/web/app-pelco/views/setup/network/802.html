@@ -1,0 +1,298 @@
+<div ng-controller="802.1xCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+  
+
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["802.1x Port Security"] || "802.1x Port Security"}}</legend>
+        
+
+          <table class="network-table">
+        <tr>
+          <td>
+            <label class="control-label">{{Lang["802.1x"] || "802.1x"}} : 
+            </label>
+          </td>
+          <td style="float:left">
+             <input type="radio" ng-model="p8021Data.enable" value="1" style="margin:4px;" ng-change="$emit('settingChanged');">{{Lang["On"] || "On"}}</input>
+          <input type="radio" ng-model="p8021Data.enable" value="0" style="margin:4px;" ng-change="$emit('settingChanged');">{{Lang["Off"] || "Off"}}</input>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label class="control-label">{{Lang["Protocol"] || "Protocol"}} :  
+            </label>
+          </td>
+          <td>
+            <select ng-model="p8021Data.protocol" ng-change="$emit('settingChanged');" ng-disabled="p8021Data.enable == 0">
+              <option value="EAP-MD5">{{Lang["EAP-MD5"] || "EAP-MD5"}}</option>
+              <option value="EAP-TLS">{{Lang["EAP-TLS"] || "EAP-TLS"}}</option>
+              <option value="EAP-TTLS">{{Lang["EAP-TTLS"] || "EAP-TTLS"}}</option>
+              <option value="EAP-PEAP">{{Lang["EAP-PEAP"] || "EAP-PEAP"}}</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+
+      <!-- case1 -->
+      <div id="pageMD5"  ng-show="p8021Data.protocol == 'EAP-MD5'&&p8021Data.enable == 1">
+        <table class="network-table">
+          <tr>
+            <td>
+              <label class="control-label" >{{Lang["Username"] || "Username"}} :
+              </label>
+            </td>
+            <td>
+               <input type="text" ng-model="p8021Data.username"></input>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label class="control-label" >{{Lang["Password"] || "Password"}} :   
+              </label>
+            </td>
+            <td>
+              <input type="password" ng-model="p8021Data.password"></input>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- case2 -->
+      <div id="pageTLS" ng-show="p8021Data.protocol == 'EAP-TLS'&&p8021Data.enable == 1">
+        <div>
+          <div>
+            <label class="8021x-tag" style="text-align:right;float:left;width:150px;text-overflow:ellipsis;overflow:hidden;height:20px;">{{Lang["Username"] || "Username"}} :</label>
+            
+            <input type="text" ng-model="p8021Data.username"></input>
+          </div>
+          <form id='upload_tls' action="/upload" method="post" enctype="multipart/form-data">
+            
+          
+            <div>
+              <label class="8021x-tag" style="text-align:right;float:left;width:150px;text-overflow:ellipsis;overflow:hidden;height:20px;">{{Lang["CA Certificate"] || "CA Certificate"}} :</label>
+              {{ca_cert_install}}<br/>
+              <input type="file" style="margin-left:150px;text-overflow:ellipsis;overflow:hidden;height:20px;" id="fileupload0" name="file0"/>
+              <span style="color:#bbbbbb;">{{Lang["PEM-encoded file"] || "PEM-encoded file"}}</span> 
+            </div>
+            <div>
+              <label class="8021x-tag" style="text-align:right;float:left;width:150px;text-overflow:ellipsis;overflow:hidden;height:20px;">{{Lang["Client Certificate"] || "Client Certificate"}} :</label>
+              {{client_cert_install}}<br/>
+              <input type="file" style="margin-left:150px;text-overflow:ellipsis;overflow:hidden;height:20px;" id="fileupload1" name="file1"/>
+              <span style="color:#bbbbbb;" >{{Lang["PEM-encoded file"] || "PEM-encoded file"}}</span> 
+            </div>
+            <div>
+              <label class="8021x-tag" style="text-align:right;float:left;width:150px;text-overflow:ellipsis;overflow:hidden;height:20px;">{{Lang["Private Key"] || "Private Key"}} :</label>
+              {{private_key_install}}<br/>
+              <input type="file" style="margin-left:150px;text-overflow:ellipsis;overflow:hidden;height:20px;" id="fileupload2" name="file2"/>
+              <span style="color:#bbbbbb;" >{{Lang["PEM-encoded file"] || "PEM-encoded file"}}</span> 
+            </div>
+          </form>
+          <div>
+            <label class="8021x-tag" style="text-align:right;float:left;width:150px;text-overflow:ellipsis;overflow:hidden;height:20px;">{{Lang["Private Key Password"] || "Private Key Password"}} :</label>
+            
+            <input type="password" ng-model="p8021Data.private_key_passwd" ></input>
+          </div>
+        </div>
+
+<!-- 
+        <table class="network-table">
+          <tr>
+            <td>
+              <label class="control-label" >{{Lang["Username"] || "Username"}} :
+              </label>
+            </td>
+            <td style="float:left">
+               <input type="text" ng-model="p8021Data.username"></input>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label class="control-label" >{{Lang["CA Certificate"] || "CA Certificate"}} :
+              </label>
+            </td>
+            <td style="float:left">
+              <div class="control-group">
+
+                <div>
+                  <input ng-file-select type="file" ng-click="category=0" name="cafilesearch"/>
+                  <span style="color:#bbbbbb;">PEM-encoded file</span> 
+              
+              </div>
+          
+          </div>
+            </td>
+          </tr>
+           <tr>
+            <td>
+              <label class="control-label" >{{Lang["Client Certificate"] || "Client Certificate"}} :
+              </label>
+            </td>
+            <td style="float:left">
+              <div class="control-group">
+
+                <div>
+                   <input ng-file-select type="file" ng-click="category=1" name="clientfilesearch"/>
+                   <span style="color:#bbbbbb;">{{Lang["PEM-encoded file"] || "PEM-encoded file"}}</span> 
+                 
+              
+              </div>
+            </td>
+          </tr>
+           <tr>
+            <td>
+              <label class="control-label" >{{Lang["Private Key"] || "Private Key"}} :
+              </label>
+            </td>
+            <td style="float:left">
+               <div class="control-group">
+
+                <div>
+                  <input ng-file-select type="file" ng-click="category=2" name="keyfilesearch"/>
+                  <span style="color:#bbbbbb;">{{Lang["PEM-encoded file"] || "PEM-encoded file"}}</span> 
+              
+              </div>
+            </td>
+          </tr>
+           <tr>
+            <td>
+              <label class="control-label" >{{Lang["Private Key Password"] || "Private Key Password"}} :
+              </label>
+            </td>
+            <td style="float:left">
+               <input type="password" ng-model="p8021Data.private_key_passwd" ></input>
+            </td>
+          </tr>
+        </table> -->
+      </div>  
+
+
+      <!-- case3 -->
+      <div id="pageTTLS" ng-show="p8021Data.protocol == 'EAP-TTLS'&&p8021Data.enable == 1">
+       <table class="network-table">
+        <tr>
+          <td>
+            <label class="control-label" >{{Lang["Inner Auth"] || "Inner Auth"}} :
+            </label>
+          </td>
+          <td style="float:left">
+            <select ng-model="p8021Data.inner_auth">
+              <option>{{Lang["CHAP"] || "CHAP"}}</option>
+              <option>{{Lang["EAP-MSCHAPV2"] || "EAP-MSCHAPV2"}}</option>
+              <option>{{Lang["MD5"] || "MD5"}}</option>
+              <option>{{Lang["MSCHAP"] || "MSCHAP"}}</option>
+              <option>{{Lang["MSCHAPV2"] || "MSCHAPV2"}}</option>
+              <option>{{Lang["PAP"] || "PAP"}}</option>
+              
+            </select>
+             
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label class="control-label" >{{Lang["Username"] || "Username"}} :
+            </label>
+          </td>
+          <td style="float:left" >
+            <input type="text" ng-model="p8021Data.username"> </input>
+          </td>
+        </tr>
+         <tr>
+          <td>
+            <label class="control-label" >{{Lang["Password"] || "Password"}} :
+            </label>
+          </td>
+          <td style="float:left">
+            <input type="password" ng-model="p8021Data.password"></input>
+          </td>
+        </tr>
+         <tr>
+          <td>
+            <label class="control-label" >{{Lang["Anonymous ID"] || "Anonymous ID"}} :
+            </label>
+          </td>
+          <td style="float:left">
+            
+            <input type="text" ng-model="p8021Data.anonymous"></input>
+          </td>
+        </tr>
+         <tr>
+          <td>
+            <label class="control-label" >{{Lang["CA Certificate"] || "CA Certificate"}} :
+            </label>
+          </td>
+          <td >
+                <form id='upload_ttls' action="/upload" method="post" enctype="multipart/form-data">
+                  <span style="float:left;">{{ca_cert_install}}</span><br/>
+                  <input type="file" id="fileupload3" name="file0"/>
+                   <span style="color:#bbbbbb;">{{Lang["PEM-encoded file"] || "PEM-encoded file"}}</span> 
+                </form>
+          </td>
+        </tr>
+      </table>
+    </div>
+      <!-- case4 -->
+      <div id="pagePEAP" ng-show="p8021Data.protocol == 'EAP-PEAP'&&p8021Data.enable == 1">
+        <table class="network-table">
+          <tr>
+            <td>
+              <label class="control-label" >{{Lang["Inner Auth"] || "Inner Auth"}} :
+              </label>
+            </td>
+            <td style="float:left">
+               {{p8021Data.inner_auth}}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label class="control-label" >{{Lang["Username"] || "Username"}} :
+              </label>
+            </td>
+            <td style="float:left">
+              <input type="text" ng-model="p8021Data.username"></input>
+            </td>
+          </tr>
+           <tr>
+            <td>
+              <label class="control-label" >{{Lang["Password"] || "Password"}} :
+              </label>
+            </td>
+            <td style="float:left">
+              <input type="password" ng-model="p8021Data.password"></input>
+            </td>
+          </tr>
+           
+           <tr>
+            <td>
+              <label class="control-label" >{{Lang["CA Certificate"] || "CA Certificate"}} :
+              </label>
+            </td>
+            <td style="float:left">
+             
+                  <form id='upload_peap' action="/upload" method="post" enctype="multipart/form-data">
+                  <span style="float:left;">{{ca_cert_install}}</span><br/>    
+                    <input type="file" id="fileupload4" name="file0"/>
+                      <span style="color:#bbbbbb;">{{Lang["PEM-encoded file"] || "PEM-encoded file"}}</span> 
+                  </form>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </fieldset>
+  
+    
+
+    <div class="btn-div">
+              <Button class="setting-btn" ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+   
+</div>

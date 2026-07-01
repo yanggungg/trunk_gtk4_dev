@@ -1,0 +1,26 @@
+{
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "ptz/get_tour",
+        "param": "get_tour"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": ["ptz"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "ptz/run_tour",
+        "param": "run_tour"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  }
+}

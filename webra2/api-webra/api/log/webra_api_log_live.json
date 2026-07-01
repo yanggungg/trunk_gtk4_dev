@@ -1,0 +1,12 @@
+{
+  "GET": {
+    "permission": ["search"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "log/live",
+        "param": "live_log"
+      }
+    ]
+  }
+}

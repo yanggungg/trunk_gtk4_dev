@@ -1,0 +1,28 @@
+<div style="margin-top:20px;" ng-controller="SetupCameraCtrl" ng-init="dataUrl = {'get': 'mock/setup.json', 'set': 'test'}">
+    <div >
+      <ul class="nav nav-tabs" >
+          <li class="dropdown"  ng-repeat="menu in navData.menu" ng-mouseover="showMenu(menu.id)" ng-mouseleave="hideMenu(menu.id)">
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+              {{menu.title}}
+            </a>
+            <ul id="{{menu.id}}_dropdown" class="dropdown-menu" ng-class="activeSubNav(menu.id)">
+              <li ng-repeat="submenu in menu.submenu" ng-class="activePage(submenu.path)"><a href="#{{submenu.path}}" ng-click="clickedSubNav(submenu.path)" data-toggle="tab" >{{submenu.title}}</a></li>
+              
+            </ul>
+          </li> 
+      </ul>
+
+
+      <div class="tab-content well" style="width:95%;height:100%;background:#ffffff;margin-top:10px;border:none;">
+        <div id="image_setup" class="tab-pane active" >
+          <section class="default setup-box" ng-init="nocache()">
+            <article ng-include src="'views' + currentPageId + '.html' + timestamp_nocache" class="height20"></article>
+          </section>
+          
+            
+          
+        </div>
+      </div>
+    </div>
+</div>
+      

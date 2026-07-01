@@ -1,0 +1,15 @@
+{
+  "title": "#include camera/webra_api_camera_title.json",
+  "covert": "#include camera/webra_api_camera_covert_setup.json",
+  "motion": "#include camera/webra_api_camera_motion.json",
+  "ptz": "#include camera/webra_api_camera_ptz.json",
+  "privacy": "#include camera/webra_api_camera_privacy.json",
+  "vcasetup": "#include camera/webra_api_camera_vcasetup.json",
+  "openmode": "#include camera/webra_api_camera_openmode.json",
+  "setup": "#include camera/webra_api_camera_setup.json",
+  "ai_detection": "#include camera/webra_api_camera_ai_detection.json",
+  "switch_ai_detection": "#include camera/webra_api_camera_switch_ai_detection.json",
+  "fisheye": "#include camera/webra_api_camera_fisheye.json",
+  "analysis": "#include camera/webra_api_camera_analysis.json",
+  "dmva": "#include camera/webra_api_dmva_get_xml.json"
+}

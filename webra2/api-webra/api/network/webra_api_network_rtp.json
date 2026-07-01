@@ -1,0 +1,221 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "net.rtp.multi.S0.C$$.vaddr",
+            "param": "multi/$$/S0/vaddr"
+          },
+          {
+            "type": "DBGET",
+            "id": "net.rtp.multi.S0.C$$.vport",
+            "param": "multi/$$/S0/vport"
+          },
+          {
+            "type": "DBGET",
+            "id": "net.rtp.multi.S0.C$$.aport",
+            "param": "multi/$$/S0/aport"
+          },
+          {
+            "type": "DBGET",
+            "id": "net.rtp.multi.S1.C$$.vaddr",
+            "param": "multi/$$/S1/vaddr"
+          },
+          {
+            "type": "DBGET",
+            "id": "net.rtp.multi.S1.C$$.vport",
+            "param": "multi/$$/S1/vport"
+          },
+          {
+            "type": "DBGET",
+            "id": "net.rtp.multi.S1.C$$.aport",
+            "param": "multi/$$/S1/aport"
+          }
+        ]
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtspon",
+        "param": "rtspon"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtspport",
+        "param": "rtspport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtpsport",
+        "param": "rtpsport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtpeport",
+        "param": "rtpeport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.timeout",
+        "param": "timeout"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.audio_backch_port",
+        "param": "audio_backch_port"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.audio_backch_mode",
+        "param": "audio_backch_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.multi.multion",
+        "param": "multion"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.multi.vaddr",
+        "param": "vaddr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.multi.vport",
+        "param": "vport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.multi.aaddr",
+        "param": "aaddr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.multi.aport",
+        "param": "aport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.multi.ttl",
+        "param": "ttl"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.webport",
+        "param": "webport"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "net.rtp.multi.S0.C$$.vaddr",
+            "param": "multi/$$/S0/vaddr"
+          },
+          {
+            "type": "DBSET",
+            "id": "net.rtp.multi.S0.C$$.vport",
+            "param": "multi/$$/S0/vport"
+          },
+          {
+            "type": "DBSET",
+            "id": "net.rtp.multi.S0.C$$.aport",
+            "param": "multi/$$/S0/aport"
+          },
+          {
+            "type": "DBSET",
+            "id": "net.rtp.multi.S1.C$$.vaddr",
+            "param": "multi/$$/S1/vaddr"
+          },
+          {
+            "type": "DBSET",
+            "id": "net.rtp.multi.S1.C$$.vport",
+            "param": "multi/$$/S1/vport"
+          },
+          {
+            "type": "DBSET",
+            "id": "net.rtp.multi.S1.C$$.aport",
+            "param": "multi/$$/S1/aport"
+          }
+        ]
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.rtspon",
+        "param": "rtspon"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.rtspport",
+        "param": "rtspport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.rtpsport",
+        "param": "rtpsport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.rtpeport",
+        "param": "rtpeport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.timeout",
+        "param": "timeout"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.audio_backch_port",
+        "param": "audio_backch_port"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.audio_backch_mode",
+        "param": "audio_backch_mode"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.multi.multion",
+        "param": "multion"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.multi.vaddr",
+        "param": "vaddr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.multi.vport",
+        "param": "vport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.multi.aaddr",
+        "param": "aaddr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.multi.aport",
+        "param": "aport"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.rtp.multi.ttl",
+        "param": "ttl"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "net"
+      }
+    ]
+  }
+}

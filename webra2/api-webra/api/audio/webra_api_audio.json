@@ -1,0 +1,4 @@
+{
+  "audiosetup": "#include audio/webra_api_audiosetup.json",
+  "buzzersetup": "#include audio/webra_api_buzzersetup.json"
+}

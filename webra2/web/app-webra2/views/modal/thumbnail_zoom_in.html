@@ -1,0 +1,102 @@
+<body onload="init_canvas()">
+  <div class="modal-header">
+    <h3 class="modal-title">{{"THUMBNAIL" | translate}}</h3>
+  </div>
+  <div class="modal-body">
+    <div class="thumbnail_popup">
+    <div style="text-align:center;" ng-class="isWidth100()">
+      <!-- <img data-ng-src="data:image/jpg;base64,{{filtereddvalog[thumbnail_index].thumbnail}}" data-error-src="img/logo/ITX/logo_login_b.png"/> -->
+      <!-- THUMBNAIL -->
+      <!-- <div style="margin-top:10px; margin-bottom:10px;"> -->
+        <!-- <canvas id="preview" width="480" height="300"> -->
+        <canvas ng-show="is_fr || is_lpr || is_generic" id="small_zoom_canvas" width="480px" height="270px">
+            This browser doesn't support canvas
+        </canvas>
+
+        <canvas ng-hide="is_fr || is_lpr || is_generic" id="zoom_canvas" width="640px" height="320px">
+            This browser doesn't support canvas
+        </canvas>
+      <!-- </div> -->
+      <div>
+        <span style="font-size:20px;">{{(zoom_ch+1)+"CH"}}</span>&nbsp
+        <span style="font-size:20px;">{{filtereddvalog[thumbnail_index].time|webratime}}</span>
+      </div>
+    </div>
+    <div ng-show="is_ai_type" ng-class="get_crop_img_wrapper()" class="test_wrapper">
+      <!-- croped image -->
+      <div class="canvas_warpper">
+        <canvas  id="croped_image" width="150px" height="84px"></canvas>
+      </div>
+      <div ng-show="is_fr" class="fr_info_wrapper">
+        <!-- original face image -->
+        <div class="text_box">
+          <!-- <div>
+            <canvas id="origianl_picture"></canvas>
+          </div> -->
+          <div>
+            {{"NAME"|translate}} : {{ filtereddvalog[index].name }}
+          </div>
+          <div>
+            {{"GENDER"|translate}} : {{ filtereddvalog[index].gender }}
+          </div>
+          <div>
+            {{"AGE"|translate}} : {{ filtereddvalog[index].age }}
+          </div>
+          <div>
+            {{"GROUP"|translate}} : {{ filtereddvalog[index].group_name }}
+          </div>
+          <div>
+            {{"MATCH RATE"|translate}} : {{ filtereddvalog[index].search_score + "%" }}
+          </div>
+        </div>
+        
+      </div>
+      <div ng-show="is_lpr" class="lpr_info_wrapper">
+        <!-- original license number -->
+        <div class="text_box">
+          <div>
+            {{"LICENSE PLATE"|translate}} : {{ filtereddvalog[index].lp_text}}
+          </div>
+          <div>
+            {{"CONFIDENCE RATE"|translate}} : {{ filtereddvalog[index].confidence + "%" }}
+          </div>
+        </div>
+      </div>
+      
+            <div ng-show="is_generic" class="generic_info_wrapper">
+        <!-- original face image -->
+        <div class="text_box">
+          <!-- <div>
+            <canvas id="origianl_picture"></canvas>
+          </div> -->
+          <div class="row">
+            <strong>{{"EVENT"|translate}}</strong> : {{ filtereddvalog[index].caption }}
+          </div>
+          <div class="row">
+            <strong>{{"TITLE"|translate}}</strong> : {{ filtereddvalog[index].title }}
+          </div>
+          <div ng-hide="filtereddvalog[index].discription == ''" class="row">
+            <pre class="discription_wrapper">
+              {{ filtereddvalog[index].discription }}
+            </pre>
+          </div>
+          
+
+        </div>
+        
+      </div>
+
+      
+    </div>
+    
+    
+    <div ng-show="is_ai_type && false" ng-class="get_original_wrapper()">
+      
+    </div>
+  </div>
+</div>
+  <div class="modal-footer">
+    <button class="btn btn-primary" ng-click="goPlayback(filtereddvalog[thumbnail_index].timestamp, 0)">{{"PLAYBACK" | translate}}</button>
+    <button class="btn btn-primary" ng-click="cancel()">{{"CANCEL" | translate}}</button>
+  </div>
+</body>

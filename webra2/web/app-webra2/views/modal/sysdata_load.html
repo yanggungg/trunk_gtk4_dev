@@ -1,0 +1,20 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"SYSTEM DATA LOAD" | translate}}</h3>
+</div>
+<div class="modal-body">
+  
+  <div ng-hide="disable">{{ "Please select a file for DB." | translate }}
+    <input ng-show="!isLowVersionIE" type="file" ngf-select="onFileSelect($files)">
+    <div ng-show="isLowVersionIE"ngf-select="onFileSelect($files)"><button class="button2">Choose File</button>{{selectedFile.name || "No file chosen"}}</div>
+    <button type="button" class="btn btn-default" ng-click="send()" ng-disabled="selectedFile == undefined">{{ "Upload" | translate }}</button>
+  </div>
+
+  <div ng-hide="!disable" >
+    {{ msg | translate }}
+  </div>
+
+</div>
+<div class="modal-footer">
+  <!-- <button class="btn btn-primary" ng-click="ok()">{{"UPGRADE" | translate}}</button> -->
+  <button class="btn btn-default" ng-disabled="btn_lock" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

@@ -1,0 +1,24 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'display/monitor'})">
+  <div id="ViewController" ng-controller="SetupDiskplayMonitorCtrl">
+    <fieldset>
+    <!--SEQUENCE DWELL-->
+      <div class='control-group'>
+        <label class='control-label'>{{"SEQUENCE DWELL" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.seq_dwell" integer>
+            <option value="1">{{"1 SEC" | translate}}</option>
+            <option value="2">{{"2 SEC" | translate}}</option>
+            <option value="3">{{"3 SEC" | translate}}</option>
+            <option value="5">{{"5 SEC" | translate}}</option>
+            <option value="10">{{"10 SEC" | translate}}</option>
+            <option value="15">{{"15 SEC" | translate}}</option>
+            <option value="20">{{"20 SEC" | translate}}</option>
+            <option value="30">{{"30 SEC" | translate}}</option>
+            <option value="40">{{"40 SEC" | translate}}</option>
+            <option value="60">{{"60 SEC" | translate}}</option>
+           </select>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>

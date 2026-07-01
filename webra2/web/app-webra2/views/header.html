@@ -1,0 +1,30 @@
+<!-- header -->
+<div ng-controller="HeaderCtrl" class="headerArea">
+  <!-- brand -->
+  <a class="brand" href="#/live" ng-hide="no_frame">
+    <div class="brand-logo"></div>
+  </a>
+  <!-- //brand -->
+
+  <!-- gnb-menu -->
+  <ul class="gnb-menu" ng-show="loginInfo == true && !no_frame">
+    <li class="gnb-menu-li" ng-repeat="gnbEntry in gnb" ng-class="active(gnbEntry.id)" ng-click="clicked(gnbEntry.id)" ng-hide="gnbEntry.menu_hide">
+      <a class="gnb-menu-a {{'gnb_' + gnbEntry.id}}" ng-class="disabled(gnbEntry.id)" accesskey="{{$index+1}}">
+        <span>{{ gnbEntry.text | translate}}</span>
+      </a>
+    </li>
+  </ul>
+  <!-- //gnb-menu -->
+
+  <div widget-clock ng-model="datetime" ng-show="loginInfo == true && !no_frame">clock</div>
+  <!-- login -->
+  <div class="login" ng-hide="no_frame">
+    <div ng-show="loginInfo == true" class="login-btn-container">
+      <div class="login-btn pull-left"><button type="button" class="btn-session" ng-click="clicked('sessionSetup')"><div class="top_icon_session"></div></button></div>
+      <div class="login-btn pull-left"><button type="button" class="btn-user" ng-click="clicked('setup/user/management')"><div class="top_icon_user"></div><span>{{userId}}</span></button></div>
+      <div class="login-btn pull-right"><button type="button" class="btn-logout" ng-click="logout()">{{ "LOG OUT" | translate}}</button></div>
+    </div>
+  </div>
+  <div notifications-bar class="notifications"></div>
+</div>
+<!-- //header -->

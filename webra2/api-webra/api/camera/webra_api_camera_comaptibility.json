@@ -1,0 +1,683 @@
+{
+  "$(CH)": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).mode",
+          "param": "mode"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).quality",
+          "param": "quality"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.PCNT",
+          "param": "PCNT"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A0.level",
+          "param": "0/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A0.tx",
+          "param": "0/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A0.ty",
+          "param": "0/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A0.bx",
+          "param": "0/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A0.by",
+          "param": "0/by"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A1.level",
+          "param": "1/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A1.tx",
+          "param": "1/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A1.ty",
+          "param": "1/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A1.bx",
+          "param": "1/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A1.by",
+          "param": "1/by"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A2.level",
+          "param": "2/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A2.tx",
+          "param": "2/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A2.ty",
+          "param": "2/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A2.bx",
+          "param": "2/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A2.by",
+          "param": "2/by"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A3.level",
+          "param": "3/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A3.tx",
+          "param": "3/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A3.ty",
+          "param": "3/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A3.bx",
+          "param": "3/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A3.by",
+          "param": "3/by"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A4.level",
+          "param": "4/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A4.tx",
+          "param": "4/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A4.ty",
+          "param": "4/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A4.bx",
+          "param": "4/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A4.by",
+          "param": "4/by"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A5.level",
+          "param": "5/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A5.tx",
+          "param": "5/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A5.ty",
+          "param": "5/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A5.bx",
+          "param": "5/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A5.by",
+          "param": "5/by"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A6.level",
+          "param": "6/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A6.tx",
+          "param": "6/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A6.ty",
+          "param": "6/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A6.bx",
+          "param": "6/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A6.by",
+          "param": "6/by"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A7.level",
+          "param": "7/level"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A7.tx",
+          "param": "7/tx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A7.ty",
+          "param": "7/ty"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A7.bx",
+          "param": "7/bx"
+        },
+        {
+          "type": "DBGET",
+          "id": "cam.ROI.C$(CH).area.A7.by",
+          "param": "7/by"
+        }
+      ]
+    },
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).mode",
+          "param": "mode"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).quality",
+          "param": "quality"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.PCNT",
+          "param": "PCNT"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A0.level",
+          "param": "0/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A0.tx",
+          "param": "0/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A0.ty",
+          "param": "0/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A0.bx",
+          "param": "0/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A0.by",
+          "param": "0/by"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A1.level",
+          "param": "1/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A1.tx",
+          "param": "1/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A1.ty",
+          "param": "1/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A1.bx",
+          "param": "1/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A1.by",
+          "param": "1/by"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A2.level",
+          "param": "2/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A2.tx",
+          "param": "2/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A2.ty",
+          "param": "2/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A2.bx",
+          "param": "2/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A2.by",
+          "param": "2/by"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A3.level",
+          "param": "3/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A3.tx",
+          "param": "3/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A3.ty",
+          "param": "3/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A3.bx",
+          "param": "3/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A3.by",
+          "param": "3/by"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A4.level",
+          "param": "4/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A4.tx",
+          "param": "4/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A4.ty",
+          "param": "4/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A4.bx",
+          "param": "4/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A4.by",
+          "param": "4/by"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A5.level",
+          "param": "5/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A5.tx",
+          "param": "5/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A5.ty",
+          "param": "5/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A5.bx",
+          "param": "5/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A5.by",
+          "param": "5/by"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A6.level",
+          "param": "6/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A6.tx",
+          "param": "6/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A6.ty",
+          "param": "6/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A6.bx",
+          "param": "6/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A6.by",
+          "param": "6/by"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A7.level",
+          "param": "7/level"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A7.tx",
+          "param": "7/tx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A7.ty",
+          "param": "7/ty"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A7.bx",
+          "param": "7/bx"
+        },
+        {
+          "type": "DBSET",
+          "id": "cam.ROI.C$(CH).area.A7.by",
+          "param": "7/by"
+        }
+      ]
+    }
+  },
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+              "type": "WEBAPI",
+              "method": "GET",
+              "id": "camera/privacy/$$",
+              "param": "$$"
+          }
+        ]
+      },
+      {
+        "type": "API",
+        "id": "compatibility/privacy_profile",
+        "param": "profile"
+      },
+      {
+        "type": "API",
+        "id": "device/vloss_notify",
+        "param": "device/notify"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+              "type": "WEBAPI",
+              "method": "POST",
+              "id": "camera/privacy/$$",
+              "param": "$$"
+          }
+        ]
+      },
+      {
+        "type": "API",
+        "id": "compatibility_set",
+        "param": "comp"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility/set/stream",
+        "param": "stream"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility/set/stream",
+        "param": "stream"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "compatibility/privacy_profile",
+        "param": "profile"
+      }
+    ]
+  },
+  "stream_get": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "comaptibility/get/stream",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "stream_set": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "comaptibility/set/stream",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "exposure": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_exposure",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "image": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_image",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "focus": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_focus",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "roi": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_roi",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "compatibility_set": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_set",
+          "param": "comp"
+        }
+      ]
+    }
+  },
+  "camprofile_get": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "comaptibility_get_camprofile",
+          "param": "profile"
+        }
+      ]
+    }
+  },
+  "compatibility_button": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility/set/button",
+          "param": "btn_cmd"
+        }
+      ]
+    }
+  },
+  "motion_profile_get": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera_get_motion_profile",
+          "param": "mprofile"
+        }
+      ]
+    }
+  },
+  "privacy_profile_get": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera_get_privacy_profile",
+          "param": "pprofile"
+        }
+      ]
+    }
+  },
+  "copy_setting_info": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility/get/copy_setting_info",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "poe_control": {
+    "POST" : {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API", 
+          "id": "compatibitity/set/poe_setting", 
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "calibration_status_get": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility/get/cali_stat",
+          "param": "status"
+        }
+      ]
+    }
+  }
+}

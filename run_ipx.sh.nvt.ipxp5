@@ -1,0 +1,220 @@
+#! /bin/sh
+
+rm /tmp/x_set_start
+
+# ZRAM
+if [ $MODEL_TYPE = "_UTM7G_0412D" ]
+then
+echo "62914560" > /sys/block/zram0/disksize
+echo "67108864" > /sys/block/zram0/disksize		#64M
+mkswap /dev/zram0
+swapon /dev/zram0
+cat /proc/swaps
+fi
+
+MODEL_TYPE=`awk '/TARGET_MODEL/{ print substr($0, length("TARGET_MODEL=")+1) }' ./make.env.model`
+
+CMDLINE=`cat /proc/cmdline`
+TEMP_CMD=${CMDLINE#*num_ch=}
+ITX_CH_NUM=${TEMP_CMD%% *}
+
+##112MB - 4KB
+echo "*********** CH NUM:$ITX_CH_NUM *************"
+if [ $MODEL_TYPE = "_UTM7G_0412D" ]
+then
+CMEM_START=0x3D000000
+CMEM_END=0x3FFFF000
+else
+# CMEM_START=0x05600000
+# CMEM_END=0x13600000
+CMEM_START=0x05600000
+CMEM_END=0x215FF000 #0x21600000
+fi
+
+TEMP_CMD=${CMDLINE#*output_mode=}
+ITX_OUTPUT_MODE=${TEMP_CMD%% *}
+
+TEMP_CMD=${CMDLINE#*dual_type=}
+ITX_DUAL_TYPE=${TEMP_CMD%% *}
+
+echo "output mode :$ITX_OUTPUT_MODE"
+echo "dual type :$ITX_DUAL_TYPE"
+
+is_nfs=$(cat /proc/cmdline | grep "/dev/nfs" | wc -l)
+
+if [ $is_nfs -gt 0 ]
+then
+	echo "ldconfig"
+	ldconfig
+fi
+
+echo "vmstat"
+vmstat 1 &
+
+echo "## SYSCTL ##"
+/sbin/sysctl -w vm.min_free_kbytes=16384
+
+/sbin/sysctl -w vm.dirty_expire_centisecs=100
+/sbin/sysctl -w vm.dirty_writeback_centisecs=100
+
+
+/sbin/sysctl -w net.ipv4.tcp_max_syn_backlog=16
+/sbin/sysctl -w net.ipv4.tcp_synack_retries=2
+/sbin/sysctl -w net.ipv4.tcp_syn_retries=2
+
+/sbin/sysctl -w net.ipv4.tcp_tw_reuse=1
+/sbin/sysctl -w net.ipv4.tcp_tw_recycle=1
+
+/sbin/sysctl -w net.core.rmem_default=108544
+/sbin/sysctl -w net.core.wmem_default=108544
+
+/sbin/sysctl -w net.core.rmem_max=2097152
+/sbin/sysctl -w net.core.wmem_max=2097152
+/sbin/sysctl -w net.ipv4.tcp_rmem='4096 87380 2097152'
+/sbin/sysctl -w net.ipv4.tcp_wmem='4096 65536 2097152'
+/sbin/sysctl -w net.ipv4.tcp_mem='2097152 2097152 2097152'
+
+/sbin/sysctl -w net.ipv4.tcp_keepalive_intvl=15
+/sbin/sysctl -w net.ipv4.tcp_keepalive_probes=3
+/sbin/sysctl -w net.ipv4.tcp_keepalive_time=300
+/sbin/sysctl -w net.ipv4.tcp_fin_timeout=15
+/sbin/sysctl -w net.ipv4.tcp_retries1=3
+/sbin/sysctl -w net.ipv4.tcp_retries2=7
+/sbin/sysctl -w net.ipv4.tcp_max_syn_backlog=128
+/sbin/sysctl -w net.ipv4.tcp_fin_timeout=10
+/sbin/sysctl -w net.ipv4.tcp_timestamps=0
+
+#echo "nfedma_load.sh"
+#/NFDVR/driver/nfedma_load.sh $CMEM_START $CMEM_END
+
+echo "SST Start"
+/NFDVR/driver/sst_load.sh $CMEM_START $CMEM_END
+
+#echo "BT1120"
+#mem w 0x2F0010008 0x100
+
+echo "novatek sys init"
+cd /NFDVR/lib/gobj/IPXP5/sys_init/
+./vg_boot.sh
+
+echo "DRIVER Load"
+/NFDVR/driver/load_driver.sh $MODEL_TYPE
+
+echo "module init"
+./module_init.sh $ITX_DUAL_TYPE
+
+# nvt_sata100[2f0b80000.sata]
+echo 2 > /proc/irq/57/smp_affinity
+# h26xdec-0_0
+echo 2 > /proc/irq/143/smp_affinity
+# vpe_rc
+echo 4 > /proc/irq/78/smp_affinity
+# vpel_rc
+echo 4 > /proc/irq/84/smp_affinity
+# DWC_ETH_QOS WAN
+echo 8 > /proc/irq/55/smp_affinity
+# 2f0820000.lcd200
+echo 4 > /proc/irq/138/smp_affinity
+# 2f0800000.lcd300
+echo 4 > /proc/irq/139/smp_affinity
+# 2f0810000.lcd300
+echo 4 > /proc/irq/140/smp_affinity
+# nvt_serial0
+echo 2 > /proc/irq/10/smp_affinity
+# nvt_serial3
+echo 2 > /proc/irq/13/smp_affinity
+# ARB_INT
+echo e > /proc/irq/68/smp_affinity
+# ARB2_INT
+echo e > /proc/irq/69/smp_affinity
+# HWCOPY_INT
+echo e > /proc/irq/72/smp_affinity
+# 2f0180000.nand
+echo e > /proc/irq/16/smp_affinity
+# ehci_hcd:usb1
+echo e > /proc/irq/61/smp_affinity
+# ehci_hcd:usb2
+echo e > /proc/irq/62/smp_affinity
+# DAI_INT
+echo e > /proc/irq/94/smp_affinity
+
+#echo "novatek module init"
+#cd /NFDVR/lib/gobj/IPXP5/sys_init/
+#./module_init.sh
+#cd -
+
+#QC
+#/NFDVR/data/ipx_qc/ballboy
+
+echo "X-SERVER Start"
+export DISPLAY=:0.0
+if [ $ITX_DUAL_TYPE = "2" ]
+then
+echo "Dual Display!"
+if [ $ITX_OUTPUT_MODE = "hdmi" ]
+then
+echo "fb 1"
+Xfbdev -ac -mouse mouse -fb /dev/fb1 -fp /usr/lib/X11/fonts/TTF -dpi 96 &
+else
+echo "fb 4"
+Xfbdev -ac -mouse mouse -fb /dev/fb4 -fp /usr/lib/X11/fonts/TTF -dpi 96 &
+fi
+else
+echo "tie Display!"
+echo "fb 0"
+Xfbdev -ac -mouse mouse -fb /dev/fb1 -fp /usr/lib/X11/fonts/TTF -dpi 96 &
+fi
+
+/NFDVR/wait_window &
+## Make webra download bplayer.zip  
+zip -rjv /tmp/bplayer.zip /NFDVR/data/bplayer
+
+/NFDVR/pds/pds_run.sh &
+/NFDVR/pds/pds_updater.sh &
+/NFDVR/pds/rtsp_over_ws_run.sh &
+
+
+# THIS SCRIPT TEMPORARY CODE WEBRA SERVER WORKING IN FIRMWARE MODE FOR UTM6GA 16CH
+# START
+cd /etc
+FINDED=`cat ld.so.conf | grep "/NFDVR/webra/nginx/lib"`
+if [ -z $FINDED ]; then
+  echo "/NFDVR/webra/nginx/lib" >> ld.so.conf
+  ldconfig
+fi
+# END
+
+# QC mode from /proc/cmdline (qc_mode=0: default, qc_mode=1: QC mode)
+TEMP_CMD=${CMDLINE#*qc_mode=}
+if [ "$TEMP_CMD" != "$CMDLINE" ]; then
+  QC_MODE=${TEMP_CMD%% *}
+else
+  QC_MODE=0
+fi
+echo "QC_MODE from cmdline: $QC_MODE"
+
+echo "NF-HOST Start"
+cd /NFDVR
+
+if [ $is_nfs -gt 0 ] || [ $QC_MODE -eq 1 ]; then
+  DEBUG_MODE=0
+else
+  DEBUG_MODE=1
+fi
+
+if [ $DEBUG_MODE -eq 0 ]; then
+  /NFDVR/test_zabbix.sh &
+  ./nf_host &
+else
+  ./syslog_manager.sh init_syslog
+  while [ ! -e /dev/log ]; do sleep 1; done
+
+  CPIPE=/tmp/console.pipe
+  mkfifo "$CPIPE"
+  tee /dev/console < "$CPIPE" | logger -t "console" &
+  exec > "$CPIPE" 2>&1
+  rm "$CPIPE"
+
+  vmstat 1 | logger -t "vmstat" &
+  ./nf_host &
+fi

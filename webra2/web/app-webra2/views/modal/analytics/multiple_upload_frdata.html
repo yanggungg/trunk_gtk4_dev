@@ -1,0 +1,18 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"ADD FACES" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <!-- <form  action='/upload' method="post" enctype="multipart/form-data" > -->
+  <!-- <font size="5">이름 :</font>&nbsp;&nbsp;<input type="text" name="name" />
+          <br>
+          <br> -->
+            <div class="button2" style="width: 160px; margin-top:5px;" ngf-select="onMultipleFileSelect($files)" ng-model="imageSrc" name="file" multiple="multiple" ngf-pattern="'image/*'" ngf-accept="'image/*'" ngf-min-height="100">{{"UPLOAD" | translate}}</div>  
+          <!-- <br>
+          <input type='submit' />
+  </form> -->
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-disabled="" ng-click="ok()">{{"OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>

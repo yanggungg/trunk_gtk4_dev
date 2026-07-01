@@ -1,0 +1,28 @@
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./lib/*.so.*
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./lib/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/local/lib/*.so.*
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/local/lib/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/local/lib/xtables/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/local/lib64/*.so.*
+
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/lib/*.so.*
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/lib/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/lib/pango/1.6.0/modules/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/lib/cairo/*.so.*
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/lib/engines/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/lib/esmtp-plugins/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./usr/lib/gtk-2.0/2.10.0/engines/*.so
+
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/onvif/lighttpd/lib/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/lib/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/lib/gobj/lib/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/lib/gobj/lib/*.so.*
+
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/webra/nginx/lib/*.so
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/webra/nginx/lib/*.so.*
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/webra/nginx/luajit/lib/*.so.*
+
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/nf_host
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/webra/nginx/sbin/nginx
+/opt/ivot/aarch64-ca53-linux-gnueabihf-8.4/bin/aarch64-ca53-linux-gnu-strip ./NFDVR/webra/nginx/luajit/bin/luajit-2.1.0-beta3
+

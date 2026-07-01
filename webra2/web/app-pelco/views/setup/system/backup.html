@@ -1,0 +1,32 @@
+<div ng-controller="BackupCtrl" ng-init="init()">
+   <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+  
+          <fieldset class="pelco-fieldset">
+            <legend class="pelco-legend">{{Lang["Backup"] || "Backup"}}</legend>
+              {{Lang["Download a full backup file of encoder settings"] || "Download a full backup file of encoder settings"}}:
+            <p></p><Button ng-click="backup()">{{Lang["Download Now"] || "Download Now"}}</Button>
+          </fieldset>
+        
+          <fieldset class="pelco-fieldset">
+            <legend class="pelco-legend">{{Lang["Restore"] || "Restore"}}</legend>
+              <div class="control-group">
+                <label class="control-label">{{Lang["Choose a Backup file to restore encoder settings"] || "Choose a Backup file to restore encoder settings"}}:</label>
+                <form id='dbup' action="/upload" method="post" enctype="multipart/form-data">
+                  <input type="file" id="fileupload" name="file0" />
+                </form>
+                <button ng-click="fileupload()"  id="fw_ok">{{Lang["Upload and Restore"] || "Upload and Restore"}}</button>
+                <span style="color:#ff9999">{{Lang["Note:Restoring will cause the camera to restart."] || "Note:Restoring will cause the camera to restart."}}</span>
+              </div>
+
+          </fieldset>
+            
+          
+</div>

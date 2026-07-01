@@ -1,0 +1,26 @@
+{
+  "GET": {
+    "permission": [
+      "open"
+    ],
+    "proc": [
+      {
+        "type": "SESSION",
+        "id": "login",
+        "param": "login"
+      }
+    ]
+  },
+  "POST": {
+    "permission": [
+      "open"
+    ],
+    "proc": [
+      {
+        "type": "SESSION",
+        "id": "login",
+        "param": "login"
+      }
+    ]
+  }
+}

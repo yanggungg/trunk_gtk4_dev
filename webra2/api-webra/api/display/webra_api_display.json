@@ -1,0 +1,4 @@
+{
+  "osd": "#include display/webra_api_display_osd.json",
+  "monitor": "#include display/webra_api_display_monitor.json"
+}

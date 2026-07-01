@@ -1,0 +1,65 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"INTENSIVE ALARM RECORDING" | translate}}</h3>
+</div>
+  <div class="modal-body">
+    <div class='camera_table'>
+      <table class='table table-bordered'>
+        <tr>
+          <td></td>
+          <td colspan='3'>{{"GENERAL" | translate}}</td>
+          <td colspan='3'>{{"WHEN ALARM" | translate}}</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>{{}}</td>
+          <td>{{"RESOLUTION" | translate}}</td>
+          <td>{{"FPS" | translate}}</td>
+          <td>{{"QUALITY" | translate}}</td>
+          <td>{{"RESOLUTION" | translate}}</td>
+          <td>{{"FPS" | translate}}</td>
+          <td>{{"QUALITY" | translate}}</td>
+          <td>{{"AUDIO" | translate}}</td>
+        </tr>
+        <tr ng-repeat='ch in chs'>
+          <td style='padding: 5px;'>{{ch.title}}</td>
+          <td style='padding: 5px;'>
+            <select class='form-control dropdown-box' ng-model='current_resol_normal[$index]' ng-options='o.val as o.name for o in resol_option_normal[$index]' ng-change='setSize($index, current_resol_normal[$index], "normal")'></select>
+          </td>
+          <td style='padding: 5px;'>
+            <select class='form-control dropdown-box' ng-model='current_fps_normal[$index]' ng-options='o.val as o.name for o in fps_option_normal[$index]' ng-change='setFPS($index, current_fps_normal[$index], "normal")'></select>
+          </td>
+          <td style='padding: 5px;'>
+            <select class='form-control dropdown-box' ng-model='ch.normal_quality' ng-options='q.value as (q.name|translate) for q in quals'></select>
+          </td>
+          
+          <td style='padding: 5px;'>
+            <select class='form-control dropdown-box' ng-model='current_resol_motion[$index]' ng-options='o.val as o.name for o in resol_option_motion[$index]' ng-change='setSize($index, current_resol_motion[$index], "event")'></select>
+          </td>
+          <td style='padding: 5px;'>
+            <select class='form-control dropdown-box' ng-model='current_fps_motion[$index]' ng-options='o.val as o.name for o in fps_option_motion[$index]' ng-change='setFPS($index, current_fps_motion[$index], "event")'></select>
+          </td>
+          <td style='padding: 5px;'>
+            <select class='form-control dropdown-box' ng-model='ch.motion_quality' ng-options='q.value as (q.name|translate) for q in Wquals'></select>
+          </td>
+          <td style='padding: 5px;'>
+            <select class='form-control dropdown-box' ng-model='ch.intensive_audio' ng-disabled='!data.support_audio' ng-options="onoff.val as onoff.name for onoff in option_onoff">
+            </select>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class='control-group modal_alarm_div'>
+      <label class='control-label'>{{"PRE RECORDING TIME" | translate}}</label>
+      <select class='form-control dropdown-box' ng-model='pre' ng-options='p.value as (p.name|translate) for p in pres' integer></select>
+    </div>
+    <div class='control-group modal_alarm_div'>
+      <label class='control-label'>{{"POST RECORDING TIME" | translate}}</label>
+      <select class='form-control dropdown-box' ng-model='post' ng-options='p.value as (p.name|translate) for p in posts' integer></select>
+    </div>
+
+  </div>
+<div class="modal-footer">
+  <button class="button1" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="button1" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

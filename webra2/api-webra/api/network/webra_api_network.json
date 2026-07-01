@@ -1,0 +1,10 @@
+{
+  "info": "#include network/webra_api_network_info.json",
+  "email": "#include network/webra_api_network_email.json",
+  "snmp": "#include network/webra_api_network_snmp.json",
+  "setup_ddns": "#include network/webra_api_network_ddns.json",
+  "ipsetup": "#include network/webra_api_network_ipsetup.json",
+  "security": "#include network/webra_api_network_security.json",
+  "rtp": "#include network/webra_api_network_rtp.json",
+  "ftp": "#include network/webra_api_network_ftp.json"
+}

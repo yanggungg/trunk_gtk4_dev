@@ -1,0 +1,816 @@
+location /live/main0 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main0;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second0 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second0;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main1 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main1;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second1 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second1;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main2 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main2;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second2 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second2;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+
+location /live/main3 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main3;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second3 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second3;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main4 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main4;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second4 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second4;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main5 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main5;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second5 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second5;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main6 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main6;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second6 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second6;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main7 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main7;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second7 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second7;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main8 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main8;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second8 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second8;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main9 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main9;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second9 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second9;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main10 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main10;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second10 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second10;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main11 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main11;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second11 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second11;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main12 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main12;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second12 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second12;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main13 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main13;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second13 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second13;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main14 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main14;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second14 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second14;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/main15 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main15;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second15 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second15;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main16 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main16;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second16 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second16;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main17 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main17;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second17 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second17;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main18 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main18;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second18 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second18;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main19 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main19;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second19 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second19;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main20 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main20;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second20 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second20;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main21 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main21;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second21 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second21;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main22 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main22;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second22 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second22;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main23 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main23;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second23 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second23;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main24 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main24;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second24 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second24;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main25 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main25;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second25 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second25;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main26 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main26;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second26 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second26;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main27 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main27;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second27 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second27;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main28 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main28;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second28 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second28;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main29 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main29;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second29 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second29;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main30 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main30;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second30 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second30;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+location /live/main31 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/main31;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}
+
+location /live/second31 {
+  proxy_pass_header Server;
+  proxy_buffering off;
+  proxy_set_header Host       $host;
+  proxy_set_header X-Real-IP  $remote_addr;
+  proxy_set_header X-Scheme   $scheme;
+  chunked_transfer_encoding off;
+  proxy_request_buffering off;
+  proxy_pass  http://127.0.0.1:1004/live/second31;
+  proxy_http_version 1.1;
+  client_body_timeout 1209600;
+}

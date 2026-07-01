@@ -1,0 +1,15 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'audio/buzzersetup'})">
+  <div id="ViewController" ng-controller="SetupAudioBuzzerCtrl">
+    <fieldset>
+      <div class='control-group'>
+        <label class='control-label'>{{"REMOTE CONTROLLER BEEP" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model='data.remote' integer>
+            <option value="0">{{"OFF" | translate}}</option>
+            <option value="1">{{"ON" | translate}}</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>

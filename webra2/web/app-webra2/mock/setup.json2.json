@@ -1,0 +1,257 @@
+{
+  "menu": [
+    {
+      "id": "camera",
+      "path": "/setup/camera",
+      "title": "CAMERA",
+      "icon" : "icon_video",
+      "submenu": [
+        {
+          "title": "CODEC SETUP",
+          "path": "/setup/camera/codec",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "IMAGE SETUP",
+          "path": "/setup/camera/image",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "MOTION SENSOR",
+          "path": "/setup/camera/motion",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "PRIVACY MASK",
+          "path": "/setup/camera/mask",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "PTZ SETUP",
+          "path": "/setup/camera/ptz",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Embedded OSD",
+          "path": "/setup/camera/embeddedosd",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "ANALOG OUTPUT",
+          "path": "/setup/camera/analogout",
+          "templateUrl": "",
+          "controller": ""
+        }
+
+      ]
+    },
+    {
+      "id": "display",
+      "path": "/setup/display",
+      "title": "DISPLAY",
+      "icon" : "icon_display",
+      "submenu": [
+        {
+          "title": "OSD",
+          "path": "/setup/display/osd",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "path": "/setup/audio",
+      "title": "AUDIO",
+      "icon" : "icon_audio",
+      "submenu": [
+        {
+          "title": "AUDIO",
+          "path": "/setup/audio/audio",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "user",
+      "path": "/setup/user",
+      "title": "USER",
+      "icon" : "icon_user",
+      "submenu": [
+        {
+          "title": "MANAGEMENT",
+          "path": "/setup/user/management",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "GROUP AUTHORITY",
+          "path": "/setup/user/authority",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "path": "/setup/network",
+      "title": "NETWORK",
+      "icon" : "icon_network",
+      "submenu": [
+        {
+          "title": "IP SETUP",
+          "path": "/setup/network/ip",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "DDNS",
+          "path": "/setup/network/ddns",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "EMAIL",
+          "path": "/setup/network/email",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "UPnP",
+          "path": "/setup/network/upnp",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "RTP",
+          "path": "/setup/network/rtp",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "FTP",
+          "path": "/setup/network/ftp",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "path": "/setup/system",
+      "title": "SYSTEM",
+      "icon" : "icon_system",
+      "submenu": [
+        {
+          "title": "DATE / TIME",
+          "path": "/setup/system/datetime",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SYSTEM MANAGEMENT",
+          "path": "/setup/system/management",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SYSTEM INFORMATION",
+          "path": "/setup/system/information",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SECURITY",
+          "path": "/setup/system/security",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "SCHEDULE PRESET",
+          "path": "/setup/system/schedule",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "path": "/setup/storage",
+      "title": "STORAGE",
+      "icon" : "icon_storage",
+      "submenu": [
+        {
+          "title": "SD CARD",
+          "path": "/setup/storage/sdcard",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "path": "/setup/event",
+      "title": "EVENT",
+      "icon" : "icon_event",
+      "submenu": [
+        {
+          "title": "Action",
+          "path": "/setup/event/action",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Event Notification",
+          "path": "/setup/event/notification",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Alarm Event",
+          "path": "/setup/event/alarm",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Motion Event",
+          "path": "/setup/event/motion",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "System Event",
+          "path": "/setup/event/system",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "path": "/setup/record",
+      "title": "RECORD",
+      "icon" : "icon_record",
+      "submenu": [
+        {
+          "title": "Recording Policy",
+          "path": "/setup/record/recordingPolicy",
+          "templateUrl": "",
+          "controller": ""
+        },
+        {
+          "title": "Summary",
+          "path": "/setup/record/summary",
+          "templateUrl": "",
+          "controller": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "swversion" : "123.456.777",
+  "hwversion" : "1321312312",
+  "name" : "angularjs",
+  "mac" : "12:13:15:da:1f:ee",
+  "ip" : "192.168.120.20",
+  "subnet" : "255.255.255.0",
+  "gateway" : "192.168.120.1",
+  "dns1" : "168.126.63.1",
+  "dns2" : "168.126.63.2",
+  "httpport" : "80",
+  "rtspport" : "554",
+  "ddnsserver" : "kkk.test.com"
+}

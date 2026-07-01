@@ -1,0 +1,156 @@
+<div ng-controller="LoginCtrl" class="login-area">
+  <div ng-hide="showlogin">
+    <div class="inner-box">
+      <div class="logo">
+        <img src="/img/logo_login.png">
+      </div>
+
+      <div class="login-stroke"></div>
+
+      <div class="form-box" ng-show="!is_password_init">
+        <div class="login-user webra-form">
+          <span class="webra-form-title" ng-style="style_center">{{ "USER ID"  | translate }}</span>
+          <div class="webra-form-input">
+            <input type="text" class="input-box" id="login_id" ng-model="login_user" name="login_user" maxlength="20" ng-enter="login()" auto-focus/>
+          </div>
+        </div>
+
+        <div class="login-password webra-form">
+          <span class="webra-form-title" ng-style="style_center">{{ "PASSWORD"  | translate }}</span>
+          <div class="webra-form-input">
+            <input type="password" class="input-box" id="login_pass" ng-model="login_pass" id="login_pass" name="userpass" ng-trim="false" maxlength="20"  ng-enter="login()" />
+          </div>
+        </div>
+      </div>
+      <div ng-show="alert_show">
+        <b>{{ alert_msg | translate }}<b>
+      </div>
+      <div ng-show="alert_show2" class="login-error">
+        <b>{{ alert_msg2 | translate }}<b>
+      </div>
+      <div ng-show="login_error" class="login-error">
+        {{ "Please input valid password." | translate }}
+      </div>
+
+      <div ng-show="device_error" class="login-error">
+        {{ "NVR File System Not Ready! Waiting... " | translate }}
+      </div>
+
+      <div ng-show="remote_error" class="login-error">
+        {{ "No Permission!" | translate }}
+      </div>
+
+      <div ng-show="login_locked" class="login-error">
+        {{ "Remote login fail event is occured. Login is restricted for a while." | translate }}
+      </div>
+
+      <div ng-show="is_password_init">
+        <div class="notice-form-box">
+          <!-- <div>&nbsp</div> -->
+          <div class="notice-title"><h5 class="notice-title-text">{{ "SET PASSWORD" | translate }}</h5></div>
+          <div>&nbsp</div>
+          <div ng-show="is_enhanced_pw">
+            <div class="notice-content" ng-hide="passwdChangeHideVendor">{{ "This device is locked for security reasons. You have to create a new password." | translate }}</div>
+            <div class="notice-content" ng-hide="passwdChangeHideVendor">{{ "Please input the new password and click the save button." | translate }}</div>
+            <div class="notice-content" ng-hide="passwdChangeHideVendor">{{ "A password must satisfy the following rules:" | translate }}</div>
+
+            <div class="notice-content line-break" style="white-space: pre;" ng-show="passwdChangeHideVendor">{{ "The initial Administrator password is not secure.\nChanging the password from the initial setting is highly recommended." | translate }}</div>
+
+            <div>&nbsp</div>
+            <!-- <div><span id='passwd_rule0' class='passwd_rule passwd_rule0'>* {{"A password must satisfy the following rules:"|translate}}</span></div> -->
+            <div><span id='passwd_rule1' ng-class="(isErrorEnhancedPassword(0) || isErrorEnhancedPassword(1)) ? 'err_msg' : 'normal_msg'" class='passwd_rule passwd_rule1'>(1) {{"Must be greater than 8 characters and less than 16 characters long."|translate}}</span></div>
+            <div><span id='passwd_rule2' ng-hide="combination_count_limit!==3" ng-class="isErrorEnhancedPassword(2) ? 'err_msg' : 'normal_msg'"  class='passwd_rule passwd_rule2'>(2) {{"Must use more than 3 categories among the English capital letters, English lowercase letters, special characters or Numerics."|translate}}</span></div>
+            <div><span id='passwd_rule2' ng-hide="combination_count_limit!==4" ng-class="isErrorEnhancedPassword(2) ? 'err_msg' : 'normal_msg'"  class='passwd_rule passwd_rule2'>(2) {{"Must use that consist the English capital letters, English lowercase letters, special characters and Numerics."|translate}}</span></div>
+            <div><span id='passwd_rule3' ng-class="isErrorEnhancedPassword(3) ? 'err_msg' : 'normal_msg'"  class='passwd_rule passwd_rule3'>(3) {{"The corresponding ID cannot be used as part of the password."|translate}}</span></div>
+            <div><span id='passwd_rule4' ng-class="isErrorEnhancedPassword(4) ? 'err_msg' : 'normal_msg'"  class='passwd_rule passwd_rule4'>(4) {{"You cannot use more than three sequential numbers or letters."|translate}}</span></div>
+            <div><span id='passwd_rule5' ng-class="isErrorEnhancedPassword(5) ? 'err_msg' : 'normal_msg'"  class='passwd_rule passwd_rule5'>(5) {{"The same characters cannot be repeated more than 3 times."|translate}}</span></div>
+            <div><span id='passwd_rule6' ng-class="isErrorEnhancedPassword(6) ? 'err_msg' : 'normal_msg'"  class='passwd_rule passwd_rule6'>(6) {{"Password cannot include invalid characters."|translate}}</span></div>
+          </div>
+  
+          <div ng-show="!is_enhanced_pw && !passwdChangeHideVendor">
+            <div>{{ "The initial Administrator password is not secure.\nChanging the password from the initial setting is highly recommended." | translate }}</div>
+          </div>
+        </div>
+
+        <div>&nbsp</div>
+        
+        <div class="new-form-box">
+          <div class="new-password webra-form">
+            <span class="new-password-title">{{ "NEW PASSWORD"  | translate }}</span>
+            <div class="new-password-input">
+              <input type="password" class="input-box" ng-change="changeNewPassword()" id="new_pass" ng-model="new_pass" id="new_pass" name="newpass" maxlength="17"/>
+            </div>
+          </div>
+          <div class="new-password webra-form">
+            <span class="new-password-title">{{ "CONFIRM NEW PASSWORD"  | translate }}</span>
+            <div class="new-password-input">
+              <input type="password" class="input-box" ng-change="changeConfirmPassword()" id="confirm_pass" ng-model="confirm_pass" id="confirm_pass" name="confirmpass" maxlength="17" ng-enter="setPassword()" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-stroke"></div>
+
+      <div ng-show="is_password_init && passwdChangeHideVendor">
+        <div class="notice-title"><h5 class="notice-title-text">{{ "AUTHENTICATION INFORMATION SETUP" | translate }}</h5></div>
+
+        <div>&nbsp</div>
+
+        <div>
+          <div class="notice-content line-break" style="white-space: pre;">{{ "A registered e-mail address may be used for verification\nif you forget your password." | translate }}</div>
+        </div>
+
+        <div>&nbsp</div>
+        
+        <div class="new-form-box">
+          <div class="new-password webra-form">
+            <span class="new-password-title">{{ "E-MAIL ADDRESS"  | translate }}</span>
+            <div class="new-password-input">
+              <input type="text" class="input-box" id="newemail" ng-model="new_email" name="newemail" maxlength="63"/>
+            </div>
+          </div>
+          <div class="new-password webra-form" ng-show="is_confirm_email">
+            <span class="new-password-title">{{ "CONFIRM E-MAIL ADDRESS"  | translate }}</span>
+            <div class="new-password-input">
+              <input type="text" class="input-box" id="confirmemail" ng-model="confirm_email" name="confirmemail" maxlength="63"/>
+            </div>
+          </div>
+        </div>
+        
+        <div ng-show="question_show">
+        <div>&nbsp</div>
+  
+        <div class="login-stroke"></div>
+
+        <div class="notice-title"><h5 class="notice-title-text">{{ "PASSWORD RECOVERY QUESTIONS SETUP" | translate }}</h5></div>
+
+        <div>&nbsp</div>
+
+        <div ng-repeat="queBox in questionBox" class="new-question">
+            <select class="new-question-select" ng-model="queBox.new_question" ng-options="item.question for item in questionList" name="new_question{{$index}}" id="new_question{{$index}}">
+              <option value="">{{"SELECT" | translate}}</option>
+            </select>
+            <div class="new-answer-input">
+              <input type="text" class="input-box" id="new_answer{{$index}}" ng-model="queBox.new_answer" name="new_answer{{$index}}" maxlength="63"/>
+            </div>
+
+          <div>&nbsp</div>
+        </div>
+      </div>
+      </div>
+
+      <div class="login-btn" ng-show="!is_password_init">
+        <button ng-click="forgotPWD()" ng-model="forgotPWD" class="button1 normal1">{{ "Forgot Password?" | translate }}</button>
+        <button ng-init="loginInit()" ng-click="login()" class="button1 normal1">{{ "LOG IN" | translate }}</button>
+      </div>
+      
+      <div class="apply-btn" ng-show="is_password_init">
+        <button ng-click="checkEmailCert()" ng-show="passwdChangeHideVendor" class="button1 normal1">{{ "AUTHENTICATE" | translate }}</button>
+        <button ng-click="setPassword()" ng-disabled="isErrorEnhancedPassword(-1)" class="button1 normal1">{{ "APPLY" | translate }}</button>
+      </div>
+    </div>
+
+    <div trust-Site id='trustsite_area'></div>
+  </div>
+</div>

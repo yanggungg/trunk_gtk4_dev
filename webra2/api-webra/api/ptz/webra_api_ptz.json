@@ -1,0 +1,5 @@
+{
+  "controller": "#include ptz/webra_api_ptz_controller.json",
+  "preset": "#include ptz/webra_api_ptz_preset.json",
+  "tour": "#include ptz/webra_api_ptz_tour.json"
+}

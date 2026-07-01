@@ -1,0 +1,91 @@
+<html style="width:100%;height:100%" class="no-js" >
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+	    <meta charset="utf-8">
+	    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	    <meta name="description" content="">
+	    <title>Endura</title>
+
+	    <link rel="stylesheet" href="../components/bootstrap.css/css/bootstrap.css">
+	    <link rel="stylesheet" href="../components/datetimepicker/css/bootstrap-datetimepicker.min.css">
+	    
+
+		<link rel="stylesheet" href="../styles/live.css">
+		<link rel="stylesheet" href="../styles/main.css">
+		<link rel="stylesheet" href="../styles/module/player/player.css">
+		
+	</head>
+	<body style="width:100%;height:100%;padding:0px;" id="live" ng-app="live" >
+
+		 <!-- build:js scripts/libs.js -->
+	    <script src="../components/jquery/jquery.js"></script>
+	    <script src="../components/angular/angular.js"></script>
+	    <script src="../components/angular-resource/angular-resource.js"></script>
+	    <script src="../components/angular-cookies/angular-cookies.js"></script>
+	    <script src="../components/angular-sanitize/angular-sanitize.js"></script>
+	    <script src="../components/breezeJS/q.min.js"></script>
+	    <script src="../components/breezeJS/breeze.debug.js"></script>
+	    <script src="../components/bootstrap.css/js/bootstrap.js"></script>
+	    <script src="../components/datetimepicker/js/bootstrap-datetimepicker.min.js"></script>
+	    <script src="../components/slider/js/bootstrap-slider.js"></script>
+
+	    <!-- endbuild -->
+
+	    <!--
+	    <script src="components/class-js/class.js"></script>
+	    <script src="components/class-js/namespace.js"></script>
+	    -->
+
+	    <!-- build:js scripts/scripts.js -->
+	    <script src="../scripts/module/modal_window/modal.js"></script>
+	    <script src="../scripts/pmp.js"></script>
+	    <script src="../scripts/module/http/HttpService.js"></script>
+	    <script src="../scripts/module/ip/ipService.js"></script>
+	    <script src="../scripts/header/HeaderController.js"></script>
+		<script src="../scripts/module/iecheck/iecheck.js"></script>
+		<script src="../scripts/module/mjpeg/mjpeg.js"></script>
+		<script src="../scripts/module/ptz/ptz.js"></script>
+		<script src="../scripts/module/player/PlayerActivexService.js"></script>
+	    <script src="../scripts/module/language/multilanguage.js"></script>
+	    <script src="../scripts/module/nf_api/api.js"></script>
+	    <script src="../scripts/App.js"></script>
+
+
+		<script src="../scripts/module/player/AC_QuickTime.js"></script>
+		<script src="../scripts/live/openStream.js"></script>
+		<script src="../scripts/module/player/PlayerDirective.js"></script>
+		<div id="newwindow" class="newwindow"  ng-controller="openStreamCtrl" >
+			<div style="width:90%;height:90%;margin-left:5%;" ng-init="init()">
+		 	
+	 		<div ng-include src="'../views' + livePageId + '.html'+timestamp_nocache" style="width:100%;height:100%;"></div>
+		 	</div>
+		 	<div id="activeX_bar" class="bottom-bar" style="width:100%;">
+	            <input type="image" class="livebtn" style="float:left;margin-left:8px;" src="../img/liveview/oipVideoSettings.png"  ng-click="selectStream(0)"  ng-hide="(ptz_view!=0&&loginGroup=='LOGOFF')||loginGroup=='VIEWER'" ng-mouseover="tmp = 4" ng-mouseleave="tmp = 5"></input>
+	            <span ng-show="tmp == 4" id="tooltip_area" class="custom_tooltip-left" >{{Lang["Select Stream"] || "Select Stream"}}</span>
+	            <span style="line-height:3;" ng-hide="tmp == 4" >{{selectedStreamName}}</span>
+	            <input ng-mouseover="tmp = 1" ng-mouseleave="tmp = 5" type="image" class="livebtn" style="float:right;margin-right:10px;" src="../img/liveview/oipSnapShot.png" ng-click="snapshot()"></input>
+	            <input ng-mouseover="tmp = 2" ng-mouseleave="tmp = 5" ng-hide = "tmp == 1" type="image" class="livebtn" style="float:right;margin-right:20px;" ng-click="openNewWindow()" src="../img/liveview/oipSmallScreen.png"></input>
+	            
+	            <input ng-hide="tmp == 1 || tmp == 2||loginGroup == 'VIEWER'||(ptz_view!=0&&loginGroup=='LOGOFF')||stream == 'quick'||!IE_check||player=='quick'" type="image" class="livebtn" style="float:right;margin-right:20px;" ng-click="clickAndDrag()" src="../img/liveview/oipClickAndDrag.png" ng-mouseover="tmp = 3" ng-mouseleave="tmp = 5"></input>
+	            <span ng-show="tmp == 2" id="tooltip_area" class="custom_tooltip">{{Lang["Open stream in new window"] || "Open stream in new window"}}</span>
+	            <span ng-show="tmp == 1" id="tooltip_area" class="custom_tooltip">{{Lang["Take a snapshot"] || "Take a snapshot"}}</span>
+	            <span ng-hide="tmp == 1 || tmp == 2||tmp ==3" style="float:right;margin-right:20px;">{{Lang["Ch"] || "Ch"}}:
+	            	 <select style="width:auto;"  ng-model="channel.channelCountSelected" ng-options="c.num for c in channel.channelCount" ng-change="channelChange()" ng-disabled="streamSelectView||(PMP_version&&IE_check&&player=='PMP'&&stream!='quick')">
+			          	
+	    			</select>
+	            </span>
+	            <span ng-show="tmp == 3" id="tooltip_area" class="custom_tooltip" >{{Lang["Click and drag mouse to move Encoder"] || "Click and drag mouse to move Encoder"}}</span>
+
+          	</div>
+			
+		</div>
+		
+	</body>
+
+
+	
+</html>
+
+
+
+

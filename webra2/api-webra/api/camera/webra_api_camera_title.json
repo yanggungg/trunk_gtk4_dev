@@ -1,0 +1,40 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.C$$.title",
+            "param": "$$/name"
+          }
+        ]
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "cam.C$$.title",
+            "param": "$$/name"
+          }
+        ]
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      },
+      {
+        "type": "LOGPUT",
+        "id": "LT_CAMTITLE"
+      }
+    ]
+  }
+}

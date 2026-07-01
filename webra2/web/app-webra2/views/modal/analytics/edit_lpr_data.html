@@ -1,0 +1,51 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"ADD LICENSE PLATE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div style="overflow: hidden;">
+    <div>
+      <div>
+        <label style="width: 180px;">{{"LICENSE PLATE" | translate}}</label>
+        <input type='text' ng-model="plateNumber" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label style="width: 180px;">{{"OWNER NAME" | translate}}</label>
+        <input type='text' ng-model="owner" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label style="width: 180px;">{{"PHONE NUMBER" | translate}}</label>
+        <input type='text' ng-model="phone" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label style="width: 180px;">{{"MEMO" | translate}}</label>
+        <input type='text' ng-model="memo" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label style="width: 180px;">{{"EXPIRED DATE" | translate}}</label>
+        <input type='text' ng-model="expired_date" class='form-control input-box' ng-trim='false'/>
+      </div>
+      <div>
+        <label style="width: 180px;">{{"GROUP LIST" | translate}}</label>
+        <ul class="selectable_list">
+          <li ng-repeat="group in lprAddGroupList">
+            <span>{{ group.name }}</span>
+            <input type="checkbox" ng-model="group.selected"/>
+          </li>
+        </ul>
+        <div class="right">
+          <button ng-click="openNewGroupModal()">{{"ADD NEW GROUP"}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 10px;">
+    <div>
+      
+    </div>
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="ok()">{{"OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>
+  

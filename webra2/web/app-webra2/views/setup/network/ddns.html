@@ -1,0 +1,91 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'network/setup_ddns'})">
+  <div id="ViewController" ng-controller="SetupNetworkDdnsCtrl">
+    <fieldset>
+      <div>
+        <h4 class="titleText"><span>|</span> {{"DDNS" | translate}}</h4>
+      </div>
+      <div class='control-group'>
+        <label class='control-label'>{{ "DDNS" | translate }}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.ddnson" integer>
+            <option value="1">{{ "ON" | translate }}</option>
+            <option value="0">{{ "OFF" | translate }}</option>
+          </select>
+        </div>
+
+        <label class='control-label'>{{ "DDNS SERVER" | translate }}</label>
+        <div class='controls'>
+            <select class="dropdown-box form-control" ng-model="data.ddnssvr" ng-change="server_option_update()" ng-disabled="!data.ddnson">
+              <option ng-repeat='option in server_options' value={{option.value}} ng-selected="data.ddnssvr == option.value">{{option.value | translate}}</option>
+            </select>
+        </div>
+
+        <label class='control-label'>{{ "NVR NAME" | translate }}</label>
+        <div class='controls'>
+          <input type='text' class='input-box form-control' ng-model="data.hostname" ng-disabled="on_mac || !data.ddnson" maxlength="64">
+          <button type='button' class="button2" ng-disabled="!data.ddnson" title="{{ 'DDNS REGISTRATION TEST' | translate }}" ng-click="ddns_reg_test()">{{ "DDNS REGISTRATION TEST" | translate }}</button>
+        </div>
+
+        <label class='control-label'>{{ "USER NAME" | translate }}</label>
+        <div class='controls'>
+          <input type='text' class='input-box form-control' ng-model="data.username" ng-disabled="on_id || !data.ddnson" maxlength="64">
+        </div>
+
+        <label class='control-label'>{{ "PASSWORD" | translate }}</label>
+        <div class='controls'>
+          <input type='password' class='input-box form-control' ng-model="data.passwd" ng-disabled="on_pwd || !data.ddnson" maxlength="64">
+        </div>
+
+        <label class='control-label'>{{ "NVR ADDRESS" | translate }}</label>
+        <div class='controls'>
+          <input type='text' class='network_input form-control' value="{{ data.hostname + '.' + data.ddnssvr }}" ng-disabled="true" >
+        </div>
+
+        <label class='control-label'></label>
+        <div class='controls'>
+          <button type='button' class="button2" ng-disabled="!data.ddnson" ng-click="ddns_connection_test()">{{ "DDNS CONNECTION TEST" | translate }}</button>
+        </div>
+
+      </div>
+
+      <div>
+        <h4 class="titleText" ng-hide="isDayou"><span>|</span> {{ p2p_settings_lang | translate}}</h4>
+      </div>
+      <div class="control-group" ng-hide="isDayou">
+        <label class='control-label'>{{ p2p_lang }}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.sequrinet_enable" integer>
+            <option value='0'>{{ "DISABLE" | translate }}</option>
+            <option value='1'>{{ "ENABLE" | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <h4 class="titleText" ng-show="isDayou"><span>|</span> {{"UNIMO CHECKER SETTINGS" | translate}}</h4>
+      </div>
+      <div class="control-group" ng-show="isDayou">
+        <label class='control-label'>{{ "UNIMO CHECKER" | translate }}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control" ng-model="data.unimo.checker" integer>
+            <option value="1">{{ "ON" | translate }}</option>
+            <option value="0">{{ "OFF" | translate }}</option>
+          </select>
+        </div>
+        <label class='control-label'>{{ "UNIMO SERVER" | translate }}</label>
+        <div class='controls'>
+          <input type='text' class='input-box form-control' ng-disabled="!data.unimo.checker" ng-model="data.unimo.server" maxlength="64">
+          <button type='button' class="button2" ng-disabled="!data.unimo.checker" title="{{ 'UNIMO REGISTRATION' | translate }}" ng-click="unimo_manual_reg()">{{ "UNIMO REGISTRATION" | translate }}</button>
+        </div>
+        <label class='control-label'>{{ "UNIMO SERVICE PORT" | translate }}</label>
+        <div class='controls'>
+          <input type='number' class='input-box form-control' ng-disabled="!data.unimo.checker" ng-model="data.unimo.port" maxlength="65535">
+        </div>
+        <label class='control-label'>{{ "UNIMO CHECKER STATUS" | translate }}</label>
+        <div class='controls'>
+          <input type='text' class='network_input form-control' ng-disabled="true" ng-model="checkerstatus" ng-disabled="true" >
+          <!--<button type='button' class="button2" ng-disabled="!data.unimo.checker" title="{{ 'RENEW' | translate }}" ng-click="get_network_unimo_checker_status()">{{ "RENEW" | translate }}</button>-->
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>

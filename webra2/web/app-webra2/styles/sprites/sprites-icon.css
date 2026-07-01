@@ -1,0 +1,169 @@
+/* Welcome to Compass.
+ * In this file you should write your main styles. (or centralize your imports)
+ * Import this file using the following HTML or equivalent:
+ * <link href="/stylesheets/screen.css" media="screen, projection" rel="stylesheet" type="text/css" /> */
+/* line 168, sprites/*.png */
+.sprites-sprite {
+  background-image: url('images/sprites-safa8cdefba.png');
+  background-repeat: no-repeat;
+}
+/* line 36, ../sass/screen.scss */
+.live_alarm {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -127px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.live_continuous {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -161px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.live_mic {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -195px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.live_motion {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -229px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.live_motion_sensing {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -263px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.live_panic {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -297px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.live_pre {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -331px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.live_speaker {
+  height: 34px;
+  width: 34px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -365px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_log_alarm {
+  height: 16px;
+  width: 16px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -16px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_log_motion {
+  height: 16px;
+  width: 16px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: -16px -16px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_log_system {
+  height: 16px;
+  width: 16px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_system_backup {
+  height: 19px;
+  width: 19px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -32px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_system_fan {
+  height: 19px;
+  width: 19px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -51px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_system_heater {
+  height: 19px;
+  width: 19px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -70px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_system_live {
+  height: 19px;
+  width: 19px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -89px;
+  padding: 0px;
+}
+/* line 36, ../sass/screen.scss */
+.tab_system_playback {
+  height: 19px;
+  width: 19px;
+  background-image: url('images/sprites-sc37dcf4995.png');
+  border: none;
+  background-repeat: no-repeat;
+  background-position: 0 -108px;
+  padding: 0px;
+}

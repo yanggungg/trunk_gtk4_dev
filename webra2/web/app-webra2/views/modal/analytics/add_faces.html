@@ -1,0 +1,72 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"ADD FACE" | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div style="overflow: hidden;">
+    <div style="float: left; width: 180px;">
+        <img id="facePreview" src="" style="width: 160px; height: 180px; border: 1px solid black;"/>
+        <canvas style="display: none;" id="addCanvas"></canvas>
+        <div class="button2" style="width: 160px; margin-top:5px;" ngf-select="onFileSelect($files)" name="file" ngf-pattern="'image/*'" ngf-accept="'image/*'" accept=".jpg, .jpeg" ngf-min-height="100">{{"UPLOAD" | translate}}</div>  
+        <div class="button2" style="width: 160px; margin-top:5px;" ng-click="frDbFaceCapture()">{{"CAPTURE (CAM)" | translate}}</div>
+    </div>
+    <div style="float: left; width: 380px;">
+      <div>
+        <span>{{"NAME" | translate}}</span>
+      </div>
+      <div>
+        <input type='text' ng-model="faceAddName" class='form-control input-box' style="width:380px; margin-bottom: 5px;" ng-trim='true'/>
+      </div>
+      <div ng-hide="true">
+        <div>
+          <span>{{"MEMO" | translate}}</span>
+        </div>
+        <div>
+          <input type='text' ng-model="faceAddMemo" class='form-control input-box' style="width:380px; margin-bottom: 5px;" ng-trim='true'/>
+        </div>
+      </div>
+      <div>
+        <span>{{"ADD NEW GROUP" | translate}}</span>
+      </div>
+      <div>
+        <input type='text' ng-model="addGroupName" class='form-control input-box' style="width:220px; margin-bottom: 5px;" ng-trim='true'/>
+        <input type='button' class='button2' ng-click="addFrGroup(addGroupName)" value='{{"ADD NEW GROUP" | translate}}' style="width:140px; float:right; margin-top: 4px;"/>
+      </div>
+      <!-- <div>
+        <span>{{"GENDER" | translate}}</span>
+      </div>
+      <div>
+        <select ng-model="face_gender" class="dropdown-box form-control" style="width:380px; margin-bottom: 5px;" integer>
+          <option value="0">{{"Not specified" | translate}}</option>
+          <option value="1">{{"MALE" | translate}}</option>
+          <option value="2">{{"FEMALE" | translate}}</option>
+        </select>
+      </div>
+      <div>
+        <span>{{"MEMO" | translate}}</span>
+      </div>
+      <div>
+        <input type='text' class='form-control input-box' style="width:380px; margin-bottom: 5px;" ng-trim='false'/>
+      </div> -->
+      <div>
+        <span>{{"GROUP" | translate}}</span>
+        <!-- <input type='button' class='button2' ng-click="(currentGroups)" value="ADD NEW GROUP" style="width:150px; float:right;"/> -->
+      </div>
+      <div>
+        <!-- <select style="width: 380px; max-width:380px;" ng-change="addFrAddFacesGroupFilter(aiboxFrDbAddFacesGroupList[selectedFaceGroupIndex-1])" ng-model="selectedFaceGroupIndex" ng-options="group.id as group.name for group in aiboxFrDbAddFacesGroupList"> -->
+        <select style="width: 380px; max-width:380px;" ng-change="addFrAddFacesGroupFilter(selectedFaceGroupObject)" ng-model="selectedFaceGroupObject" ng-options="group as group.name for group in frGroupList">
+          <option value="" disabled ng-selected="true">{{"Please select a group." | translate}}</option>
+        </select>
+        <select style="width: 380px; max-width: 380px; height: 150px;" size="7" ng-model="currentAddFacesGroups" multiple  
+                ng-multiple="true"  
+                ng-options="opt as opt for opt in frAddFacesGroupList">
+        </select>
+        <input type='button' class='button2' ng-click="delFrAddFacesGroupFilter(currentAddFacesGroups)" value='{{"DELETE" | translate}}' style="width:150px; float:right;"/>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="modal-footer">
+  <button class="btn btn-default" ng-click="ok()">{{"OK" | translate }}</button>
+  <button class="btn btn-default" ng-click="cancel()">{{ "CANCEL" | translate }}</button>
+</div>

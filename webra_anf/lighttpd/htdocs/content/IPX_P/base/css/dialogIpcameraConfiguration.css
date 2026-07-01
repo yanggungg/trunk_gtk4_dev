@@ -1,0 +1,21 @@
+/*********************************************************************************************************/
+/* dialogIpcameraConfiguration.css */
+/*********************************************************************************************************/
+
+#dialogIpcameraConfiguration {
+  width: 700px !important;
+}
+
+#dialogIpcameraConfiguration input{
+  width: 48%;
+  float: left;
+}
+
+#dialogIpcameraConfiguration #dialogIpcameraConfigurationPreview {
+  width: 280px;
+  height: 158px;
+}
+
+#dialogIpcameraConfiguration dt {
+  width: 36%;
+}

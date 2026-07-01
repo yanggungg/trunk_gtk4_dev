@@ -1,0 +1,5802 @@
+/* =====================================================================================
+ *
+ *       Filename:  nf_webra_def.h
+ *
+ *    Description:  definitions used by WEB RA
+ *                  this file is shared with fcgi
+ *
+ *        Version:  1.0
+ *        Created:  2012년 06월 13일 10시 24분 15초
+ *       Revision:  none
+ *       Compiler:  gcc
+ *
+ *         Author:  chcha (ch), chcha@itxsecurity.com
+ *        Company:  ITX Security
+ *
+ * =====================================================================================
+ */
+
+#ifndef _NF_WEBRA_DEF_H
+#define _NF_WEBRA_DEF_H
+
+//// NVR TYPEs
+#define DVR_TYPE_NVR     1
+
+#define IPX_P   1
+#define IPX_L   2
+#define IPX_VE  3
+#define IPX_ECO 11
+
+
+//// DVR TYPEs
+#define DVR_TYPE_DVR     2
+#define UTM2G   9
+
+//// HDI TYPEs
+#define DVR_TYPE_HDI     3
+#define HDI     5
+
+//// HDI Hybrid TYPEs
+#define DVR_TYPE_HDY     4
+#define HDY     6
+#define HDS     8
+#define HDM     10
+
+//// DVR 4G TYPEs
+#define DVR_TYPE_DVR4G   5 // TODO DVR_TYPE for ANF4G must be set to this (not DVR)
+#define WEB_MODEL_TYPE_ANF4G   12
+#define WEB_MODEL_TYPE_ATM4G   13
+#define WEB_MODEL_TYPE_UTM4G   14
+
+// NVR UHD
+#define IPX_P4  15
+#define IPX_L4  16
+#define IPX_M4  17
+#define IPX_P4E  18
+#define IPX_M4E  19
+
+/*
+ * FEATURES
+ *
+ * 다음과 같은 기능에 대해 MACRO로 정의하여 모델별로 적용하도록 한다.
+ * 1. 전 모델에 적용되지 않았지만, 진행중인 기능
+ * 2. 테스트 해보아야 할 기능들
+ *
+ * WEB_FEAT_* 로 명칭을 정의한다.
+ *
+ */
+
+/*
+ * 모델별 정의
+ */
+
+#if defined(_IPX_1648P) // IPX PRO 1648
+  #define WEB_MODEL_TYPE  IPX_P
+  #define WEB_NUM_VIDEO_CH      16
+
+  #define WEB_NUM_SENSOR_LO16   2
+  #define WEB_NUM_SENSOR_HI16   16
+  #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16    1
+  #define WEB_NUM_ALARM_HI16    16
+  #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+
+  #define RELAY_ONOFF
+
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_IPX_0824P) // IPX PRO 0824
+  #define WEB_MODEL_TYPE  IPX_P
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+
+  #define RELAY_ONOFF
+
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_SNF_1648) // IPX 1648
+  #define WEB_MODEL_TYPE  IPX_L
+  #define WEB_NUM_VIDEO_CH 16
+
+  // EVENT ALARM
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 16
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 16
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+
+#elif defined(_SNF_0824) // IPX 0824
+  #define WEB_MODEL_TYPE  IPX_L
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_SNF_0424) // IPX 0412
+  #define WEB_MODEL_TYPE  IPX_L
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 4
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_IPX_1648VE3)
+  #define WEB_MODEL_TYPE  IPX_VE
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 16
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 16
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+  #define RELAY_ONOFF
+
+#elif defined(_IPX_0824VE3)
+  #define WEB_MODEL_TYPE  IPX_VE
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+  #define RELAY_ONOFF
+
+#elif defined(_IPX_0412VE3)
+  #define WEB_MODEL_TYPE  IPX_VE
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 4
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+  #define RELAY_ONOFF
+
+  #elif defined(_IPXM_0412)
+    #define WEB_MODEL_TYPE  IPX_VE
+    #define WEB_NUM_VIDEO_CH 4
+
+    #define WEB_NUM_SENSOR_LO16 2
+    #define WEB_NUM_SENSOR_HI16 4
+    #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+    #define WEB_NUM_ALARM_LO16 1
+    #define WEB_NUM_ALARM_HI16 4
+    #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+    #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+    #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+    #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+    #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+    #define DVR_TYPE              DVR_TYPE_NVR
+
+    //USE FEATURE
+    #define WEB_FEAT_USE_TAMPER            0
+    #define WEB_FEAT_USE_PTZPRESET         1
+    #define WEB_FEAT_USE_EMAILJPEG         1
+    #define CALCULATE_REC_FPS     0
+    #define WEB_FEAT_USE_FTP_SETTING
+    #define WEB_FEAT_USE_SMS_SETTING
+    #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+    #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+    #define WEB_FEAT_USE_SEQURINET 1
+
+    #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+    #define WEB_FEAT_USE_NETWORK_SECURITY               1
+    #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+    #define WEB_FEAT_USE_FAKE_VERSION                   1
+    #define WEB_FEAT_USE_PRIVACY_MASK       1
+    #define WEB_FEAT_USE_FIND_PASSWORD        1
+    #define WEB_MAX_PRIV_MASK               10
+    #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+    #define WEB_FEAT_OPENMODE               1
+    #define WEB_FEAT_USE_EMAIL_SERVER       1
+    #define WEB_FEAT_USE_CONTINUOUS_PTZ
+    #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+    #define RELAY_ONOFF
+
+#elif defined(_IPX_0824VE)
+  #define WEB_MODEL_TYPE  IPX_VE
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_IPX_0412VE)
+  #define WEB_MODEL_TYPE  IPX_VE
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 4
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_IPX_1648P3) // IPX PRO 1648
+  #define WEB_MODEL_TYPE  IPX_P
+  #define WEB_NUM_VIDEO_CH      16
+
+  #define WEB_NUM_SENSOR_LO16   2
+  #define WEB_NUM_SENSOR_HI16   16
+  #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16    1
+  #define WEB_NUM_ALARM_HI16    16
+  #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_SELF_DIAGNOSIS         1
+  #define WEB_FEAT_STORAGE_BACKUP         1
+  #define WEB_FEAT_SMART_THRESHOLD       0
+  #define WEB_FEAT_EMAIL_SSL_LOG         1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+  #define RELAY_ONOFF
+
+#elif defined(_IPX_0824P3) // IPX PRO 0824
+  #define WEB_MODEL_TYPE  IPX_P
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_SELF_DIAGNOSIS         1
+  #define WEB_FEAT_STORAGE_BACKUP         1
+  #define WEB_FEAT_SMART_THRESHOLD       0
+  #define WEB_FEAT_EMAIL_SSL_LOG         1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+  #define RELAY_ONOFF
+
+
+
+
+#elif defined(_IPX_0824ECO)
+  #define WEB_MODEL_TYPE  IPX_ECO
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+
+  #define RELAY_ONOFF
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_IPX_0412ECO)
+  #define WEB_MODEL_TYPE  IPX_ECO
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 4
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  0
+  #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+  #define RELAY_ONOFF
+
+#elif defined(_IPX_1648P3ECO) // IPX PRO 1648
+  #define WEB_MODEL_TYPE  IPX_P
+  #define WEB_NUM_VIDEO_CH      16
+
+  #define WEB_NUM_SENSOR_LO16   2
+  #define WEB_NUM_SENSOR_HI16   16
+  #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16    1
+  #define WEB_NUM_ALARM_HI16    16
+  #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define RELAY_ONOFF
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_IPX_0824P3ECO) // IPX PRO 0824
+  #define WEB_MODEL_TYPE  IPX_P
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 2
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 1
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD        1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+  #define WEB_FEAT_OPENMODE               1
+  #define RELAY_ONOFF
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#elif defined(_HDI_0412)
+  #define WEB_MODEL_TYPE  HDI
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_HDI
+  #define HDI_CAMTYPE_MASK      0x000f  // 15:ch16 ~ 0:ch1 || 1:HD, 0:SD
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define CALCULATE_REC_FPS     0
+
+#elif defined(_HDY_0818)
+  #define WEB_MODEL_TYPE  HDI
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE           DVR_TYPE_HDY
+  #define HDI_CAMTYPE_MASK      0x0f  // 15:ch16 ~ 0:ch1 || 1:HD, 0:SD
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+
+#elif defined(_HDY_1618)
+  #define WEB_MODEL_TYPE  HDY
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE           DVR_TYPE_HDY
+  #define HDI_CAMTYPE_MASK      0x00ff  // 15:ch16 ~ 0:ch1 || 1:HD, 0:SD
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+
+#elif defined(_HDS_0806)
+  #define WEB_MODEL_TYPE  HDS
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE           DVR_TYPE_HDY
+  #define HDI_CAMTYPE_MASK      0xff  // 15:ch16 ~ 0:ch1 || 1:HD, 0:SD
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+
+#elif defined(_HDS_1609)
+  #define WEB_MODEL_TYPE  HDS
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE           DVR_TYPE_HDY
+  #define HDI_CAMTYPE_MASK      0xffff  // 15:ch16 ~ 0:ch1 || 1:HD, 0:SD
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+
+#elif defined(_ANF_1648D)
+  #define WEB_MODEL_TYPE  ANF
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 16
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            1
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     0
+
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+
+#elif defined(_ATM_1648D)
+  #define WEB_MODEL_TYPE  ATM
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            1
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+
+#elif defined(_ANF_0824D)
+  #define WEB_MODEL_TYPE  ANF
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 4
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            1
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+
+#elif defined(_ATM_0824D)
+  #define WEB_MODEL_TYPE  ATM
+  #define WEB_NUM_VIDEO_CH      8
+
+  #define WEB_NUM_SENSOR_LO16   0
+  #define WEB_NUM_SENSOR_HI16   4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16    0
+  #define WEB_NUM_ALARM_HI16    2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+
+  //USE FEATURE
+  #define WEB_FEAT_USE_TAMPER            1
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         0
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+
+// ATM3G
+#elif defined(_ANF_0824D)
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 4
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   1
+
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+// UTM2G
+#elif defined(_UTM_1648D)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 1
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define RELAY_ONOFF
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   0
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_ANF_1648H)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 16
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 16
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_ATM_1648H)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define WEB_FEAT_USE_TAMPER   1
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_UTM_0824D)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 1
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define RELAY_ONOFF
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   0
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_ANF_0824H)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_ATM_0824H)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_TAMPER   1
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_UTM_0412D)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 1
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_ATM_0412H)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+
+  #define WEB_FEAT_USE_TAMPER   1
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_ANF_0412H) || defined(_ANF_0412H_M)
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define WEB_FEAT_USE_TAMPER   1
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+  #if defined(_ANF_0412H_M)
+    // for supporting mirroring
+  #endif // _ANF_0412H_M mirroring
+
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+
+#elif defined(_HDM_1648D)
+
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 16
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 16
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define RELAY_ONOFF
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+#elif defined(_HDM_0824D)
+
+  #define WEB_MODEL_TYPE  UTM2G
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define RELAY_ONOFF
+
+  #define DVR_TYPE              DVR_TYPE_DVR
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   1
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+
+#elif defined(_ANF4G_0412D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_ANF4G
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_VLOSS_IGNORING_INTERVAL 1
+
+  #if defined(_ANF_0412H_M)
+    // for supporting mirroring
+  #endif // _ANF_0412H_M mirroring
+
+#elif defined(_ANF4G_0824D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_ANF4G
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 8
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define RELAY_ONOFF
+
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   0
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_VLOSS_IGNORING_INTERVAL 1
+
+#elif defined(_ANF4G_1648D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_ANF4G
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 16
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 16
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_TAMPER   0
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_VLOSS_IGNORING_INTERVAL 1
+
+#elif defined(_ATM4G_1648D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_ATM4G
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+#elif defined(_ATM4G_0824D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_ATM4G
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+  #define RELAY_ONOFF
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+#elif defined(_ATM4G_0412D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_ATM4G
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 2
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+
+#elif defined(_UTM4G_1624D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_UTM4G
+  #define WEB_NUM_VIDEO_CH 16
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 8
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 1
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_ANTI_ILLEGAL_USE 1
+#elif defined(_UTM4G_0812D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_UTM4G
+  #define WEB_NUM_VIDEO_CH 8
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 4
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 1
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_ANTI_ILLEGAL_USE 1
+#elif defined(_UTM4G_0406D)
+  #define WEB_MODEL_TYPE  WEB_MODEL_TYPE_UTM4G
+  #define WEB_NUM_VIDEO_CH 4
+
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 0
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 0
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+  #define RELAY_ONOFF
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+
+  #define WEB_FEAT_USE_TAMPER   0
+  #define DVR_TYPE              DVR_TYPE_DVR4G
+  #define MOTIONTYPE            2
+  #define WEB_FEAT_USE_RECSETUP_AUDIOMAPPING
+  #define TESTVER               1
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SYSTEMID_SETTING
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_PTZPRESET        1
+  #define WEB_FEAT_USE_SCM_MSG_RECIVER 1
+  #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+  #define WEB_FEAT_USE_ANTI_ILLEGAL_USE 1
+
+ #elif defined(_IPX_1648P4) // IPX PRO 1648
+   #define WEB_MODEL_TYPE  IPX_P4
+   #define WEB_NUM_VIDEO_CH      16
+
+   #define WEB_NUM_SENSOR_LO16   2
+   #define WEB_NUM_SENSOR_HI16   16
+   #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16    1
+   #define WEB_NUM_ALARM_HI16    16
+   #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+ #elif defined(_IPX_0824P4) // IPX PRO 0824
+   #define WEB_MODEL_TYPE  IPX_P4
+   #define WEB_NUM_VIDEO_CH 8
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 8
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 8
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+
+ #elif defined(_IPX_1648L4)
+   #define WEB_MODEL_TYPE  IPX_L4
+   #define WEB_NUM_VIDEO_CH 16
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 16
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 16
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+ #elif defined(_IPX_0824L4)
+   #define WEB_MODEL_TYPE  IPX_L4
+   #define WEB_NUM_VIDEO_CH 8
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 8
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 8
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+ #elif defined(_IPX_0412M4)
+   #define WEB_MODEL_TYPE  IPX_M4
+   #define WEB_NUM_VIDEO_CH 4
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 4
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_SENSOR_LO16_A 4
+   #define WEB_NUM_SENSOR_LO16_B 2
+   #define WEB_NUM_SENSOR_A (WEB_NUM_SENSOR_LO16_A+WEB_NUM_SENSOR_HI16)
+   #define WEB_NUM_SENSOR_B (WEB_NUM_SENSOR_LO16_B+WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 4
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_ALARM_LO16_A 1
+   #define WEB_NUM_ALARM_LO16_B 1
+   #define WEB_NUM_ALARM_A (WEB_NUM_ALARM_LO16_A + WEB_NUM_ALARM_HI16)
+   #define WEB_NUM_ALARM_B (WEB_NUM_ALARM_LO16_B + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_DVR_A    WEB_NUM_SENSOR_LO16_A
+   #define WEB_NUM_SENSOR_DVR_B    WEB_NUM_SENSOR_LO16_B
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_DVR_A     WEB_NUM_ALARM_LO16_A
+   #define WEB_NUM_ALARM_DVR_B     WEB_NUM_ALARM_LO16_B
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+#elif defined(_IPX_1648M4)
+   #define WEB_MODEL_TYPE  IPX_M4
+   #define WEB_NUM_VIDEO_CH 16
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 8
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_SENSOR_LO16_A 16
+   #define WEB_NUM_SENSOR_LO16_B 2
+   #define WEB_NUM_SENSOR_A (WEB_NUM_SENSOR_LO16_A+WEB_NUM_SENSOR_HI16)
+   #define WEB_NUM_SENSOR_B (WEB_NUM_SENSOR_LO16_B+WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 16
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_ALARM_LO16_A 1
+   #define WEB_NUM_ALARM_LO16_B 1
+   #define WEB_NUM_ALARM_A (WEB_NUM_ALARM_LO16_A + WEB_NUM_ALARM_HI16)
+   #define WEB_NUM_ALARM_B (WEB_NUM_ALARM_LO16_B + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_DVR_A    WEB_NUM_SENSOR_LO16_A
+   #define WEB_NUM_SENSOR_DVR_B    WEB_NUM_SENSOR_LO16_B
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_DVR_A     WEB_NUM_ALARM_LO16_A
+   #define WEB_NUM_ALARM_DVR_B     WEB_NUM_ALARM_LO16_B
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+   #define WEB_SUPPORT_AI 1
+
+#elif defined(_IPX_0824M4)
+   #define WEB_MODEL_TYPE  IPX_M4
+   #define WEB_NUM_VIDEO_CH 8
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 8
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_SENSOR_LO16_A 8
+   #define WEB_NUM_SENSOR_LO16_B 2
+   #define WEB_NUM_SENSOR_A (WEB_NUM_SENSOR_LO16_A+WEB_NUM_SENSOR_HI16)
+   #define WEB_NUM_SENSOR_B (WEB_NUM_SENSOR_LO16_B+WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 8
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_ALARM_LO16_A 1
+   #define WEB_NUM_ALARM_LO16_B 1
+   #define WEB_NUM_ALARM_A (WEB_NUM_ALARM_LO16_A + WEB_NUM_ALARM_HI16)
+   #define WEB_NUM_ALARM_B (WEB_NUM_ALARM_LO16_B + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_DVR_A    WEB_NUM_SENSOR_LO16_A
+   #define WEB_NUM_SENSOR_DVR_B    WEB_NUM_SENSOR_LO16_B
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_DVR_A     WEB_NUM_ALARM_LO16_A
+   #define WEB_NUM_ALARM_DVR_B     WEB_NUM_ALARM_LO16_B
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+ #elif defined(_IPX_0412L4)
+   #define WEB_MODEL_TYPE  IPX_L4
+   #define WEB_NUM_VIDEO_CH 4
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 4
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 4
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+#elif defined(_IPX_32P4E) // IPX PRO 32
+   #define WEB_MODEL_TYPE  IPX_32P4E
+   #define WEB_NUM_VIDEO_CH      32
+
+   #define WEB_NUM_SENSOR_LO16   16
+   #define WEB_NUM_SENSOR_HI16   32
+   #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16    16
+   #define WEB_NUM_ALARM_HI16    32
+   #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+#elif defined(_IPX_1648P4E) // IPX PRO 1648
+   #define WEB_MODEL_TYPE  IPX_P4E
+   #define WEB_NUM_VIDEO_CH      16
+
+   #define WEB_NUM_SENSOR_LO16   2
+   #define WEB_NUM_SENSOR_HI16   16
+   #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16    1
+   #define WEB_NUM_ALARM_HI16    16
+   #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+ #elif defined(_IPX_0824P4E) // IPX PRO 0824
+   #define WEB_MODEL_TYPE  IPX_P4E
+   #define WEB_NUM_VIDEO_CH 8
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 8
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 8
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+ #elif defined(_IPX_1648M4E)
+   #define WEB_MODEL_TYPE  IPX_M4E
+   #define WEB_NUM_VIDEO_CH 16
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 16
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_SENSOR_LO16_A 8
+   #define WEB_NUM_SENSOR_LO16_B 2
+   #define WEB_NUM_SENSOR_A (WEB_NUM_SENSOR_LO16_A+WEB_NUM_SENSOR_HI16)
+   #define WEB_NUM_SENSOR_B (WEB_NUM_SENSOR_LO16_B+WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 16
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_ALARM_LO16_A 1
+   #define WEB_NUM_ALARM_LO16_B 1
+   #define WEB_NUM_ALARM_A (WEB_NUM_ALARM_LO16_A + WEB_NUM_ALARM_HI16)
+   #define WEB_NUM_ALARM_B (WEB_NUM_ALARM_LO16_B + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_DVR_A    WEB_NUM_SENSOR_LO16_A
+   #define WEB_NUM_SENSOR_DVR_B    WEB_NUM_SENSOR_LO16_B
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_DVR_A     WEB_NUM_ALARM_LO16_A
+   #define WEB_NUM_ALARM_DVR_B     WEB_NUM_ALARM_LO16_B
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+   #define WEB_SUPPORT_AI 1
+
+ #elif defined(_IPX_0824M4E)
+   #define WEB_MODEL_TYPE  IPX_M4E
+   #define WEB_NUM_VIDEO_CH 8
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 8
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_SENSOR_LO16_A 8
+   #define WEB_NUM_SENSOR_LO16_B 2
+   #define WEB_NUM_SENSOR_A (WEB_NUM_SENSOR_LO16_A+WEB_NUM_SENSOR_HI16)
+   #define WEB_NUM_SENSOR_B (WEB_NUM_SENSOR_LO16_B+WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 8
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_ALARM_LO16_A 1
+   #define WEB_NUM_ALARM_LO16_B 1
+   #define WEB_NUM_ALARM_A (WEB_NUM_ALARM_LO16_A + WEB_NUM_ALARM_HI16)
+   #define WEB_NUM_ALARM_B (WEB_NUM_ALARM_LO16_B + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_DVR_A    WEB_NUM_SENSOR_LO16_A
+   #define WEB_NUM_SENSOR_DVR_B    WEB_NUM_SENSOR_LO16_B
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_DVR_A     WEB_NUM_ALARM_LO16_A
+   #define WEB_NUM_ALARM_DVR_B     WEB_NUM_ALARM_LO16_B
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+ #elif defined(_IPX_0412M4E)
+   #define WEB_MODEL_TYPE  IPX_M4E
+   #define WEB_NUM_VIDEO_CH 4
+
+   #define WEB_NUM_SENSOR_LO16 2
+   #define WEB_NUM_SENSOR_HI16 4
+   #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_SENSOR_LO16_A 4
+   #define WEB_NUM_SENSOR_LO16_B 2
+   #define WEB_NUM_SENSOR_A (WEB_NUM_SENSOR_LO16_A+WEB_NUM_SENSOR_HI16)
+   #define WEB_NUM_SENSOR_B (WEB_NUM_SENSOR_LO16_B+WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16 1
+   #define WEB_NUM_ALARM_HI16 4
+   #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_ALARM_LO16_A 1
+   #define WEB_NUM_ALARM_LO16_B 1
+   #define WEB_NUM_ALARM_A (WEB_NUM_ALARM_LO16_A + WEB_NUM_ALARM_HI16)
+   #define WEB_NUM_ALARM_B (WEB_NUM_ALARM_LO16_B + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_DVR_A    WEB_NUM_SENSOR_LO16_A
+   #define WEB_NUM_SENSOR_DVR_B    WEB_NUM_SENSOR_LO16_B
+   #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_DVR_A     WEB_NUM_ALARM_LO16_A
+   #define WEB_NUM_ALARM_DVR_B     WEB_NUM_ALARM_LO16_B
+   #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_SMS_SETTING  1
+
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+
+   #define WEB_FEAT_USE_SYSTEM_SECURITY    1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+#elif defined(_IPX_32M4E) // IPX PRO 32
+   #define WEB_MODEL_TYPE  IPX_32M4E
+   #define WEB_NUM_VIDEO_CH      32
+
+   #define WEB_NUM_SENSOR_LO16   8
+   #define WEB_NUM_SENSOR_HI16   32
+   #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16    1
+   #define WEB_NUM_ALARM_HI16    32
+   #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+
+#elif defined(_IPX_32P5) // IPX PRO 32
+   #define WEB_MODEL_TYPE  IPX_32P5
+   #define WEB_NUM_VIDEO_CH      32
+
+   #define WEB_NUM_SENSOR_LO16   16
+   #define WEB_NUM_SENSOR_HI16   32
+   #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16    16
+   #define WEB_NUM_ALARM_HI16    32
+   #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+   #define WEB_FEAT_USE_ZERO_CHANNEL 1
+
+#elif defined(_IPX_32M5) // IPX PRO 32
+   #define WEB_MODEL_TYPE  IPX_32M5
+   #define WEB_NUM_VIDEO_CH      32
+
+   #define WEB_NUM_SENSOR_LO16   16
+   #define WEB_NUM_SENSOR_HI16   32
+   #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+   #define WEB_NUM_ALARM_LO16    1
+   #define WEB_NUM_ALARM_HI16    8
+   #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+   #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+   #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+   #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+   #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+   #define DVR_TYPE              DVR_TYPE_NVR
+
+   //USE FEATURE
+   #define WEB_FEAT_USE_TAMPER            0
+   #define WEB_FEAT_USE_PTZPRESET         1
+   #define WEB_FEAT_USE_EMAILJPEG         1
+   #define WEB_FEAT_USE_FTP_SETTING
+   #define WEB_FEAT_USE_SMS_SETTING
+   #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+   #define WEB_FEAT_USE_SEQURINET 1
+   #define CALCULATE_REC_FPS     0
+   #define WEB_FEAT_USE_NETWORK_FW_UPGRADE             1
+   #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+   #define WEB_FEAT_USE_NETWORK_SECURITY               1
+   #define WEB_FEAT_USE_FAKE_VERSION                   1
+   #define WEB_FEAT_USE_PRIVACY_MASK       1
+   #define WEB_FEAT_USE_FIND_PASSWORD        1
+   #define WEB_MAX_PRIV_MASK               10
+   #define WEB_FEAT_USE_SCM_MSG_RECIVER    1
+   #define WEB_FEAT_SELF_DIAGNOSIS         1
+   #define WEB_FEAT_STORAGE_BACKUP         1
+   #define WEB_FEAT_SMART_THRESHOLD       0
+   #define WEB_FEAT_EMAIL_SSL_LOG         1
+   #define WEB_FEAT_OPENMODE               1
+   #define WEB_FEAT_USE_EMAIL_SERVER       1
+   #define WEB_FEAT_USE_CONTINUOUS_PTZ
+   #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+   #define RELAY_ONOFF
+
+   #define WEB_SUPPORT_AI 1
+   #define WEB_FEAT_USE_ZERO_CHANNEL 1
+
+#else   /**/
+/* WEBRA2 와 함께 Build 되는 경우에는 WEBRA2 를 따라가도록 함 */
+#if !defined(WEBRA1_FOR_WEBRA2)
+  #error "Unknown Product"
+#else // WEBRA1_FOR_WEBRA2
+  #define WEB_MODEL_TYPE  IPX_P
+  #define WEB_NUM_VIDEO_CH      WEBRA_FEATURE_CH
+
+  #define WEB_NUM_SENSOR_LO16   WEBRA_FEATURE_SENSOR_LO16
+  #define WEB_NUM_SENSOR_HI16   WEBRA_FEATURE_SENSOR_HI16
+  #define WEB_NUM_SENSOR        (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_ALARM_LO16    WEBRA_FEATURE_ALARM_LO16
+  #define WEB_NUM_ALARM_HI16    WEBRA_FEATURE_ALARM_HI16
+  #define WEB_NUM_ALARM         (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_SENSOR_DVR    WEB_NUM_SENSOR_LO16
+  #define WEB_NUM_SENSOR_CAM    WEB_NUM_SENSOR_HI16
+
+  #define WEB_NUM_ALARM_DVR     WEB_NUM_ALARM_LO16
+  #define WEB_NUM_ALARM_CAM     WEB_NUM_ALARM_HI16
+
+  #define DVR_TYPE              DVR_TYPE_NVR
+
+  //USE FEATURE // TODO 정리 필요함
+  #define WEB_FEAT_USE_TAMPER            0
+  #define WEB_FEAT_USE_PTZPRESET         1
+  #define WEB_FEAT_USE_EMAILJPEG         1
+  #define WEB_FEAT_USE_FTP_SETTING
+  #define WEB_FEAT_USE_SMS_SETTING
+  #define WEB_FEAT_USE_MOBILE_PUSH_SETTING  1
+  #define WEB_FEAT_USE_SEQURINET 1
+  #define CALCULATE_REC_FPS     0
+  #define WEB_FEAT_USE_SYSTEM_SECURITY                1
+  #define WEB_FEAT_USE_NETWORK_SECURITY               1
+  #define WEB_FEAT_USE_FAKE_VERSION                   1
+  #define WEB_FEAT_USE_PRIVACY_MASK       1
+  #define WEB_FEAT_USE_FIND_PASSWORD      1
+  #define WEB_MAX_PRIV_MASK               10
+  #define WEB_FEAT_OPENMODE               WEBRA_FEATURE_OPENMODE
+  #define WEB_FEAT_USE_EMAIL_SERVER       1
+  #define RELAY_ONOFF
+  #define WEB_FEAT_USE_CONTINUOUS_PTZ
+  #define WEB_FEAT_USE_SEARCH_IP_CONFLICT
+
+#endif // WEBRA1_FOR_WEBRA2
+
+#endif  /**/
+
+#if defined(_SUPPORT_DVR_ALARM_IN_16)
+  #define WEB_NUM_SENSOR_LO16 0
+  #define WEB_NUM_SENSOR_HI16 16
+  #define WEB_NUM_SENSOR (WEB_NUM_SENSOR_LO16 + WEB_NUM_SENSOR_HI16)
+
+  #define WEB_NUM_SENSOR_DVR  WEB_NUM_SENSOR_HI16
+  #define WEB_NUM_SENSOR_CAM  WEB_NUM_SENSOR_LO16
+
+#elif defined(_SUPPORT_DVR_ALARM_IN_8)
+#elif defined(_SUPPORT_DVR_ALARM_IN_4)
+#elif defined(_SUPPORT_DVR_ALARM_IN_2)
+#elif defined(_SUPPORT_DVR_ALARM_IN_1)
+#endif
+
+#if defined(_SUPPORT_DVR_ALARM_OUT_16)
+  #define WEB_NUM_ALARM_LO16 0
+  #define WEB_NUM_ALARM_HI16 16
+  #define WEB_NUM_ALARM (WEB_NUM_ALARM_LO16 + WEB_NUM_ALARM_HI16)
+
+  #define WEB_NUM_ALARM_DVR   WEB_NUM_ALARM_HI16
+  #define WEB_NUM_ALARM_CAM   WEB_NUM_ALARM_LO16
+
+#elif defined(_SUPPORT_DVR_ALARM_OUT_8)
+#elif defined(_SUPPORT_DVR_ALARM_OUT_4)
+#elif defined(_SUPPORT_DVR_ALARM_OUT_2)
+#elif defined(_SUPPORT_DVR_ALARM_OUT_1)
+#endif
+
+#if defined(_SUPPORT_RELAY_ALARM_OUT_16)
+#elif defined(_SUPPORT_RELAY_ALARM_OUT_8)
+#elif defined(_SUPPORT_RELAY_ALARM_OUT_4)
+#elif defined(_SUPPORT_RELAY_ALARM_OUT_2)
+#elif defined(_SUPPORT_RELAY_ALARM_OUT_1)
+#endif
+
+//////////////////////////////////////////////////
+/////// for WebRA2 ///////////////////////////////
+//////////////////////////////////////////////////
+
+#if defined(WEBRA1_FOR_WEBRA2)
+#undef WEB_FEAT_USE_SCM_MSG_RECIVER
+#define WEB_FEAT_USE_SCM_MSG_RECIVER 0
+
+#define WEBBASE_NOT_USE_WEBSERVER
+#endif // defined(WEBRA1_FOR_WEBRA2)
+
+//////////////////////////////////////////////////
+//////////// Request Field Id ////////////////////
+//////////////////////////////////////////////////
+typedef enum _WEBBASE_FIELD_NAME_E {
+  WEBBASE_FIELD_CAM_SAVE,
+  WEBBASE_FIELD_DISP_SAVE,
+  WEBBASE_FIELD_AUDIO_SAVE,
+  WEBBASE_FIELD_SYS_SAVE,
+  WEBBASE_FIELD_ALARM_SAVE,
+  WEBBASE_FIELD_ACT_SAVE,
+  WEBBASE_FIELD_USR_SAVE,
+  WEBBASE_FIELD_NET_SAVE,
+  WEBBASE_FIELD_STORAGE_SAVE,
+  WEBBASE_FIELD_REC_SAVE,
+  WEBBASE_FIELD_LOGIN,
+  WEBBASE_FIELD_DVR_LEDON,
+  WEBBASE_FIELD_GET_CAMTITLE,
+  WEBBASE_FIELD_SET_CAMTITLE,
+  WEBBASE_FIELD_SET_CAMTITLE_EACH,
+  WEBBASE_FIELD_GET_CAMPROFILE,
+  WEBBASE_FIELD_GET_CAM_MOTION_PROFILE,
+  WEBBASE_FIELD_GET_CAM_PRIVMASK_PROFILE,
+  WEBBASE_FIELD_GET_CAMTYPE,
+  WEBBASE_FIELD_SET_CAMTYPE,
+  WEBBASE_FIELD_GET_CAMADVANCED,
+  WEBBASE_FIELD_SET_CAMADVANCED,
+  WEBBASE_FIELD_GET_IPCAMINFORMATION,
+  WEBBASE_FIELD_GET_CAMCOMPATIBILITY_IMAGE,
+  WEBBASE_FIELD_GET_CAMCOMPATIBILITY_EXPOSURE,
+  WEBBASE_FIELD_GET_CAMCOMPATIBILITY_FOCUS,
+  WEBBASE_FIELD_GET_CAMCOMPATIBILITY_COPY_SETTING_INFO,
+  WEBBASE_FIELD_SET_CAMCOMPATIBILITY,
+  WEBBASE_FIELD_SET_CAMCOMPATIBILITY_BUTTON_CMD,
+  WEBBASE_FIELD_GET_CAM_PTZPRESET,
+  WEBBASE_FIELD_SET_CAM_PTZPRESET,
+  WEBBASE_FIELD_GET_CAM_TAMPER_DETECTION,
+  WEBBASE_FIELD_SET_CAM_TAMPER_DETECTION,
+  WEBBASE_FIELD_GET_CAMDMVA,
+  WEBBASE_FIELD_SET_CAMDMVA,
+  WEBBASE_FIELD_SET_VCARESET,
+  WEBBASE_FIELD_GET_VA_CAM_LIST,
+  WEBBASE_FIELD_GET_ANALYTICS_CONFIG,
+
+  WEBBASE_FIELD_SET_CAM_INSTALLMODE,
+  WEBBASE_FIELD_GET_CAM_INSTALLMODE,
+
+  WEBBASE_FIELD_GET_CAM_OPENMODE,
+  WEBBASE_FIELD_SET_CAM_OPENMODE,
+  WEBBASE_FIELD_GET_CAM_OPENMODE_CH_LIST,
+  WEBBASE_FIELD_GET_CAM_OPENMODE_LIST,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_STOP_STREAMING,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_CANCEL,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_APPLY,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_FINALIZE_INSTALLATION,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_SCAN_CAMERA,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_ADD_DEVICE_MANUAL,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_CHANGE_PASSWORD,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_SET_LOGIN_INFO,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_REQUEST_IP_ASSIGN,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_REQUEST_PORT_ASSIGN,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_SET_PREVIEW,
+  WEBBASE_FIELD_SET_CAM_OPENMODE_SET_CHANNEL,
+  WEBBASE_FIELD_GET_CAM_OPENMODE_PING_TEST,
+
+  WEBBASE_FIELD_GET_ANALOGTYPE,
+
+  WEBBASE_FIELD_GET_COVERT,
+  WEBBASE_FIELD_SET_COVERT,
+  WEBBASE_FIELD_GET_AUDIO,
+  WEBBASE_FIELD_SET_AUDIO,
+  WEBBASE_FIELD_GET_CAMIMAGE,
+  WEBBASE_FIELD_SET_CAMIMAGE,
+  WEBBASE_FIELD_GET_PTZ,
+  WEBBASE_FIELD_SET_PTZ,
+  WEBBASE_FIELD_SET_MOTION,
+  WEBBASE_FIELD_GET_MOTION,
+  WEBBASE_FIELD_SET_MOTION_ACT,
+  WEBBASE_FIELD_GET_MOTION_ACT,
+  WEBBASE_FIELD_SET_MOTION_DVR,
+  WEBBASE_FIELD_GET_MOTION_DVR,
+  WEBBASE_FIELD_SET_MOTION_DVR_ACT,
+  WEBBASE_FIELD_GET_MOTION_DVR_ACT,
+  WEBBASE_FIELD_GET_CAM_PRIVMASK_ACT,
+  WEBBASE_FIELD_SET_CAM_PRIVMASK_ACT,
+  WEBBASE_FIELD_GET_CAM_PRIVMASK,
+  WEBBASE_FIELD_SET_CAM_PRIVMASK,
+  WEBBASE_FIELD_GET_OSD,
+  WEBBASE_FIELD_SET_OSD,
+  WEBBASE_FIELD_GET_MONITOR,
+  WEBBASE_FIELD_SET_MONITOR,
+  WEBBASE_FIELD_GET_SOUND_AUDIO,
+  WEBBASE_FIELD_SET_SOUND_AUDIO,
+  WEBBASE_FIELD_SET_SYSTEM_DATETIME_SYNC,
+  WEBBASE_FIELD_SET_SYSTEM_DATETIME,
+  WEBBASE_FIELD_GET_SYSTEM_DATETIME,
+  WEBBASE_FIELD_SET_SYSTEM_CHANGE_TIME,
+  WEBBASE_FIELD_SET_SYSTEM_BUTTON_CMD,
+  WEBBASE_FIELD_SET_SYSTEM_MANAGE_SAVE,
+  WEBBASE_FIELD_SET_SYSTEM_MANAGE_LOAD,
+  WEBBASE_FIELD_SET_SYSTEM_DBFILE,
+  WEBBASE_FIELD_GET_SYSTEM_DBFILE,
+  WEBBASE_FIELD_SET_SYSTEM_MANAGE,
+  WEBBASE_FIELD_GET_SYSTEM_MANAGE,
+  WEBBASE_FIELD_RESTART,
+  WEBBASE_FIELD_SET_VERIFY_FW_URL,
+  WEBBASE_FIELD_SET_NETWORK_FW_UPDATE,
+  WEBBASE_FIELD_GET_NAND_FWUP_RATE,
+  WEBBASE_FIELD_SET_SYSTEM_INFO_SAVE,
+  WEBBASE_FIELD_SET_SYSTEM_INFO_LOAD,
+  WEBBASE_FIELD_SET_SYSTEM_INFO,
+  WEBBASE_FIELD_GET_SYSTEM_INFO,
+  WEBBASE_FIELD_GET_SYSTEM_STATUS,
+  WEBBASE_FIELD_SET_SYSTEM_CONTROLDEV,
+  WEBBASE_FIELD_GET_SYSTEM_CONTROLDEV,
+  WEBBASE_FIELD_GET_SYSTEM_HEALTH,
+  WEBBASE_FIELD_GET_SYSTEM_PROC,
+  WEBBASE_FIELD_GET_SYSTEM_SECURITY,
+  WEBBASE_FIELD_SET_SYSTEM_SECURITY,
+  WEBBASE_FIELD_GET_DISK_INFO,
+  WEBBASE_FIELD_GET_DISK_SMART,
+  WEBBASE_FIELD_GET_DISK_SMART_RAW,
+  WEBBASE_FIELD_GET_STORAGE_DISKINFO,
+  WEBBASE_FIELD_GET_STORAGE_DISKOP,
+  WEBBASE_FIELD_SET_STORAGE_DISKOP,
+  WEBBASE_FIELD_SET_STORAGE_BUTTON_CMD,
+  WEBBASE_FIELD_GET_STORAGE_SMART,
+  WEBBASE_FIELD_SET_EVENT_ALARM_OUTPUT,
+  WEBBASE_FIELD_GET_EVENT_ALARM_OUTPUT,
+  WEBBASE_FIELD_SET_EVENT_NOTIFI,
+  WEBBASE_FIELD_GET_EVENT_NOTIFI,
+  WEBBASE_FIELD_TEST_EVENT_FTP,
+  WEBBASE_FIELD_TEST_EVENT_SMS,
+  WEBBASE_FIELD_SET_EVENT_ALARM_SENSOR,
+  WEBBASE_FIELD_GET_EVENT_ALARM_SENSOR,
+  WEBBASE_FIELD_SET_EVENT_MOTION,
+  WEBBASE_FIELD_GET_EVENT_MOTION,
+  WEBBASE_FIELD_SET_EVENT_VLOSS,
+  WEBBASE_FIELD_GET_EVENT_VLOSS,
+  WEBBASE_FIELD_SET_EVENT_VCA,
+  WEBBASE_FIELD_GET_EVENT_VCA,
+  WEBBASE_FIELD_SET_EVENT_TAMPER,
+  WEBBASE_FIELD_GET_EVENT_TAMPER,
+  WEBBASE_FIELD_SET_EVENT_SYSTEM,
+  WEBBASE_FIELD_GET_EVENT_SYSTEM,
+  WEBBASE_FIELD_SET_USR_MANAGE,
+  WEBBASE_FIELD_GET_USR_MANAGE,
+  WEBBASE_FIELD_SET_USR_AUTH,
+  WEBBASE_FIELD_SET_USR_NEW_PASSWORD,
+  WEBBASE_FIELD_GET_USR_ADMIN_PASSWORD,
+  WEBBASE_FIELD_SET_USR_LOGOUT,
+  WEBBASE_FIELD_GET_USR_LOGOUT,
+  WEBBASE_FIELD_SET_NET_IPSETUP,
+  WEBBASE_FIELD_GET_NET_IPSETUP,
+  WEBBASE_FIELD_SET_NET_BUTTON_CMD,
+  WEBBASE_FIELD_SET_NET_EMAIL,
+  WEBBASE_FIELD_GET_NET_EMAIL,
+  WEBBASE_FIELD_SET_NET_EMAIL_TEST,
+  WEBBASE_FIELD_GET_NET_SECURITY,
+  WEBBASE_FIELD_SET_NET_SECURITY,
+  WEBBASE_FIELD_SET_NET_NAC_CERT_UPLOAD,
+  WEBBASE_FIELD_SET_NET_NAC_CERT_DELETE,
+  WEBBASE_FIELD_SET_NET_NAC_CERT_CANCEL,
+  WEBBASE_FIELD_GET_NET_NAC_CERT_INFO,
+  WEBBASE_FIELD_SET_NET_NAC,
+  WEBBASE_FIELD_GET_NET_NAC,
+  WEBBASE_FIELD_SET_NET_DDNS,
+  WEBBASE_FIELD_GET_NET_DDNS,
+  WEBBASE_FIELD_SET_NET_DDNS_STATUS,
+  WEBBASE_FIELD_GET_NET_SNMP,
+  WEBBASE_FIELD_SET_NET_SNMP,
+  WEBBASE_FIELD_SET_RECORD_OPERATION,
+  WEBBASE_FIELD_GET_RECORD_OPERATION,
+  WEBBASE_FIELD_SET_RECORD_PANIC,
+  WEBBASE_FIELD_GET_RECORD_PANIC,
+  WEBBASE_FIELD_SET_RECORD_ALARM_DAY,
+  WEBBASE_FIELD_SET_RECORD_ALARM_WEEKLY,
+  WEBBASE_FIELD_GET_RECORD_ALARM,
+  WEBBASE_FIELD_SET_RECORD_ALARM_ACTDAY,
+  WEBBASE_FIELD_SET_RECORD_ALARM_ACTWEEKLY,
+  WEBBASE_FIELD_GET_RECORD_ALARM_ACT,
+  WEBBASE_FIELD_SET_RECORD_CONTINUOUS_DAY,
+  WEBBASE_FIELD_SET_RECORD_CONTINUOUS_WEEKLY,
+  WEBBASE_FIELD_GET_RECORD_CONTINUOUS,
+  WEBBASE_FIELD_SET_RECORD_MOTION_DAY,
+  WEBBASE_FIELD_SET_RECORD_MOTION_WEEKLY,
+  WEBBASE_FIELD_GET_RECORD_MOTION,
+  WEBBASE_FIELD_SET_RECORD_MOTION_ACTDAY,
+  WEBBASE_FIELD_SET_RECORD_MOTION_ACTWEEKLY,
+  WEBBASE_FIELD_GET_RECORD_MOTION_ACT,
+  WEBBASE_FIELD_SET_RECORD_AUDIO_MAPPING,
+  WEBBASE_FIELD_GET_RECORD_AUDIO_MAPPING,
+  WEBBASE_FIELD_SET_RECORD_NET_STREAMING,
+  WEBBASE_FIELD_GET_RECORD_NET_STREAMING,
+  WEBBASE_FIELD_SET_SEARCH_SEARCHBYTIME,
+  WEBBASE_FIELD_GET_SEARCH_SEARCHBYTIME,
+  WEBBASE_FIELD_SET_SEARCH_SEARCHBYEVENT,
+  WEBBASE_FIELD_GET_SEARCH_SEARCHBYEVENT,
+  WEBBASE_FIELD_GET_SEARCH_SEARCHBYEVENT_DST,
+  WEBBASE_FIELD_SET_SEARCH_TEXT,
+  WEBBASE_FIELD_GET_LIVE_STATUS,
+  WEBBASE_FIELD_SET_LIVE_PTZ,
+  WEBBASE_FIELD_GET_LIVE_LOG,
+  WEBBASE_FIELD_GET_USER_COVERT,
+  WEBBASE_FIELD_GET_DMVA_INFO,
+  WEBBASE_FIELD_AUTH_FAIL,
+  WEBBASE_FIELD_GET_SCM_MSG,
+  WEBBASE_FIELD_GET_SYSTEM_MACADDRESS,
+  WEBBASE_FIELD_GET_USR_LOGIN_INFO,
+  WEBBASE_FIELD_GET_USR_AUTH,
+  WEBBASE_FIELD_SETUP_SAVE_FAIL,
+  WEBBASE_FIELD_ARCH_SAVE_FAIL,
+
+  WEBBASE_FIELD_NOT_LIVE_SAVE_FAIL,
+
+  WEBBASE_FIELD_CHECK_PASSWORD_FAIL,
+  WEBBASE_FIELD_CHECK_INIT_PASSWORD_FAIL,
+  WEBBASE_FIELD_DEVICE_NOT_READY_FAIL,
+
+  WEBBASE_FIELD_GET_JPEG,
+  WEBBASE_FIELD_SET_SEARCH_SEARCHBYTIME2,
+  WEBBASE_FIELD_SET_SEARCH_SEARCHBYEVENT2,
+  WEBBASE_FIELD_GET_SEARCH_EVENT_VA,
+  WEBBASE_FIELD_GET_SEARCH_EVENT_AI,
+  WEBBASE_FIELD_GET_SEARCH_EVENT_AI2,
+  WEBBASE_FIELD_GET_SEARCH_AI_GROUP,
+  WEBBASE_FIELD_GET_JPEG_RAW,
+  WEBBASE_FIELD_GET_JPEG_FROM_STREAM,
+  WEBBASE_FIELD_GET_JPEG_RAW_FROM_PLAYBACK,
+  WEBBASE_FIELD_GET_JPEG_FROM_PLAYBACK_STREAM,
+  WEBBASE_FIELD_GET_THUMBNAIL,
+  WEBBASE_FIELD_GET_VAXML_RAW,
+  WEBBASE_FIELD_SET_VAXML_RAW,
+  WEBBASE_FIELD_SET_LIVE_ALARM,
+  WEBBASE_FIELD_SET_LIVE_ALARM_MASK,
+  WEBBASE_FIELD_GET_LOGIN_PASSWORD,
+  WEBBASE_FIELD_GET_SYSTEM_DATETIME_TZINFO,
+  WEBBASE_FIELD_GET_SYSTEM_DATETIME_TZINFO_RAW,
+  WEBBASE_FIELD_GET_DISPLAY_SEQUENCE,
+  WEBBASE_FIELD_GET_SMARTLOG,
+  WEBBASE_FIELD_GET_NANDLOG,
+  WEBBASE_FIELD_GET_LOG,
+  WEBBASE_FIELD_GET_COVERT_TITLE,
+  WEBBASE_FIELD_GET_API2,
+  WEBBASE_FIELD_SET_API2,
+
+  WEBBASE_FIELD_GET_SYSTEM_RESOLUTION,
+  WEBBASE_FIELD_GET_LOOP,
+  WEBBASE_FIELD_SET_LOOP,
+  WEBBASE_FIELD_GET_PTZ_SUPPORT,
+
+  WEBBASE_FIELD_GET_SYSNAME,
+  WEBBASE_FIELD_SET_RESTART,
+  WEBBASE_FIELD_SET_POE_CONTROL,
+  WEBBASE_FIELD_GET_POE_CONTROL,
+  WEBBASE_FIELD_GET_AUXILIARY_SUPPORT,
+  WEBBASE_FIELD_GET_AUXILIARY_CMD_SEARCH,
+  WEBBASE_FIELD_SET_AUXILIARY_CMD_SEND,
+
+  WEBBASE_FIELD_GET_IPEXPRESS_INFO,
+
+  WEBBASE_FIELD_GET_SEQURINET_ENABLED,
+  WEBBASE_FIELD_SET_SEQURINET_ENABLED,
+
+#if WEB_FEAT_USE_FIND_PASSWORD == 1
+  WEBBASE_FIELD_RECOVERY_GET_USER_LIST,     // auth free
+  WEBBASE_FIELD_RECOVERY_AUTH_USER,         // auth free
+  WEBBASE_FIELD_RECOVERY_SEND_AUTH_CODE,    // auth free
+  WEBBASE_FIELD_RECOVERY_INPUT_AUTH_CODE,   // auth free
+  WEBBASE_FIELD_RECOVERY_SET_NEW_PASSWORD,  // auth free
+#endif
+
+  WEBBASE_FIELD_SET_LIVE_RELAY, //RELAY TOGGLE
+  WEBBASE_FIELD_SET_CHANGE_PASSWORD, //LIVE PASSWORD CHANGE
+  WEBBASE_FIELD_GET_RENEWCHECK,
+  WEBBASE_FIELD_CHECK_CHANGE_PASSWORD,
+  WEBBASE_FIELD_GET_PASSWORD,
+
+  WEBBASE_FIELD_SET_LIVE_PANIC, //PANIC RECORDING TOGGLE
+  WEBBASE_FIELD_GET_CAPABILITY,
+  WEBBASE_FIELD_GET_VIDEO_STATUS,
+  WEBBASE_FIELD_SET_DISPLAY,
+  WEBBASE_FIELD_SET_EVENT_LOG,
+  WEBBASE_FIELD_SET_ALARM_INPUT_TRIGGER,
+  WEBBASE_FIELD_GET_ALARM_RECORDING_STATUS,
+  WEBBASE_FIELD_SET_ALARM_RECORDING_TRIGGER,
+  WEBBASE_FIELD_GET_PANIC_RECORDING_STATUS,
+  WEBBASE_FIELD_SET_PANIC_RECORDING_TRIGGER,
+
+  WEBBASE_FIELD_SET_SEARCH_DVA,
+  WEBBASE_FIELD_GET_SETUP_SYSTEM_LICENSE,
+  WEBBASE_FIELD_GET_SETUP_SYSTEM_LICENSE_CAM,
+  WEBBASE_FIELD_SET_SETUP_SYSTEM_LICENSE,
+  WEBBASE_FIELD_GET_SETUP_AI,
+
+  WEBBASE_FIELD_SET_AI_DETECT_IMAGE,
+  WEBBASE_FIELD_GET_SEARCH_AI_EVENT_LIST,
+  WEBBASE_FIELD_GET_SEARCH_FILTER_LIST,
+
+  WEBBASE_FIELD_GET_SETUP_AI_EXT_RULE,
+  WEBBASE_FIELD_GET_DIRECT_CONFIGURE,
+  WEBBASE_FIELD_SET_DIRECT_CONFIGURE,
+  WEBBASE_FIELD_GET_SEARCH_AI,
+  
+  WEBBASE_FIELD_NR,
+} WEBBASE_FIELD_NAME_E;
+
+//////////////////////////////////////////////////
+// WEBBASE_SCM_MSG struct
+//
+#define SCM_MSG_TTL 10
+#define MAX_SCM_MSG_INDEX 1000
+#define MAX_SCM_MSG_LIST_SIZE 50
+#define MAX_SCM_MSG_DATA_SIZE 2000
+#define MAX_WEB_NUM_VIDEO_CH 64
+
+typedef struct _WEB_SCM_MSG_T {
+  int index;
+  int msgid; // defined in [NFDVR/src/nfgui/iux_msg.h]
+  int param;
+  int dyn_data;
+  char data[MAX_SCM_MSG_DATA_SIZE];
+  // how to transfer (void* data) to web?
+} WEB_SCM_MSG;
+
+typedef struct _WEB_SCM_MSG_LIST_T {
+  int count;
+  WEB_SCM_MSG msg[MAX_SCM_MSG_LIST_SIZE];
+} WEB_SCM_MSG_LIST;
+//////////////////////////////////////////////////
+//////////// Protocol between host <-> fcgi //////
+//////////////////////////////////////////////////
+#define MAX_LOG_CNT 128
+
+typedef struct _API2_REQUEST_T {
+  gchar menu[33];
+  int  p1;
+  int  p2;
+  gchar  p3[17];
+} API2_REQUEST;
+
+typedef struct _JPEG_REQUEST_T {
+  gint ch;
+  gint q;
+  gint stream;
+} JPEG_REQUEST;
+
+typedef struct _JPEG_REQUEST_FROM_PLAYBACK_T {
+  gint ch;
+  gint quality;
+  gint s_time;
+  gint s_msec;
+  gint stream;
+} JPEG_REQUEST_FROM_PLAYBACK;
+
+typedef struct _THUMBNAIL_REQUEST_T {
+  gint ch;
+  guint timestamp;
+} THUMBNAIL_REQUEST;
+
+typedef struct _XML_REQUEST_T {
+  gint ch;
+  gboolean ext;
+} XML_REQUEST;
+
+typedef struct _WEBBASE_LOG_REQ_T {
+  char    menu[33];
+  char    p1[33];
+  char    p2[33];
+  char    p3[33];
+} WEBBASE_LOG_REQ;
+
+/*----------------*/
+/* OPENMODE start */
+// defined as enum in nf_api_openmode.h
+//
+typedef struct _WEBBASE_OpenmodeDeviceListInfo WEBBASE_OpenmodeDeviceListInfo;
+struct _WEBBASE_OpenmodeDeviceListInfo
+{
+  gint assigned_cnt;
+  gint entry_cnt;
+  gint recognized_cnt;
+  gint setup_needed_cnt;
+
+  gint reserved;
+};
+
+typedef struct _WEBBASE_OpenmodeCamInfo WEBBASE_OpenmodeCamInfo;
+struct _WEBBASE_OpenmodeCamInfo {
+  gint index;
+  gint state;
+
+  gint ch;
+  guint xid;
+
+  gchar hostname[256];
+  gchar gwstr[16];
+  gchar maskstr[16];
+  gchar dns1str[16];
+  gchar dns2str[16];
+
+  gint is_dhcp;
+  guint ipaddr;
+  guint gw;
+  guint mask;
+  guint dns1;
+  guint dns2;
+  gint http_port;
+  gint rtsp_port;
+  guchar macaddr[8];
+
+  gchar model[64];
+  gchar model_std[64];
+  gchar firmware_version[64];
+  gchar firmware_version2[64];
+  gchar vendor[64];
+  gchar sdkver[64];
+
+  gchar tail[256];
+  gchar media_xaddr[256];
+  gchar token[64];
+
+  gchar u[64];
+  gchar p[64];
+
+  gint auth;
+  gint use_ssl;
+  gchar u_done[64];
+  gchar p_done[64];
+
+  gchar preview_rtsp[256];
+}; // _NFOpenmodeCamInfo
+
+
+typedef struct _WEBBASE_OpenmodeDeviceList WEBBASE_OpenmodeDeviceList;
+struct _WEBBASE_OpenmodeDeviceList {
+  WEBBASE_OpenmodeDeviceListInfo listinfo;
+  WEBBASE_OpenmodeCamInfo *camInfo;
+};
+
+typedef struct _WEB_CAMERA_OPENMODE_API_PARAM_T {
+  gint  index;
+  gint  ch;
+  gchar host[256];
+  gint  port;
+  gchar p[64];
+  gchar u[64];
+  gint  result;
+} WEB_CAMERA_OPENMODE_API_PARAM;
+
+typedef struct _WEB_CAMERA_OPENMODE_NETWORK_INFO_T {
+  gint  index;
+
+  gint  is_dhcp;
+  gchar ipaddr[16];
+  gchar mask[16];
+  gchar gw[16];
+  gchar dns1[16];
+  gchar dns2[16];
+} WEB_CAMERA_OPENMODE_NETWORK_INFO;
+
+typedef struct _WEB_CAMERA_OPENMODE_PORT_INFO_T {
+  gint  index;
+
+  gint http_port;
+  gint rtsp_port;
+} WEB_CAMERA_OPENMODE_PORT_INFO;
+
+typedef struct _WEB_CAMERA_OPENMODE_T {
+  gchar id[64];
+  gchar pwd[64];
+  gchar hostname[64];
+  guint http_port;
+} WEB_CAMERA_OPENMODE;
+
+typedef struct _WEB_PING_TEST_T {
+  char data[4096 + 1];
+} WEB_PING_TEST;
+
+typedef struct _WEB_CAMERA_OPENMODE_SEARCH_SORT_T {
+  int   key;
+  int   direction;
+  int   result;
+} WEB_CAMERA_OPENMODE_SEARCH_SORT;
+
+/*----------------*/
+/* OPENMODE end   */
+/*----------------*/
+
+typedef struct _WEB_PTZ_SUPPORT_T {
+  gint ptz_supp[MAX_WEB_NUM_VIDEO_CH];
+  gint preset_supp[MAX_WEB_NUM_VIDEO_CH];
+  gint zoom_supp[MAX_WEB_NUM_VIDEO_CH];
+  gint focus_supp[MAX_WEB_NUM_VIDEO_CH];
+  gint iris_supp[MAX_WEB_NUM_VIDEO_CH];
+  gint onepush_supp[MAX_WEB_NUM_VIDEO_CH];
+  gint calibration_supp[MAX_WEB_NUM_VIDEO_CH];
+  gint home_supp[MAX_WEB_NUM_VIDEO_CH];
+} WEB_PTZ_SUPPORT;
+
+typedef struct _WEBBASE_CAMTITLE_T
+{
+  gchar title[MAX_WEB_NUM_VIDEO_CH][50+4];
+
+  gboolean cam_usenum;
+} WEBBASE_CAMTITLE;
+
+typedef struct _WEBBASE_CAMTITLE_EACH_T
+{
+  guint channel;
+  gchar title[50+4];
+} WEBBASE_CAMTITLE_EACH;
+
+typedef struct _WEBBASE_CAMIMAGE_T
+{
+  gint support;
+  unsigned char brightness;
+  unsigned char contrast;
+  unsigned char tint;
+  unsigned char color;
+} WEBBASE_CAMIMAGE;
+
+typedef struct _WEBBASE_CAMCOVERT_T {
+  gboolean cv_admin;
+  gboolean cv_manager;
+  gboolean cv_user;
+  gboolean cv_logoff;
+
+  gboolean covert;
+
+  gboolean cvt_disp;
+} WEBBASE_CAMCOVERT;
+
+typedef struct _WEBBASE_ANALOGTYPE_T {
+  unsigned int analogtype;
+} WEBBASE_ANALOGTYPE;
+
+typedef struct _WEBBASE_CAMTYPE_T {
+    unsigned int type;
+} WEBBASE_CAMTYPE;
+
+typedef enum _WEBBASE_CAM_ADV_BTN_CMD_E {
+  WEBBASE_CAM_ADV_BTN_CMD_ZOOM_WIDE = 1,
+  WEBBASE_CAM_ADV_BTN_CMD_ZOOM_TELE,
+  WEBBASE_CAM_ADV_BTN_CMD_FOCUS_NEAR,
+  WEBBASE_CAM_ADV_BTN_CMD_FOCUS_FAR,
+  WEBBASE_CAM_ADV_BTN_CMD_ONEPUSH,
+  WEBBASE_CAM_ADV_BTN_CMD_HOME,
+  WEBBASE_CAM_ADV_BTN_CMD_STOP,
+
+} WEBBASE_CAM_ADV_BTN_CMD_E;
+
+typedef enum _WEBBASE_CAM_COMPATIBILITY_BTN_CMD_RTN_E {
+  // for flag
+  BTN_CMD_FLAG_IN_ACTION_NONE = 0,
+  BTN_CMD_FLAG_IN_ACTION_HOME,
+  BTN_CMD_FLAG_IN_ACTION_ONEPUSH,
+  BTN_CMD_FLAG_IN_ACTION_FOCUSING,
+
+  // for state
+  BTN_CMD_STATE_CMD_READY = 0,
+  BTN_CMD_STATE_CMD_SUCCESS,
+  BTN_CMD_STATE_CMD_BEGIN,
+  BTN_CMD_STATE_CMD_PENDING,
+  BTN_CMD_STATE_CMD_FAILED_REQ,
+  BTN_CMD_STATE_CMD_TIMEOUT,
+
+  BTN_CMD_STATE_HOME_STATUS_END_SUCCESS = 1,
+  BTN_CMD_STATE_HOME_STATUS_BEGIN,
+  BTN_CMD_STATE_HOME_STATUS_PENDING,
+  BTN_CMD_STATE_HOME_STATUS_FAILED_REQ,
+  BTN_CMD_STATE_HOME_STATUS_TIMEOUT,
+
+  BTN_CMD_STATE_ONEPUSH_STATUS_END_SUCCESS = 1,
+  BTN_CMD_STATE_ONEPUSH_STATUS_BEGIN,
+  BTN_CMD_STATE_ONEPUSH_STATUS_PENDING,
+  BTN_CMD_STATE_ONEPUSH_STATUS_FAILED_REQ,
+  BTN_CMD_STATE_ONEPUSH_STATUS_TIMEOUT
+}WEBBASE_CAM_COMPATIBILITY_BTN_CMD_RTN_E;
+
+typedef struct _WEBBASE_CAM_ADVANCED_T {
+  char ch;
+  char flag;
+
+  // image property control
+  gint sharpness;
+  gint rotate;
+  gint step;
+
+  // exposure control
+  gint exposure_mode;
+  gint agc_gain;
+  gint eshutter_speed;
+  gint slow_shutter;
+  gint max_agc;
+  gint iris_control;
+  gint blc_control;
+  gint day_night_mode;
+  gint day_night_mode_sec;
+
+  // white balance control
+  gint wb_mode;
+  gint mwb_mode;
+
+  // button control
+  gint cam_adv_btn_cmd;
+} WEBBASE_CAM_ADVANCED;
+
+typedef struct _WEBBASE_CAM_PTZPRESET_T {
+  char ch;
+  char pcnt;
+
+  guint number[16];
+  char name[16][64+4];
+
+} WEBBASE_CAM_PTZPRESET;
+
+typedef struct _WEBBASE_IPCAM_INFORMATION_VALUE_T {
+  guint category;
+  guint category_high;
+  gint value;
+  gint min;
+  gint max;
+  guint dependent_category;
+  guint dependent_category_high;
+  gint difference;
+} WEBBASE_IPCAM_INFORMATION_VALUE;
+
+typedef struct _WEBBASE_IPCAM_INFORMATION_OPTION_T {
+  gint index;
+  guint category;
+  guint category_high;
+  guint value;
+  gint selected;    // 0: false, 1: true
+  guint dependent_category;
+  guint dependent_category_high;
+  guint enable_category;
+  guint enable_category_high;
+  guint disable_category;
+  guint disable_category_high;
+  char caption[32];
+} WEBBASE_IPCAM_INFORMATION_OPTION;
+
+typedef struct _WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF_T {
+  guint category;
+  guint category_high;
+  guint value;
+  guint selected; // 0: false, 1: true
+  guint dependent_category;
+  guint dependent_category_high;
+  guint enable_category;
+  guint enable_category_high;
+  guint disable_category;
+  guint disable_category_high;
+  guint visible_category;
+  guint visible_category_high;
+  guint invisible_category;
+  guint invisible_category_high;
+  gchar caption[32];
+} WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF;
+
+typedef struct _WEBBASE_CAM_ADVANCED_IPCAMINFO_T {
+  char ch;
+  char modelname[64];
+  char fwVersion[64];
+  gint support;
+  char rotate_enabled;
+  gint rotate_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION rotate[20];
+
+  char step_enabled;
+  gint step_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION step[20];
+
+  char zoom_btn_enabled;
+  char focus_btn_enabled;
+  char onepush_btn_enabled;
+  char calibration_btn_enabled;
+
+  char sharpness_enabled;
+  WEBBASE_IPCAM_INFORMATION_VALUE sharpness;
+
+  char exposure_enabled;
+  gint exposure_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION exposure[20];
+  WEBBASE_IPCAM_INFORMATION_VALUE agc_gain;
+  WEBBASE_IPCAM_INFORMATION_VALUE eshutter_speed;
+  gint slow_shutter_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION slow_shutter[20];
+  gint max_agc_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION max_agc[20];
+  gint iris_control_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION iris_control[20];
+  gint blc_control_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION blc_control[20];
+  char day_night_mode_enabled;
+  gint day_night_mode_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION day_night_mode[20];
+  gint day_night_mode_sec_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION day_night_mode_sec[20];
+
+  char wb_mode_enabled;
+  gint wb_mode_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION wb_mode[20];
+  gint mwb_mode_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION mwb_mode[20];
+} WEBBASE_CAM_ADVANCED_IPCAMINFO;
+
+// camera compativility
+typedef struct _WEBBASE_CAM_COMPATIBILITY_IMAGE_PROFILE_T {
+  char ch;
+  char model[64];
+  guint onvif_support;
+  guint supported_image;
+  guint supported_image_high;
+
+  WEBBASE_IPCAM_INFORMATION_VALUE brightness;
+  WEBBASE_IPCAM_INFORMATION_VALUE contrast;
+  WEBBASE_IPCAM_INFORMATION_VALUE sharpness;
+  WEBBASE_IPCAM_INFORMATION_VALUE color;
+  WEBBASE_IPCAM_INFORMATION_VALUE tint;
+
+  gint mirror_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF mirror[10];
+
+  gint focus_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF focus[10];
+  WEBBASE_IPCAM_INFORMATION_VALUE defaultspeed;
+  WEBBASE_IPCAM_INFORMATION_VALUE nearlimit;
+  WEBBASE_IPCAM_INFORMATION_VALUE farlimit;
+
+  WEBBASE_IPCAM_INFORMATION_VALUE abposition;
+  WEBBASE_IPCAM_INFORMATION_VALUE abspeed;
+  WEBBASE_IPCAM_INFORMATION_VALUE redistance;
+  WEBBASE_IPCAM_INFORMATION_VALUE respeed;
+  WEBBASE_IPCAM_INFORMATION_VALUE cospeed;
+
+  gint wb_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF wb[10];
+  WEBBASE_IPCAM_INFORMATION_VALUE crgain;
+  WEBBASE_IPCAM_INFORMATION_VALUE cbgain;
+
+  gint mwb_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF mwb[5];
+
+  gint focus_limit_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF focus_limit[10];
+
+  gint stabilizer_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF stabilizer[10];
+
+  gint ir_correction_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF ir_correction[10];
+
+  gint dnn_toggle_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF dnn_toggle[10];
+} WEBBASE_CAM_COMPATIBILITY_IMAGE_PROFILE;
+
+typedef struct _WEBBASE_CAM_COMPATIBILITY_FOCUS_PROFILE_T {
+
+  char ch;
+
+  guint supported_focus;
+  guint tem_comp_mode;
+  guint dnn_comp_mode;
+
+} WEBBASE_CAM_COMPATIBILITY_FOCUS_PROFILE;
+
+typedef struct _WEBBASE_CAM_COMPATIBILITY_EXPOSURE_PROFILE_T {
+  char ch;
+
+  guint supported_exposure;
+  guint supported_exposure_high;
+
+  gint mode_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF mode[10];
+
+  gint priority_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF priority[10];
+
+  gint blc_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF blc[10];
+  WEBBASE_IPCAM_INFORMATION_VALUE blclevel;
+
+  WEBBASE_IPCAM_INFORMATION_VALUE minetime;
+  WEBBASE_IPCAM_INFORMATION_VALUE maxetime;
+  WEBBASE_IPCAM_INFORMATION_VALUE etime;
+  gint slowshutter_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF slowshutter[10];
+
+  WEBBASE_IPCAM_INFORMATION_VALUE mingain;
+  WEBBASE_IPCAM_INFORMATION_VALUE maxgain;
+  WEBBASE_IPCAM_INFORMATION_VALUE gain;
+  gint maxagc_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF maxagc[10];
+
+  WEBBASE_IPCAM_INFORMATION_VALUE miniris;
+  WEBBASE_IPCAM_INFORMATION_VALUE maxiris;
+  WEBBASE_IPCAM_INFORMATION_VALUE iris;
+  gint dc_iris_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF dc_iris[10];
+
+  gint wdr_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF wdr[10];
+  WEBBASE_IPCAM_INFORMATION_VALUE wdrlevel;
+
+  gint dnr_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF dnr[10];
+
+  WEBBASE_IPCAM_INFORMATION_VALUE bottom;
+  WEBBASE_IPCAM_INFORMATION_VALUE top;
+  WEBBASE_IPCAM_INFORMATION_VALUE right;
+  WEBBASE_IPCAM_INFORMATION_VALUE left;
+
+  gint antiflicker_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF antiflicker[10];
+  gint antiflicker_motion_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF antiflicker_motion[10];
+
+
+  gint max_shutter_50_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF max_shutter_50[10];
+  gint max_shutter_60_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF max_shutter_60[10];
+  gint max_shutter_off_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF max_shutter_off[10];
+  gint max_shutter_motion_off_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF max_shutter_motion_off[10];
+
+  gint ircut_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF ircut[10];
+
+  gint ircutm_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF ircutm[10];
+
+  gint dnn_toggle_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF dnn_toggle[10];
+
+  gint adaptive_ir_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF adaptive_ir[10];
+
+  WEBBASE_IPCAM_INFORMATION_VALUE dnn_sense_dton;
+  WEBBASE_IPCAM_INFORMATION_VALUE dnn_sense_ntod;
+
+  gint defog_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF defog[10];
+
+  gint hlc_cnt;
+  WEBBASE_IPCAM_INFORMATION_OPTION_ONVIF hlc[10];
+} WEBBASE_CAM_COMPATIBILITY_EXPOSURE_PROFILE;
+
+typedef struct _WEBBASE_CAM_COMPATIBILITY_SETUP_T {
+  gint ch;
+
+  // image setup
+  gint brightness;
+  gint contrast;
+  gint sharpness;
+  gint color;
+  gint tint;
+
+  gint mirror;
+
+  gint focus;
+  gint defaultspeed;
+  gint nearlimit;
+  gint farlimit;
+  gint abposition;
+  gint abspeed;
+  gint redistance;
+  gint respeed;
+  gint cospeed;
+
+  gint wb;
+  gint crgain;
+  gint cbgain;
+
+  gint mwb;
+
+  gint stabilizer;
+  gint focus_limit;
+  gint ir_correction;
+
+  // exposure setup
+  gint mode;
+  gint priority;
+  gint blc;
+  gint blclevel;
+  gint antiflicker;
+  gint max_shutter;
+
+  gint defog;
+  gint hlc;
+
+  gint minetime;
+  gint maxetime;
+  gint etime;
+  gint slowshutter;
+  gint mingain;
+  gint maxgain;
+  gint gain;
+  gint maxagc;
+  gint miniris;
+  gint maxiris;
+  gint iris;
+  gint dc_iris;
+  gint dnr;
+  gint wdr;
+  gint wdrlevel;
+
+  gint bottom;
+  gint top;
+  gint right;
+  gint left;
+
+  gint ircut;
+
+  gint dnn_toggle;
+
+  gint adaptive_ir;
+
+  gint dnn_sense_dton;
+  gint dnn_sense_ntod;
+
+  gint dnn_comp_mode;
+  gint tem_comp_mode;
+
+} WEBBASE_CAM_COMPATIBILITY_SETUP;
+
+typedef struct _WEBBASE_CAM_COMPATIBILITY_BUTTON_CMD_T {
+  gint ch;
+  gchar cmd[64];
+  gint result;
+}WEBBASE_CAM_COMPATIBILITY_BUTTON_CMD;
+
+typedef struct _WEBBASE_CAM_COMPATIBILITY_COPY_SETTING_INFO_T {
+  gint ch;
+  gint ch_cnt;
+  gint enable[32];
+  gchar model[32][64];
+  gchar swver[32][64];
+}WEBBASE_CAM_COMPATIBILITY_COPY_SETTING_INFO;
+
+typedef struct _WEBBASE_POE_CONTROL_T {
+  gint port;
+  gboolean is_on;
+  int *is_fail;
+}WEBBASE_POE_CONTROL;
+
+typedef struct _WEBBASE_POE_GET_T {
+  gint poe_bit;
+}WEBBASE_POE_GET;
+
+typedef struct _WEBBASE_PTZ_T
+{
+  gboolean rs485;
+  guint address;
+  gchar protocol[16+4];
+  guint baudrate;
+} WEBBASE_PTZ;
+
+typedef struct _WEBBASE_CAMPTZ_T
+{
+  WEBBASE_PTZ ptz[16];
+  guchar prtlst[40][16+4];
+  gint   prtlstcnt;
+}WEBBASE_CAMPTZ;
+
+typedef struct _WEBBASE_CAM_MOTION_DVR_T {
+  unsigned char ch;
+  unsigned char act;
+  unsigned char detect;
+  unsigned char sense_d;
+  unsigned char sense_n;
+  // DVR motion
+  unsigned char spatial_d;
+  unsigned char spatial_n;
+  unsigned char temporal_d;
+  unsigned char temporal_n;
+  unsigned char velocity_d;
+  unsigned char velocity_n;
+
+  char area[2400];
+
+  unsigned char time_start;
+  unsigned char time_end;
+
+  unsigned char reserved0[4];
+} WEBBASE_CAM_MOTION_DVR;
+
+typedef struct _WEBBASE_CAM_MOTION_DVR_ACT_T {
+  unsigned char act[16];
+  unsigned char detect[16];
+} WEBBASE_CAM_MOTION_DVR_ACT;
+
+typedef struct {
+  int x1;
+  int y1;
+  int x2;
+  int y2;
+} _RECT_T;
+
+typedef struct _WEBBASE_CAM_MOTION_T {
+  unsigned char ch;
+  unsigned char act;
+  unsigned char detect;
+  unsigned char sense_d;
+  unsigned char sense_n;
+  unsigned char mini_d;
+  unsigned char mini_n;
+  unsigned char sensitivity;
+  unsigned char interval;
+  char area[2400];
+
+  unsigned char time_start;
+  unsigned char time_end;
+
+  // DVR motion
+  unsigned char spatial_d;
+  unsigned char spatial_n;
+  unsigned char temporal_d;
+  unsigned char temporal_n;
+  unsigned char velocity_d;
+  unsigned char velocity_n;
+
+  // Rectangle Layer
+  unsigned char rectCnt;
+  _RECT_T rect[10];
+
+  unsigned char reserved0[4];
+} WEBBASE_CAM_MOTION;
+
+typedef struct _WEBBASE_CAM_MOTION_ACT_T {
+  unsigned char act[16];
+  unsigned char detect[16];
+} WEBBASE_CAM_MOTION_ACT;
+
+typedef struct _WEBBASE_CAM_MOTION_PROFILE_T {
+  unsigned char connected;
+
+  gint sensitivity_min;
+  gint sensitivity_max;
+  gint block_width;
+  gint block_height;
+  gint min_block;
+  gint num_blocks;
+  gint area_method;
+  gint rect_num;
+  gint is_itx_cam;
+} WEBBASE_CAM_MOTION_PROFILE;
+
+typedef struct _WEBBASE_CAM_PRIVMASK_PROFILE {
+  gint ch;
+  gint is_support;
+
+  gint block_width;
+  gint block_height;
+
+  gint area_num;
+} WEBBASE_CAM_PRIVMASK_PROFILE;
+
+typedef struct _WEBBASE_CAM_PRIVMASK_ACT_T {
+  guint act[16];
+  guint maskcolor[16];
+} WEBBASE_CAM_PRIVMASK_ACT;
+
+typedef struct _WEBBASE_CAM_PRIVMASK_T {
+  unsigned char ch;
+
+  int rectCnt;
+  _RECT_T rect[10];
+} WEBBASE_CAM_PRIVMASK;
+
+typedef struct _WEBBASE_CAM_DMVA_T
+{
+  unsigned char sched[MAX_WEB_NUM_VIDEO_CH][193];
+  uint va_cam_list[MAX_WEB_NUM_VIDEO_CH];
+} WEBBASE_CAM_DMVA;
+
+typedef struct _WEBBASE_VA_CAM_LIST_T
+{
+  uint va_cam_list[MAX_WEB_NUM_VIDEO_CH];
+} WEBBASE_VA_CAM_LIST;
+
+typedef struct _WEBBASE_CAM_VAXML_T
+{
+  gchar schedule[169];
+  gchar path[50];
+} WEBBASE_CAM_VAXML;
+
+typedef struct _WEBBASE_DMVA_INFO_T {
+  gint support;
+} WEBBASE_DMVA_INFO;
+
+typedef struct _WEBBASE_CAM_VCARESET_T
+{
+  unsigned char ch;
+} WEBBASE_CAM_VCARESET;
+
+typedef struct _WEBBASE_CAM_PROFILE_T {
+  unsigned char       connected;
+
+  struct RESOL_INFO_T {
+    gchar capa[17];
+    gchar cur[2];
+  } resol;
+
+  struct FPS_INFO_T {
+    gchar capa[17];
+    gchar cur[2];
+  } fps;
+
+  struct FPS_INFO_T fps2;
+
+  gint audio_in;
+  gint audio_out;
+  gint alarm_in;
+  gint alarm_out;
+
+  guint vidtype; // 0: Don't Care, 1: HD, 2: SD
+} WEBBASE_CAM_PROFILE;
+
+typedef struct _WEBBASE_CAM_TAMPER_DETECTION_T {
+  gint ch;
+#if WEB_MODEL_TYPE == UTM2G
+  unsigned char act_ch[17];
+  unsigned char mark_ch[17];
+  unsigned int rebl_time_start;
+  unsigned int rebl_time_end;
+  unsigned int redirect_level_d;
+  unsigned int redirect_level_n;
+#else
+  char rebl_area[1200];
+  char rebl_area_reserved[4];
+  unsigned int rebl_act;
+  unsigned int rebl_time_start;
+  unsigned int rebl_time_end;
+
+  unsigned int redirect_mark;
+  unsigned int redirect_level_d;
+  unsigned int redirect_level_n;
+  unsigned int redirect_spatial_d;
+  unsigned int redirect_spatial_n;
+  unsigned int redirect_temporal_d;
+  unsigned int redirect_temporal_n;
+
+  unsigned int blockage_mark;
+  unsigned int blockage_level_d;
+  unsigned int blockage_level_n;
+  unsigned int blockage_spatial_d;
+  unsigned int blockage_spatial_n;
+  unsigned int blockage_temporal_d;
+  unsigned int blockage_temporal_n;
+
+  unsigned int defocus_act;
+  unsigned int defocus_time_start;
+  unsigned int defocus_time_end;
+  unsigned int defocus_mark;
+  unsigned int defocus_level_d;
+  unsigned int defocus_level_n;
+  unsigned int defocus_spatial_d;
+  unsigned int defocus_spatial_n ;
+  unsigned int defocus_temporal_d;
+  unsigned int defocus_temporal_n;
+#endif
+
+
+}WEBBASE_CAM_TAMPER_DETECTION;
+
+
+typedef struct _WEBBASE_LOGIN_T
+{
+  char id[32];
+  char reserved0[4];
+
+  char passwd[32];
+  char reserved1[4];
+
+  char ipaddr[32];
+  char reserved2[4];
+
+  unsigned char ipver;
+} WEBBASE_LOGIN;
+
+typedef struct _WEBBASE_OSD_T
+{
+  unsigned char camera_title;
+  unsigned char record_mode_icon;
+  unsigned char audio_mode_icon;
+
+  unsigned int  status_bar_timeout;
+  unsigned char timeline_fs;
+
+  unsigned char border;
+  unsigned char border_color;
+
+  char language[128];
+  char reserved0[4];
+
+  //2014-11-11. By B.B.
+  unsigned int zoom_pip; //information of zoom pip time.(0~5)
+  unsigned char user_name; //information of user name displaying.(on/off)
+} WEBBASE_OSD;
+
+typedef struct _WEBBASE_LOOP_T
+{
+  unsigned int loop;
+} WEBBASE_LOOP;
+
+typedef struct _WEBBASE_MONITOR_T
+{
+  unsigned int  seq_dwell;
+  unsigned int  spot_dwell;
+  unsigned char aspect_ratio;
+  unsigned int  type;
+} WEBBASE_MONITOR;
+
+typedef struct _WEBBASE_SOUND_AUDIO_T
+{
+  unsigned char liveaudio;
+  unsigned char audioch;
+  unsigned char mic;
+  unsigned char netaudiotrans;
+  unsigned char netaudiorecv;
+  unsigned char keypad;
+  unsigned char remote;
+
+  unsigned int isKeypad; //exist front keypad or not.
+
+  unsigned char indev[16];
+} WEBBASE_SOUND_AUDIO;
+
+typedef enum _WEBBASE_SYS_BTN_E {
+  WEBBASE_SYS_BTN_NONE = 0,
+  WEBBASE_SYS_BTN_FACTORY_DEFAULT,
+  WEBBASE_SYS_BTN_TIME,
+  WEBBASE_SYS_BTN_NR
+} WEBBASE_SYS_BTN_E;
+
+typedef struct _WEBBASE_SYS_BTN_T {
+  WEBBASE_SYS_BTN_E btn;
+  int ret;
+} WEBBASE_SYS_BTN;
+
+typedef struct _WEBBASE_SYS_RESTART_T {
+  gboolean error;
+} WEBBASE_SYS_RESTART;
+
+typedef struct _WEBBASE_SYS_DATETIME_T
+{
+  unsigned char dateformat;
+  unsigned char timeformat;
+  char nettimeservsetup[64];
+  char reserved0[4];
+  unsigned char autotimesync;
+  unsigned int  syncinterval;
+  unsigned char synctime;
+  unsigned char timezone;
+  unsigned char dst;
+
+  unsigned long curr_gmttime;
+  unsigned long cmd_gmttime;
+  char change_flag;
+
+} WEBBASE_SYS_DATETIME;
+
+typedef struct _WEBBASE_SYS_CHANGE_TIME_T {
+  unsigned long curr_gmttime;
+  unsigned long cmd_gmttime;
+
+  unsigned long year;
+  unsigned long month;
+  unsigned long day;
+  unsigned long hour;
+  unsigned long minute;
+  unsigned long second;
+
+  char change_flag;
+} WEBBASE_SYS_CHANGE_TIME;
+
+typedef struct _WEBBASE_SYS_MANAGE_T
+{
+  unsigned char   passwd_enable;
+  unsigned int    passwd_expired;
+
+  unsigned int    passwd_renew;
+
+  unsigned char   auto_logout;
+  unsigned char   duration;
+
+  unsigned int    poe_limit;
+  unsigned int    poe_limit_hub;
+  unsigned int    sig_type;
+  char system_id[64];
+
+  float external_event;
+} WEBBASE_SYS_MANAGE;
+
+typedef enum _WEBBASE_FW_VERIFY_RESULT_E_ {
+  FW_VERIFY_RESULT_NOT_RUNNING = -1,
+  FW_VERIFY_RESULT_START = 0,
+  // 1 ~ 100 : percentage
+  FW_VERIFY_RESULT_SUCCESS = 200,
+  FW_VERIFY_RESULT_FAIL = 300,
+  FW_VERIFY_RESULT_NOT_FOUND = 301,
+  FW_VERIFY_RESULT_REQUEST_FAIL = 302,
+  FW_VERIFY_RESULT_INVALID_FW = 303,
+  FW_VERIFY_RESULT_ALREADY_RUNNING = 400
+}WEBBASE_FW_VERIFY_RESULT_E;
+
+/*
+ * @param int result
+ */
+typedef struct _WEBBASE_SYS_VERIFY_FW_URL_T {
+  char urlName[1024];
+  WEBBASE_FW_VERIFY_RESULT_E result;
+  char currentVersion[24];
+  char targetVersion[24];
+} WEBBASE_SYS_VERIFY_FW_URL;
+
+typedef enum _WEBBASE_FW_UPGRADE_RESULT_E_ {
+  FW_UPGRADE_RESULT_NOT_RUNNING = -1,
+  FW_UPGRADE_RESULT_START = 0,
+  // 1 ~ 100 : percentage
+  FW_UPGRADE_RESULT_FINISH = 200,
+  FW_UPGRADE_RESULT_REQ_UPDATE = 300,
+  FW_UPGRADE_RESULT_UPDATE = 301,
+  FW_UPGRADE_RESULT_APPLY = 302,
+  FW_UPGRADE_RESULT_NOT_SUPPORT = 400,
+  FW_UPGRADE_RESULT_REJECT = 401,
+  FW_UPGRADE_RESULT_ERROR = 402,
+  FW_UPGRADE_RESULT_ALREADY_RUNNING = 404
+}WEBBASE_FW_UPGRADE_RESULT_E;
+
+typedef struct _WEBBASE_FWUP_STATE_T {
+  int step;
+  int nf_state;
+  int prepare_valid_noti;
+} WEBBASE_FWUP_STATE;
+
+/*
+ * @param int state -1 Update fail , 0 ~ 99 : Progress percent , 100 : Update success
+ */
+typedef struct _WEBBASE_SYS_NETWORK_FW_UPDATE_T {
+  char urlName[1024];
+  WEBBASE_FW_UPGRADE_RESULT_E result;
+} WEBBASE_SYS_NETWORK_FW_UPDATE;
+
+typedef struct _WEBBASE_SYS_INFO_T
+{
+  unsigned char model[65];
+  unsigned char reserved[3];
+
+  unsigned char swver[64];
+  unsigned char reserved0[4];
+
+  unsigned char swverdate[64];
+  unsigned char reserved1[4];
+
+  unsigned char hwver[64];
+  unsigned char reserved2[4];
+
+  unsigned int  diskcap;
+  unsigned int  diskuse;
+  unsigned int  disknum;
+
+  unsigned char ipaddr[32];
+  unsigned char reserved4[4];
+
+  unsigned char macaddr[16];
+
+  unsigned char ddnsdomain[64];
+  unsigned char reserved6[4];
+
+  unsigned int  netclntport;
+  unsigned int  webservport;
+
+  unsigned char sysname[64];
+  unsigned char reserved7[4];
+
+  unsigned char password;
+  unsigned char swfakever[64];
+  unsigned char reserved8[4];
+} WEBBASE_SYS_INFO;
+
+typedef struct _WEBBASE_SYS_STATUS
+{
+  unsigned int cam_mask;
+  unsigned int ain_cam_mask;
+  unsigned int ain_dvr_mask;
+  unsigned int aout_cam_mask;
+  unsigned int aout_dvr_mask;
+
+  unsigned int ain_cam_num;
+  unsigned int ain_dvr_num;
+  unsigned int aout_cam_num;
+  unsigned int aout_dvr_num;
+} WEBBASE_SYS_STATUS;
+
+typedef struct _WEBBASE_SYS_CONTROL_T
+{
+  unsigned char systemid;
+  unsigned char procotol;
+  unsigned char protocol_cnt;
+  gchar protocol_name[16][16];
+  guint       baudrate;
+  gint      posenable;
+
+  char secom_dual_act;
+  char secom_dual_ip[16];
+  int secom_dual_port;
+
+  uint          rmcID;
+} WEBBASE_SYS_CONTROL;
+
+typedef struct _WEBBASE_SYS_MACADDRESS_T {
+  gchar macaddress[17+1];
+} WEBBASE_SYS_MACADDRESS;
+
+typedef struct _WEBBASE_SYS_SECURITY_T
+{
+  guint   audio_support;
+  guint   snapshot_support;
+  guint   enhanced_password;
+  guint   password_check;
+  guint   raw_backup;
+  unsigned char   diagnostic_data;
+  unsigned char   ftp_host[32];
+  unsigned int    ftp_port;
+  unsigned char   ftp_user[64];
+  unsigned char   ftp_pass[16];
+} WEBBASE_SYS_SECURITY;
+
+typedef struct _WEBBASE_EVENT_ALARM_INPUT_T
+{
+  unsigned char operation;
+    unsigned char type;
+    unsigned char desc[64];
+    unsigned char reserved0[4];
+} WEBBASE_EVENT_ALARM_INPUT;
+
+typedef struct _WEBBASE_EVENT_ALARM_OUTPUT_T
+{
+  gchar            name[64+4];  // (strlen 16)
+  unsigned char   reserved0[3];
+
+  unsigned char   relay_type;
+  unsigned char   op_type;
+  unsigned int    duration;
+
+  char   sched[193];
+  unsigned char   reserved1[3];
+
+} WEBBASE_EVENT_ALARM_OUTPUT;
+
+typedef struct _WEBBASE_EVENT_NOTIFI_T
+{
+  struct {
+    unsigned int duration;
+    unsigned char reserved0[3];
+  } buzzer;
+
+  struct {
+    unsigned int vpopup_duration;
+    unsigned char vpopup_multi;
+    unsigned char vpopup_spot;
+    unsigned char reserved1[3];
+
+    unsigned int opopup_duration;
+    unsigned char opopup_spot;
+    unsigned char reserved2[3];
+  } display;
+
+  struct {
+    unsigned int freq;
+    unsigned char jpeg;
+    unsigned int serv;
+
+    unsigned int cnt;
+    char address[8][65];
+  } email;
+
+  struct {
+    unsigned int dir_mode;
+    char dir_path[255];
+    unsigned int fname_mode;
+    char fname_prefix[255];
+    unsigned int weblink;
+    unsigned int freq;
+    unsigned int jpeg;
+
+    char host[255];
+    unsigned int port;
+    char username[255];
+    char passwd[255];
+  } ftp;
+
+  struct {
+    char server[64 + 1];
+    char appid[64 + 1];
+    char user[64 + 1];
+    char password[64 + 1];
+    unsigned int sched_from;
+    unsigned int sched_to;
+    unsigned int count;
+    unsigned int security;
+  } sms;
+
+  struct {
+    unsigned int freq;
+    unsigned int pushservice;
+  } push;
+} WEBBASE_EVENT_NOTIFI;
+
+typedef struct _WEB_SMS_TEST_T {
+  char server[64 + 1];
+  char appid[64 + 1];
+  char user[64 + 1];
+  char password[64 + 1];
+  char number[64 + 1];
+  int ret;
+} WEB_SMS_TEST;
+
+typedef struct _WEBBASE_EVENT_FTP_T {
+  char  server[255 + 1];
+  int   port;
+  char  user[63 + 1];
+  char  passwd[63 + 1];
+  int   ret;
+} WEBBASE_EVENT_FTP;
+
+typedef struct _WEBBASE_EVENT_SENSOR_T {
+  gchar            name[64+4];  // (strlen 16)
+  unsigned char   reserved0[3];
+
+  unsigned char   op_type;
+
+  char            lcamera[33];
+  unsigned char   reserved1[3];
+
+  char            arout[49];
+  unsigned char   reserved2[3];
+
+  unsigned char   buzzer;
+  unsigned char   vpopup;
+  unsigned char   opopup;
+  unsigned char   email;
+  unsigned char   ftp;
+  unsigned char   mobile;
+  unsigned char   mobilepush;
+
+  // ptz preset
+  unsigned char   usePtz;
+  unsigned char   ptzpre[32];
+} WEBBASE_EVENT_SENSOR;
+
+typedef struct _WEBBASE_EVENT_MOTION_T
+{
+  gint            interval;
+
+  char            arout[49];
+  unsigned char   reserved0[3];
+
+  unsigned char   buzzer;
+  unsigned char   vpopup;
+  unsigned char   email;
+  unsigned char   ftp;
+  unsigned char   mobile;
+  unsigned char   mobilepush;
+
+  // ptz preset
+  unsigned char   usePtz;
+  unsigned char   ptzpre[32];
+} WEBBASE_EVENT_MOTION;
+
+typedef struct _WEBBASE_EVENT_VLOSS_T {
+  char            arout[49];
+  unsigned char   buzzer;
+  unsigned char   email;
+  unsigned char   ftp;
+  unsigned char   mobile;
+  unsigned char   mobilepush;
+
+  // ptz preset
+  unsigned char   usePtz;
+  unsigned char   ptzpre[32];
+
+  //vloss ignore interval
+  int vlossIgnoreInterval;
+} WEBBASE_EVENT_VLOSS;
+
+typedef struct _WEBBASE_EVENT_VCA_T {
+  unsigned char   buzzer;
+  unsigned char   vpopup;
+  unsigned char   email;
+  unsigned char   ftp;
+  unsigned char   mobile;
+  unsigned char   mobilepush;
+} WEBBASE_EVENT_VCA;
+
+typedef struct _WEBBASE_EVENT_TAMPER_T
+{
+    gint            interval;
+
+    char            lcamera[33];
+    unsigned char   reserved1[3];
+
+    char            arout[49];
+    unsigned char   reserved0[3];
+
+    unsigned char   buzzer;
+    unsigned char   vpopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+
+    // ptz preset
+    unsigned char   usePtz;
+    unsigned char   ptzpre[32];
+} WEBBASE_EVENT_TAMPER;
+
+typedef struct _WEBBASE_EVENT_SYSTEM_T {
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } disk_over;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } disk_full;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+    guint           threshold;
+  } disk_exhau;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } disk_smart;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    int             count;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } disk_nodisk;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } rec_pstart;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } sys_booting;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+    int             count;
+  } sys_logon_fail;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } sys_fan_fail;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } sys_temper_fail;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+    guint           threshold;
+  } sys_POE_fail;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+  } net_eth_trouble;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+    int             count;
+  } net_rfail;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+    int             count;
+  } net_ddns_fail;
+
+  struct {
+    char            arout[49];
+    unsigned char   buzzer;
+    unsigned char   opopup;
+    unsigned char   email;
+    unsigned char   ftp;
+    unsigned char   mobile;
+    unsigned char   mobilepush;
+    int             count;
+  } net_dhcp_fail;
+
+} WEBBASE_EVENT_SYSTEM;
+
+typedef struct _DISK_TOTAL_T {
+  guint64             tsize;
+  gchar               trec_start[40];
+  gchar               trec_end[40];
+} DISK_TOTAL_T;
+
+typedef struct _DISK_UNIT_T {
+  guint                   id;
+  gchar                   model[32];
+  int                     exist;
+  gboolean                sys_disk;
+  guchar                  state;
+  gchar                   reserved[3];
+  guint64                 size;
+
+  gchar                   rec_start[40];
+  gchar                   rec_end[40];
+  gboolean                use;
+
+  gchar                   serial[22];
+} DISK_UNIT_T;
+
+typedef struct _DISK_TIME_T {
+  gchar               min_time[40];
+  gchar               max_time[40];
+  guint               used_mbcnt;
+} DISK_TIME_T;
+
+typedef struct _WEBBASE_DISK_INFO_T {
+  int                 disk_count;
+  int                 grp_count[2];
+
+  DISK_TOTAL_T        total;
+  DISK_TOTAL_T        grp_total[2];
+
+  DISK_UNIT_T         unit[2][16];
+  DISK_TIME_T         time[2][16];
+
+  guint               status[2][16];
+} WEBBASE_DISK_INFO;
+
+typedef struct _WEBBASE_DISK_OP_T {
+  guint overWrite;
+  guint timeLimit;
+  guint timeLimit_type;
+  guint systemRestart;
+} WEBBASE_DISK_OP;
+
+typedef enum _WEBBASE_DISK_BTN_E {
+  WEBBASE_DISK_BTN_NONE = 0,
+  WEBBASE_DISK_BTN_FORMAT,
+  WEBBASE_DISK_BTN_ERASE,
+  WEBBASE_DISK_BTN_NR
+} WEBBASE_DISK_BTN_E;
+
+typedef struct _WEBBASE_DISK_BTN_T {
+  WEBBASE_DISK_BTN_E btn;
+  int ret;
+} WEBBASE_DISK_BTN;
+
+typedef struct _WEB_SMART_ATTR {
+  guint type;   //1:Pre-fail, 0:Old_age
+  guint flags;
+
+  guint value;
+  guint worst;
+  guint threshold;
+  guint status;   // 0:normal 1:in_the_past 2:check 3:failing_now
+
+  guint64 raw;      //meaning = raw_value
+
+} WEB_SMART_ATTR; // NF_SMART_ATTR
+
+typedef struct {
+  guint disk_status;                // 0:normal 1:check 2:in_the_past 3:failing_now
+
+  WEB_SMART_ATTR  raw_read_error_rate;
+  WEB_SMART_ATTR  spin_up_time;         //raw = last time
+  WEB_SMART_ATTR  reallocated_sector_ct;
+  WEB_SMART_ATTR  seek_error_rate;
+
+  WEB_SMART_ATTR  reallocation_event_ct;
+  WEB_SMART_ATTR  current_pending_sector;
+  WEB_SMART_ATTR  offline_uncorrectable;
+
+  guint start_stop_cnt;
+  guint power_on_hours;
+  guint spin_retry_cnt;
+  guint power_cycle_cnt;
+  guint temperature_celsius;          //degree
+
+  gchar       sSerialNo[22];
+} WEBBASE_SMART_STATUS;
+
+typedef struct _WEBBASE_DISK_SMART_T {
+    int                     chkInterval;
+    int                     diskCnt;
+    WEBBASE_SMART_STATUS    status[2][16]; // Internal[0]:8, External[1]:8
+} WEBBASE_DISK_SMART;
+
+/* HTTP API 1.4 */
+typedef struct _WEBBASE_DISK_INFO_API_UNIT_T {
+  gint start_time;
+  gint end_time;
+  gchar model[32];
+  gint capacity;
+  gint is_sysdisk;
+}WEBBASE_DISK_INFO_API_UNIT;
+
+typedef struct _WEBBASE_DISK_INFO_API_T {
+  gint start_time;
+  gint end_time;
+  gint disk_write_mode;
+  gint disk_rtl_time;
+  gint total_capacity;
+  gint used_capacity;
+
+  gint in_disk_count;
+  gint ex_disk_count;
+
+  // disks[0][]: internal disk,
+  // disks[1][]: external disk,
+  // disks[][16]: max disk num is 16;
+  WEBBASE_DISK_INFO_API_UNIT disks[2][16];
+}WEBBASE_DISK_INFO_API;
+
+/* HTTP API 1.4 */
+typedef struct _WEBBASE_DISK_SMART_API_T {
+  gint group;
+  gint index;
+
+  gint status;
+  gint temperature;
+  gint readerr;
+  gint seekerr;
+  gint reallocbadsector;
+  gint spinup;
+  gint spinretry;
+  gint startstop;
+  gint powercyc;
+  gint diskonhours;
+}WEBBASE_DISK_SMART_API;
+
+/* HTTP API 1.4 */
+typedef struct _WEBBASE_DISK_SMART_RAW_API_T {
+  gint group;
+  gint index;
+
+  gchar raw_text[4096];
+}WEBBASE_DISK_SMART_RAW_API;
+
+typedef struct _WEBBASE_USR_AUTH_T
+{
+  gboolean    setupman;
+  gboolean    searchman;
+  gboolean    archman;
+  gboolean    recsetman;
+  gboolean    eventman;
+  gboolean    audioman;
+  gboolean    micman;
+  gboolean    remoteman;
+  gboolean    shutman;
+  gboolean    ptzman;
+
+  gboolean    setupusr;
+  gboolean    searchusr;
+  gboolean    archusr;
+  gboolean    recsetusr;
+  gboolean    eventusr;
+  gboolean    audiousr;
+  gboolean    micusr;
+  gboolean    remoteusr;
+  gboolean    shutusr;
+  gboolean    ptzusr;
+} WEBBASE_USR_AUTH;
+
+typedef struct _WEBBASE_USR_LOGOUT_T
+{
+  unsigned char autologout;
+  unsigned char duration;
+} WEBBASE_USR_LOGOUT;
+
+typedef struct _WEBBASE_USR_MAN_T
+{
+  int     flag;
+
+  char    usrid[33];
+  char    reserved0[3];
+
+  char    passwd[33];
+  char    reserved1[3];
+
+  char    email[65];
+  char    reserved2[3];
+
+  char    email_notify;
+
+  unsigned int  email_serv;
+
+  char    phone[65];
+  char    reserved3[3];
+
+  char    phone_notify;
+
+  //char    desc[64];
+  //char    reserved3[4];
+
+  char    grpname[33];
+  char    reserved4[3];
+
+  char    covert[MAX_WEB_NUM_VIDEO_CH + 1];
+
+  unsigned int    pw_last_changed;
+  unsigned int    expired_check;
+
+  unsigned int    init_pw_changed;
+
+  unsigned char   usrcnt;
+} WEBBASE_USR_MAN;
+
+typedef struct _WEBBASE_USR_CHANGE_PASSWORD_T {
+  char password[33];
+} WEBBASE_USER_CHANGE_PASSWORD;
+
+typedef struct _WEBBASE_USER_PASSWORD_T {
+  char password[33];
+} WEBBASE_USER_PASSWORD;
+
+typedef struct _WEBBASE_USR_LOGIN_INFO_T {
+  char    usrid[33];
+  char    reserved0[3];
+
+  char    grpname[33];
+  char    reserved4[3];
+
+  gint  pwexpired; // -1:expired, 0:ok, >0:need to change(remained)
+
+  unsigned long long    covert;
+  gboolean    covert_disp;
+} WEBBASE_USR_LOGIN_INFO;
+
+typedef struct _WEBBASE_USR_COVERT_INFO_T {
+    unsigned int    covert;
+    gboolean    covert_disp;
+} WEBBASE_USR_COVERT_INFO;
+
+typedef enum _WEBBASE_NET_BTN_E {
+  WEBBASE_NET_BTN_NONE = 0,
+  WEBBASE_NET_BTN_RENEW,
+  WEBBASE_NET_BTN_RTSP_AUTO_PORT,
+  WEBBASE_NET_BTN_RTSP_REMOVE_PORT,
+  WEBBASE_NET_BTN_WEB_AUTO_PORT,
+  WEBBASE_NET_BTN_WEB_REMOVE_PORT,
+  WEBBASE_NET_BTN_NR
+} WEBBASE_NET_BTN_E;
+
+typedef struct _WEBBASE_NET_IPSETUP_T
+{
+  unsigned char dhcp;
+  char          ipaddress[128];
+  unsigned char reserved0[4];
+
+  char          subnetmask[128];
+  unsigned char reserved1[4];
+
+  char          gateway[128];
+  unsigned char reserved2[4];
+
+  char          ddns1server[128];
+  unsigned char reserved3[4];
+
+  char          ddns2server[128];
+  unsigned char reserved4[4];
+
+  guint         rtspport;
+  guint         netserviceport;
+  guint         maxtx;
+  unsigned char ddns;
+
+  WEBBASE_NET_BTN_E btn;
+
+} WEBBASE_NET_IPSETUP;
+
+typedef struct _WEBBASE_NET_BTN_T {
+  WEBBASE_NET_BTN_E btn;
+  int ret;
+} WEBBASE_NET_BTN;
+
+typedef struct _WEBBASE_NET_EMAIL_T
+{
+  char server1[64];
+  char reserved0[4];
+
+  guint          port1;
+  char security1;
+
+  char user1[64];
+  char reserved1[4];
+
+  char password1[32];
+  char reserved2[4];
+
+  char from[64];
+  char reserved3[4];
+
+  char testmailto1[68];
+
+  guint         individual_email1;
+  guint         defaultsever;
+
+  guint         num;
+
+
+  char server2[64];
+  guint          port2;
+  char security2;
+  char user2[64];
+  char password2[32];
+  char testmailto2[68];
+
+
+  guint         individual_email2;
+} WEBBASE_NET_EMAIL;
+
+typedef struct WEBBASE_NET_FILTER_LIST_T {
+  char type;
+  char addr[64]; // string. result to itoa()
+} WEBBASE_NET_FILTER_LIST;
+
+typedef struct WEBBASE_NET_SECURITY_T  {
+  // ENCRYPTION
+  char srtspon;
+  char srtsp_method[32 + 1];
+  char srtsp_level; // reserved
+  char httpson;
+  char webport_2nd; // reserved
+  char httpauth_method;
+
+  // IP FILTER
+  char filter_enable;
+  char filter_opmode; // 0: allow list , 1: deny list
+  char filter_rcnt;
+  WEBBASE_NET_FILTER_LIST filter_list[8];
+} WEBBASE_NET_SECURITY;
+
+typedef struct WEBBASE_NET_SNMP_T  {
+  guint version;
+  char v2_communitystring[32];
+  char v2_trap_conf_address[32];
+  char v2_trap_conf_communitystring[32];
+  char v3_engineid[32];
+  char v3_userid[128];
+  char v3_user_auth[32];
+  char v3_user_auth_key[128];
+  char v3_user_priv[32];
+  char v3_user_priv_key[128];
+  char v3_receiver_address[32];
+} WEBBASE_NET_SNMP;
+
+typedef struct WEBBASE_NET_NAC_T {
+  guint use;
+  guint eap_type;
+  guint eapol_ver;
+  char  id[64];
+  char  pw[128];
+  char  anonymous[128];
+  char  inner_auth[128];
+  char  prikey_pw[128];
+} WEBBASE_NET_NAC;
+
+typedef struct WEBBASE_NET_NAC_CERT_INFO_T {
+	char issuer[128];
+	char subject[64];
+	char from[32];
+	char to[32];
+} WEBBASE_NET_NAC_CERT_INFO;
+
+typedef struct WEBBASE_DDNS_CFG_T {
+  gchar server[32];
+  int on_id;
+  int on_pwd;
+  int on_nvr;
+  int on_mac;
+} WEBBASE_DDNS_CFG;
+
+typedef struct _WEBBASE_NET_DDNS_T
+{
+  char ddnson;
+
+  char ddnsserver[68];
+  char hostname[68];
+  char username[68];
+  char passwd[36];
+  char email[36];
+  char key[36];
+
+  unsigned int update;
+
+  int ddns_cfg_cnt;
+
+  char s1_p2pEnable;
+  WEBBASE_DDNS_CFG ddns_cfg[8];
+} WEBBASE_NET_DDNS;
+
+struct auto_record {
+  gchar size[17];
+  gchar fps[17];
+  gchar quality[17];
+  gchar audio[17];
+};
+
+struct intense_record {
+  struct auto_record normal;
+  struct auto_record alarm;
+};
+
+typedef struct _WEBBASE_REC_OPERATION_T
+{
+  guint rec_mode;
+  guint auto_config;
+  guint sched_mode;
+  guint pre_rec_time;
+  guint post_rec_time;
+  guint panic_time;
+  guint bitrate;
+
+  struct auto_record motion;
+  struct auto_record alarm;
+  struct auto_record motion_alarm;
+
+  struct intense_record intensive_m;
+  struct intense_record intensive_a;
+  struct intense_record intensive_ma;
+
+  guint hd_priority;
+} WEBBASE_REC_OPERATION;
+
+typedef struct _WEBBASE_REC_PANIC_T
+{
+  guint     rec_mode;
+
+  char size[17];
+  char reserved0[3];
+
+  char fps[17];
+  char reserved1[3];
+
+  char quality[17];
+  char reserved2[3];
+
+  char audio[17];
+  char reserved3[3];
+
+  char sizetype[12]; // videotype
+
+#ifdef DUAL_STREAM
+  guint netstream_mode;
+#endif
+
+  guint stream_control;
+} WEBBASE_REC_PANIC;
+
+typedef struct _WEBBASE_REC_ALARM_T
+{
+  char size[385];
+  char reserved0[3];
+
+  char fps[385];
+  char reserved1[3];
+
+  char quality[385];
+  char reserved2[3];
+
+  char audio[385];
+  char reserved3[3];
+
+  char mode[385];
+  char reserved5[3];
+} WEBBASE_REC_ALARM;
+
+typedef struct _WEBBASE_REC_ALARM_MODE_T
+{
+  guint     rec_mode;
+  guint     schedule;
+  unsigned char videotype[12];
+} WEBBASE_REC_ALARM_MODE;
+
+typedef struct _WEBBASE_REC_ALARM_GET_T
+{
+  WEBBASE_REC_ALARM_MODE mode;
+  WEBBASE_REC_ALARM alarm[9];
+} WEBBASE_REC_ALARM_GET;
+
+/*  chcha added */
+typedef struct _WEBBASE_REC_ALARM2_T
+{
+  unsigned char size[385];
+  unsigned char reserved0[3];
+
+  unsigned char fps[385];
+  unsigned char reserved1[3];
+
+  unsigned char quality[385];
+  unsigned char reserved2[3];
+
+  unsigned char audio[385];
+  unsigned char reserved3[3];
+
+  unsigned char alarm[385];
+  unsigned char reserved4[3];
+
+  unsigned char mode[385];
+  unsigned char reserved5[3];
+} WEBBASE_REC_ALARM2;
+
+typedef struct _WEBBASE_REC_ALARM2_GET_T
+{
+  WEBBASE_REC_ALARM_MODE mode;
+  WEBBASE_REC_ALARM2 alarm[8];
+} WEBBASE_REC_ALARM2_GET;
+/*  chcha added */
+
+typedef struct _WEBBASE_REC_ALARM_ACT_MODE_T
+{
+  char mode[385];
+  char reserved0[3];
+} WEBBASE_REC_ALARM_ACT_MODE;
+
+typedef struct _WEBBASE_REC_ALARM_ACT_GET_T
+{
+  WEBBASE_REC_ALARM_MODE mode;
+  WEBBASE_REC_ALARM_ACT_MODE alarm[9];
+} WEBBASE_REC_ALARM_ACT_GET;
+
+typedef struct _WEBBASE_REC_AUDIO_MAPPING_T {
+  char recmode;
+  char audio_ch[16 + 1];
+} WEBBASE_REC_AUDIO_MAPPING;
+
+typedef struct _WEBBASE_SEARCH_SEARCHBYTIME_SET_T
+{
+  unsigned int  time_beg;
+  unsigned int  resolution;
+  unsigned short  count;
+  unsigned char max_channel;
+  unsigned char split_channel;
+  unsigned long long  channel_mask;
+} WEBBASE_SEARCH_SEARCHBYTIME_SET;
+
+typedef struct _WEBBASE_AI_POINT_T
+{
+  float x;
+  float y;
+} WEBBASE_AI_POINT;
+
+typedef struct _WEBBASE_SEARCH_GENERIC_AI_T {
+  char ch_mask[64];
+  unsigned int start_time;
+  unsigned int end_time;
+  char caption_list[512];
+  unsigned int direction;
+  char log_id[32];
+  unsigned int request_count;
+  char keyword[512];
+  unsigned int operation0;
+  unsigned int operation1;
+  unsigned int match_case;
+  unsigned int match_whole;
+} WEBBASE_SEARCH_GENERIC_AI;
+
+typedef struct _WEBBASE_SEARCH_GENERIC_AI_RESULT_T {
+  unsigned int count;
+  char log_id[30][32];
+  unsigned int  ch[30];
+  unsigned int  type[30];
+  char last_log_id[64];
+  char timestamp[30][64];
+  char caption[30][64];
+  char title[30][128];
+  char description[30][128];
+  WEBBASE_AI_POINT event_area[30][2];
+  unsigned char encode_data[30][4096];
+} WEBBASE_SEARCH_GENERIC_AI_RESULT;
+
+typedef struct _WEBBASE_SEARCH_EVENT_VA_T {
+  unsigned long long  channel_mask;
+  
+  char       search_keyword[352];
+  char       search_topic[352];
+  int search_topic_mask;
+  char       search_logid[352];
+  char       filter_type[352];
+  
+  unsigned int        start_time;
+  unsigned int        end_time;
+  unsigned char       start_time_sub;
+  unsigned char       end_time_sub;
+  
+  unsigned char       direction;
+
+  unsigned char       mode;
+  unsigned int        log_id;
+  unsigned int        log_id_sub;
+  unsigned int        max_count;
+  unsigned int        type_mask;
+  // unsigned char       param1mask[352];
+
+  int search_type;
+  int gender;
+  char group[1024];
+
+  int unassigned_group;
+  int unregist_group;
+  
+  int match_case;
+  int match_whole;
+} WEBBASE_SEARCH_EVENT_VA;
+
+typedef struct _WEBBASE_SEARCH_EVENT_VA_RESULT_T {
+  unsigned int log_count;
+  char logid[30][65];
+  unsigned char encode_data[30][4096];
+  unsigned int  log_ch[30];
+  unsigned char next_logid[352];
+  unsigned char param0[352]; //reserved
+  unsigned char param1[352]; //reserved
+} WEBBASE_SEARCH_EVENT_VA_RESULT;
+
+typedef struct _WEBBASE_SEARCH_AI_GROUP_LIST_T {
+  int request_option; // 0:all 1:fr 2:lpr
+  char fr_grp_list[MAX_WEB_NUM_VIDEO_CH][1024];
+  char lpr_grp_list[9][128];
+} WEBBASE_SEARCH_AI_GROUP_LIST;
+
+typedef struct _WEBBASE_SEARCH_SEARCHBYTIME_ELEM_T
+{
+  // bit[3:0]: Record Reason and Type
+  // bit[7:4]: Resolution
+  unsigned char RTRes;
+  unsigned char fps;
+} WEBBASE_SEARCH_SEARCHBYTIME_ELEM;
+
+typedef struct _WEBBASE_SET_DISPLAY_T {
+  char division_mode[16];
+  char channel_mapping[48];
+  int result;
+} WEBBASE_SET_DISPLAY;
+
+typedef struct _WEBBASE_VIDEO_STATUS_T {
+  guchar act_vloss[17];
+  guchar act_novideo[17];
+  guchar act_vid_valid[17];
+} WEBBASE_VIDEO_STATUS;
+
+typedef struct _WEBBASE_LIVE_STATUS_T {
+  guchar act_alarm[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_alarm_dvr[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_motion[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_vloss[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_novideo[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_vid_valid[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_recording[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_alarm_out[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar act_alarm_out_dvr[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_alarm[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_alarm_dvr[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_motion[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_vloss[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_novideo[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_vid_valid[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_recording[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_alarm_out[MAX_WEB_NUM_VIDEO_CH+1];
+  guchar rise_alarm_out_dvr[MAX_WEB_NUM_VIDEO_CH+1];
+  guint  netaudiotrans;
+
+  guchar op_type[MAX_WEB_NUM_VIDEO_CH+1]; //This string is display setting of relay type. (N/O or N/C).
+
+  gulong record_fps;
+  gulong net_client;
+  gulong disk_used;
+  gulong disk_total;
+  gulong disk_full;
+  gulong disk_smart;
+  gulong fs_online;
+  gulong dvr_status;
+  gulong sysdb_cam_title;
+  gulong sysdb_covert;
+  gulong sysdb_ptz;
+  gulong sysdb_tformat;
+  gulong sysdb_tzone;
+
+  gulong curr_gmttime;
+
+} WEBBASE_LIVE_STATUS;
+
+typedef struct _WEBBASE_LIVE_STATUS_TIME_T {
+    gint interval;
+    gint stime;
+} WEBBASE_LIVE_STATUS_TIME;
+
+typedef struct _WEBBASE_LIVE_PTZ_T {
+  gint    channel;
+  gint    action;
+  gint    param1;
+  gint    param2;
+} WEBBASE_LIVE_PTZ;
+
+#define WEBRA_MAX_AUXILIARY_COMMANDS 16
+
+typedef struct _WEBBASE_IPCAM_AUXILIARY_T {
+  unsigned int size;
+  char commands[WEBRA_MAX_AUXILIARY_COMMANDS][32];
+} WEBBASE_IPCAM_AUXILIARY;
+
+typedef struct _WEBBASE_AUXILIARY_SUPPORT_T {
+  gint ch;
+  gboolean *support;
+} WEBBASE_AUXILIARY_SUPPORT;
+
+typedef struct _WEBBASE_AUXILIARY_SEARCH_CMD_T {
+  gint ch;
+  WEBBASE_IPCAM_AUXILIARY info;
+  GError **error;
+} WEBBASE_AUXILIARY_SEARCH_CMD;
+
+typedef struct _WEBBASE_AUXILIARY_SEND_CMD_T {
+  gint ch;
+  guint cmd_index;
+  GError **error;
+} WEBBASE_AUXILIARY_SEND_CMD;
+
+typedef struct _WEBBASE_GET_CAPABILITY_T {
+  char act_cam_mic[MAX_WEB_NUM_VIDEO_CH + 1];
+  char camera_type[MAX_WEB_NUM_VIDEO_CH + 1];
+  char stream_uri_rule0[64];
+  char stream_uri_rule1[64];
+} WEBBASE_GET_CAPABILITY;
+
+
+typedef struct _WEBBASE_SEARCH_LOG_DST_T
+{
+  gint dston[MAX_LOG_CNT];
+
+} WEBBASE_SEARCH_LOG_DST;
+
+typedef struct _WEBBASE_LIVE_ALARM_T {
+  gint  channel;
+  gint  on;   // o:off, 1:on
+  gint  relay; // 0: off, 1: on
+} WEBBASE_LIVE_ALARM;
+
+typedef struct _WEBBASE_LIVE_ALARM_MASK_T {
+  gchar  channel_mask[65];
+  gint    on; // 0:off, 1:on
+  gint  relay; // 0: off, 1: on
+} WEBBASE_LIVE_ALARM_MASK;
+
+
+typedef struct _WEBBASE_LIVE_COVERT_TITLE_T {
+  guchar covert_title[17];
+} WEBBASE_LIVE_COVERT_TITLE;
+
+typedef struct _WEBBASE_SEARCHBYTEXT_T {
+  int count;
+  unsigned int start_time;
+  unsigned int end_time;
+  gint direction;
+  gint predirection;
+  guchar match_case;
+  guchar match_whole;
+  gchar search_str[64];
+  gint check_ch[MAX_WEB_NUM_VIDEO_CH];
+  guint64	log_id;		// for page down/up
+  guint64  log_id_overflow;
+} WEBBASE_SEARCHBYTEXT;
+
+typedef struct _WEBBASE_SEARCHBYTEXT_LOG_T {
+  unsigned int timestamp;
+  gint ch;
+  gchar text[50];
+  guint64	log_id;		// for page down/up
+  guint64  log_id_overflow;
+} WEBBASE_SEARCHBYTEXT_LOG;
+
+typedef struct _WEBBASE_SEARCHBYTEXT_RESULT_T {
+  gint count;
+  WEBBASE_SEARCHBYTEXT_LOG *log;
+} WEBBASE_SEARCHBYTEXT_RESULT;
+
+typedef struct _WEBBASE_SEARCHBYDVA_T {
+  int count;
+  unsigned int start_time;
+  unsigned int end_time;
+  gint direction;
+  gint predirection;
+
+  guint64	log_id;		// for page down/up
+  guint64  log_id_overflow;
+  int check_ch[MAX_WEB_NUM_VIDEO_CH];
+
+  guchar dva_type_mask;
+  guchar match_case;
+  guchar match_whole;
+  gchar search_str[512];
+  guchar search_str_len;
+
+} WEBBASE_SEARCHBYDVA;
+
+
+// 2010-11-05 khj776 activex get timezone
+typedef struct _WEBBASE_SYS_DATETIME_TZINFO_T {
+  guint tz_idx;
+  char  tz_name[128];
+  guint tz_cnt;
+  char  tz_arr[32][64]; // 2008 ~ 2037
+} WEBBASE_SYS_DATETIME_TZINFO;
+
+#if 0
+// 2012-1-3 chcha get timezone raw
+typedef struct _WEBBASE_SYS_DATETIME_TZINFO_RAW_T {
+  guint tz_idx;
+  char  tz_name[128];
+  guint tz_cnt;
+        TZINFO_ACTIVEX  tz_arr[MAX_TZINFO_ACTIVEX_CNT];
+} WEBBASE_SYS_DATETIME_TZINFO_RAW;
+#endif
+
+typedef struct _WEBBASE_SYS_RESOLUTION_T {
+  char type[32];
+  char reserved[4];
+  char resolution[32];
+  char reserved1[4];
+
+}WEBBASE_SYS_RESOLUTION;
+
+/* HTTP API 1.4 */
+typedef struct _WEBBASE_SYS_HEALTH_T {
+  guint fan_fail;
+  guint fan_rpm_cpu;
+  guint fan_rpm_sys1;
+  guint fan_rpm_sys2;
+  guint temperature_fail;
+  guint temperature_cpu;
+  guint temperature_sys;
+}WEBBASE_SYS_HEALTH;
+
+/* HTTP API 1.4 */
+typedef struct _WEBBASE_SYS_PROC_T {
+  char type[16];
+  char reserved[4];
+
+  char contents[1024*32];
+  char reserved1[1024];
+}WEBBASE_SYS_PROC;
+
+typedef struct _WEBBASE_IPEXPRESS_INFO_T {
+  char proxy[256];
+  char ddns_address[256];
+}WEBBASE_IPEXPRESS_INFO;
+
+///////////////////////////////////////////////
+////// enum ////////////////
+////////////////////////////////////
+typedef enum _WEBBASE_LOG_E {
+  WEBSVR_LOG_SETUP  = 1 << 0,
+  WEBSVR_LOG_MOTION = 1 << 1,
+  WEBSVR_LOG_SMART  = 1 << 2,
+  WEBSVR_LOG_SYSTEM = 1 << 3,
+  WEBSVR_LOG_ALARM  = 1 << 4,
+  WEBSVR_LOG_VLOSS  = 1 << 5,
+  WEBSVR_LOG_RECORD = 1 << 6,
+  WEBSVR_LOG_NETWORK  = 1 << 7,
+  WEBSVR_LOG_IPCAM  = 1 << 8,
+  WEBSVR_LOG_TAMPER = 1 << 9,
+  WEBSVR_LOG_VA = 1 << 10,
+  WEBSVR_LOG_POS = 1 << 11,
+  WEBSVR_LOG_DVA = 1 << 12,
+}WEBBASE_LOG_E;
+
+//DVRIN_PROTOCOL_PTZ
+typedef enum _WEBBASE_PTZ_CMD_E {
+
+  WEBBASE_PTZ_CMD_PAN_LEFT,     // 0
+  WEBBASE_PTZ_CMD_PAN_RIGHT,
+  WEBBASE_PTZ_CMD_TILT_UP,
+  WEBBASE_PTZ_CMD_TILT_DOWN,
+  WEBBASE_PTZ_CMD_ZOOM_WIDE,
+  WEBBASE_PTZ_CMD_ZOOM_TELE,    // 5
+
+  WEBBASE_PTZ_CMD_PT_LEFT_UP,
+  WEBBASE_PTZ_CMD_PT_LEFT_DOWN,
+  WEBBASE_PTZ_CMD_PT_RIGHT_UP,
+  WEBBASE_PTZ_CMD_PT_RIGHT_DOWN,
+
+  WEBBASE_PTZ_CMD_IRIS_OPEN,      // 10
+  WEBBASE_PTZ_CMD_IRIS_CLOSE,
+  WEBBASE_PTZ_CMD_FOCUS_NEAR,
+  WEBBASE_PTZ_CMD_FOCUS_FAR,
+
+  WEBBASE_PTZ_CMD_STOP,           // 14
+
+  WEBBASE_PTZ_CMD_SET_PRESET,
+  WEBBASE_PTZ_CMD_CLEAR_PRESET,
+  WEBBASE_PTZ_CMD_GOTO_PRESET,
+  WEBBASE_PTZ_CMD_STOP_SWING,
+  WEBBASE_PTZ_CMD_SET_SWING,
+  WEBBASE_PTZ_CMD_RUN_SWING,
+  WEBBASE_PTZ_CMD_STOP_PATTERN,
+  WEBBASE_PTZ_CMD_SET_PATTERN,
+  WEBBASE_PTZ_CMD_RUN_PATTERN,
+
+  WEBBASE_PTZ_CMD_PAN_LEFT_CON,   //Continuous PTZ
+  WEBBASE_PTZ_CMD_PAN_RIGHT_CON,
+  WEBBASE_PTZ_CMD_TILT_UP_CON,
+  WEBBASE_PTZ_CMD_TILT_DOWN_CON,
+  WEBBASE_PTZ_CMD_ZOOM_WIDE_CON,
+  WEBBASE_PTZ_CMD_ZOOM_TELE_CON,
+
+  WEBBASE_PTZ_CMD_PT_LEFT_UP_CON,
+  WEBBASE_PTZ_CMD_PT_LEFT_DOWN_CON,
+  WEBBASE_PTZ_CMD_PT_RIGHT_UP_CON,
+  WEBBASE_PTZ_CMD_PT_RIGHT_DOWN_CON,
+
+  WEBBASE_PTZ_CMD_IRIS_OPEN_CON,
+  WEBBASE_PTZ_CMD_IRIS_CLOSE_CON,
+  WEBBASE_PTZ_CMD_FOCUS_NEAR_CON,
+  WEBBASE_PTZ_CMD_FOCUS_FAR_CON,
+  WEBSVR_PTZ_CMD_SWING = 999, // from webra
+  WEBBASE_PTZ_CMD_NR,
+
+} WEBBASE_PTZ_CMD_E;
+
+#define WEBRA1_COMMON_SIZE 64
+typedef enum _WEBBASE_CAP_PTZ_TYPE_E{
+WEBBASE_CAP_PTZ_TYPE_NONE = 0,
+WEBBASE_CAP_PTZ_TYPE_FIXED = 1,
+WEBBASE_CAP_PTZ_TYPE_PANTILT = 2,
+WEBBASE_CAP_PTZ_TYPE_DOME = 3,
+WEBBASE_CAP_PTZ_TYPE_DVR_PTZ = 4,
+}WEBBASE_CAP_PTZ_TYPE_E;
+
+typedef struct _WEBBASE_DISP_SEQUENCE_UNIT_T {
+  char name[32+1];
+  char creator[32+1];
+  guint valid_mode;
+  guint tcnt;
+  guint type[16];
+  char ch[32+1];
+}WEBBASE_DISP_SEQUENCE_UNIT;
+
+typedef struct _WEBBASE_DISP_SEQUENCE_T {
+  int mcnt;
+  int dwell;
+  WEBBASE_DISP_SEQUENCE_UNIT sequence[4];
+}WEBBASE_DISP_SEQUENCE;
+
+typedef struct _WEBBASE_RECOVERY_GET_USER_LIST_T {
+  char user_cnt;
+  char user[8][32 + 1];
+  char email[8];
+  char sms[8];
+} WEBBASE_RECOVERY_GET_USER_LIST;
+
+typedef struct _WEBBASE_RECOVERY_AUTH_USER_T {
+  char user[32 + 1];
+  char method; // 0 : email , 1 : sms
+  char address[256 + 1];
+  char ret; // 0 : fail , 1 : success
+} WEBBASE_RECOVERY_AUTH_USER;
+
+typedef struct _WEBBASE_RECOVERY_SEND_AUTH_CODE_T {
+  char user[32 + 1];
+  char method; // 0 : email , 1 : sms
+  char address[256 + 1];
+  char ret; // 0 : fail , 1 : success
+} WEBBASE_RECOVERY_SEND_AUTH_CODE;
+
+typedef struct _WEBBASE_RECOVERY_INPUT_AUTH_CODE_T {
+  char user[32 + 1];
+  char auth_code[10 + 1];
+  char use_complex_pw; // 0 : no , 1 : yes
+  char ret; // 0 : fail , 1 : success
+} WEBBASE_RECOVERY_INPUT_AUTH_CODE;
+
+typedef struct _WEBBASE_RECOVERY_SET_NEW_PASSWORD_T {
+  char user[32 + 1];
+  char pw[32 + 1];
+  char auth_code[10 + 1];
+  char ret; // 0 : fail , 1 : success
+} WEBBASE_RECOVERY_SET_NEW_PASSWORD;
+
+//////////////////////////////////////
+// RELAY STRUCT
+typedef struct _WEBBASE_LIVE_RELAY_T {
+  gint  channel;
+} WEBBASE_LIVE_RELAY;
+
+typedef struct _WEBBASE_CHANGE_PASSWORD_T {
+  char pre_password[33];
+  char password[33];
+} WEBBASE_CHANGE_PASSWORD;
+
+typedef struct _WEBBASE_SEQURI_FAC_ENABLED_T
+{
+  gboolean factory_enabled;
+} WEBBASE_SEQURI_FAC_ENABLED;
+
+typedef struct _WEBBASE_EVENT_LOG_T {
+  char text[51];
+  uint channel;
+} WEBBASE_EVENT_LOG;
+
+typedef struct _WEBBASE_ALARM_INPUT_TRIGGER_T {
+  char cam_alarm_in[33];
+  char alarm_in[17];
+} WEBBASE_ALARM_INPUT_TRIGGER;
+
+typedef struct _WEBBASE_ALARM_RECORD_T {
+  char alarm_record[17];
+} WEBBASE_ALARM_RECORD;
+
+typedef struct _WEBBASE_PANIC_RECORD_T {
+  uint panic_record;
+} WEBBASE_PANIC_RECORD;
+
+#if WEB_SUPPORT_AI == 1
+typedef struct _WEBBASE_DVA_BBOX_T {
+	gint width;
+	gint height;
+	gfloat coords[4];
+} WEBBASE_DVA_BBOX;
+
+typedef struct _WEBBASE_DVA_MSG_IPZ_T {
+	gchar name[64];
+	gfloat confidence;
+	WEBBASE_DVA_BBOX bbox;
+} __attribute__((packed)) WEBBASE_DVA_MSG_IPZ;
+
+typedef struct _WEBBASE_DVA_MSG_IDZ_T {
+	gchar name[64];
+	gfloat confidence;	
+	WEBBASE_DVA_BBOX bbox;
+} __attribute__((packed)) WEBBASE_DVA_MSG_IDZ;
+
+typedef struct _WEBBASE_DVA_MSG_LPR_T {
+	gchar name[64];
+	gfloat plate_number;
+	WEBBASE_DVA_BBOX bbox;
+} __attribute__((packed)) WEBBASE_DVA_MSG_LPR;
+
+typedef struct _WEBBASE_DVA_LOG_DATA_T {
+	union {
+		WEBBASE_DVA_MSG_IDZ intrusion_detection;
+		WEBBASE_DVA_MSG_IPZ illegal_parking;
+		WEBBASE_DVA_MSG_LPR lpr;
+	} __attribute__((packed));
+} WEBBASE_DVA_LOG_DATA;
+
+typedef struct _WEBBASE_DVA_LOG_DATA_OLD_T {
+  guint   timestamp;      // sec
+  guchar  timestampl;     // 5m second
+  guchar  type;           // log_evt_type_e
+  guchar  param1;
+  guchar  param2;
+  guint64 log_id;
+  WEBBASE_DVA_LOG_DATA dva_log;
+} WEBBASE_DVA_LOG_DATA_OLD;
+
+typedef struct _WEBBASE_DVA_LOG_DATA_LIST_T {
+  int count;
+  int type;
+  WEBBASE_DVA_LOG_DATA_OLD log_data[30];
+} WEBBASE_DVA_LOG_DATA_LIST;
+
+/* typedef struct _WEBBASE_DVA_LOG_OLD_T { */
+  // guint   timestamp;      // sec
+  // guchar  timestampl;     // 5m second
+  // guchar  type;           // log_evt_type_e
+  // guchar  param1;
+  // guchar  param2;
+  // guint64 log_id;
+/*   gchar   text[256];      // string */
+/* } WEBBASE_DVA_LOG_OLD; */
+
+/* typedef struct _WEBBASE_DVA_LOG_T { */
+/*   WEBBASE_DVA_LOG_OLD event_log; */
+/*   WEBBASE_DVA_LOG_DATA dva_log; */
+/* } WEBBASE_DVA_LOG; */
+typedef struct _WEBBASE_VA_LICENSE_DATA_LIST_T {
+  guint license_cnt;
+  guchar name[16][8];
+  guint param1[16];
+  guint param2[16];
+  guchar key[16][36];
+  guint created[16];
+} WEBBASE_VA_LICENSE_DATA_LIST;
+
+typedef struct _WEBBASE_VA_LICENSE_SETUP_DATA_T {
+  gchar license_key[36];
+  guint created;
+  int ret;
+} WEBBASE_VA_LICENSE_SETUP_DATA;
+
+typedef struct _WEBBASE_SETUP_AI_DATA_T {
+  char ai_type;
+  int rule_cnt;
+  char rule_name[32][32];
+  unsigned int rule_id[32];
+  char rule_type[32];
+  int rule_evt_type[32];
+  char rule_point_cnt[32];
+  char rule_point_coordinates[32][128];
+  char rule_time_threshold[32][24];
+  char rule_con_counter_id[32][12];
+  unsigned int rule_counter_evt_value[32];
+  char rule_counter_reset[32];
+  char rule_detection_type[16][64];
+  unsigned int rule_ignoring_interval[16];
+  unsigned int rule_parking_time[16];
+} WEBBASE_SETUP_AI_DATA;
+
+#define AI_BUILT_IN_LIST "DVA_INTRUSION_DETECTION,DVA_ILLEGAL_PARKING"
+#define AI_BOX_LEGACY_LIST "DVA_AI_DETECTION"
+typedef struct _WEBBASE_AI_EVENT_LIST_T {
+  char built_in_event_list[1024];
+  char legacy_event_list[64];
+  char generic_event_list[1024];
+} WEBBASE_AI_EVENT_LIST;
+
+typedef struct _WEBBASE_GET_SETUP_AI_EXT_RULE_T{
+  char mode[WEB_NUM_VIDEO_CH];
+}WEBBASE_SETUP_AI_EXT_RULE;
+
+typedef struct _WEBBASE_GET_DIRECT_CONFIGURE_T {
+  int enable[WEB_NUM_VIDEO_CH];
+  char direct_url[WEB_NUM_VIDEO_CH][128];
+} WEBBASE_GET_DIRECT_CONFIGURE;
+
+typedef struct _WEBBASE_SET_DIRECT_CONFIGURE_T {
+  char mode[4];
+  unsigned int duration;
+} WEBBASE_SET_DIRECT_CONFIGURE;
+
+#endif
+
+typedef struct _WEBBASE_AI_DETECT_IMAGE_T {
+  char caption[128];
+  char title[128];
+  char description[512];
+  char metadata[2048];
+  int ch;
+  unsigned int timestamp; 
+  char data[1024 * 600];
+} WEBBASE_AI_DETECT_IMAGE;
+
+/* Firmware Related */
+#define UPLOAD_DB_FILE_PATH "/tmp/uploaded_sysdb.ndb"
+#define DOWNLOAD_DB_FILE_PATH "/tmp/system_data.ndb"
+
+
+#define RTSP_POSTFIX_MAIN "live/main"
+#define RTSP_POSTFIX_SECOND "live/second"
+
+#define WEBRA_AI_SYNC_VERSION 1.02
+#define WEBRA_AI_SYNC_VERSION_INT 102
+#define WEBRA_AI_SYNC_VERSION_STR "1.02"
+#define WEBRA_EXTERNAL_EVENT_VERSION 1.0
+#endif // NF_WEBRA_DEF_H

@@ -1,0 +1,319 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'camera/motion'})">
+  <div id="ViewController" ng-controller="SetupCameraMotionCtrl">
+    <fieldset>
+    <tabset>
+      <tab heading='{{"ACTIVATION" | translate}}' >
+        <table class='webra-table'>
+          <thead>
+            <tr>
+              <th>
+                {{"CHANNEL" | translate}}
+              </th>
+              <th>
+                {{"ACTIVATION" | translate}}
+              </th>
+              <th>
+                {{"DETECTING MARK" | translate}}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                {{"ALL" | translate}}
+              </td>
+              <td>
+                <select class='dropdown-box form-control camera_motion_select' 
+                        ng-model='activeAll' 
+                        ng-options="onoff.val as onoff.name for onoff in option_onoff_all" 
+                        ng-change="changeAll('active', activeAll)" 
+                        integer>
+                  
+                </select>
+              </td>
+              <td>
+                <select class='dropdown-box form-control camera_motion_select' 
+                        ng-model='motionAll' 
+                        ng-options="onoff.val as onoff.name for onoff in option_onoff_all" 
+                        ng-change="changeAll('motion', motionAll)" 
+                        integer>
+                  
+                </select>    
+              </td>
+            </tr>
+            <tr ng-repeat="ch in activation">
+              <td>
+                {{ch.title}}
+              </td>
+              <td>
+                <select class='dropdown-box form-control camera_motion_select' 
+                        ng-model="ch.act" 
+                        ng-options="onoff.val as onoff.name for onoff in option_onoff" 
+                        integer>
+                </select>
+              </td>
+              <td>
+                <select class='dropdown-box form-control camera_motion_select' 
+                        ng-model="ch.detect" 
+                        ng-options="onoff.val as onoff.name for onoff in option_onoff" 
+                        ng-disabled="!activation[$index].act" 
+                        integer>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </tab>
+
+      <tab heading='{{"AREA SETUP" | translate}}' >
+        <h4 class='titleText channel-for-wide'><span>|</span> {{"CHANNEL" | translate}} 
+          <select class='dropdown-box form-control' 
+                  ng-model='$parent.selChannel' 
+                  ng-change="changeChannel({{$parent.selChannel}})" 
+                  ng-options='c.value as c.title for c in activation' 
+                  integer>
+          </select>
+        </h4>
+        <div class="area-selection">
+          
+          <div class="{{ getCorridor() > 0 ? 'camera_preview motion corridor' : 'camera_preview motion' }}"
+                ng-show='dev_block == false'>
+            <div  jpeg-Player 
+                  class="{{ getCorridor() > 0 ? 'jpeg-preview motion corridor' : 'jpeg-preview motion' }}"
+                  path="setup">
+            </div>
+            <div  multiple-selection-zone 
+                  w="1" 
+                  h="1" 
+                  pagetype="motion" 
+                  selectable-callback="pixel_callback_func" 
+                  profile="$parent.camMotionProfile" 
+                  class="multiselection-wrapper">
+            </div>
+          </div>
+
+          <div  class="{{ getCorridor() > 0 ? 'camera_motion_dev_block_bg_corridor' : 'camera_motion_dev_block_bg' }}"
+                ng-show='dev_block == true'>
+            <label>{{ "Some features are limited due to suspected replicas." | translate }}</label>
+          </div>
+
+          <div class="camera_motion_preview_btn_area">
+            <button type="button" class="button2" 
+                    ng-click="select_all()" 
+                    ng-disabled="!$parent.camMotionProfile.connected">
+                    {{"SELECT ALL" | translate}}
+            </button>
+            <button type="button" class="button2" 
+                    ng-click="deselect_all()" 
+                    ng-disabled="!$parent.camMotionProfile.connected">
+                    {{"DESELECT ALL" | translate}}
+            </button>
+            <!-- <button type="button" class="btn btn-default" 
+                      ng-click="get_areadata()">Get data</button> -->
+          </div>
+
+        </div>
+        
+        <div class="config-selection">
+          <h4 class='titleText channel-for-narrow'>
+            <span>|</span> {{"CHANNEL" | translate}} 
+            <select class='dropdown-box form-control' 
+                    ng-model='$parent.selChannel' 
+                    ng-change="changeChannel($parent.selChannel)" 
+                    ng-options='c.value as c.title for c in activation' 
+                    integer>
+            </select>
+          </h4>
+          <div  class="smartMotion control-group" 
+                ng-show="$parent.camMotionProfile.isSmartMotionSupport">
+            <div>
+              <h4 class="titleText">
+                <span>|</span> {{"AI MOTION" | translate}}
+              </h4>
+            </div>
+  
+            <!-- <select class="dropdown-box form-control" 
+                    
+                      ng-model="data.smart_motion[selChannel].useSmartMotion"
+                    integer>
+              <option value="0">OFF</option>
+              <option value="1">ON</option>
+            </select> -->
+            <div class="control-group">
+              <label class="control-label">{{"Motion Mode" | translate }}</label>
+              <label>
+                <input  name="smartMotion" 
+                        type="radio"
+                        ng-model="$parent.smartMotion.useSmartMotion"
+                        ng-disabled="!$parent.camMotionProfile.connected"
+                        value="1" 
+                        integer/>
+                      {{"AI MOTION" | translate}}
+              </label>
+              <label style="margin-left:10px">
+                <input  name="smartMotion" 
+                        type="radio"
+                        ng-model="$parent.smartMotion.useSmartMotion"
+                        ng-disabled="!$parent.camMotionProfile.connected"
+                        value="0" 
+                        integer/>
+                      {{"MOTION" | translate}}
+              </label>
+            </div>
+  
+            <div  class="controls" 
+                  style="height:100%" 
+                  ng-hide="$parent.smartMotion.smartMotionObjList.length == 0">
+              <table  class="webra-table" 
+                      ng-style=" $parent.smartMotion.useSmartMotion == 0 ? { opacity:0.5 } : '' ">
+                <thead>
+                  <tr>
+                    <th>{{ "OBJECT" | translate }}</th>
+                    <th>{{ "ACTIVATION" | translate }}</th>
+                    <th>{{ "AI motion threshold" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat=" smartObj in $parent.smartMotion.smartMotionObjList ">
+                    <td>{{smartObj.name | translate}}</td>
+                    <td>
+                      <input id="useSmartMotion"
+                            type="checkbox"
+                            ng-checked="smartObj.enable === true"
+                            ng-model="smartObj.enable"
+                            ng-change="checkAllSmartMotionListDisabled( smartObj )"
+                            ng-disabled = " $parent.smartMotion.useSmartMotion === 0 "/>
+                    </td>
+                    <td>
+                      <div  ng-hide="true"
+                            data-range-slider
+                            data-floor    = "{{ $parent.capa.smartMotion.threshold.min }}"
+                            data-ceiling  = "{{ $parent.capa.smartMotion.threshold.max }}"
+                            data-ng-model = "smartObj.threshold"
+                            data-disabled = "{{ $parent.smartMotion.useSmartMotion === 0 || !( smartObj.enable ) }}">
+                      </div>
+                      <input  type="number" 
+                              style="width:4em"
+                              step="1"
+                              min="{{ $parent.capa.smartMotion.threshold.min }}"
+                              max="{{ $parent.capa.smartMotion.threshold.max }}" 
+                              ng-model="smartObj.threshold" 
+                              ng-disabled = " $parent.smartMotion.useSmartMotion == 0 || !( smartObj.enable )"/>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+                
+              
+            </div>
+            
+            <!-- <div class="alert alert-info" ng-show="isShowSmartMotionInfo">
+              Note: You have to choose at least one filter if use ai filter feature.
+            </div> -->
+            
+            <div class="controls"  ng-hide="true">
+              <label>
+                <input  type="checkbox"
+                        ng-checked="$parent.camMotionProfile.useSmartAlarmEvent == 1"
+                        ng-click="changeUseSmartAlarmEvent()"
+                        ng-model="isCheckedUseSmartAlarmEvent"
+                        ng-false-value="0" ng-true-value="1" 
+                        integer/>
+                {{"Receive alarm when object is detected through AI analysis" | translate}}
+              </label>
+            </div>
+  
+          </div>
+  
+          <div class="motionSettingGroup">
+            <div>
+              <h4 class="titleText"><span>|</span> {{"Motion Configuration" | translate}}</h4>
+            </div>
+    
+            <div class='control-group'>
+              <label class='control-label'>{{"DAYTIME SET" | translate}}</label>
+              <div class='controls motion-group'>
+                <select class='dropdown-box form-control' 
+                        ng-model='$parent.starttime' 
+                        ng-change="updateMotion()" 
+                        ng-disabled="!$parent.camMotionProfile.connected" 
+                        ng-options=" hourOption.val as hourOption.name for hourOption in $parent.HOUR_LIST "
+                        integer>
+                </select>
+                ~
+                <select class='dropdown-box form-control' 
+                        ng-model='$parent.endtime' 
+                        ng-change="updateMotion()" 
+                        ng-disabled="!$parent.camMotionProfile.connected" 
+                        ng-options=" hourOption.val as hourOption.name for hourOption in $parent.HOUR_LIST "
+                        integer>
+                </select>
+              </div>
+            </div>
+            
+    
+            <div class='control-group'>
+              <label class='control-label'></label>
+              <div class='controls motion-group'>
+                <div class="camera_motion_title">{{"SENSITIVITY" | translate}}</div>
+                <div class="camera_motion_title">{{"MINIMUM BLOCKS" | translate}}</div>
+              </div>
+            </div>
+    
+    
+            <div class='control-group'>
+              <label class='control-label'>{{"DAYTIME" | translate}}</label>
+              <div class='controls motion-group'>
+                <select class='dropdown-box form-control' 
+                        ng-model='$parent.sense_d' 
+                        ng-disabled="!$parent.camMotionProfile.connected" 
+                        ng-change="updateMotion()" 
+                        ng-options="opt.name as opt.val for opt in sens_array" 
+                        integer>
+                </select>
+                <select class='dropdown-box form-control' 
+                        ng-model='$parent.mini_d' 
+                        ng-disabled="!$parent.camMotionProfile.connected" 
+                        ng-change="updateMotion()" 
+                        ng-options="opt.name as opt.val for opt in block_array" 
+                        integer>
+                </select>
+              </div>
+            </div>
+            
+            <div class='control-group'>
+              <label class='control-label'>{{"NIGHTTIME" | translate}}</label>
+              <div class='controls motion-group'>
+                <select class='dropdown-box form-control' 
+                        ng-model='$parent.sense_n' 
+                        ng-disabled="!$parent.camMotionProfile.connected" 
+                        ng-options="opt.name as opt.val for opt in sens_array" 
+                        ng-change="updateMotion()" 
+                        integer>
+                </select>
+                <select class='dropdown-box form-control' 
+                        ng-model='$parent.mini_n' 
+                        ng-disabled="!$parent.camMotionProfile.connected" 
+                        ng-change="updateMotion()" 
+                        ng-options="opt.name as opt.val for opt in block_array" 
+                        integer>
+                </select>
+              </div>
+    
+              <div class='controls' ng-show='show_warning_not_itxcam()'>
+                <label>
+                  * {{"This camera does not detect motion\nin the motion sensor area." | translate}}
+                </label>
+              </div>
+              
+            </div>
+          </div>
+
+        </div>
+
+      </tab>
+    </tabset>
+    </fieldset>
+  </div>
+</div>

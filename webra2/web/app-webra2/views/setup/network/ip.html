@@ -1,0 +1,183 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'network/ipsetup'})">
+  <div id="ViewController" ng-controller="SetupNetworkIpSetupCtrl">
+		<ul tabset>
+			<li tab heading='{{ lang_lan1_v4 | translate }}'>
+	      <div class='control-group' style="margin-top:20px;">
+	        <label class='control-label'>{{ "DHCP" | translate }}</label>
+	        <div class='controls'>
+	          <input class='network_checkbox' type='checkbox' ng-init='!checked' ng-click="ipv4onoff()" ng-model="data.data.ipv4.dhcpon" ng-checked="data.data.ipv4.dhcpon" boolean>
+						<button type='button' ng-disabled='!data.data.ipv4.dhcpon' class="button2 button-dhcp-renew" ng-click="renew_ip()">{{ "RENEW" | translate }}</button>
+	        </div>
+
+	        <label class='control-label'>{{ "IP ADDRESS" | translate }}</label>
+	        <div class='controls'>
+	          <input type='text' class='input-box form-control' ng-disabled='data.data.ipv4.dhcpon' ng-model="data.data.ipv4.ipaddr" ng-change="update_ip_stringToUint()">
+	        </div>
+
+	        <label class='control-label'>{{ "GATEWAY" | translate }}</label>
+	        <div class='controls'>
+	          <input type='text' class='input-box form-control' ng-disabled='data.data.ipv4.dhcpon' ng-model="data.data.ipv4.gateway" ng-change="update_ip_stringToUint()">
+	        </div>
+
+	        <label class='control-label'>{{ "SUBNET MASK" | translate }}</label>
+	        <div class='controls'>
+	          <input type='text' class='input-box form-control' ng-disabled='data.data.ipv4.dhcpon' ng-model="data.data.ipv4.subnet" ng-change="update_ip_stringToUint()">
+	        </div>
+
+	        <label class='control-label'>{{ "1ST DNS SERVER" | translate }}</label>
+	        <div class='controls'>
+	          <input type='text' class='input-box form-control' ng-disabled='data.data.ipv4.dhcpon' ng-model="data.data.ipv4.dns1" ng-change="update_ip_stringToUint()">
+	        </div>
+
+	        <label class='control-label'>{{ "2ND DNS SERVER" | translate }}</label>
+	        <div class='controls'>
+	          <input type='text' class='input-box form-control' ng-disabled='data.data.ipv4.dhcpon' ng-model="data.data.ipv4.dns2" ng-change="update_ip_stringToUint()">
+	        </div>
+
+	        <div class='controls'></div>
+
+	        <label class='control-label'>{{ "AUTO PORT UPDATE" | translate }}</label>
+	        <div class='controls'>
+	          <select class="form-control" ng-model="data.autoport" ng-change="changeAutoport()" integer>
+	            <option value="1">{{ "ON" | translate }}</option>
+	            <option value="0">{{ "OFF" | translate }}</option>
+	          </select>
+	        </div>
+
+	        <label class='control-label'>{{ "AUTO PORT STATUS" | translate }}</label>
+	        <div class="controls motion-group">
+	          <input type='text' class='long_input form-control' disabled value="{{ port_status | translate }}" style="max-width: 384px; width: 384px;">
+	          <button type='button' class="button2" ng-disabled='!data.check_port.is_conflict;' ng-click="confirm_conflict();">{{ "CONFIRM CONFLICT" | translate }}</button>
+	        </div>
+
+	        <label class='control-label'>{{ "RTSP SERVICE PORT" | translate }}</label>
+	        <div class="controls network-group">
+	          <input type='number' class='form-control' ng-model="data.rtspport"  min="0" max="65535" ng-change="changedValuePort()" integer>
+	          <button type='button' class="button2" title="{{ 'AUTO PORT FORWARDING' | translate }}" ng-click="auto_port_forward('rtsp')" style="width: 200px; max-width: 200px">{{ "AUTO PORT FORWARDING" | translate }}</button>
+	          <button type='button' class="button2" ng-click="remove_port('rtsp')">{{ "DELETE PORT" | translate }}</button>
+	        </div>
+
+	        <label class='control-label'>{{ "WEB SERVICE PORT" | translate }}</label>
+	        <div class="controls network-group">
+	          <input type='number' class='form-control' ng-model="data.webport" min="0" max="65535" ng-change="changedValuePort()" integer>
+	          <button type='button' class="button2" title="{{ 'AUTO PORT FORWARDING' | translate }}" ng-click="auto_port_forward('web')" style="width: 200px; max-width: 200px">{{ "AUTO PORT FORWARDING" | translate }}</button>
+	          <button type='button' class="button2" ng-click="remove_port('web')">{{ "DELETE PORT" | translate }}</button>
+	        </div>
+
+	        <div class='controls'></div>
+
+	        <label class='control-label'>{{ "MAX TX SPEED" | translate }}</label>
+	        <div class='controls'>
+	          <select class='form-control' ng-model="data.maxtxspeed" ng-options="option.val as (option.label | translate) for option in options_max_tx_speed" integer>
+	          </select>
+	        </div>
+	      </div>
+			</li>
+
+			<li tab heading='{{ lang_lan1_v6 | translate }}'>
+	      <div class='control-group' style="margin-top:10px;">
+					<label class='control-label' style="width:125px;">{{ "IPv6" | translate }}</label>
+					<div>
+		        <label class='control-label' style="width:150px;">{{ "OFF" | translate }}
+		        <input type='radio' value="0" ng-model="data.data.ipv6.using" integer/></label>
+						<label class='control-label' style="width:150px;">{{ "ON(MANUAL)" | translate }}
+		        <input type='radio' value="1" ng-model="data.data.ipv6.using" integer/></label>
+						<label class='control-label' style="width:150px;">{{ "ON(AUTO)" | translate }}
+		        <input type='radio' value="2" ng-click="ipv6onoff()" ng-model="data.data.ipv6.using" integer/></label>
+						<button type='button' style="margin-left:10px;" ng-disabled='data.data.ipv6.using!=2' class="button2 button-dhcp-renew" ng-click="renew_ip()">{{ "RENEW" | translate }}</button>
+					</div>
+					<div style="margin-top:50px;">
+						<div class="confirmation" ng-show="messagebox == 1">
+					    <p ng-bind-html='confirmation' />
+					  </div>
+					  <div class="error" ng-show="messagebox == 2">
+					    <p ng-bind-html='error' />
+					  </div>
+					  <div class="warning" ng-show="messagebox == 3">
+					    <p ng-bind-html='warning' />
+					  </div>
+						<label class='control-label'>{{ "LOCAL LINK ADDRESS" | translate }}</label>
+		        <div class='controls'>
+							<input type='text' class='input-box form-control' ng-disabled='true' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.linklocal" >
+						</div>
+
+		        <label class='control-label'>{{ "IP ADDRESS 1" | translate }}</label>
+		        <div class='controls'>
+		          <input type='text' class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.addr0" ng-change="addDataToIPaddr(data.data.ipv6.addr0)">
+							<span style="font-size:20px; vertical-align:bottom">/</span>
+							<input type='number'style="width:60px;" class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.prefix_length0" ng-change="addDataToprefix(data.data.ipv6.addr0, data.data.ipv6.prefix_length0)" min="0" max="128" integer>
+						</div>
+
+						<label class='control-label'>{{ "IP ADDRESS 2" | translate }}</label>
+					 <div class='controls'>
+						 <input type='text' class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.addr1" ng-change="addDataToIPaddr(data.data.ipv6.addr1)">
+						 <span style="font-size:20px; vertical-align:bottom">/</span>
+						 <input type='number'style="width:60px;" class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.prefix_length1" ng-change="addDataToprefix(data.data.ipv6.addr1, data.data.ipv6.prefix_length1)" min="0" max="128" integer>
+					 </div>
+
+					 <label class='control-label'>{{ "IP ADDRESS 3" | translate }}</label>
+					 <div class='controls'>
+						 <input type='text' class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.addr2" ng-change="addDataToIPaddr(data.data.ipv6.addr2)">
+						 <span style="font-size:20px; vertical-align:bottom">/</span>
+						 <input type='number' style="width:60px;" class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.prefix_length2" ng-change="addDataToprefix(data.data.ipv6.addr2, data.data.ipv6.prefix_length2)" min="0" max="128" integer>
+					 </div>
+
+					 <label class='control-label'>{{ "IP ADDRESS 4" | translate }}</label>
+					 <div class='controls'>
+						 <input type='text' class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.addr3" ng-change="addDataToIPaddr(data.data.ipv6.addr3)">
+						 <span style="font-size:20px; vertical-align:bottom">/</span>
+						 <input type='number' style="width:60px;" class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.prefix_length3" ng-change="addDataToprefix(data.data.ipv6.addr3, data.data.ipv6.prefix_length3)" min="0" max="128" integer>
+					 </div>
+
+		        <label class='control-label'>{{ "GATEWAY" | translate }}</label>
+		        <div class='controls'>
+		          <input type='text' class='input-box form-control' ng-disabled="data.data.ipv6.using!=1" ng-model="data.data.ipv6.gateway" ng-change="update_ip_stringToUint()">
+		        </div>
+
+		        <label class='control-label'>{{ "1ST DNS SERVER" | translate }}</label>
+		        <div class='controls'>
+		          <input type='text' class='input-box form-control' ng-model="data.data.ipv6.dns0" ng-disabled="data.data.ipv6.using!=1" >
+		        </div>
+
+		        <label class='control-label'>{{ "2ND DNS SERVER" | translate }}</label>
+		        <div class='controls'>
+		          <input type='text' class='input-box form-control' ng-model="data.data.ipv6.dns1" ng-disabled="data.data.ipv6.using!=1" >
+		        </div>
+		      </div>
+				</div>
+			</li>
+
+			<li tab heading='{{ "LAN2v4" | translate }}' ng-show="data.openmode.get_mode.mode == 2">
+	      <div class='control-group' style="margin-top:20px;">
+	        <label class='control-label'>{{ "DHCP SERVER" | translate }}</label>
+	        <!-- <div class='controls'>
+	          <select class="form-control" ng-model="data.data.lan2.dhcpsvr" integer>
+	            <option value="1">{{ "ON" | translate }}</option>
+	            <option value="0">{{ "OFF" | translate }}</option>
+	          </select>
+	        </div> -->
+					<div class='controls'>
+	          <input class='network_checkbox' type='checkbox' ng-init='!checked' ng-model="data.data.lan2.dhcpsvr" ng-checked="data.data.lan2.dhcpsvr" boolean>
+	        </div>
+
+	        <label class='control-label'>{{ "IP ADDRESS" | translate }}</label>
+	        <div class='controls'>
+	          <input type='text' class='input-box form-control' ng-model="data.data.lan2.ipaddr" ng-change="changeLan2Addr()">
+	        </div>
+
+	        <label class='control-label'>{{ "DHCP POOL START" | translate }}</label>
+	        <div class='controls'>
+						{{ pool_start1 }}
+						<input type='number' style="width:60px;" class='input-box form-control' ng-disabled="data.data.lan2.dhcpsvr==0" ng-model="$parent.pool_start2" min="2" max="254" integer>
+	        </div>
+
+	        <label class='control-label'>{{ "DHCP POOL END" | translate }}</label>
+	        <div class='controls'>
+						{{ pool_end1 }}
+						<input type='number' style="width:60px;" class='input-box form-control' ng-disabled="data.data.lan2.dhcpsvr==0" ng-model="$parent.pool_end2" min="2" max="254" integer>
+	        </div>
+	      </div>
+			</li>
+		</ul>
+	</div>
+</div>

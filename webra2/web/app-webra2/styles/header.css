@@ -1,0 +1,214 @@
+
+header {height: 45px; background-color: #0b131f;}
+
+.headerArea {
+  z-index: 3;
+  background-color: #0b131f;
+  width: 100%;
+  height: 45px;
+}
+
+/* logo */
+.brand-logo {
+  height: 45px;
+  width: 185px;
+  background: url(../img/logo.png) no-repeat center;
+  float: left;
+}
+
+.gnb-menu,
+.gnb-menu li {
+  float:left;
+}
+
+.gnb-menu {
+  list-style-type: none;
+  display: inline-block;
+  padding: 0;
+  margin: 0 0 0 5px;
+}
+
+.gnb-menu-li {
+  height: 42px;
+  line-height:15px;
+  margin-bottom: 2px;
+  padding: 13px 15px 15px 11px;
+  border-bottom: 2px;
+  margin-bottom: 2px;
+}
+
+.gnb-menu-a {
+  width: auto;
+  height: 100%;
+  font-size: 14px;
+  text-align: center;
+  font-weight: bold;
+  color: #B8C4D4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gnb-menu-a:hover {
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.gnb-menu-li.active {
+  border-bottom: 2px solid #0097ff;
+}
+
+.gnb-menu-li.active a{
+  color: #5dbffa;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.gnb.disabled:hover {
+  font-size: 14px;
+  font-weight: normal;
+  color: #697079;
+  cursor: not-allowed;
+}
+
+div.widget-clock {
+  position: fixed;
+  right: 230px;
+  top: 0px;
+  display: inline-block;
+  font-size: 14px;
+  color: #ffffff;
+  height: 45px;
+  line-height: 45px;
+  border: 0;
+  display: inline-block;
+}
+
+.login {
+  position: fixed;
+  top: 0px;
+  right: 0px;
+  width: 225px;
+  display: inline-block;
+  font-size: 12px;
+  height: 45px;
+  background-color: #0b131f;
+}
+
+.login .login-btn-container {
+  height: 100%;
+  width: 100%;
+}
+
+.login .login-btn-container .login-btn {
+  display: inline-block;
+  height: 100%;
+}
+
+.login .login-btn-container .login-btn button {
+  margin-top: 10px;
+  margin-bottom:11px;
+  padding: 0 7px;
+  border: 0;
+  background-color: transparent;
+  height: 24px;
+  font-size: 12px;
+}
+
+.login .login-btn-container .login-btn button,
+.login .login-btn-container .login-btn button:hover,
+.login .login-btn-container .login-btn button:focus,
+.login .login-btn-container .login-btn button:active {
+  outline: none;
+}
+
+.login .login-btn-container .login-btn button.btn-session {
+  border-right: 1px solid #494e57;
+}
+
+.login .login-btn-container .login-btn button.btn-user {
+  line-height: 24px;
+  font-size: 12px;
+  color: #9ba3ac;
+  width: 100px;
+  text-align: left;
+}
+
+.login .login-btn-container .login-btn button.btn-user:hover{
+  color: #ffffff;
+}
+
+.login .login-btn-container .login-btn button.btn-user:active{
+  color: #80c4fd;
+}
+
+.login .login-btn-container .login-btn button.btn-user div{
+  float: left;
+}
+
+.login .login-btn-container .login-btn button.btn-user span{
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 60px;
+  display:inline-block;
+}
+
+.login .login-btn-container .login-btn button.btn-logout {
+  color: #9ba3ac;
+  background-color: #1b2330;
+  border: 1px solid #323d4d;
+  margin-right: 12px;
+  width: 70px;
+}
+
+.login .login-btn-container .login-btn button.btn-logout:hover {
+  color: #ffffff;
+  background-color: #1b2330;
+  border: 1px solid #323d4d;
+}
+
+.login .login-btn-container .login-btn button.btn-logout:active {
+  color: #b1b1b1;
+  background-color: #1e2836;
+  border: 1px solid #1b4485;
+}
+
+/* NOTIFICATION */
+.notifications .notifications-container {
+  min-height: 44px;
+  line-height: 44px;
+}
+
+/* DEVICE INFO AGREEMENT */
+.agr_top {
+  margin-bottom: 10px;
+  padding: 5px;
+}
+
+.agr_content {
+  height: 600px;
+  overflow: auto;
+  /* background-color: white; */
+  background-color: #f5f5f5;
+  font-size: 12px;
+}
+
+.agr_content .p1 {
+  /* text-indent: -5px; */
+}
+
+.agr_content .p2 {
+  /* text-indent: 7px; */
+  padding-left: 6px;
+}
+
+.agr_bottom {
+  text-align:left;
+  padding-left: 5px;
+}
+
+.agr_bottom label {
+  padding-left: 5px;
+  margin-bottom: 0px;
+}

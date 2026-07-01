@@ -1,0 +1,31 @@
+{
+  "ptz" : [
+    {
+    "ch" : 0,
+    "rs485" : 0,
+    "address" : "0",
+    "protocol" : "Spd_3300",
+    "baudrate" : "2400"
+    },
+    {
+    "ch" : 1,
+    "rs485" : 1,
+    "address" : "0",
+    "protocol" : "interM",
+    "baudrate" : "57600"
+    },
+    {
+    "ch" : 2,
+    "rs485" : 0,
+    "address" : "0",
+    "protocol" : "PELCO-D",
+    "baudrate" : "9600"
+    },
+    {
+    "ch" : 3,
+    "rs485" : 1,
+    "address" : "0",
+    "protocol" : "Spd_3300",
+    "baudrate" : "4800"
+    }
+]}

@@ -1,0 +1,121 @@
+<div ng-controller="RelayopenCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Relay Open/Close Handler"] || "Relay Open/Close Handler"}}</legend>
+        <label class="control-label setup_event_relay_margin_left setup_event_margin_top" >
+          {{Lang["Relay"] || "Relay"}} : 
+          <select style="width:auto;"  ng-model="channelCountSelected" ng-change="channelChange();" id="channel" >
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+            <option value="4">5</option>
+            <option value="5">6</option>
+            <option value="6">7</option>
+            <option value="7">8</option>
+            <option value="8">9</option>
+            <option value="9">10</option>
+            <option value="10">11</option>
+            <option value="11">12</option>
+            <option value="12">13</option>
+            <option value="13">14</option>
+            <option value="14">15</option>
+            <option value="15">16</option>
+          </select>
+          <label class="checkbox setup_event_relay_checkbox">
+            <input type="checkbox" ng-checked="selectChannel_enable" ng-model="selectChannel_enable" ng-change="callbackData();$emit('settingChanged');" boolean />
+              {{Lang["Enabled"] || "Enabled"}}
+          </label>
+        </label>
+
+        <div class="setup_event_relay_ontime">
+          <label class="control-label setup_event_margin_left setup_event_slider_label setup_label_area1">{{Lang["On Time (Seconds)"] || "On Time (Seconds)"}} :
+          </label>
+
+          <div id="ontime_slider" class="setup_event_relayslider" />
+          <div class="setup_event_relay_input">
+            <input type="number" class="setup_event_dwelltime_inputtext" ng-model="ontime" step="0.1" ng-change="callbackData();" ng-blur="$emit('settingChanged');" />
+          </div>
+        </div>
+        <br>
+        <br>
+        <div class="setup_event_relay_offtime">
+          <label class="control-label setup_event_margin_left setup_event_slider_label setup_label_area1">{{Lang["Off Time (Seconds)"] || "Off Time (Seconds)"}} :
+          </label>
+
+          <div id="offtime_slider" class="setup_event_relayslider" />
+          <div class="setup_event_relay_input">
+            <input type="number" class="setup_event_dwelltime_inputtext" ng-model="offtime" step="0.1" ng-change="callbackData()" ng-blur="$emit('settingChanged');"/>
+          </div>
+        </div>
+        <br>
+        <br>
+        <label class="control-label setup_event_relay_pulse_margin_left setup_label_area1">
+          {{Lang["Pulse Count"] || "Pulse Count"}} : 
+        </label>
+        <div class="setup_input_area">
+          <input type="number" class="setup_event_dwelltime_inputtext" ng-model="pulseCnt"  ng-change="callbackData()" ng-blur="$emit('settingChanged');" ng-keypress="onlyNumber()"/>
+        </div>
+        
+    </fieldset>
+
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["Triggers"] || "Triggers"}}</legend>
+      <table class="custom-table">
+         <tr>
+          <td class="custom-table_checkbox">
+            {{Lang["All"] || "All"}}
+          </td>
+          <td >
+            {{Lang["Name"] || "Name"}}
+          </td>
+          <td class="custom-table_checkbox">
+            <label>{{Lang["Alarm"] || "Alarm"}}</label>
+          </td>
+          <td class="custom-table_checkbox">
+            <label>{{Lang["Motion"] || "Motion"}}</label>
+          </td>
+
+          <td class="custom-table_checkbox">
+            <label>{{Lang["Sabotage"] || "Sabotage"}}</label>
+          </td>
+        </tr>
+        <tr ng-repeat="ch in channelInfo">
+          <td  class="custom-table_checkbox">
+            <input type="checkbox"  ng-click="triggerAllEvent($index)" ng-checked="allevent['ch'+$index]" ></input>
+          </td>
+          <td >
+            {{Lang["Channel"] || "Channel"}}{{$index+1}}:{{ch.channelName}}
+          </td>
+          <td class="custom-table_checkbox">
+            <input type="checkbox" ng-click="triggerEvent($index, 'alarm', !ch.alarm);" ng-model="ch.alarm" style="margin:4px;" ng-change="$emit('settingChanged');" ></input>
+          </td>
+          <td class="custom-table_checkbox">
+            <input type="checkbox" ng-click="triggerEvent($index, 'motion', !ch.motion)" ng-model="ch.motion" style="margin:4px;" ng-change="$emit('settingChanged');"></input>
+          </td>
+
+          <td class="custom-table_checkbox">
+            <input type="checkbox" ng-click="triggerEvent($index, 'sabotage', !ch.sabotage)" ng-model="ch.sabotage" style="margin:4px;" ng-change="$emit('settingChanged');"></input>
+          </td>
+        </tr>
+         
+      </table>
+    </fieldset>
+
+    
+    <div class="btn-div">
+      <Button class="setting-btn"  ng-click="save_setting()">{{Lang["Save"] || "Save"}}</Button>
+      <Button class="setting-btn" ng-click="dbReset()">{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

@@ -1,0 +1,67 @@
+<!-- // archivePlayback.html -->
+<div ng-controller="ArchivePlaybackCtrl" class="new-archive">
+  <!-- main panel -->
+  <div class="main-panel">
+
+    <div class="form-horizontal">
+      <div class="form-group">
+        <label for="" class="col-xs-2 control-label">{{ "STORAGE DEVICE" | translate}}</label>
+        <div class="col-xs-2">
+          <select ng-model="storageDevice" class="col-xs-4 form-control">
+          </select>
+        </div>
+        <div class="col-xs-2">
+          <button class="form-control" id="hostname" placeholder="">{{ "SEARCH" | translate}}</button>
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-hover table-condensed">
+      <tr>
+        <th class="col-xs-5">{{ "NAME" | translate }}</th>
+        <th class="col-xs-1">{{ "SIZE" | translate }}</th>
+        <th class="col-xs-1">{{ "SET BY" | translate }}</th>
+        <th class="col-xs-2">{{ "START" | translate }}</th>
+        <th class="col-xs-2">{{ "END" | translate }}</th>
+        <th class="col-xs-1">{{ "INFORMATION" | translate }}</th>
+      </tr>
+      </tr>
+      <tr ng-repeat="data in archivedData" ng-hide="hideData($index)">
+        <td class="col-xs-5">{{data.name}}</td>
+        <td class="col-xs-1">{{data.size}}</td>
+        <td class="col-xs-1">{{data.setby}}</td>
+        <td class="col-xs-2">{{data.start}}</td>
+        <td class="col-xs-2">{{data.end}}</td>
+        <td class="col-xs-1 no-padding">
+          <button class="btn btn-default btn-xs"><i class="glyphicon glyphicon glyphicon-info-sign"></i></button>
+        </td>
+      </tr>
+    </table>
+
+    <div>
+      <pagination
+        class="pagination-sm col-xs-6"
+        ng-model="currentPage"
+        total-items="totalItems"
+        items-per-page="itemsPerPage"
+        boundary-links="true"
+        previous-text="&lsaquo;"
+        next-text="&rsaquo;"
+        first-text="&laquo;"
+        last-text="&raquo;"
+        rotate="false">
+      </pagination>
+
+      <div class="col-xs-1"></div>
+
+      <button class="col-xs-2"> {{ "VERIFY INTEGRITY" | translate }}</button>
+    </div>
+  </div> <!-- // main panel -->
+
+  <!-- bottom button set -->
+  <div class="bottom-panel">
+    <div class="col-xs-3 pull-right">      </select>
+      <button class="col-xs-6" >{{ "PLAYBACK" | translate }}</button>
+    </div>
+  </div> <!-- // bottom button set -->
+</div> <!-- // archivePlayback.html -->

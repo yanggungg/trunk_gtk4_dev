@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>
+<html class="no-js lt-ie9 lt-ie8 lt-ie7">
+<![endif]-->
+<!--[if IE 7]>
+<html class="no-js lt-ie9 lt-ie8" xmlns:ng="http://angularjs.org">
+<![endif]-->
+<!--[if IE 8]>
+<html class="no-js lt-ie9" xmlns:ng="http://angularjs.org">
+<![endif]-->
+<!--[if gt IE 8]><!-->
+<!-- <html class="no-js" id="indexhtml" manifest="webra.appcache"> -->
+<html class="no-js" id="indexhtml">
+<!--<![endif]-->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+
+    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+    <!-- build:css styles/bootstrap.css -->
+    <link rel="stylesheet" href="components/bootstrap.css/css/bootstrap.css">
+    <link rel="stylesheet" href="components/angular-notificationbar/ngNotificationsBar.css">
+    <!-- <link rel="stylesheet" href="components/datetimepicker/css/bootstrap-datetimepicker.min.css"> -->
+    <!-- <link rel="stylesheet" href="components/slider/css/slider.css"> -->
+    <link rel="stylesheet" href="components/nwagon/Nwagon.css">
+    <!-- endbuild -->
+    <!-- <link rel="stylesheet" href="components/bootstrap.css/css/bootstrap-responsive.css"> -->
+    <!-- build:css styles/main.css -->
+    <link rel="stylesheet" href="styles/main.min.css">
+    <link rel="stylesheet" href="styles/setup/setup.css">
+    <link rel="stylesheet" href="styles/module/player/player.css">
+
+    <!-- <link rel="stylesheet" href="styles/widget.css"> -->
+    <!-- <link rel="stylesheet" href="styles/header.css"> -->
+    <!-- <link rel="stylesheet" href="styles/live/live.css">
+    <link rel="stylesheet" href="styles/live/live-left.css">
+    <link rel="stylesheet" href="styles/live/live-right.css">
+    <link rel="stylesheet" href="styles/live/live-toolbar.css"> -->
+    <!-- <link rel="stylesheet" href="styles/search/search.css">
+    <link rel="stylesheet" href="styles/search/search-time.css">
+    <link rel="stylesheet" href="styles/search/search-event.css">
+    <link rel="stylesheet" href="styles/search/search-pos.css"> -->
+    <!-- <link rel="stylesheet" href="styles/archive/archive.css"> -->
+    <!-- <link rel="stylesheet" href="styles/archive/archive-new.css"> -->
+    <!-- <link rel="stylesheet" href="styles/archive/archive-reserved.css"> -->
+    <!-- <link rel="stylesheet" href="styles/archive/archive-devicesetup.css"> -->
+    <!-- <link rel="stylesheet" href="styles/setup/setup.css">
+    <link rel="stylesheet" href="styles/setup/setup-general.css">
+    <link rel="stylesheet" href="styles/setup/setup-menu.css"> -->
+    <!-- <link rel="stylesheet" href="styles/session/session.css"> -->
+    <!-- <link rel="stylesheet" href="styles/info.css"> -->
+    <!-- <link rel="stylesheet" href="styles/login.css"> -->
+    <!-- <link rel="stylesheet" href="styles/ptz/ptz.css"> -->
+    <!-- <link rel="stylesheet" href="styles/module/player/player.css"> -->
+    <!-- <link rel="stylesheet" href="styles/module/slider/angular-range-slider.css"> -->
+    <!-- <link rel="stylesheet" href="styles/sprites/sprites.min.css"> -->
+    <link rel="stylesheet" href="styles/sprites/sprites-header.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-ptz.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-search.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-timeline.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-toolbar.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-tab.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-widget.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-archiving.css">
+    <link rel="stylesheet" href="styles/sprites/sprites-icon.css">
+    <!-- endbuild -->
+    <script type="text/javascript" for="ActivexPlayerObject" event="OnBackupStatus(nStatus)">
+      <!--
+      self.OnBackupStatus(nStatus);
+      -->
+    </script>
+    <script type="text/javascript" for="ActivexPlayerObject" event="OnBackupNewStatus(iStatus, nPercent, currFile, totalFile)">
+      <!--
+      self.OnBackupNewStatus(iStatus, nPercent, currFile, totalFile);
+      -->
+    </script>
+    <script type="text/javascript" for="ActivexPlayerObject" event="OnSelectedChannel(sCh)">
+      <!--
+      self.OnSelectedChannel(sCh);
+      -->
+    </script>
+    <script type="text/javascript" for="ActivexPlayerObject" event="OnDataInitial(sCh)">
+      <!--
+      self.OnDataInitial();
+      -->
+    </script>
+    <script type="text/javascript" for="ActivexPlayerObject" event="OnChannelChange(sCh)">
+      <!--
+      self.OnChannelChange(sCh);
+    </script>
+    <script type="text/javascript">
+      if (/MSIE (\d+\.\d+);/.test(navigator.userAgent))
+      {
+        var ieversion = new Number(RegExp.$1);
+
+        //check IE Browser compatibility mode
+        if (ieversion <= 10){
+          if( document.documentMode != ieversion){
+            alert("It looks like you have enabled Internet Explorer compatibility view.\nWEBRA works best if you turn this off.");
+          }
+        }
+
+        //check IE browser version
+        if (ieversion < 8)
+        {
+          window.location = "needBrowserUpgrade.html";
+        }
+      }
+
+    </script>
+
+    <!--[if lt IE 7]>
+      <p class="chromeframe">You are using an outdated browser. <a href="http://browsehappy.com/">Upgrade your browser today</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to better experience this site.</p>
+      <script src="components/css3/PIE_IE678.js"></script>
+      <script src="components/json3/lib/json3.min.js"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+      <script src="components/css3/PIE_IE678.js"></script>
+      <script src="components/json3/lib/json3.min.js"></script>
+      <script src="components/es5-shim/es5-shim.js"></script>
+    <![endif]-->
+    <!--[if lt IE 9]>
+      <script src="components/css3/PIE_IE678.js"></script>
+      <script type="text/javascript" src="components/excanvas/excanvas.js"></script>
+      <script src="components/es5-shim/es5-shim.js"></script>
+      <script src="components/json3/lib/json3.min.js"></script>
+      <script src="components/respond/respond.min.js"></script>
+    <![endif]-->
+
+  </head>
+  <body id="ng-app" ng-app="webraApp" ng-controller="AppCtrl">
+    <!-- <title ng-bind="'WebRA 2.0 - ' + $root.title">WebRA 2.0</title> -->
+
+    <div class="wrap">
+      <div ng-include src="'views/header.html'"></div>
+      <div class="contents" ng-view></div>
+    </div>
+
+    <!-- Libs -->
+    <!-- build:js scripts/libs.js -->
+    <script src="components/angular-file-upload/FileAPI.js"></script>
+    <script>
+      FileAPI = {
+        //jsPath 또는 jsUrl 둘 중 원하는거 하나만 사용.
+        jsUrl: 'components/angular-file-upload/FileAPI.min.js',
+
+        //staticPath 또는 flashUrl 둘 중 원하는거 하나만 사용.
+        flashUrl: 'components/angular-file-upload/FileAPI.flash.swf'
+
+        //forceLoad: true, html5: false //HTML5 브라우저에서 디버그 하려면 설정
+      }
+    </script>
+    <script src="components/angular/angular.js"></script>
+    <script src="components/angular-file-upload/ng-file-upload-shim.js"></script>
+    <script src="components/angular/angular-route.min.js"></script>
+    <script src="components/angular-resource/angular-resource.js"></script>
+    <script src="components/angular-cookies/angular-cookies.js"></script>
+    <!-- <script src="components/angular-fileupload/angular-file-upload.js"></script> -->
+    <script src="components/angular-file-upload/ng-file-upload-all.js"></script>
+
+    <script src="components/angular-sanitize/angular-sanitize.js"></script>
+    <script src="components/angular-resize/ngresize.min.js"></script>
+    <script src="components/breezeJS/q.min.js"></script>
+    <script src="components/ui-bootstrap/ui-bootstrap-tpls-0.12.1.js"></script>
+    <script src="components/angular-dynamic-locale/tmhDynamicLocale.js"></script>
+    <script src="components/angular-gettext/angular-gettext.js"></script>
+    <!--
+    <script src="components/angular-D3/d3.js"></script>
+    <script src="components/angular-D3/angular-d3.js"></script>
+    -->
+    <script src="components/sprintfjs/sprintf.js"></script>
+    <script src="components/sprintfjs/angular-sprintf.js"></script>
+    <script src="components/angular-notificationbar/ngNotificationsBar.js"></script>
+    <script src="components/angular-rangeslider/angular-range-slider.js"></script>
+    <script src="components/angular-base64/angular-base64.js"></script>
+    <!-- <script src="components/timezone-js/src/date.js"></script> -->
+    <script src="components/nwagon/Nwagon.js"></script>
+    <!-- endbuild -->
+    <!-- Load external module -->
+    <!-- non-activex-player -->
+    <script type="module" src="scripts/external_module/non_activex_player/NonActivexPlayer.js"></script>
+    <script nomodule>
+      if( !window.webraExternalModule ){
+        window.webraExternalModule = {}
+      }
+      window.webraExternalModule.getNonActivexPlayer = window.webraExternalModule.getPlayerValue = function(){
+        return {}
+      }
+    </script>
+    <script type="module" src="scripts/external_module/setter_module/ai_rule_setter/AiRuleSetter.js"></script>
+    <script nomodule>
+      if( !window.webraExternalModule ){
+        window.webraExternalModule = {}
+      }
+      window.webraExternalModule.getAiRuleSetter = window.webraExternalModule.getAiSetterValue = function(){
+        return {}
+      }
+    </script>
+    <!-- //Libs -->
+
+    <!-- build:js scripts/scripts.js -->
+    <script src="scripts/App.js"></script>
+    <script src="scripts/header/HeaderController.js"></script>
+
+    <!-- Module -->
+    <script src="scripts/module/time/time.js"></script>
+    <script src="scripts/module/time/timeObject.js"></script>
+    <script src="scripts/module/time/date.js"></script>
+    <script src="scripts/module/http/HttpService.js"></script>
+    <script src="scripts/module/ip/ipService.js"></script>
+    <script src="scripts/module/iecheck/iecheck.js"></script>
+    <script src="scripts/module/cookie/cookie.js"></script>
+    <script src="scripts/module/language/multilanguage.js"></script>
+    <script src="scripts/module/capacity/capacity.js"></script>
+    <script src="scripts/module/scm/scm.js"></script>
+    <script src="scripts/module/device/information.js"></script>
+    <script src="scripts/module/login/login.js"></script>
+    <script src="scripts/module/login/doubleLogin.js"></script>
+    <script src="scripts/module/validate/validate.js"></script>
+    <script src="scripts/module/parser/recordParser.js"></script>
+    <script src="scripts/module/rendering/callAfterRendering.js"></script>
+    <script src="scripts/module/camcompatibility/CamIPcamMask.js"></script>
+    <script src="scripts/module/async/async.js"></script>
+    <script src="scripts/module/canvas/areaCanvasModule.js"></script>
+    <script src="scripts/module/canvas/draw.js"></script>
+    <script src="scripts/module/login/checkPassword.js"></script>
+    <!-- //Module -->
+
+    <!-- Widget -->
+    <script src="scripts/widget/clock/clock.js"></script>
+    <script src="scripts/widget/timeline/timeline.js"></script>
+    <script src="scripts/widget/timeline/timeline_canvas.js"></script>
+    <script src="scripts/widget/timeline/timeline_data.js"></script>
+    <script src="scripts/widget/timeline/timeline_playstick.js"></script>
+    <script src="scripts/widget/timeline/timeline_section.js"></script>
+    <script src="scripts/widget/time/timepicker.js"></script>
+    <script src="scripts/widget/time/datepicker.js"></script>
+    <script src="scripts/widget/pagination/pagination.js"></script>
+    <script src="scripts/widget/toolbar/ToolbarManager.js"></script>
+    <script src="scripts/widget/notification/NotificationManager.js"></script>
+    <script src="scripts/widget/ptz/PtzManager.js"></script>
+    <script src="scripts/widget/serverlist/ServerListManager.js"></script>
+    <script src="scripts/widget/player/PlayerManager.js"></script>
+    <script src="scripts/widget/player/ActivexPlayerManager.js"></script>
+    <script src="scripts/widget/player/JpegPlayerManager.js"></script>
+    <script src="scripts/widget/trustsite/TrustSiteManager.js"></script>
+    <script src="scripts/widget/input_field/InputFieldManager.js"></script>
+    <script src="scripts/widget/alarm/AlarmManager.js"></script>
+    <script src="scripts/widget/multiple-selection/multiple-selection.js"></script>
+    <!-- <script src="scripts/widget/canvas/LayableCanvasManager.js"></script> -->
+    <!-- Embedded Player Contorller - use NAC -->
+    <script src="scripts/widget/player/embedded/EmbeddedPlayerManager.js"></script>
+    <!-- //Widget -->
+
+    <!-- Modal -->
+    <script src="scripts/modal/notice/notice.js"></script>
+    <script src="scripts/modal/notice/notice2.js"></script>
+    <script src="scripts/modal/confirm/confirm.js"></script>
+    <script src="scripts/modal/wait/wait.js"></script>
+    <script src="scripts/modal/export/export.js"></script>
+    <script src="scripts/modal/reserve/reserve.js"></script>
+    
+    <script src="scripts/modal/camerasetup/roi.js"></script>
+    <script src="scripts/modal/analytics/aiboxAlgorithmSetting.js"></script>
+	<script src="scripts/modal/aibox/aiboxConnectionInfo.js"></script>
+    <!-- // Modal -->
+
+    <!-- Live -->
+    <script src="scripts/live/LiveController.js"></script>
+    <script src="scripts/live/LiveRightController.js"></script>
+    <script src="scripts/live/LiveTimelineController.js"></script>
+    <script src="scripts/live/LiveEventLogController.js"></script>
+    <script src="scripts/live/LiveEventStatusController.js"></script>
+    <script src="scripts/live/LiveSystemStatusController.js"></script>
+
+    <!-- Search -->
+    <script src="scripts/search/SearchController.js"></script>
+    <script src="scripts/search/SearchTimeController.js"></script>
+    <script src="scripts/search/SearchThumbnailController.js"></script>
+    <script src="scripts/search/SearchEventController.js"></script>
+    <script src="scripts/search/SearchPosController.js"></script>
+    <script src="scripts/search/SearchAIDetectController.js"></script>
+
+    <!-- Archiving -->
+    <script src="scripts/archive/ArchiveController.js"></script>
+    <script src="scripts/archive/ArchiveNewController.js"></script>
+    <script src="scripts/archive/ArchiveReservedDataController.js"></script>
+    <script src="scripts/archive/ArchivePlaybackController.js"></script>
+    <script src="scripts/archive/ArchiveDeviceSetupController.js"></script>
+
+    <!-- Setup -->
+    <script src="scripts/setup/SetupController.js"></script>
+    <script src="scripts/setup/SetupPageController.js"></script>
+    <script src="scripts/setup/SetupService.js"></script>
+
+    <!-- Setup - Camera -->
+    <script src="scripts/setup/camera/SetupCameraTitleControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraCovertControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraInstallationControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraInstallationModeControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraMotionControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraPrivacyControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraVcaControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraPtzControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraSetupControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraAIDetectionControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraAnalysisControl.js"></script>
+    <script src="scripts/setup/camera/SetupCameraFisheyeControl.js"></script>
+    
+    <!-- Setup - Display -->
+    <script src="scripts/setup/display/SetupDisplayMonitorControl.js"></script>
+    <script src="scripts/setup/display/SetupDisplayOsdControl.js"></script>
+    <script src="scripts/setup/display/SetupDisplaySequenceControl.js"></script>
+
+    <!-- Setup - Audio -->
+    <script src="scripts/setup/audio/SetupAudioAudioControl.js"></script>
+    <script src="scripts/setup/audio/SetupAudioBuzzerControl.js"></script>
+
+    <!-- Setup - User -->
+    <script src="scripts/setup/user/SetupUserAuthorityControl.js"></script>
+    <script src="scripts/setup/user/SetupUserManagementControl.js"></script>
+
+    <!-- Setup - Nerwork -->
+    <script src="scripts/setup/network/SetupNetworkDdnsControl.js"></script>
+    <script src="scripts/setup/network/SetupNetworkEmailControl.js"></script>
+    <script src="scripts/setup/network/SetupNetworkSnmpControl.js"></script>
+    <script src="scripts/setup/network/SetupNetworkIpsetupControl.js"></script>
+    <script src="scripts/setup/network/SetupNetworkSecurityControl.js"></script>
+    <script src="scripts/setup/network/SetupNetworkStatusControl.js"></script>
+    <script src="scripts/setup/network/SetupNetworkRtpControl.js"></script>
+
+    <!-- Setup - System -->
+    <script src="scripts/setup/system/SetupSystemControlDeviceControl.js"></script>
+    <script src="scripts/setup/system/SetupSystemDatetimeControl.js"></script>
+    <script src="scripts/setup/system/SetupSystemInformationControl.js"></script>
+    <script src="scripts/setup/system/SetupSystemManagementControl.js"></script>
+    <script src="scripts/setup/system/SetupSystemSecurityControl.js"></script>
+    <script src="scripts/setup/system/SetupSystemLicenseControl.js"></script>
+
+    <!-- Setup - Storage -->
+    <script src="scripts/setup/storage/SetupStorageConfigurationControl.js"></script>
+    <script src="scripts/setup/storage/SetupStorageInformationControl.js"></script>
+    <script src="scripts/setup/storage/SetupStorageOperationsControl.js"></script>
+    <script src="scripts/setup/storage/SetupStorageSmartControl.js"></script>
+
+    <!-- Setup - Event -->
+    <script src="scripts/setup/event/SetupEventAlarmOutControl.js"></script>
+    <script src="scripts/setup/event/SetupEventAlarmSensorControl.js"></script>
+    <script src="scripts/setup/event/SetupEventMotionSensorControl.js"></script>
+    <script src="scripts/setup/event/SetupEventNotificationControl.js"></script>
+    <script src="scripts/setup/event/SetupEventSystemControl.js"></script>
+    <script src="scripts/setup/event/SetupEventVideoLossControl.js"></script>
+    <script src="scripts/setup/event/SetupEventVcaControl.js"></script>
+    <script src="scripts/setup/event/SetupEventPosAtmControl.js"></script>
+    <script src="scripts/setup/event/SetupEventAiDetectionControl.js"></script>
+    <script src="scripts/setup/event/SetupEventAnalyticsControl.js"></script>
+
+    <!-- Setup - Record -->
+    <script src="scripts/setup/record/SetupRecordAlarmControl.js"></script>
+    <script src="scripts/setup/record/SetupRecordContinuousControl.js"></script>
+    <script src="scripts/setup/record/SetupRecordMotionControl.js"></script>
+    <script src="scripts/setup/record/SetupRecordOperationModeControl.js"></script>
+    <script src="scripts/setup/record/SetupRecordPanicControl.js"></script>
+    <script src="scripts/setup/record/SetupRecordStorageCalcControl.js"></script>
+    <script src="scripts/setup/record/SetupRecordStreamingControl.js"></script>
+
+    <!-- Session Setup -->
+    <script src="scripts/sessionSetup/sessionSetupController.js"></script>
+
+    <!-- Dashboard -->
+    <script src="scripts/dashboard/DashBoardController.js"></script>
+
+    <!-- PTZ -->
+    <script src="scripts/ptz/PtzController.js"></script>
+
+    <!-- End Setup Page Control -->
+
+    <!-- test -->
+    <script src="scripts/test/TestController.js"></script>
+    <!-- endbuild -->
+
+    <script src="scripts/login/LoginController.js"></script>
+  </body>
+</html>

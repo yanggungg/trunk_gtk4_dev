@@ -1,0 +1,12 @@
+{
+  "arout": "#include event/webra_api_event_arout.json",
+  "noti": "#include event/webra_api_event_noti.json",
+  "alarm_sensor": "#include event/webra_api_event_alarm_sensor.json",
+  "motion_sensor": "#include event/webra_api_event_motion_sensor.json",
+  "video_loss": "#include event/webra_api_event_video_loss.json",
+  "vca": "#include event/webra_api_event_vca.json",
+  "pos": "#include event/webra_api_event_pos_atm.json",
+  "system_event": "#include event/webra_api_event_system_event.json",
+  "ai_detection": "#include event/webra_api_event_ai_detection.json",
+  "analytics": "#include event/webra_api_event_analytics.json"
+}

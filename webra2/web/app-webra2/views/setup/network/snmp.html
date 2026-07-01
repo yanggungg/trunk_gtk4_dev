@@ -1,0 +1,117 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'network/snmp'})">
+  <div id="ViewController" ng-controller="SetupNetworkSnmpCtrl">
+    <fieldset>
+      <div class='control-group'>
+        <h4 class="titleText">
+          <input type="radio" name="snmp_type" value="0" ng-model="data.version" integer/>
+          {{"SNMP SERVER NONE" | translate}}
+        </h4>
+      </div>
+
+      <p><br></p>
+
+      <div class='control-group'>
+        <h4 class="titleText">
+          <input type="radio" name="snmp_type" value="1" ng-model="data.version" integer/>
+          {{"SNMP V2c" | translate}}
+        </h4>
+        
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"COMMUNITY STRINGS" | translate}}</label>
+        <div class='controls'>
+          <input class="input-box form-control" type="text" ng-model="data.v2.communitystring" ng-disabled="data.version != 1" />
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label network_label_header'>{{"TRAP CONFIGURATION" | translate}}</label>
+        <div class='controls'>
+          &nbsp;
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"ADDRESS" | translate}}</label>
+        <div class='controls'>
+          <input class="input-box form-control" type="text" ng-model="data.v2.conf_address" ng-disabled="data.version != 1" />
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"COMMUNITY STRINGS" | translate}}</label>
+        <div class='controls'>
+          <input class="input-box form-control" type="text" ng-model="data.v2.conf_communitystring" ng-disabled="data.version != 1" />
+        </div>
+      </div>
+
+      <p><br></p>
+
+      <div class='control-group'>
+        <h4 class="titleText">
+          <input type="radio" name="snmp_type" value="2" ng-model="data.version" integer/>
+          {{"SNMP V3" | translate}}
+          
+        </h4>
+      </div>
+
+      <!-- <div class='control-group'>
+        <label class='control-label'>{{"ENGINE ID" | translate}}</label>
+        <div class='controls'>
+          <input class="input-box form-control" type="text" ng-model="data.v3.engineid" ng-disabled="true" />
+        </div>
+      </div>
+ -->
+      <div class='control-group'>
+        <label class='control-label'>{{"SNMP USER" | translate}}</label>
+        <div class='controls'>
+          <input class="input-box form-control" type="text" ng-model="data.v3.userid" ng-disabled="data.version != 2" />
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"AUTHENTICATION" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control float-left" type="text" ng-model="data.v3.user_auth" ng-disabled="data.version != 2 || data.v3.userid == ''" ng-change="updateCondition(data.v3.user_auth_key)">
+            <option value="NONE">{{ "NONE" | translate }}</option>
+            <option value="MD5">{{ "MD5" | translate }}</option>
+            <option value="SHA">{{ "SHA" | translate }}</option>
+          </select>
+          <input class="input-box form-control" type="text" maxlength=64 ng-model="data.v3.user_auth_key" ng-disabled="data.version != 2 || data.v3.user_auth == 'NONE' || data.v3.userid == ''" ng-change="updateCondition(data.v3.user_auth_key)"/>
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"PERSONAL INFORMATION" | translate}}</label>
+        <div class='controls'>
+          <select class="dropdown-box form-control float-left" type="text" ng-model="data.v3.user_priv" ng-disabled="data.version != 2 || data.v3.user_auth == 'NONE' || data.v3.userid == ''" ng-change="updateCondition(data.v3.user_priv_key)">
+            <option value="NONE">{{ "NONE" | translate }}</option>
+            <option value="DES">{{ "DES" | translate }}</option>
+            <option value="AES">{{ "AES" | translate }}</option>
+          </select>
+          <input class="input-box form-control" type="text" maxlength=64 ng-model="data.v3.user_priv_key" ng-disabled="data.version != 2 || data.v3.user_priv == 'NONE' || data.v3.user_auth == 'NONE' || data.v3.userid == ''" ng-change="updateCondition(data.v3.user_priv_key)" />
+        </div>
+      </div>
+
+      
+      <div class='control-group'>
+        <label class='control-label network_label_header'>{{"TRAP CONFIGURATION" | translate}}</label>
+        <div class='controls'>
+          &nbsp;
+        </div>
+      </div>
+
+      <div class='control-group'>
+        <label class='control-label'>{{"ADDRESS" | translate}}</label>
+        <div class='controls'>
+          <input class="input-box form-control" type="text" ng-model="data.v3.receiver_address" ng-disabled="data.version != 2" />
+        </div>
+      </div>
+
+      
+      
+      
+    </fieldset>
+  </div>
+</div>

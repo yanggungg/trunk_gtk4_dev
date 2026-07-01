@@ -1,0 +1,63 @@
+<div ng-controller="SSHCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+    <fieldset class="pelco-fieldset">
+      <legend class="pelco-legend">{{Lang["SSH Settings"] || "SSH Settings"}}</legend>
+        <label class="control-label" >{{Lang["This page will enable or disable SSH access to this encoder"] || "This page will enable or disable SSH access to this encoder"}}</label>
+
+
+         <table class="network-table">
+          <tr>
+            <td>
+              <label class="control-label" style="margin-left:30px;">{{Lang["Enabled"] || "Enabled"}} :
+              </label>
+            </td>
+            <td>
+               <input type="checkbox" ng-model="sshData.enable" style="margin:4px;float:left;" ng-change="messagebox=0;$emit('settingChanged');"></input>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label class="control-label" style="margin-left:30px;">{{Lang["Username"] || "Username"}} : </label>
+            </td>
+              
+            <td style="float:left;">
+              {{sshData.userid}}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label class="control-label" style="margin-left:30px;" >{{Lang["Password"] || "Password"}} :
+          
+              </label>
+            </td>
+            <td>
+              <input type="password" ng-model="password" ng-blur="validate_pw()" ng-change="$emit('settingChanged');" ng-disabled="!sshData.enable"></input>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label class="control-label" style="margin-left:30px;">{{Lang["Re-type Password"] || "Re-type Password"}} :</label>
+            </td>
+            <td>
+                <input type="password" ng-model="retryPassword" ng-change="$emit('settingChanged');" ng-disabled="!sshData.enable"></input>
+            </td>
+          </tr>
+        </table>
+
+    </fieldset>
+    
+    <div  class="btn-div" >
+              <Button class="setting-btn"  ng-click="save_setting()" >{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()" >{{Lang["Reset"] || "Reset"}}</Button>
+
+    </div>
+    
+</div>

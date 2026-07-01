@@ -1,0 +1,25 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"PRESET EDIT" | translate}}</h3>
+</div>
+  <div class="modal-body event_table">
+    <div class='event_table'>
+      <table class='table table-bordered'>
+        <tr>
+          <td>{{"CHANNEL" | translate}}</td>
+          <td>{{"PRESET" | translate}}</td>
+        </tr>
+
+        <tr ng-repeat='ch in chs'>
+          <td>{{ch.title}}</td>
+          <td style='padding: 5px; width: auto; height: auto;'>
+            <select class='form-control dropdown-box' ng-model='current_preset[$index]' ng-options='c.num as c.name for c in presets[$index]'></select>
+          </td>
+        </tr>
+
+      </table>
+    </div>
+  </div>
+<div class="modal-footer">
+  <button class="button1" ng-click="ok()">{{ "OK" | translate }}</button>
+  <button class="button1" ng-click="cancel()">{{ "CLOSE" | translate }}</button>
+</div>

@@ -1,0 +1,16 @@
+{
+  "dateformat" : 2,
+  "timeformat" : 1,
+  "time" : 0,
+  "ntpserver" : "pool.ntp.org",
+  "localtime" : "",
+  "timezone" : 26,
+  "dst" : 0,
+  "year" : 2013,
+  "mon" : 8,
+  "day" : 7,
+  "hour" : 16,
+  "min" : 22,
+  "sec" : 51,
+  "datetime" : ""
+}

@@ -1,0 +1,12 @@
+{
+  "GET": {
+    "permission": ["open"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "session/list",
+        "param": "session_list"
+      }
+    ]
+  }
+}

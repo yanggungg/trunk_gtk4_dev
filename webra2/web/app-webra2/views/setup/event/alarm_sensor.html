@@ -1,0 +1,1064 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'event/alarm_sensor'})">
+  <div id="ViewController" ng-controller="SetupEventAlarmSensorCtrl">
+    <fieldset>
+      <div alert ng-model='alert' type='danger' ng-show='valid_name'>{{"Please Enter valid name" | translate}}</div>
+      
+      <ul tabset ng-show="isSupportNvrTab()">
+      
+          <li tab heading='{{"CAMERA" | translate}}' select="setNowChangeAllType(CAM)">
+              <table class="webra-table event-sensor">
+                  <thead>
+                    <tr>
+                      <th>
+          
+                      </th>
+                      <th colspan="2">
+                        {{"EVENT PARAMETER" | translate}}
+                      </th>
+                      <th colspan="9">
+                        {{"ACTION" | translate}}
+                      </th>
+                    </tr>
+                    <tr>
+                      <th class="camera-number">
+                        {{"CAM" | translate}}
+                      </th>
+                      <th>
+                        {{"NAME" | translate}}
+                      </th>
+                      <th>
+                        {{"OPERATION" | translate}}
+                      </th>
+                      <th>
+                        {{"LINKED CAMERA" | translate}}
+                      </th>
+                      <th>
+                        {{"ALARM OUT" | translate}}
+                      </th>
+                      <th class="preset">
+                        {{"PRESET" | translate}}
+                      </th>
+                      <th class="buzzer">
+                        {{"BUZZER" | translate}}
+                      </th>
+                      <th class="video">
+                        {{"VIDEO" | translate}}
+                      </th>
+                      <th class="display">
+                        {{"OSD POPUP" | translate}}
+                      </th>
+                      <th class="mail">
+                        {{"EMAIL" | translate}}
+                      </th>
+                      <th>
+                        {{"FTP" | translate}}
+                      </th>
+                      <th ng-show="sequrinet">
+                        {{"MOBILE PUSH" | translate}}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        {{"ALL" | translate}}
+                      </td>
+                      <td>
+          
+                      </td>
+                      <td>
+                        <select class='form-control event_table_header event_alarm_select dropdown-box' ng-model='set_all' ng-change='set_oper_all(set_all, CAM)' integer>
+                          <option value = ''>---</option>
+                          <option value = '0'>N/O</option>
+                          <option value = '1'>N/C</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_header event_toggle_li_btn' ng-click='header_toggle()'>{{all_num_lcamera_num}}</button>
+                        <div ng-hide='header_multipopup($index)' class='form-control event_multiselect' ng-style='get_cam_header_style_multipop()'>
+                          <p class='event_p'>{{"LINKED CAMERA CHANNEL" | translate}}</p>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 4'
+                              ng-repeat='ch in [0, 1, 2, 3]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 8'
+                              ng-repeat='ch in [4, 5, 6, 7]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM, ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 16'
+                              ng-repeat='ch in [8, 9, 10, 11]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM, ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 16'
+                              ng-repeat='ch in [12, 13, 14, 15]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM, ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 32'
+                              ng-repeat='ch in [16, 17, 18, 19]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM, ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 32'
+                              ng-repeat='ch in [20, 21, 22, 23]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM, ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 32'
+                              ng-repeat='ch in [24, 25, 26, 27]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM, ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show='MaxChannel >= 32'
+                              ng-repeat='ch in [28, 29, 30, 31]'
+                              ng-click="toggle_lcam_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_cam_toggle_button_all(CAM, ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+          
+                          <p></p>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_all(CAM)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='header_toggle()'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_header event_toggle_li_btn_arout' ng-click='alarm_header_toggle()'>{{all_num_arout_num}}</button>
+                        <div ng-hide='alarm_header_multipopup($index)' class='form-control event_multiselect' ng-style='get_arout_header_style_multipop()'>
+                          <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+          
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 4"
+                              ng-repeat='ch in [0, 1, 2, 3]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 8"
+                              ng-repeat='ch in [4, 5, 6, 7]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 16"
+                              ng-repeat='ch in [8, 9, 10, 11]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 16"
+                              ng-repeat='ch in [12, 13, 14, 15]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 32"
+                              ng-repeat='ch in [16, 17, 18, 19]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 32"
+                              ng-repeat='ch in [20, 21, 22, 23]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 32"
+                              ng-repeat='ch in [24, 25, 26, 27]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+                          <div>
+                            <button type='button'
+                              ng-show="MaxChannel >= 32"
+                              ng-repeat='ch in [28, 29, 30, 31]'
+                              ng-click="toggle_ch_arout_for_tabs_button_all(CAM, ch)"
+                              ng-class="get_class_for_ch_arout_toggle_button_all(CAM,ch)"
+                              class='btn btn-sm btn-default event_alarm_modal_btn'>
+                              {{ch + 1}}
+                            </button>
+                          </div>
+          
+                          <p></p>
+                          <div>
+                            <button type='button' ng-repeat='arout in arout_nvr' ng-click="toggle_nvr_alarm_out_for_tabs_button_all(CAM,$index+32)" ng-class="get_class_nvr_arout_for_tabs_toggle_button_all(CAM,$index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{ getNvrAlarmOutString($index+1) }}</button>
+                          </div>
+                          <p></p>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_arout_all(CAM)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_header_toggle()'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+          
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='buzzer_cam'  ng-change="changeAll('buzzer', buzzer_cam)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='vpopup_cam'  ng-change="changeAll('vpopup', vpopup_cam)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='opopup_cam'  ng-change="changeAll('opopup', opopup_cam)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='email_cam'  ng-change="changeAll('email', email_cam)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='ftp_cam'  ng-change="changeAll('ftp', ftp_cam)">
+                      </td>
+                      <td ng-show="sequrinet">
+                        <input type='checkbox' class='check-box' ng-model='mobilepush_cam'  ng-change="changeAll('mobilepush', mobilepush_cam)">
+                      </td>
+                    </tr>
+                    <tr ng-repeat='ch in chs'>
+                      <td>
+                        {{$index + 1}}
+                      </td>
+                      <td>
+                        <input type='text' class='event_input_chname input-box' ng-model='ch.name' ng-blur='name_check($index, ch.name)' data-ng-trim="false" maxlength="16">
+                      </td>
+                      <td>
+                        <select class='form-control event_table_li event_alarm_select dropdown-box' ng-model='ch.op_type' ng-change='set_op_type($index, ch.op_type)' integer>
+                          <option value = '0'>N/O</option>
+                          <option value = '1'>N/C</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_li event_toggle_li_btn' ng-click='cam_togglepopup($index)'>{{ch.lcamera_num}}</button>
+          
+                        <!-- 각 체널별 linked camera div 내부-->
+                        <div ng-hide='cam_visibleMultiPopup($index)' class='form-control event_multiselect' ng-style='get_style_multipop($index)'>
+                          <p class='event_p'>{{"LINKED CAMERA CHANNEL" | translate}}</p>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <p></p>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup($index)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='cam_togglepopup($index)'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_li event_toggle_li_btn_arout' ng-click='alarm_cam_togglepopup($index)'>{{ch.arout_num}}</button>
+                        <div ng-hide='alarm_visibleMultiPopup($index)' class='form-control event_multiselect' ng-style='get_style_alarm_multipop($index)'>
+                          <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+          
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          
+          
+                          <p></p>
+                          <button type='button' ng-repeat='arout in arout_nvr' ng-click="get_class_alarm_out_cam_button($parent.$index, $index+32)" ng-class="get_class_alarm_out_toggle_button($parent.$index, $index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{getNvrAlarmOutString($index+1)}}</button>
+                          <P></P>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_togglepopup($index)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_cam_togglepopup($index)'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+                        <!--ptz preset-->
+                        <input type='checkbox'
+                          class='check-box'
+                          ng-model='ch.preset'
+                          ng-checked='ch.preset'
+                          ng-change='set_preset($index, ch.preset)'
+                          ng-disabled="not_support_ptz"
+                          boolean/>
+                        <input type='button'
+                          class='button4'
+                          ng-disabled='!ch.preset || not_support_ptz'
+                          ng-click="modal_open('preset', $index)"/>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='ch.buzzer' ng-checked='ch.buzzer' ng-change='set_buzzer($index, ch.buzzer)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='ch.vpopup' ng-checked='ch.vpopup' ng-change='set_vpopup($index, ch.vpopup)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='ch.opopup' ng-checked='ch.opopup' ng-change='set_opopup($index, ch.opopup)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='ch.email' ng-checked='ch.email' ng-change='set_email($index, ch.email)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='ch.ftp' ng-checked='ch.ftp' ng-change='set_ftp($index, ch.ftp)' boolean>
+                      </td>
+                      <td ng-show="sequrinet">
+                        <input type='checkbox' class='check-box' ng-model='ch.mobilepush' ng-checked='ch.mobilepush' ng-change='set_mobilepush($index, ch.mobilepush)' boolean>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+          </li>
+  
+          <li tab heading='{{"NVR" | translate}}' select="setNowChangeAllType(NVR)">
+              <table class="webra-table event-sensor">
+                  <thead>
+                    <tr>
+                      <th>
+          
+                      </th>
+                      <th colspan="2">
+                        {{"EVENT PARAMETER" | translate}}
+                      </th>
+                      <th colspan="9">
+                        {{"ACTION" | translate}}
+                      </th>
+                    </tr>
+                    <tr>
+                      <th class="camera-number">
+                        {{"CAM" | translate}}
+                      </th>
+                      <th>
+                        {{"NAME" | translate}}
+                      </th>
+                      <th>
+                        {{"OPERATION" | translate}}
+                      </th>
+                      <th>
+                        {{"LINKED CAMERA" | translate}}
+                      </th>
+                      <th>
+                        {{"ALARM OUT" | translate}}
+                      </th>
+                      <th class="preset">
+                        {{"PRESET" | translate}}
+                      </th>
+                      <th class="buzzer">
+                        {{"BUZZER" | translate}}
+                      </th>
+                      <th class="video">
+                        {{"VIDEO" | translate}}
+                      </th>
+                      <th class="display">
+                        {{"OSD POPUP" | translate}}
+                      </th>
+                      <th class="mail">
+                        {{"EMAIL" | translate}}
+                      </th>
+                      <th>
+                        {{"FTP" | translate}}
+                      </th>
+                      <th ng-show="sequrinet">
+                        {{"MOBILE PUSH" | translate}}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        {{"ALL" | translate}}
+                      </td>
+                      <td>
+          
+                      </td>
+                      <td>
+                        <select class='form-control event_table_header event_alarm_select dropdown-box' ng-model='set_all_nvr' ng-change='set_oper_all(set_all_nvr, NVR)' integer>
+                          <option value = ''>---</option>
+                          <option value = '0'>N/O</option>
+                          <option value = '1'>N/C</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_header event_toggle_li_btn' ng-click='header_toggle()'>{{all_num_for_nvr_lcamera_num}}</button>
+                        <div ng-hide='header_multipopup($index)' class='form-control event_multiselect' ng-style='get_cam_header_style_multipop()'>
+                          <p class='event_p'>{{"LINKED CAMERA CHANNEL" | translate}}</p>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 4' ng-repeat='ch in [0, 1, 2, 3]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 8' ng-repeat='ch in [4, 5, 6, 7]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 16' ng-repeat='ch in [8, 9, 10, 11]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 16' ng-repeat='ch in [12, 13, 14, 15]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [16, 17, 18, 19]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [20, 21, 22, 23]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [24, 25, 26, 27]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [28, 29, 30, 31]' ng-click="toggle_lcam_for_tabs_button_all(NVR,ch)" ng-class="get_class_for_cam_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+          
+                          <p></p>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_all(NVR)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='header_toggle()'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_header event_toggle_li_btn_arout' ng-click='alarm_header_toggle()'>{{all_num_for_nvr_arout_num}}</button>
+                        <div ng-hide='alarm_header_multipopup($index)' class='form-control event_multiselect' ng-style='get_arout_header_style_multipop()'>
+                          <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+          
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="toggle_ch_arout_for_tabs_button_all(NVR, ch)" ng-class="get_class_for_ch_arout_toggle_button_all(NVR,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+          
+                          <p></p>
+                          <div>
+                            <button type='button' ng-repeat='arout in arout_nvr' ng-click="toggle_nvr_alarm_out_for_tabs_button_all(NVR, $index+32)" ng-class="get_class_nvr_arout_for_tabs_toggle_button_all(NVR, $index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{getNvrAlarmOutString($index+1)}}</button>
+                          </div>
+                          <p></p>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_arout_all(NVR)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_header_toggle()'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+          
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='buzzer_nvr'  ng-change="changeAll('buzzer', buzzer_nvr)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='vpopup_nvr'  ng-change="changeAll('vpopup', vpopup_nvr)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='opopup_nvr'  ng-change="changeAll('opopup', opopup_nvr)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='email_nvr'  ng-change="changeAll('email', email_nvr)">
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='ftp_nvr'  ng-change="changeAll('ftp', ftp_nvr)">
+                      </td>
+                      <td ng-show="sequrinet">
+                        <input type='checkbox' class='check-box' ng-model='mobilepush_nvr'  ng-change="changeAll('mobilepush', mobilepush_nvr)">
+                      </td>
+                    </tr>
+                    <tr ng-repeat='alarm_in in alarm_in_nvr'>
+                      <td>
+                        {{"AI"}}{{$index + 1}}
+                      </td>
+                      <td>
+                        <input type='text' class='form-control event_input_chname' ng-model='alarm_in.name' ng-blur='name_check_nvr($index, alarm_in.name)' data-ng-trim="false" maxlength="16">
+                      </td>
+                      <td>
+                        <select class='form-control event_table_li event_alarm_select dropdown-box' ng-model='alarm_in.op_type'  ng-change='set_op_type($index+32, alarm_in.op_type)' integer>
+                          <option value = '0'>N/O</option>
+                          <option value = '1'>N/C</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_li event_toggle_li_btn' ng-click='cam_togglepopup_nvr($index)'>{{alarm_in.lcamera_num}}</button>
+                        <!-- 각 체널별 linked camera div 내부-->
+                        <div ng-hide='cam_visibleMultiPopup_nvr($index)' class='form-control event_multiselect' ng-style='get_style_multipop_nvr($index)'>
+                          <p class='event_p'>{{"LINKED CAMERA CHANNEL" | translate}}</p>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+          
+                          <p></p>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_nvr($index)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='cam_togglepopup_nvr($index)'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+                        <button type='button' class='button2 event_table_li event_toggle_li_btn_arout' ng-click='alarm_cam_togglepopup_nvr($index)'>{{alarm_in.arout_num}}</button>
+                        <div ng-hide='alarm_visibleMultiPopup_nvr($index)' class='form-control event_multiselect' ng-style='get_style_alarm_multipop_nvr($index)'>
+                          <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+          
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+                          <div>
+                            <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                          </div>
+          
+                          <p></p>
+                          <button type='button' ng-repeat='arout in arout_nvr' ng-click="get_class_alarm_out_cam_button_nvr($parent.$index,$index+32)" ng-class="get_class_alarm_out_toggle_button_nvr($parent.$index,$index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{getNvrAlarmOutString($index+1)}}</button>
+                          <P></P>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_togglepopup_nvr($index)'>{{"OK" | translate}}</button>
+                          <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_cam_togglepopup_nvr($index)'>{{"CANCEL" | translate}}</button>
+                        </div>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='alarm_in.preset' ng-checked='alarm_in.preset' ng-change='set_preset($index+32, alarm_in.preset)' boolean>
+                        <input type='button' class='button4' ng-disabled='!alarm_in.preset' ng-click="modal_open('preset', $index+32)"></input>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='alarm_in.buzzer' ng-checked='alarm_in.buzzer' ng-change='set_buzzer($index+32, alarm_in.buzzer)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='alarm_in.vpopup' ng-checked='alarm_in.vpopup' ng-change='set_vpopup($index+32, alarm_in.vpopup)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='alarm_in.opopup' ng-checked='alarm_in.opopup' ng-change='set_opopup($index+32, alarm_in.opopup)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='alarm_in.email' ng-checked='alarm_in.email' ng-change='set_email($index+32, alarm_in.email)' boolean>
+                      </td>
+                      <td>
+                        <input type='checkbox' class='check-box' ng-model='alarm_in.ftp' ng-checked='alarm_in.ftp' ng-change='set_ftp($index+32, alarm_in.ftp)' boolean>
+                      </td>
+                      <td ng-show="sequrinet">
+                        <input type='checkbox' class='check-box' ng-model='alarm_in.mobilepush' ng-checked='alarm_in.mobilepush' ng-change='set_mobilepush($index+32, alarm_in.mobilepush)' boolean>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+          </li>
+        
+        </ul>
+
+       <table class="webra-table event-sensor" ng-hide="isSupportNvrTab()">
+        <thead>
+          <tr>
+            <th>
+
+            </th>
+            <th colspan="2">
+              {{"EVENT PARAMETER" | translate}}
+            </th>
+            <th colspan="9">
+              {{"ACTION" | translate}}
+            </th>
+          </tr>
+          <tr>
+            <th class="camera-number">
+              {{"CAM" | translate}}
+            </th>
+            <th>
+              {{"NAME" | translate}}
+            </th>
+            <th>
+              {{"OPERATION" | translate}}
+            </th>
+            <th>
+              {{"LINKED CAMERA" | translate}}
+            </th>
+            <th>
+              {{"ALARM OUT" | translate}}
+            </th>
+            <th class="preset">
+              {{"PRESET" | translate}}
+            </th>
+            <th class="buzzer">
+              {{"BUZZER" | translate}}
+            </th>
+            <th class="video">
+              {{"VIDEO" | translate}}
+            </th>
+            <th class="display">
+              {{"OSD POPUP" | translate}}
+            </th>
+            <th class="mail">
+              {{"EMAIL" | translate}}
+            </th>
+            <th>
+              {{"FTP" | translate}}
+            </th>
+            <th ng-show="sequrinet">
+              {{"MOBILE PUSH" | translate}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              {{"ALL" | translate}}
+            </td>
+            <td>
+
+            </td>
+            <td>
+              <select class='form-control event_table_header event_alarm_select dropdown-box' ng-model='set_all' ng-change='set_oper_all(set_all)' integer>
+                <option value = ''>---</option>
+                <option value = '0'>N/O</option>
+                <option value = '1'>N/C</option>
+              </select>
+            </td>
+            <td>
+              <button type='button' class='button2 event_table_header event_toggle_li_btn' ng-click='header_toggle()'>{{all_num_lcamera_num}}</button>
+              <div ng-hide='header_multipopup($index)' class='form-control event_multiselect' ng-style='get_cam_header_style_multipop()'>
+                <p class='event_p'>{{"LINKED CAMERA CHANNEL" | translate}}</p>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 4' ng-repeat='ch in [0, 1, 2, 3]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 8' ng-repeat='ch in [4, 5, 6, 7]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 16' ng-repeat='ch in [8, 9, 10, 11]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 16' ng-repeat='ch in [12, 13, 14, 15]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [16, 17, 18, 19]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [20, 21, 22, 23]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [24, 25, 26, 27]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show='MaxChannel >= 32' ng-repeat='ch in [28, 29, 30, 31]' ng-click="toggle_lcam_button_all(ch)" ng-class="get_class_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+
+                <p></p>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_all()'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='header_toggle()'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+              <button type='button' class='button2 event_table_header event_toggle_li_btn_arout' ng-click='alarm_header_toggle()'>{{all_num_arout_num}}</button>
+              <div ng-hide='alarm_header_multipopup($index)' class='form-control event_multiselect' ng-style='get_arout_header_style_multipop()'>
+                <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="toggle_arout_button_all(ch)" ng-class="get_class_cam_toggle_button_all(ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+
+                <p></p>
+                <div>
+                  <button type='button' ng-repeat='arout in arout_nvr' ng-click="get_class_alarm_out_button_all($index+32)" ng-class="get_class_alarm_out_toggle_button_all($index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{"A"}}{{$index+1}}</button>
+                </div>
+                <p></p>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_arout_all()'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_header_toggle()'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='buzzer' ng-change="changeAll('buzzer', buzzer)">
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='vpopup' ng-change="changeAll('vpopup', vpopup)">
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='opopup' ng-change="changeAll('opopup', opopup)">
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='email' ng-change="changeAll('email', email)">
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='ftp' ng-change="changeAll('ftp', ftp)">
+            </td>
+            <td ng-show="sequrinet">
+              <input type='checkbox' class='check-box' ng-model='mobilepush' ng-change="changeAll('mobilepush', mobilepush)">
+            </td>
+          </tr>
+          <tr ng-repeat='ch in chs'>
+            <td>
+              {{$index + 1}}
+            </td>
+            <td>
+              <input type='text' class='event_input_chname input-box' ng-model='ch.name' ng-blur='name_check($index, ch.name)' data-ng-trim="false">
+            </td>
+            <td>
+              <select class='form-control event_table_li event_alarm_select dropdown-box' ng-model='ch.op_type' ng-change='set_op_type($index, ch.op_type)' integer>
+                <option value = '0'>N/O</option>
+                <option value = '1'>N/C</option>
+              </select>
+            </td>
+            <td>
+              <button type='button' class='button2 event_table_li event_toggle_li_btn' ng-click='cam_togglepopup($index)'>{{ch.lcamera_num}}</button>
+
+              <!-- 각 체널별 linked camera div 내부-->
+              <div ng-hide='cam_visibleMultiPopup($index)' class='form-control event_multiselect' ng-style='get_style_multipop($index)'>
+                <p class='event_p'>{{"LINKED CAMERA CHANNEL" | translate}}</p>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_out_button($parent.$index,ch)" ng-class="get_class_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <p></p>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup($index)'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='cam_togglepopup($index)'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+              <button type='button' class='button2 event_table_li event_toggle_li_btn_arout' ng-click='alarm_cam_togglepopup($index)'>{{ch.arout_num}}</button>
+              <div ng-hide='alarm_visibleMultiPopup($index)' class='form-control event_multiselect' ng-style='get_style_alarm_multipop($index)'>
+                <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+
+                <div>
+                  <button type='button' ng-show="MaxChannel>=4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_alarm_out_button($parent.$index,ch)" ng-class="get_class_alarm_toggle_button($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+
+                <p></p>
+                <button type='button' ng-repeat='arout in arout_nvr' ng-click="get_class_alarm_out_cam_button($parent.$index, $index+32)" ng-class="get_class_alarm_out_toggle_button($parent.$index, $index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{"A"}}{{$index+1}}</button>
+                <P></P>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_togglepopup($index)'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_cam_togglepopup($index)'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+              <!--ptz preset-->
+              <input type='checkbox' class='check-box' ng-model='ch.preset' ng-checked='ch.preset' ng-change='set_preset($index, ch.preset)' ng-disabled="not_support_ptz" boolean>
+              <input type='button' class='button4' ng-disabled='!ch.preset || not_support_ptz' ng-click="modal_open('preset', $index)"></input>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='ch.buzzer' ng-checked='ch.buzzer' ng-change='set_buzzer($index, ch.buzzer)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='ch.vpopup' ng-checked='ch.vpopup' ng-change='set_vpopup($index, ch.vpopup)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='ch.opopup' ng-checked='ch.opopup' ng-change='set_opopup($index, ch.opopup)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='ch.email' ng-checked='ch.email' ng-change='set_email($index, ch.email)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='ch.ftp' ng-checked='ch.ftp' ng-change='set_ftp($index, ch.ftp)' boolean>
+            </td>
+            <td ng-show="sequrinet">
+              <input type='checkbox' class='check-box' ng-model='ch.mobilepush' ng-checked='ch.mobilepush' ng-change='set_mobilepush($index, ch.mobilepush)' boolean>
+            </td>
+          </tr>
+          <tr ng-repeat='alarm_in in alarm_in_nvr'>
+            <td>
+              {{"AI"}}{{$index + 1}}
+            </td>
+            <td>
+              <input type='text' class='form-control event_input_chname' ng-model='alarm_in.name' ng-blur='name_check_nvr($index, alarm_in.name)' data-ng-trim="false">
+            </td>
+            <td>
+              <select class='form-control event_table_li event_alarm_select dropdown-box' ng-model='alarm_in.op_type'  ng-change='set_op_type($index+32, alarm_in.op_type)' integer>
+                <option value = '0'>N/O</option>
+                <option value = '1'>N/C</option>
+              </select>
+            </td>
+            <td>
+              <button type='button' class='button2 event_table_li event_toggle_li_btn' ng-click='cam_togglepopup_nvr($index)'>{{alarm_in.lcamera_num}}</button>
+              <!-- 각 체널별 linked camera div 내부-->
+              <div ng-hide='cam_visibleMultiPopup_nvr($index)' class='form-control event_multiselect' ng-style='get_style_multipop_nvr($index)'>
+                <p class='event_p'>{{"LINKED CAMERA CHANNEL" | translate}}</p>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel >= 32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_out_button_nvr($parent.$index,ch)" ng-class="get_class_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+
+                <p></p>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='togglepopup_nvr($index)'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='cam_togglepopup_nvr($index)'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+              <button type='button' class='button2 event_table_li event_toggle_li_btn_arout' ng-click='alarm_cam_togglepopup_nvr($index)'>{{alarm_in.arout_num}}</button>
+              <div ng-hide='alarm_visibleMultiPopup_nvr($index)' class='form-control event_multiselect' ng-style='get_style_alarm_multipop_nvr($index)'>
+                <p class='event_p'>{{"ALARM OUT CHANNEL" | translate}}</p>
+
+                <div>
+                  <button type='button' ng-show="MaxChannel>=4" ng-repeat='ch in [0, 1, 2, 3]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=8" ng-repeat='ch in [4, 5, 6, 7]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [8, 9, 10, 11]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=16" ng-repeat='ch in [12, 13, 14, 15]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [16, 17, 18, 19]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [20, 21, 22, 23]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [24, 25, 26, 27]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+                <div>
+                  <button type='button' ng-show="MaxChannel>=32" ng-repeat='ch in [28, 29, 30, 31]' ng-click="get_class_alarm_out_button_nvr($parent.$index,ch)" ng-class="get_class_alarm_toggle_button_nvr($parent.$index,ch)" class='btn btn-sm btn-default event_alarm_modal_btn'>{{ch + 1}}</button>
+                </div>
+
+                <p></p>
+                <button type='button' ng-repeat='arout in arout_nvr' ng-click="get_class_alarm_out_cam_button_nvr($parent.$index,$index+32)" ng-class="get_class_alarm_out_toggle_button_nvr($parent.$index,$index+32)" class='btn btn-sm btn-default event_alarm_sensor_al_btn'>{{"A"}}{{$index + 1}}</button>
+                <P></P>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_togglepopup_nvr($index)'>{{"OK" | translate}}</button>
+                <button type='button' class='button1 event_alarm_okcancel_btn' ng-click='alarm_cam_togglepopup_nvr($index)'>{{"CANCEL" | translate}}</button>
+              </div>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='alarm_in.preset' ng-checked='alarm_in.preset' ng-change='set_preset($index+32, alarm_in.preset)' boolean>
+              <input type='button' class='button4' ng-disabled='!alarm_in.preset' ng-click="modal_open('preset', $index+32)"></input>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='alarm_in.buzzer' ng-checked='alarm_in.buzzer' ng-change='set_buzzer($index+32, alarm_in.buzzer)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='alarm_in.vpopup' ng-checked='alarm_in.vpopup' ng-change='set_vpopup($index+32, alarm_in.vpopup)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='alarm_in.opopup' ng-checked='alarm_in.opopup' ng-change='set_opopup($index+32, alarm_in.opopup)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='alarm_in.email' ng-checked='alarm_in.email' ng-change='set_email($index+32, alarm_in.email)' boolean>
+            </td>
+            <td>
+              <input type='checkbox' class='check-box' ng-model='alarm_in.ftp' ng-checked='alarm_in.ftp' ng-change='set_ftp($index+32, alarm_in.ftp)' boolean>
+            </td>
+            <td ng-show="sequrinet">
+              <input type='checkbox' class='check-box' ng-model='alarm_in.mobilepush' ng-checked='alarm_in.mobilepush' ng-change='set_mobilepush($index+32, alarm_in.mobilepush)' boolean>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </fieldset>
+  </div>
+</div>

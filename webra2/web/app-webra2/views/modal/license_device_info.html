@@ -1,0 +1,60 @@
+<div class="modal-header">
+    <h3 class="modal-title">{{"DEVICE INFORMATION" | translate}}</h3>
+</div>
+<div class="modal-body">
+    <div class="license_table">
+        
+        <table class='webra-table2 system-license-device_info' style="width: 100%">
+            <thead>
+                <tr>
+                    <th>
+
+                    </th>
+                    <th>
+                        {{ "MODEL" | translate }}
+                    </th>
+                    <th>
+                        {{ "F/W VERSION" | translate }}
+                    </th>
+                    <th>
+                        {{ "MAC ADDRESS" | translate }}
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span>{{"NVR"}}</span>
+                    </td>
+                    <td>
+                        <span>{{data.hwver}}</span>
+                    </td>
+                    <td>
+                        <span>{{data.swver}}</span>
+                    </td>
+                    <td>
+                        <span>{{macaddr}}</span>
+                    </td>
+                </tr>
+                <tr ng-repeat="ch in chs">
+                    <td>
+                        <span>{{ch.title}}</span>
+                    </td>
+                    <td>
+                        <span>{{ch.modelName}}</span>
+                    </td>
+                    <td>
+                        <span>{{ch.swver}}</span>
+                    </td>
+                    <td>
+                        <span>{{ch.macaddr}}</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="modal-footer">
+    <button class="btn btn-default" ng-click="close()">{{ "CLOSE" | translate }}</button>
+</div>
+

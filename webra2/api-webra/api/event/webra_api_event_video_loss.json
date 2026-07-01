@@ -1,0 +1,431 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.arout",
+            "param": "vloss/V$$/arout"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.buzzer",
+            "param": "vloss/V$$/buzzer"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.email",
+            "param": "vloss/V$$/email"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.ftp",
+            "param": "vloss/V$$/ftp"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.mobile",
+            "param": "vloss/V$$/mobile"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.mobilepush",
+            "param": "vloss/V$$/mobilepush"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.preset",
+            "param": "vloss/V$$/preset"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C0.preset_num",
+            "param": "vloss/V$$/cam/C0/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C1.preset_num",
+            "param": "vloss/V$$/cam/C1/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C2.preset_num",
+            "param": "vloss/V$$/cam/C2/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C3.preset_num",
+            "param": "vloss/V$$/cam/C3/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C4.preset_num",
+            "param": "vloss/V$$/cam/C4/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C5.preset_num",
+            "param": "vloss/V$$/cam/C5/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C6.preset_num",
+            "param": "vloss/V$$/cam/C6/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C7.preset_num",
+            "param": "vloss/V$$/cam/C7/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C8.preset_num",
+            "param": "vloss/V$$/cam/C8/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C9.preset_num",
+            "param": "vloss/V$$/cam/C9/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C10.preset_num",
+            "param": "vloss/V$$/cam/C10/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C11.preset_num",
+            "param": "vloss/V$$/cam/C11/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C12.preset_num",
+            "param": "vloss/V$$/cam/C12/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C13.preset_num",
+            "param": "vloss/V$$/cam/C13/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C14.preset_num",
+            "param": "vloss/V$$/cam/C14/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.vloss.V$$.cam.C15.preset_num",
+            "param": "vloss/V$$/cam/C15/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.PCNT",
+            "param": "vloss/V$$/preset_PCNT"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P0.name",
+            "param": "vloss/V$$/cam/C0/preset_0_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P0.number",
+            "param": "vloss/V$$/cam/C0/preset_0_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P1.name",
+            "param": "vloss/V$$/cam/C1/preset_1_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P1.number",
+            "param": "vloss/V$$/cam/C1/preset_1_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P2.name",
+            "param": "vloss/V$$/cam/C2/preset_2_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P2.number",
+            "param": "vloss/V$$/cam/C2/preset_2_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P3.name",
+            "param": "vloss/V$$/cam/C3/preset_3_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P3.number",
+            "param": "vloss/V$$/cam/C3/preset_3_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P4.name",
+            "param": "vloss/V$$/cam/C4/preset_4_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P4.number",
+            "param": "vloss/V$$/cam/C4/preset_4_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P5.name",
+            "param": "vloss/V$$/cam/C5/preset_5_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P5.number",
+            "param": "vloss/V$$/cam/C5/preset_5_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P6.name",
+            "param": "vloss/V$$/cam/C6/preset_6_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P6.number",
+            "param": "vloss/V$$/cam/C6/preset_6_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P7.name",
+            "param": "vloss/V$$/cam/C7/preset_7_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P7.number",
+            "param": "vloss/V$$/cam/C7/preset_7_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P8.name",
+            "param": "vloss/V$$/cam/C8/preset_8_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P8.number",
+            "param": "vloss/V$$/cam/C8/preset_8_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P9.name",
+            "param": "vloss/V$$/cam/C9/preset_9_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P9.number",
+            "param": "vloss/V$$/cam/C9/preset_9_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P10.name",
+            "param": "vloss/V$$/cam/C10/preset_10_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P10.number",
+            "param": "vloss/V$$/cam/C10/preset_10_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P11.name",
+            "param": "vloss/V$$/cam/C11/preset_11_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P11.number",
+            "param": "vloss/V$$/cam/C11/preset_11_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P12.name",
+            "param": "vloss/V$$/cam/C12/preset_12_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P12.number",
+            "param": "vloss/V$$/cam/C12/preset_12_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P13.name",
+            "param": "vloss/V$$/cam/C13/preset_13_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P13.number",
+            "param": "vloss/V$$/cam/C13/preset_13_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P14.name",
+            "param": "vloss/V$$/cam/C14/preset_14_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P14.number",
+            "param": "vloss/V$$/cam/C14/preset_14_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P15.name",
+            "param": "vloss/V$$/cam/C15/preset_15_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P15.number",
+            "param": "vloss/V$$/cam/C15/preset_15_num"
+          }
+        ]
+      },
+      {
+        "type": "DBGET",
+        "id": "act.vloss.VCNT",
+        "param": "vloss/VCNT"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.arout",
+            "param": "vloss/V$$/arout"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.buzzer",
+            "param": "vloss/V$$/buzzer"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.email",
+            "param": "vloss/V$$/email"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.ftp",
+            "param": "vloss/V$$/ftp"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.mobile",
+            "param": "vloss/V$$/mobile"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.mobilepush",
+            "param": "vloss/V$$/mobilepush"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.preset",
+            "param": "vloss/V$$/preset"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C0.preset_num",
+            "param": "vloss/V$$/cam/C0/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C1.preset_num",
+            "param": "vloss/V$$/cam/C1/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C2.preset_num",
+            "param": "vloss/V$$/cam/C2/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C3.preset_num",
+            "param": "vloss/V$$/cam/C3/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C4.preset_num",
+            "param": "vloss/V$$/cam/C4/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C5.preset_num",
+            "param": "vloss/V$$/cam/C5/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C6.preset_num",
+            "param": "vloss/V$$/cam/C6/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C7.preset_num",
+            "param": "vloss/V$$/cam/C7/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C8.preset_num",
+            "param": "vloss/V$$/cam/C8/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C9.preset_num",
+            "param": "vloss/V$$/cam/C9/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C10.preset_num",
+            "param": "vloss/V$$/cam/C10/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C11.preset_num",
+            "param": "vloss/V$$/cam/C11/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C12.preset_num",
+            "param": "vloss/V$$/cam/C12/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C13.preset_num",
+            "param": "vloss/V$$/cam/C13/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C14.preset_num",
+            "param": "vloss/V$$/cam/C14/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.vloss.V$$.cam.C15.preset_num",
+            "param": "vloss/V$$/cam/C15/preset_num"
+          }
+        ]
+      },
+      {
+        "type": "DBSET",
+        "id": "act.vloss.VCNT",
+        "param": "vloss/VCNT"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "act"
+      }
+    ]
+  }
+}

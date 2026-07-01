@@ -1,0 +1,190 @@
+<div ng-controller="SearchEventCtrl" class="event-search">
+  <div class="left-panel">
+    <!-- UI Widget 부분 시작 -->
+    <div class="eventlog-from webra-form">
+      <span class="webra-form-title align-left">
+        {{ "FROM" | translate }}
+      </span>
+      <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="starttime" is-open="isOpenFromTimepicker" datepicker-append-to-body="true">
+        <input type="text" class="output-box input-time" value="{{starttime.toString()}}" disabled/>
+        <button type="button" class="button2 input-button" ng-click="openFromTimepicker($event)"><div class="search_datetime_icon"></div></button>
+      </div>
+    </div>
+
+    <div class="eventlog-to webra-form">
+      <span class="webra-form-title align-left">
+        {{ "TO" | translate }}
+      </span>
+      <div class="webra-form-input" webra-time-picker-popup="" show-date="true" show-time="true" ng-model="endtime" is-open="isOpenToTimepicker" datepicker-append-to-body="true">
+        <input type="text" class="output-box input-time" value="{{endtime.toString()}}" disabled/>
+        <button type="button" class="button2 input-button" ng-click="openToTimepicker($event)"><div class="search_datetime_icon"></div></button>
+      </div>
+    </div>
+
+    <div class="eventlog-channel webra-form">
+      <span class="webra-form-title align-left">
+        {{ "CHANNEL" | translate }}
+      </span>
+      <div class="webra-form-input" >
+        <select class="form-control dropdown-box" ng-model="log_channel" ng-change="getLogChannel()" ng-init="log_channel = -1" integer>
+          <option value="-1">{{"ALL" | translate}}</option>
+          <option value="0">1</option>
+          <option value="1">2</option>
+          <option value="2">3</option>
+          <option value="3">4</option>
+          <option value="4" ng-if="max_channel > 4">5</option>
+          <option value="5" ng-if="max_channel > 4">6</option>
+          <option value="6" ng-if="max_channel > 4">7</option>
+          <option value="7" ng-if="max_channel > 4">8</option>
+          <option value="8" ng-if="max_channel > 8">9</option>
+          <option value="9" ng-if="max_channel > 8">10</option>
+          <option value="10" ng-if="max_channel > 8">11</option>
+          <option value="11" ng-if="max_channel > 8">12</option>
+          <option value="12" ng-if="max_channel > 8">13</option>
+          <option value="13" ng-if="max_channel > 8">14</option>
+          <option value="14" ng-if="max_channel > 8">15</option>
+          <option value="15" ng-if="max_channel > 8">16</option>
+          <option value="16" ng-if="max_channel > 16">17</option>
+          <option value="17" ng-if="max_channel > 16">18</option>
+          <option value="18" ng-if="max_channel > 16">19</option>
+          <option value="19" ng-if="max_channel > 16">20</option>
+          <option value="20" ng-if="max_channel > 16">21</option>
+          <option value="21" ng-if="max_channel > 16">22</option>
+          <option value="22" ng-if="max_channel > 16">23</option>
+          <option value="23" ng-if="max_channel > 16">24</option>
+          <option value="24" ng-if="max_channel > 16">25</option>
+          <option value="25" ng-if="max_channel > 16">26</option>
+          <option value="26" ng-if="max_channel > 16">27</option>
+          <option value="27" ng-if="max_channel > 16">28</option>
+          <option value="28" ng-if="max_channel > 16">29</option>
+          <option value="29" ng-if="max_channel > 16">30</option>
+          <option value="30" ng-if="max_channel > 16">31</option>
+          <option value="31" ng-if="max_channel > 16">32</option>
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="group-box eventlog-option">
+      <legend>{{ "EVENT" | translate }}</legend>
+
+      <div class="item item-12 item-border-bottom">
+        <input type="checkbox" id="allcheckbox" ng-model="allcheckbox" ng-checked="allcheckbox" ng-click="all_checkbox()"  ng-init
+        ="all_checkbox()" boolean/>
+        <label for="allcheckbox">{{"ALL" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="alarmevent" ng-model="alarmevent" ng-checked="alarmevent" boolean ng-change="isAllChecked()"/>
+        <label for="alarmevent">{{"ALARM" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="motionevent" ng-model="motionevent" ng-checked="motionevent" boolean ng-change="isAllChecked()"/>
+        <label for="motionevent">{{"MOTION" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="vlossevent" ng-model="vlossevent" ng-checked="vlossevent" boolean ng-change="isAllChecked()"/>
+        <label for="vlossevent">{{"VIDEO" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="recordevent" ng-model="recordevent" ng-checked="recordevent" boolean ng-change="isAllChecked()"/>
+        <label for="recordevent">{{"RECORD" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="systemevent" ng-model="systemevent" ng-disabled="channelOpt" ng-checked="systemevent" boolean ng-change="isAllChecked()"/>
+        <label for="systemevent">{{"SYSTEM" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="smartevent" ng-model="smartevent" ng-disabled="channelOpt" ng-checked="smartevent" boolean ng-change="isAllChecked()"/>
+        <label for="smartevent">{{"STORAGE" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="netevent" ng-model="netevent" ng-disabled="channelOpt" ng-checked="netevent" boolean ng-change="isAllChecked()"/>
+        <label for="netevent">{{"NETWORK" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="ipcamevent" ng-model="ipcamevent" ng-checked="ipcamevent" boolean ng-change="isAllChecked()"/>
+        <label for="ipcamevent">{{"IPCAM" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="setupevent" ng-model="setupevent" ng-disabled="channelOpt" ng-checked="setupevent" boolean ng-change="isAllChecked()"/>
+        <label for="setupevent">{{"SETUP" | translate}}</label>
+      </div>
+      <div class="item item-6" ng-show="show_vcevent">
+        <input type="checkbox" id="vaevent" ng-model="vaevent" ng-disabled="!enabled_vcaevent" ng-checked="vaevent" boolean ng-change="isAllChecked()"/>
+        <label for="vaevent">{{"VCA" | translate}}</label>
+      </div>
+      <div class="item item-6">
+        <input type="checkbox" id="posevent" ng-model="posevent" ng-checked="posevent" boolean ng-change="isAllChecked()"/>
+        <label for="posevent">{{"POS/ATM" | translate}}</label>
+      </div>
+      <!-- <div class="item item-6">
+        <input type="checkbox" id="aievent" ng-model="aievent" ng-checked="aievent" boolean ng-change="isAllChecked()"/>
+        <label for="aievent">{{"AI" | translate}}</label>
+      </div> -->
+    </fieldset>
+
+    <div class="eventlog-search" >
+      <button type="button" class="button1" ng-click="get_eventlog(0);">{{"SEARCH" | translate}}</button>
+    </div>
+
+    <div class="preview-label">
+      {{ 'PREVIEW' | translate }}
+    </div>
+    <div activex-Player page="preview_search" class='preview-player' id='activexplayer' ng-show='show_player == playerType.ACTIVEX '></div>
+    <div embedded-Player page="preview_search" class='preview-player' ng-show='show_player == playerType.EMBEDDED'></div>
+    <span class="preview-time">{{previewTime | webratime}}</span>
+  </div>
+
+  <div class="right-panel" ng-init="init_eventlog()" >
+    <div class="webra-table-warpper">
+      <table class="webra-table webra-table-hover webra-table-border" ng-style="tableheight">
+        <thead>
+          <tr>
+            <th class="webra-eventlog-table-col1">{{ "No" | translate }}</th>
+            <th class="align-left webra-eventlog-table-col2">{{ "TYPE" | translate }}</th>
+            <th class="webra-eventlog-table-col3">{{ "TIME" | translate }}</th>
+            <th class="align-left webra-eventlog-table-col4">{{ "CONTENTS" | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="evtdata in filteredeventlog" ng-click="setPlaybackTime(evtdata.timestamp, 0, evtdata, $index)" ng-dblclick="goPlaybackTime(evtdata.timestamp, 0)" ng-class="{'active': selectedIndex == $index}">
+            <td class="webra-eventlog-table-col1">{{($index+1) + ((currentPage-1) * itemsPerPage)}}</td>
+            <td class="align-left webra-eventlog-table-col2">{{evtdata.typename}}</td>
+            <td class="webra-eventlog-table-col3">{{evtdata.time | webratime}}</td>
+            <td class="align-left webra-eventlog-table-col4"><span class="webra-eventlog-table-contents">{{evtdata.contents}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- <div ng-click="setPlaybackTime(evtdata.timestamp, 0, log_channel)"  ng-dblclick="goPlaybackTime(evtdata.timestamp, 0)"> -->
+
+    <div class="search-table-ctl">
+      <div class="eventlog-orderby webra-form pull-left">
+        <span class="webra-form-title">
+          {{ "ORDER BY" | translate }}
+        </span>
+        <div class="webra-form-input">
+          <select class="form-control dropdown-box" ng-model="sort_option" ng-change="sort_option_change()" ng-init="sort_option=1" integer>
+            <option value=0>{{"OLDEST" | translate}}</option>
+            <option value=1>{{"LATEST" | translate}}</option>
+          </select>
+        </div>
+      </div>
+
+      <webra-pager
+        class="pagination-sm reserved-pagenation pull-right"
+        ng-model="currentPage"
+        total-items="totalItems"
+        items-per-page="itemsPerPage"
+        boundary-links="true"
+        rotate="false">
+      </webra-pager>
+    </div>
+  </div>
+
+  <!-- bottom button set -->
+  <div class="bottom-panel">
+    <div class="search-ctl-btn pull-right">
+      <button class="button1 normal1" type="button" ng-disabled="pb_starttime == 0" ng-click="goPlaybackTime(pb_starttime, 0)">{{ "PLAYBACK" | translate }}</button>
+    </div>
+  </div> <!-- // bottom button set -->
+</div>

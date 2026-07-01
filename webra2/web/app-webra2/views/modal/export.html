@@ -1,0 +1,61 @@
+<div ng-init="init">
+  <div class="webra-modal-header">
+      <h3 class="modal-title">{{"EXPORT" | translate}}</h3>
+    </div>
+    <div class="webra-modal-body">
+      <!-- <div class="webra-form">
+        <span class="webra-form-title">{{ "DEVICE NAME" | translate }}</span>
+        <div class="webra-form-input">
+          <select class="dropdown-box" ng-model="deviceName" ng-options="media.title for (idx, media) in mediaList" ng-change="callback_mediadevice_change()" ng-disabled="status != 'none'"></select>
+        </div>
+      </div> -->
+  
+      <div class="webra-form">
+        <span class="webra-form-title">{{ "DATA FORMAT" | translate }}</span>
+        <div class="webra-form-input">
+          <select class="dropdown-box" ng-model="dataFormat" ng-change="callback_format_change()" ng-options="format.id as format.title for format in formatList" ng-disabled="status != 'none'"></select>
+        </div>
+      </div>
+      
+      <div class="webra-form" ng-show="dataFormat == 2">
+        <span class="webra-form-title">{{ "SET PASSWORD" | translate}}</span>
+        <div class="webra-form-input">
+          <input type="password" class="input-box" ng-model="password" placeholder="Please input PW."/>
+        </div>
+      </div>
+      
+      <div class="webra-form" ng-show="dataFormat == 2">
+          <span class="webra-form-title"></span>
+        <div class="webra-form-input">
+          <input type="password" class="input-box" ng-model="password_confirm" placeholder="Please input confirm PW."/>
+        </div>
+      </div>
+  
+      <div class="webra-form">
+        <span class="webra-form-title">{{ "TAG NAME" | translate }}</span>
+        <div class="webra-form-input">
+          <input type="text" class="input-box" ng-model="tag" maxlength="14" ng-disabled="status != 'none' || disableTagAndMemo"/>
+        </div>
+      </div>
+  
+      <div class="webra-form">
+        <span class="webra-form-title">{{ "MEMO" | translate }}</span>
+        <div class="webra-form-input">
+          <input type="text" class="input-box" ng-model="memo" maxlength="24" ng-disabled="status != 'none' || disableTagAndMemo"/>
+        </div>
+      </div>
+  
+      <div>
+        {{progressText}}
+        <progressbar class="progress-striped active" value="progress" type="{{progressType}}"></progressbar>
+      </div>
+  
+    </div>
+  <div class="webra-modal-footer">
+    <button class="button1 normal2" ng-click="burn(false)" ng-disabled="status != 'none'">{{ "BURN" | translate }}</button>
+    <button class="button1 normal2" ng-click="burn(true)" ng-disabled="status != 'none' || deviceName.title == 'FTP' || deviceName.id == 'pc'">{{ "ERASE & BURN" | translate }}</button>
+    <button class="button1 normal1" ng-click="cancel()" ng-disabled="status == 'erasing' || status == 'extracting'">{{ "CANCEL" | translate }}</button>
+  </div>
+  
+  <div activex-Player page="archive" class='hide-new-player'></div>
+</div>

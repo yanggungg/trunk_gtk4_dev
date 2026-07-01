@@ -1,0 +1,68 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "disk.rtime_limit",
+        "param": "rtime_limit"
+      },
+      {
+        "type": "DBGET",
+        "id": "disk.rtime_type",
+        "param": "rtime_type"
+      },
+      {
+        "type": "DBGET",
+        "id": "disk.write_mode",
+        "param": "write_mode"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "disk.rtime_limit",
+        "param": "rtime_limit"
+      },
+      {
+        "type": "DBSET",
+        "id": "disk.rtime_type",
+        "param": "rtime_type"
+      },
+      {
+        "type": "DBSET",
+        "id": "disk.write_mode",
+        "param": "write_mode"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "disk"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "storage/disk_format",
+        "param": "format"
+      }
+    ]
+  },
+  "format": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "storage/disk_format",
+          "param": "format"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{ modal_title | translate}}</h3>
+</div>
+<div class="modal-body">
+  <div ng-repeat="modal_text in modal_texts">
+  {{ modal_text | translate }}
+</div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-primary" ng-disabled="notice_btn_disable" ng-click="ok()">{{"OK" | translate}}</button>
+</div>

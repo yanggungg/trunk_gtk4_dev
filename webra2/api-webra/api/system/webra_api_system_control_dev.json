@@ -1,0 +1,26 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "system/get_control_dev",
+        "param": "param"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "system/set_control_dev",
+        "param": "param"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "sys"
+      }
+    ]
+  }
+}

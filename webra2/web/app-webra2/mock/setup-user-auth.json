@@ -1,0 +1,24 @@
+{
+  "manager" : {
+    "search" : 1,
+    "archiving" : 0,
+    "systemsetup" : 1,
+    "recordsetup" : 0,
+    "eventaction" : 1,
+    "listen" : 1,
+    "mic" : 1,
+    "remote" : 0,
+    "shutdown" : 0
+  },
+    "user" : {
+    "search" : 0,
+    "archiving" : 1,
+    "systemsetup" : 1,
+    "recordsetup" : 0,
+    "eventaction" : 1,
+    "listen" : 1,
+    "mic" : 0,
+    "remote" : 1,
+    "shutdown" : 1
+  }
+}

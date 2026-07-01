@@ -1,0 +1,24 @@
+{
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "search/ai",
+        "param": "ai_search"
+      }
+    ]
+  },
+  "event_list" : {
+    "GET" : {
+      "permission":[],
+      "proc" : [
+        {
+          "type" : "API",
+          "id": "search/ai/get_event_list",
+          "param" : "event_list"
+        }
+      ]
+    }
+  }
+}

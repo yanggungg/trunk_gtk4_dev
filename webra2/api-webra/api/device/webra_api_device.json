@@ -1,0 +1,518 @@
+{
+  "GET": {
+    "permission": [
+      "open"
+    ],
+    "proc": [
+      {
+        "type": "API",
+        "id": "compatibility/get/ptz_support",
+        "param": "camera"
+      },
+      {
+        "type": "API",
+        "id": "device/max_channel",
+        "param": "device"
+      },
+      {
+        "type": "API",
+        "id": "device/sensor_info",
+        "param": "device/sensor"
+      },
+      {
+        "type": "API",
+        "id": "device/model_info",
+        "param": "device/model"
+      },
+      {
+        "type": "API",
+        "id": "device/dvr_status",
+        "param": "device/status"
+      },
+      {
+        "type": "API",
+        "id": "device/sig_type",
+        "param": "device"
+      },
+      {
+        "type": "API",
+        "id": "device/vloss_notify",
+        "param": "device/notify"
+      },
+      {
+        "type": "API",
+        "id": "device/sensor_notify",
+        "param": "device/notify"
+      },
+      {
+        "type": "API",
+        "id": "device/alarm_notify",
+        "param": "device/notify"
+      },
+      {
+        "type": "API",
+        "id": "device/motion_notify",
+        "param": "device/notify"
+      },
+      {
+        "type": "API",
+        "id": "device/dlva/counter_notify",
+        "param": "device/notify"
+      },
+      {
+        "type": "API",
+        "id": "device/aibox_trouble",
+        "param": "device/notify"
+      },
+      {
+        "type": "API",
+        "id": "language/list",
+        "param": "device/lang_list"
+      },
+      {
+        "type": "API",
+        "id": "device/capability",
+        "param": "device/capability"
+      },
+      {
+        "type": "API",
+        "id": "user/change_email",
+        "param": "manage"
+      },
+      {
+        "type": "API",
+        "id": "device/activated_license",
+        "param": "device/activated_license"
+      },
+      {
+        "type": "API",
+        "id": "device/supported_va",
+        "param": "device/supported_va"
+      },
+      {
+        "type": "API",
+        "id": "analysis/activate/get",
+        "param": "analysis_type"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.lang",
+        "param": "device/language"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_audio",
+        "param": "support_audio"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_snapshot",
+        "param": "support_snapshot"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C0.title",
+        "param": "device/title/name0"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C1.title",
+        "param": "device/title/name1"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C2.title",
+        "param": "device/title/name2"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C3.title",
+        "param": "device/title/name3"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C4.title",
+        "param": "device/title/name4"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C5.title",
+        "param": "device/title/name5"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C6.title",
+        "param": "device/title/name6"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C7.title",
+        "param": "device/title/name7"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C8.title",
+        "param": "device/title/name8"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C9.title",
+        "param": "device/title/name9"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C10.title",
+        "param": "device/title/name10"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C11.title",
+        "param": "device/title/name11"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C12.title",
+        "param": "device/title/name12"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C13.title",
+        "param": "device/title/name13"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C14.title",
+        "param": "device/title/name14"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C15.title",
+        "param": "device/title/name15"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C16.title",
+        "param": "device/title/name16"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C17.title",
+        "param": "device/title/name17"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C18.title",
+        "param": "device/title/name18"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C19.title",
+        "param": "device/title/name19"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C20.title",
+        "param": "device/title/name20"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C21.title",
+        "param": "device/title/name21"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C22.title",
+        "param": "device/title/name22"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C23.title",
+        "param": "device/title/name23"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C24.title",
+        "param": "device/title/name24"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C25.title",
+        "param": "device/title/name25"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C26.title",
+        "param": "device/title/name26"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C27.title",
+        "param": "device/title/name27"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C28.title",
+        "param": "device/title/name28"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C29.title",
+        "param": "device/title/name29"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C30.title",
+        "param": "device/title/name30"
+      },
+      {
+        "type": "DBGET",
+        "id": "cam.C31.title",
+        "param": "device/title/name31"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.swver",
+        "param": "device/swver"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.vendor",
+        "param": "device/vendor"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.hwver",
+        "param": "device/hwver"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.mac",
+        "param": "device/mac"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.cam_title",
+        "param": "device/title_on"
+      },
+      {
+        "type": "DBGET",
+        "id": "disp.osd.event_icon",
+        "param": "device/event_osd_disp"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.webport",
+        "param": "device/net/webport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtspport",
+        "param": "device/net/rtspport"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.passwd_enable",
+        "param": "passwd_enable"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.passwd_expired",
+        "param": "passwd_expired"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.enhanced_pw",
+        "param": "enhanced_pw"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.double_login",
+        "param": "double_login"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.id_input_mode",
+        "param": "id_input_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.enhanced_id",
+        "param": "enhanced_id"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.question_pw_reset_web",
+        "param": "question_pw_reset"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.login_search_arch",
+        "param": "login_search_arch"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.auto_logout",
+        "param": "auto_logout"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.auto_logout_min",
+        "param": "auto_logout_min"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.passwd_changed_by_force",
+        "param": "renew_password"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.sequrinet.factory_enabled",
+        "param": "enable_sequrinet"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.dateform",
+        "param": "date_format"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.timeform",
+        "param": "time_format"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.tz_index",
+        "param": "tz_index"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.daylight",
+        "param": "dst"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.sysid",
+        "param": "systemid"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U0.email_certification",
+        "param": "email_certification_0"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U1.email_certification",
+        "param": "email_certification_1"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U2.email_certification",
+        "param": "email_certification_2"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U2.email_certification",
+        "param": "email_certification_2"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U3.email_certification",
+        "param": "email_certification_3"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U4.email_certification",
+        "param": "email_certification_4"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U5.email_certification",
+        "param": "email_certification_5"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U6.email_certification",
+        "param": "email_certification_6"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.U7.email_certification",
+        "param": "email_certification_7"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.UCNT",
+        "param": "user_count"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.agr_policy",
+        "param": "agr_policy"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.guard.dev_block",
+        "param": "dev_block"
+      },
+      {
+        "type": "API",
+        "id": "device/ai_ruledata_changed",
+        "param": "ai_analytics"
+      },
+      {
+        "type": "API",
+        "id": "user/is_default_pw",
+        "param": "init"
+      },
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.fisheye_itx.F$$.default_view",
+            "param": "$$/default_view"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.fisheye_itx.F$$.mount_mode",
+            "param": "$$/mount_mode"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.dvabx.cfg.R$$.en_engine",
+            "param": "$$/nvr_rule_activation"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.C$$.title",
+            "param": "$$/device/title"
+          }
+        ]
+      }
+    ]
+  },
+  "factory": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/factory",
+          "param": "factory"
+        }
+      ]
+    }
+  },
+  "send_boot_event": {
+    "PUT": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/send_boot_event",
+          "param": "boot_event"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'system/controldev'})">
+  <div id="ViewController" ng-controller="SetupSystemControlDeviceCtrl">
+    <fieldset class='system_fieldset'>
+      <div ng-hide="isNotSupportControlDevice">
+        <h4 class="titleText"><span>|</span> {{"CONTROL DEVICE" | translate}}</h4>
+      </div>
+      <div class='control-group' ng-hide="isNotSupportControlDevice">
+        <span class='control-label system_input'></span>
+        <span class='control-label system_input'>{{"SYSTEM ID" | translate}}</span>
+        <span class='control-label system_input'>{{"PROTOCOL" | translate}}</span>
+        <span class='control-label system_input'>{{"BAUD RATE" | translate}}</span>
+      </div>
+      <div class='control-group' ng-hide="isNotSupportControlDevice">
+        <label class='control-label system_label'><span>{{"DEVICE" | translate}}</span></label>
+        <select class="dropdown-box form-control system_control_device_btn" ng-model='data.param.systemid' ng-options='id for id in range(0, 256)' integer>
+        </select>
+
+        <select class="dropdown-box form-control system_control_device_btn" ng-model='data.param.protocol' ng-options='protocol.value as protocol.label for protocol in protocol_names' integer>
+        </select>
+
+        <select class="dropdown-box form-control system_control_device_btn" ng-model='data.param.baudrate' integer>
+          <option value='2400'>{{"2400" | translate}}</option>
+          <option value='4800'>{{"4800"  | translate}}</option>
+          <option value='9600'>{{"9600" | translate}}</option>
+          <option value='19200'>{{"19200" | translate}}</option>
+          <option value='38400'>{{"38400" | translate}}</ option>
+          <option value='57600'>{{"57600" | translate}}</option>
+          <option value='115200'>{{"115200" | translate}}</option>
+        </select>
+      </div>
+
+      <div class='controls' ng-hide="isNotSupportControlDevice"></div>
+      <div class='controls' ng-hide="isNotSupportControlDevice"></div>
+
+      <div ng-hide="isNotSupportRemoteControl">
+        <h4 class="titleText"><span>|</span> {{"REMOTE CONTROLLER" | translate}}</h4>
+      </div>
+
+      <div class='control-group' ng-hide="isNotSupportRemoteControl">
+        <label class='control-label system_label'>{{"REMOCON ID" | translate}}</label>
+        <input type='number' min='0' max='99' class='input-box input-rmc-id form-control' ng-model='data.param.rmcID'>
+      </div>
+    </fieldset>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+{
+  "PUT": {
+    "permission": ["open"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "device/covert",
+        "param": "covert"
+      }
+    ]
+  }
+}

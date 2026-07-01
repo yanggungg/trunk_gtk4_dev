@@ -1,0 +1,66 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "alarm.motion.M$$.act",
+            "param": "$$/act"
+          },
+          {
+            "type": "DBGET",
+            "id": "alarm.motion.M$$.detect",
+            "param": "$$/detect"
+          }
+        ]
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "alarm.motion.M$$.act",
+            "param": "$$/act"
+          },
+          {
+            "type": "DBSET",
+            "id": "alarm.motion.M$$.detect",
+            "param": "$$/detect"
+          }
+        ]
+      },
+      {
+        "type": "API",
+        "id": "compatibility/set/smart_motion",
+        "param": "smart_motion"
+      },
+      {
+        "type": "API",
+        "id": "compatibility/set/motion",
+        "param": "motion"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "alarm"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "compatibility/get/motion_info",
+        "param": "motion_info"
+      }
+    ]
+  }
+}

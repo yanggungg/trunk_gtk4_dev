@@ -1,0 +1,6 @@
+{
+  "info": "#include storage/webra_api_storage_info.json",
+  "smart": "#include storage/webra_api_storage_smart.json",
+  "oper": "#include storage/webra_api_storage_oper.json",
+  "media_list": "#include storage/webra_api_storage_media_list.json"
+}

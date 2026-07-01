@@ -1,0 +1,25 @@
+{
+  "maxuser":8,
+  "userinfo":[
+  {
+    "id": "ADMIN",
+    "passwd": "ADMIN123",
+    "group": "0",
+    "email": "seon4gjae@test.co.kr",
+    "noti": 1
+  },
+  {
+    "id": "manager_id",
+    "passwd": "1234",
+    "group": "1",
+    "email": "seongja1e@test.co.kr",
+    "noti": 1
+  },
+  {
+    "id": "userid",
+    "passwd": "1234",
+    "group": "2",
+    "email": "seongja1e@test.co.kr",
+    "noti": 1
+  }
+]}

@@ -1,0 +1,25 @@
+{
+  "security" : {
+    "rtsp_enable" : 1,
+    "method" : 0,
+    "https" : 1,
+    "http_auth" : 1
+    },
+    "ipfilter" : {
+    "enable" : 1,
+    "rule" : 1
+    },
+    "ipfilterlist" : [{
+        "type" : 2,
+        "list" : "tes11t123.com"
+      },
+      {
+        "type" : 3,
+        "list" : "te123st122223.com"
+      },
+      {
+        "type" : 0,
+        "list" : "tasdfest1233.com"
+      }
+    ]
+}

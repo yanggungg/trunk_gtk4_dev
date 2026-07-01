@@ -1,0 +1,8 @@
+<!-- search -->
+<div class="search">
+  <tabset class="subtab">
+    <tab ng-repeat="tab in tabs" heading="{{tab.lang | translate}}" active="tab.active" disabled="tab.disable" ng-hide="tab.hide" select="selectTab(tab.id)"></tab>
+  </tabset>
+
+  <div class="search-content" ng-include src="'views/' + currSearchPage + timestamp_nocache"></div>
+</div>

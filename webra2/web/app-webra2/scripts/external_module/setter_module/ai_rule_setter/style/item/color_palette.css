@@ -1,0 +1,25 @@
+
+/* Color Palette */
+color_palette{
+  display: flex;
+  flex-wrap : wrap;
+  justify-content : space-around;
+  align-items : center;
+
+  width: calc( 7 * 15px + 12px );
+  height : calc( 4 * 15px + 12px );
+
+  overflow:hidden;
+  box-sizing:content-box;
+}
+
+color_palette .selectable_color{
+  width : 15px;
+  height : 15px;
+
+  box-sizing:border-box;
+}
+
+color_palette .selectable_color.selected{
+  border : 2px solid orange;
+}

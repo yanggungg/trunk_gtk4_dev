@@ -1,0 +1,167 @@
+.login-area {
+  background-color: #E9EFF4;
+  position: fixed;
+  left: 0px;
+  right: 0px;
+  top: 45px;
+  bottom: 0px;
+  padding-top: 70px;
+  overflow: auto;
+}
+
+.login-area .inner-box {
+  width: 450px;
+  margin: 0 auto;
+}
+
+.login-area .inner-box .logo {
+  height: 70px;
+}
+
+.login-area .inner-box .logo img{
+  width: 100%;
+}
+
+.login-area .login-stroke {
+  border-top:1px solid #d3d4d6;
+  border-bottom:1px solid #ffffff;
+  height: 0px;
+  width: 100%;
+}
+
+.login-area .form-box {
+  padding: 0 20px;
+}
+
+.login-area .login-init-page .form-box {
+  padding: 0 25px;
+}
+
+.login-area .login-user {
+  margin-top: 24px;
+}
+
+.login-area .login-password {
+  margin-bottom: 24px;
+}
+
+.login-area .login-error {
+  text-align: center;
+  font-weight: bold;
+  color: #ff3333;
+  font-size: 14px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.login-area .login-btn {
+  text-align: center;
+  margin-top: 15px;
+  height: 22px;
+  line-height: 22px;
+}
+
+.login-area .login-btn .login-forgot {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 12px;
+  text-decoration: underline;
+  color: #444c55;
+}
+
+.login-area .login-btn button {
+  width: 40%;
+  /*margin-left:30%;
+  margin-right:30%;*/
+}
+
+.login-area .notice-form-box{
+  padding: 5px 5px;
+}
+
+.login-area .new-password {
+  margin-bottom: 10px;
+}
+
+.passwd_rule {
+  word-break:break-all;
+  white-space:pre-wrap;
+}
+
+.err_msg {
+  color: red;
+}
+
+.normal_msg {
+  color: green;
+}
+
+.login-area .apply-btn {
+  text-align: center;
+  margin-top: 15px;
+  height: 22px;
+  line-height: 22px;
+}
+
+.login-area .apply-btn button {
+  width: 40%;
+}
+
+.change-error {
+  text-align: center;
+  font-weight: bold;
+  color: #ff3333;
+  font-size: 14px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.login-area .new-form-box {
+  padding: 0 20px;
+}
+
+.new-password-title {
+  display: inline-block;
+  text-align: center;
+  font-weight: bold;
+  width: 45%;
+  margin-right: 5%;
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.new-password-input {
+  display: inline-block;
+  height:25px;
+  width:47%;
+  vertical-align: top;
+}
+
+.new-question-select {
+  width: 68%;
+}
+
+.new-answer-input {
+  display: inline-block;
+  margin-left: 1%;
+  width: 30%;
+}
+
+.new-answer-input .input-box{
+  width: 100%;
+}
+
+.notice-title {
+  text-align: center;
+}
+
+.notice-title-text {
+  font-weight: bold;
+}
+
+.notice-content {
+  font-weight: 400;
+}
+
+.line_break {
+  white-space: pre;
+}

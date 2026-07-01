@@ -1,0 +1,728 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.date.dateform",
+        "param": "dateform"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.timeform",
+        "param": "timeform"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.auto_interval_min",
+        "param": "auto_interval_min"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.tz_index",
+        "param": "timezone/tz_index"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.daylight",
+        "param": "daylight"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.dst_name",
+        "param": "timezone/dst_name"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.std_name",
+        "param": "timezone/std_name"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.dst_offset",
+        "param": "timezone/dst_offset"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.dst_start",
+        "param": "timezone/dst_start"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.dst_end",
+        "param": "timezone/dst_end"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.udd_use", 
+        "param": "timezone/udd_use"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.sync_freq",
+        "param": "sync_freq"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.last_sync_time",
+        "param": "last_sync_time"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.HCNT",
+        "param": "holiday/cnt"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H0.date",
+        "param": "holiday/0"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H1.date",
+        "param": "holiday/1"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H2.date",
+        "param": "holiday/2"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H3.date",
+        "param": "holiday/3"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H4.date",
+        "param": "holiday/4"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H5.date",
+        "param": "holiday/5"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H6.date",
+        "param": "holiday/6"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H7.date",
+        "param": "holiday/7"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H8.date",
+        "param": "holiday/8"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H9.date",
+        "param": "holiday/9"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H10.date",
+        "param": "holiday/10"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H11.date",
+        "param": "holiday/11"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H12.date",
+        "param": "holiday/12"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H13.date",
+        "param": "holiday/13"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H14.date",
+        "param": "holiday/14"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H15.date",
+        "param": "holiday/15"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H16.date",
+        "param": "holiday/16"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H17.date",
+        "param": "holiday/17"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H18.date",
+        "param": "holiday/18"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H19.date",
+        "param": "holiday/19"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H20.date",
+        "param": "holiday/20"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H21.date",
+        "param": "holiday/21"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H22.date",
+        "param": "holiday/22"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H23.date",
+        "param": "holiday/23"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H24.date",
+        "param": "holiday/24"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H25.date",
+        "param": "holiday/25"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H26.date",
+        "param": "holiday/26"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H27.date",
+        "param": "holiday/27"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H28.date",
+        "param": "holiday/28"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H29.date",
+        "param": "holiday/29"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H30.date",
+        "param": "holiday/30"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H31.date",
+        "param": "holiday/31"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H32.date",
+        "param": "holiday/32"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H33.date",
+        "param": "holiday/33"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H34.date",
+        "param": "holiday/34"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H35.date",
+        "param": "holiday/35"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H36.date",
+        "param": "holiday/36"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H37.date",
+        "param": "holiday/37"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H38.date",
+        "param": "holiday/38"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H39.date",
+        "param": "holiday/39"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H40.date",
+        "param": "holiday/40"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H41.date",
+        "param": "holiday/41"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H42.date",
+        "param": "holiday/42"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H43.date",
+        "param": "holiday/43"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H44.date",
+        "param": "holiday/44"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H45.date",
+        "param": "holiday/45"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H46.date",
+        "param": "holiday/46"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H47.date",
+        "param": "holiday/47"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H48.date",
+        "param": "holiday/48"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.usrdef.holiday.H49.date",
+        "param": "holiday/49"
+      },
+      {
+        "type": "API",
+        "id": "time/timezone/list",
+        "param": "timezone"
+      },
+      {
+        "type": "API",
+        "id": "time/get_time_data",
+        "param": "time"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "sys.date.dateform",
+        "param": "dateform"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.timeform",
+        "param": "timeform"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.auto_interval_min",
+        "param": "auto_interval_min"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.tz_index",
+        "param": "timezone/tz_index"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.daylight",
+        "param": "daylight"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.dst_name",
+        "param": "timezone/dst_name"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.std_name",
+        "param": "timezone/std_name"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.dst_offset",
+        "param": "timezone/dst_offset"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.dst_start",
+        "param": "timezone/dst_start"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.dst_end",
+        "param": "timezone/dst_end"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.udd_use", 
+        "param": "timezone/udd_use"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.sync_freq",
+        "param": "sync_freq"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.date.last_sync_time",
+        "param": "last_sync_time"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.HCNT",
+        "param": "holiday/cnt"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H0.date",
+        "param": "holiday/0"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H1.date",
+        "param": "holiday/1"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H2.date",
+        "param": "holiday/2"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H3.date",
+        "param": "holiday/3"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H4.date",
+        "param": "holiday/4"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H5.date",
+        "param": "holiday/5"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H6.date",
+        "param": "holiday/6"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H7.date",
+        "param": "holiday/7"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H8.date",
+        "param": "holiday/8"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H9.date",
+        "param": "holiday/9"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H10.date",
+        "param": "holiday/10"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H11.date",
+        "param": "holiday/11"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H12.date",
+        "param": "holiday/12"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H13.date",
+        "param": "holiday/13"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H14.date",
+        "param": "holiday/14"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H15.date",
+        "param": "holiday/15"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H16.date",
+        "param": "holiday/16"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H17.date",
+        "param": "holiday/17"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H18.date",
+        "param": "holiday/18"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H19.date",
+        "param": "holiday/19"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H20.date",
+        "param": "holiday/20"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H21.date",
+        "param": "holiday/21"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H22.date",
+        "param": "holiday/22"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H23.date",
+        "param": "holiday/23"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H24.date",
+        "param": "holiday/24"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H25.date",
+        "param": "holiday/25"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H26.date",
+        "param": "holiday/26"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H27.date",
+        "param": "holiday/27"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H28.date",
+        "param": "holiday/28"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H29.date",
+        "param": "holiday/29"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H30.date",
+        "param": "holiday/30"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H31.date",
+        "param": "holiday/31"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H32.date",
+        "param": "holiday/32"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H33.date",
+        "param": "holiday/33"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H34.date",
+        "param": "holiday/34"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H35.date",
+        "param": "holiday/35"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H36.date",
+        "param": "holiday/36"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H37.date",
+        "param": "holiday/37"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H38.date",
+        "param": "holiday/38"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H39.date",
+        "param": "holiday/39"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H40.date",
+        "param": "holiday/40"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H41.date",
+        "param": "holiday/41"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H42.date",
+        "param": "holiday/42"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H43.date",
+        "param": "holiday/43"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H44.date",
+        "param": "holiday/44"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H45.date",
+        "param": "holiday/45"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H46.date",
+        "param": "holiday/46"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H47.date",
+        "param": "holiday/47"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H48.date",
+        "param": "holiday/48"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.usrdef.holiday.H49.date",
+        "param": "holiday/49"
+      },
+      {
+        "type": "API",
+        "id": "time/timezone_changed",
+        "param": "timezone"
+      },
+      {
+        "type": "API",
+        "id": "time/set_time_data",
+        "param": "time"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "sys"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "usr"
+      }
+    ]
+  },
+  "sync_manual": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "time/sync/manual",
+          "param": "sync"
+        }
+      ]
+    }
+  },
+  "sync_auto": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "time/sync/auto",
+          "param": "sync"
+        }
+      ]
+    }
+  },
+  "set_time": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "time/set_time",
+          "param": "set_time"
+        }
+      ]
+    }
+  },
+  "timezone_changed": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "time/timezone_changed",
+          "param": "timezone/tz_index"
+        }
+      ]
+    }
+  }
+}

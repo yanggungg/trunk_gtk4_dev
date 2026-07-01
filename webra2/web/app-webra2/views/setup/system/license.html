@@ -1,0 +1,59 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'system/license'})">
+    <div id="ViewController" ng-controller="SetupSystemLicenseCtrl">
+        <fieldset>
+            <table class="webra-table system-license">
+                <thead>
+                    <tr>
+                        <th>
+
+                        </th>
+                        <th class="license">
+                            {{ "LICENSE" | translate }}
+                        </th>
+                        <th class="acquired_date">
+                            {{ "ACQUIRED DATE" | translate }}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span>{{"NVR"}}</span>
+                        </td>
+                        <td>
+                            <span>{{license_data.name | translate}}</span>
+                        </td>
+                        <td>
+                            <span>{{license_data.acquired_date}}</span>
+                        </td>
+                        <td class="register-button">
+                            <button type='button' class='button2 license_btn' ng-click="modal_open('nvr_license_registration')" >{{ "ADD LICENSE" | translate }}</button>
+                        </td>
+                    </tr>
+                    <tr ng-repeat="ch in chs">
+                        <td>
+                            <span>{{ch.title}}</span>
+                        </td>
+                        <td>
+                            <span>{{ch.license_name}}</span>
+                        </td>
+                        <td>
+                            <span>{{ch.acquired_date}}</span>
+                        </td>
+                        <td class="register-button">
+                            <button type='button' class='button2 license_btn' ng-click="modal_open('cam_license_registration', $index)" ng-disabled="ch.camera_status != 0" >{{ "ADD LICENSE" | translate }}</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                
+            </p>
+            <div class="control-group" style="width: 725px;">
+                <button type="button" class="button2" ng-click="import_from_server()">{{ "ADD AUTOMATICALLY" | translate }}</button>
+                <!-- <button type="button" class="button2" ng-click="info_renew()">{{ "RENEW" | translate }}</button> -->
+                <button type="button" class="button2 pull-right" ng-click="modal_open('license_device_info')">{{ "DEVICE INFORMATION" | translate }}</button>
+            </div>
+        </fieldset>
+    </div>
+</div>

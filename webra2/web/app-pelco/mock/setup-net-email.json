@@ -1,0 +1,11 @@
+{
+  "noti" : 1,
+  "frequency" : 5,
+  "server" : "gmail.com",
+  "port" : 246,
+  "security" : 1,
+  "user" : "test@test.com",
+  "passwd" : "testpass",
+  "from" : "zzzz@test.com",
+  "email" : "test123.sa@daum.net"
+}

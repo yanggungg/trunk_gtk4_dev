@@ -1,0 +1,18 @@
+{
+  "rtp_port" : {
+    "start" : 1212,
+    "end" : 6565
+  },
+  "first" : {
+    "streamip" : "192.168.120.20",
+    "videoport" : 5554,
+    "audioport" : 1234,
+    "ttl" : 200
+  },
+  "second" : {
+    "streamip" : "192.168.120.21",
+    "videoport" : 5254,
+    "audioport" : 12334,
+    "ttl" : 123
+  }
+}

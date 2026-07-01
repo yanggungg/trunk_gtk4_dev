@@ -1,0 +1,22 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "SESSION",
+        "id": "get_auth_info",
+        "param": "get_auth_info"
+      }
+    ]
+  },
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "SESSION",
+        "id": "get_auth_info",
+        "param": "get_auth_info"
+      }
+    ]
+  }
+}

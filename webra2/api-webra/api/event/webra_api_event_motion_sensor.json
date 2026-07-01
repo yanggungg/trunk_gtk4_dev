@@ -1,0 +1,451 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.interval",
+            "param": "motion/M$$/interval"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.arout",
+            "param": "motion/M$$/arout"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.buzzer",
+            "param": "motion/M$$/buzzer"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.vpopup",
+            "param": "motion/M$$/vpopup"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.email",
+            "param": "motion/M$$/email"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.ftp",
+            "param": "motion/M$$/ftp"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.mobile",
+            "param": "motion/M$$/mobile"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.mobilepush",
+            "param": "motion/M$$/mobilepush"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.preset",
+            "param": "motion/M$$/preset"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C0.preset_num",
+            "param": "motion/M$$/cam/C0/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C1.preset_num",
+            "param": "motion/M$$/cam/C1/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C2.preset_num",
+            "param": "motion/M$$/cam/C2/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C3.preset_num",
+            "param": "motion/M$$/cam/C3/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C4.preset_num",
+            "param": "motion/M$$/cam/C4/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C5.preset_num",
+            "param": "motion/M$$/cam/C5/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C6.preset_num",
+            "param": "motion/M$$/cam/C6/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C7.preset_num",
+            "param": "motion/M$$/cam/C7/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C8.preset_num",
+            "param": "motion/M$$/cam/C8/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C9.preset_num",
+            "param": "motion/M$$/cam/C9/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C10.preset_num",
+            "param": "motion/M$$/cam/C10/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C11.preset_num",
+            "param": "motion/M$$/cam/C11/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C12.preset_num",
+            "param": "motion/M$$/cam/C12/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C13.preset_num",
+            "param": "motion/M$$/cam/C13/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C14.preset_num",
+            "param": "motion/M$$/cam/C14/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.motion.M$$.cam.C15.preset_num",
+            "param": "motion/M$$/cam/C15/preset_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.PCNT",
+            "param": "motion/M$$/preset_PCNT"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P0.name",
+            "param": "motion/M$$/cam/C0/preset_0_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P0.number",
+            "param": "motion/M$$/cam/C0/preset_0_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P1.name",
+            "param": "motion/M$$/cam/C1/preset_1_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P1.number",
+            "param": "motion/M$$/cam/C1/preset_1_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P2.name",
+            "param": "motion/M$$/cam/C2/preset_2_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P2.number",
+            "param": "motion/M$$/cam/C2/preset_2_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P3.name",
+            "param": "motion/M$$/cam/C3/preset_3_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P3.number",
+            "param": "motion/M$$/cam/C3/preset_3_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P4.name",
+            "param": "motion/M$$/cam/C4/preset_4_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P4.number",
+            "param": "motion/M$$/cam/C4/preset_4_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P5.name",
+            "param": "motion/M$$/cam/C5/preset_5_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P5.number",
+            "param": "motion/M$$/cam/C5/preset_5_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P6.name",
+            "param": "motion/M$$/cam/C6/preset_6_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P6.number",
+            "param": "motion/M$$/cam/C6/preset_6_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P7.name",
+            "param": "motion/M$$/cam/C7/preset_7_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P7.number",
+            "param": "motion/M$$/cam/C7/preset_7_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P8.name",
+            "param": "motion/M$$/cam/C8/preset_8_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P8.number",
+            "param": "motion/M$$/cam/C8/preset_8_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P9.name",
+            "param": "motion/M$$/cam/C9/preset_9_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P9.number",
+            "param": "motion/M$$/cam/C9/preset_9_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P10.name",
+            "param": "motion/M$$/cam/C10/preset_10_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P10.number",
+            "param": "motion/M$$/cam/C10/preset_10_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P11.name",
+            "param": "motion/M$$/cam/C11/preset_11_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P11.number",
+            "param": "motion/M$$/cam/C11/preset_11_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P12.name",
+            "param": "motion/M$$/cam/C12/preset_12_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P12.number",
+            "param": "motion/M$$/cam/C12/preset_12_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P13.name",
+            "param": "motion/M$$/cam/C13/preset_13_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P13.number",
+            "param": "motion/M$$/cam/C13/preset_13_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P14.name",
+            "param": "motion/M$$/cam/C14/preset_14_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P14.number",
+            "param": "motion/M$$/cam/C14/preset_14_num"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P15.name",
+            "param": "motion/M$$/cam/C15/preset_15_name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.ptz.P$$.preset.P15.number",
+            "param": "motion/M$$/cam/C15/preset_15_num"
+          }
+        ]
+      },
+      {
+        "type": "DBGET",
+        "id": "act.motion.MCNT",
+        "param": "motion/MCNT"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.interval",
+            "param": "motion/M$$/interval"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.arout",
+            "param": "motion/M$$/arout"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.buzzer",
+            "param": "motion/M$$/buzzer"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.vpopup",
+            "param": "motion/M$$/vpopup"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.email",
+            "param": "motion/M$$/email"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.ftp",
+            "param": "motion/M$$/ftp"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.mobile",
+            "param": "motion/M$$/mobile"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.mobilepush",
+            "param": "motion/M$$/mobilepush"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.preset",
+            "param": "motion/M$$/preset"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C0.preset_num",
+            "param": "motion/M$$/cam/C0/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C1.preset_num",
+            "param": "motion/M$$/cam/C1/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C2.preset_num",
+            "param": "motion/M$$/cam/C2/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C3.preset_num",
+            "param": "motion/M$$/cam/C3/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C4.preset_num",
+            "param": "motion/M$$/cam/C4/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C5.preset_num",
+            "param": "motion/M$$/cam/C5/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C6.preset_num",
+            "param": "motion/M$$/cam/C6/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C7.preset_num",
+            "param": "motion/M$$/cam/C7/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C8.preset_num",
+            "param": "motion/M$$/cam/C8/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C9.preset_num",
+            "param": "motion/M$$/cam/C9/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C10.preset_num",
+            "param": "motion/M$$/cam/C10/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C11.preset_num",
+            "param": "motion/M$$/cam/C11/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C12.preset_num",
+            "param": "motion/M$$/cam/C12/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C13.preset_num",
+            "param": "motion/M$$/cam/C13/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C14.preset_num",
+            "param": "motion/M$$/cam/C14/preset_num"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.motion.M$$.cam.C15.preset_num",
+            "param": "motion/M$$/cam/C15/preset_num"
+          }
+        ]
+      },
+      {
+        "type": "DBSET",
+        "id": "act.motion.MCNT",
+        "param": "motion/MCNT"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "act"
+      }
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+@media (min-width: 980px) {
+  .setup .page-header-box {
+    position: fixed;
+    max-height: 70px;
+    height: 70px;
+    top: 65px;
+    left: 185px;
+    right: 0px;
+    padding-left: 53px;
+    padding-right: 53px;
+    background-color: #edeff1;
+    vertical-align:middle;
+  }
+
+  .setup .setup-box {
+    position: fixed;
+    min-width: 680px;
+    top: 115px;
+    left: 185px;
+    right: 0px;
+    bottom: 40px;
+    overflow: auto;
+    padding-left: 53px;
+    padding-right: 53px;
+
+    background-color: #edeff1;
+  }
+
+  .setup .setup-page-contents {
+    overflow: hidden
+  }
+
+  .setup .page-confirm-box {
+    position: fixed;
+    margin: 0px;
+    padding: 0px;
+    min-width: 680px;
+    height:40px;
+    left: 185px;
+    right: 0px;
+    bottom: 0px;
+    vertical-align:middle;
+    z-index:1;
+  }
+
+  
+
+  .setup .page-dialog-box {
+    z-index:9999;
+  }
+
+  .in {
+    /*z-index:9999;*/
+  }
+
+  .setup .page-confirm-box button.btn-primary {
+    margin-left: 260px;
+  }
+
+  .setup .page-confirm-box button {
+    margin-top: 6px;
+  }
+
+  /* for browser hack */
+  .setup menu {
+    margin: 0;
+  }
+
+  .input-range {
+    width: 190px;
+    margin-right: 15px;
+  }
+
+  /*input help box*/
+  .input-help {
+    display: none;
+    position:absolute;
+    z-index: 3000;
+    top: 165px;
+    left: 420px;
+    width:100px;
+    padding:10px;
+    background:#fefefe;
+    font-size:.875em;
+    border-radius:5px;
+    box-shadow:0 1px 3px #aaa;
+    border:1px solid #ddd;
+    opacity: 0.9;
+  }
+  .input-help h4 {
+    margin:0;
+    padding:0;
+    font-weight: normal;
+    font-size: 1.1em;
+  }
+  /* Show the help box once it has focus */
+  .input-help {
+    display: block;
+  }
+  /* Immediate help should be red when pristine */
+  .input-help {
+    border-color:#ec3f41;
+  }
+  .input-help::before {
+    color:#ec3f41;
+  }
+  /* Help hould be green when input is valid */
+  .input-help {
+    border-color:#3a7d34;
+  }
+  .input-help::before {
+    color:#3a7d34;
+  }
+  /* Help should show and be red when invalid */
+  .input-help {
+    display: block;
+    border-color: #ec3f41;
+  }
+  .input-help::before {
+    color: #ec3f41;
+  }
+  /* Style input help requirement bullets */
+  .input-help ul {
+    list-style: none;
+    margin: 10px 0 0 0;
+  }
+  /* Default each bullet to be invalid with a red cross and text */
+  .input-help li {
+    padding-left: 22px;
+    line-height: 24px;
+    color:#ec3f41;
+    background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAA1CAYAAABIkmvkAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAAJwAAACcBKgmRTwAAABZ0RVh0Q3JlYXRpb24gVGltZQAxMC8wOS8xMlhq+BkAAAAcdEVYdFNvZnR3YXJlAEFkb2JlIEZpcmV3b3JrcyBDUzVxteM2AAAEA0lEQVRIie2WW2jbVRzHv//zT5rkn0ub61zaNdEiPqTC9EFRhtgJk63qg3Wr0806pswNiYgDUXxwyryCEB8UBevtaSCCDHQoboKyoVvVzfRmL2napU0mrdbl8s//dy4+dM1M28n64FsPnIdz+XzO75zfOXA0pRRWU7o/uS9FxOc+3/vlIQBgq4F3fHxvKuIPJ9cFwi9uTXU8BwDa1Uaw/aN7UusCkWRbPI5yxcTI2Bgy49kXrkrwwIedqYg/nGyLXwsJiYHBYWTGs7Cq5Kpt4cA3PXft+2rX40vhrt7OVLgplIzHYuBKoH9gCKMjGVE1LdfJl86YDAAOfN2ziZP4NODyv9/z2fanFuH7P9iWCjcFk/FYK4QSGLgEk0WeUy/3mQCgPXFs9xbBRW883NrssDvQN3hWcOLPEPGWiD94MBaPQymBoaERjI9mBSfu+fHwL+biItpjR3e6JFfloDeAaGQ9SpUycvlp6ExHJBKGYsDvgyMYH81KTsL90yuX4VoWdh3pMqSQpWBjAC3RZkgpYEkCFDA8NIqJ0UlFxI3Tr/5aB9elsau305BcloKBAFpjLeBSYGRwDBNjk4oTN06/dnYZXCcAgK1vbzYkl6VwOATihOzYlOLEjTOvn1sRXiYAgDsP32YIKUuWaXFOwtP3xrnqleAVBQBwy/M3GZy4+PnN3/4TvqJgNWVVj2lNsCZYE6wJ1gRrgv9dYAMAHHw2Bl2fUEpBVavtLPVW/78nVR/Zk4CupzVHA6zChSOK0yHv0S8GFyK4BMPhAJxOgLE03/9kYhE2dz+agKaldY8bDaEQ7D5ft7Roy+UIlCooy5LQdaZ5vVBEgGmmrT172yVxaIylmdcDm9cHc2oK1Zm8kETvLAo0pRRk8mmnEqKouVw68zVCzP8F/uccFHHoXi/sjT6Y53Mw83mhOHn8J7416wQAwPftd0ouiswwdJu/CRASkBKQAmYuBzNfWIC/O173W6llwfbeu6Yi8tDsrAQJYGICyGQAIWDO5KUkaxlcJwAASdSmaWAQHCACOAc4h6YzJi1qWymNNUHlwYcT0JDWXQbACYhGgeh6gHM4Ghuh2/R0YePNiaUCTSmFcvdDCY1paZvhht3nQ2VmGmahICSR5vQHmDt6DcozeZSnp2FdLLZHhwdq94SVd+xMaJqWtrkM2L1uVHILpy0t8igidymXExfHMzBCQbhCIdga7Onz8etqkdgkUYTZbYCSqORmULlQEIq4J3jyexMA8jdu9BRzuaKyLN3udkNjDEqICID+2hbm797Wwez24/T3vJTE3aFTP9Sd9vT1NziVEMUGr1c35+Y2b5jKnqgNKqWglMLspjs6/rj1dudie2mdao07J5s3dCzt/werJTyI1yYqpQAAAABJRU5ErkJggg==) no-repeat  2px -34px;
+  }
+  /* Set to green check and text when valid */
+  .input-help li.valid {
+    color:#3a7d34;
+    background-position: 2px 6px;
+  }
+  .input-help h4 {
+    margin:0;
+    padding:0;
+    font-weight: normal;
+    font-size: 1.1em;
+  }
+  /* Always hide the input help when it's pristine */
+  .input-help {
+    display: none;
+  }
+  /* Hide the invalid box while the input has focus */
+  .input-help {
+    display: none;
+  }
+  /* Show the help box once it has focus */
+  .immediate-help:focus + .input-help {
+    display: block;
+  }
+  /* Immediate help should be red when pristine */
+  .immediate-help.ng-pristine:focus + .input-help {
+    border-color:#ec3f41;
+  }
+  .immediate-help.ng-pristine:focus + .input-help::before {
+    color:#ec3f41;
+  }
+  /* Help hould be green when input is valid */
+  .ng-valid + .input-help {
+    border-color:#3a7d34;
+  }
+  .ng-valid + .input-help::before {
+    color:#3a7d34;
+  }
+  /* Help should show and be red when invalid */
+  .ng-invalid + .input-help {
+    display: block;
+    border-color: #ec3f41;
+  }
+  .ng-invalid + .input-help::before {
+    color: #ec3f41;
+  }
+  /* Style input help requirement bullets */
+  .input-help ul {
+    list-style: none;
+    margin: 10px 0 0 0;
+  }
+  /* Default each bullet to be invalid with a red cross and text */
+  .input-help li {
+    padding-left: 22px;
+    line-height: 24px;
+    color:#ec3f41;
+  }
+  /* Set to green check and text when valid */
+  .input-help li.valid {
+    color:#3a7d34;
+    background-position: 2px 6px;
+  }
+
+  .table-header th{
+    text-align:center;
+  }
+  .table-cont th{
+    text-align:center;
+  }
+
+}
+
+.setup .form-horizontal .controls {
+  margin-left: 220px;
+  *margin-left: 0px;
+}
+
+.setup .form-horizontal .control-label {
+  float: left;
+  width: 200px;
+  padding-top: 5px;
+  text-align: right;
+}
+
+.setup .form-horizontal .control-group {
+  margin-bottom: 5px;
+}
+
+.setup .form-horizontal .form-actions {
+  padding-left: 220px;
+}
+
+.setup form{
+  padding-top: 10px;
+  /*padding: 10px;*/
+}
+
+.setup legend .control-group {
+  margin-top: 5px;
+}
+
+.setup legend {
+  margin-bottom: 5px;
+  width: 100%;
+  *width: 98%;
+}
+
+.setup .right-btn {
+  padding-left: 640px;
+}
+
+.setup .radio {
+  margin: 10px 10px 10px 10px;
+}
+
+
+.setup .tooltip-inner {
+  background-color:#ffffff;
+  border:1px solid #333333;
+  color:#333333;
+}
+
+ .custom-table td {
+  width: 200px;
+  text-align: center;
+  margin: 10px;
+  padding: 3px;
+}
+.custom-table tr {
+  height: 27px;
+}
+
+.custom-table .custom-table_checkbox {
+  width:70px;
+}
+
+.network-table td{
+  margin-left: 10px;
+  text-align: right;
+
+}
+
+.margin_left_30px{
+  
+  width:300px;
+  height: 40px;
+}
+
+.network-table tr{
+  height: 27px;
+}
+
+.font-color-grey {
+  color: #bbb;
+}
+
+.ssl-table tr{
+  height: 27px;
+}
+
+.ssl-table-td{
+  width: 200px;
+  background-color: #eee;
+  font-weight: bold;
+}
+.ssl-table-content{
+  width: 200px;
+}
+
+.bold{
+  font-weight: bold;
+}
+
+.btn-div{
+  float:left;
+}
+.btn-div-right{
+  float:right;
+}
+.setting-btn{
+  margin-right: 10px;
+}
+
+
+
+.stream-config-dialog{
+  width:990px;
+  height:50px overflow-auto;
+  left:40%;
+}
+.stream-table{
+  margin: auto;
+}
+.stream-table tr{
+  border:1px solid #ffffff;
+  background: #e3e3e3;
+  text-align: center;
+}
+.stream-table td{
+  width: auto;
+  border:1px solid #ffffff;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+
+.stream-copy-to-dialog{
+  width:480px;
+}
+
+.stream_config_table{
+  margin-top: 5px;
+}
+
+.processing-tabel td{
+  width : 200px;
+}
+.digital-row{
+  width:330px;
+  margin-left: 24px;
+  margin-right: 24px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.digital-row .digital-val{
+  width:80px;
+  float:right;
+  height: 13px;
+  line-height: 5px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.digital-row .column-name{
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.user_userbox{
+  float:left; 
+  padding-left:20px;
+  margin: auto;
+  width: 240px;
+}
+.user_edituser{
+  float: right;
+  width:700px;
+}
+.user_userbox_btn{
+  margin-top: 11px;
+  width:109px;
+  height: auto;
+}
+.disable-label{
+  color: #bbb;
+}
+
+.grey{
+  background-color: #e0e0e0;
+  padding: 3px;
+  border:1px solid #b3b3b3;
+}
+
+.text-align-right {
+  text-align: right;
+}
+
+.8021x-tag{
+  
+  float: left;
+  text-align: right;
+  width: 150px;
+  line-height: 10px;
+  
+}

@@ -1,0 +1,22 @@
+{
+  "GET": {
+    "permission": ["open"],
+    "proc": [
+      {
+        "type": "SESSION",
+        "id": "logoff",
+        "param": "logoff"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["open"],
+    "proc": [
+      {
+        "type": "SESSION",
+        "id": "logoff",
+        "param": "logoff"
+      }
+    ]
+  }
+}

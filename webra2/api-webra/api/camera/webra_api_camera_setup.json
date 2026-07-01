@@ -1,0 +1,218 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "device/vloss_notify",
+        "param": "device/notify"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "compatibility_set",
+        "param": "comp"
+      },
+      {
+        "type": "API",
+        "id": "comaptibility/set/stream",
+        "param": "stream"
+      },
+      {
+        "type": "API",
+        "id": "compatibility_set_roi",
+        "param": "roi"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  },
+  "PUT": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "compatibility/privacy_profile",
+        "param": "profile"
+      }
+    ]
+  },
+  "stream_get": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "comaptibility/get/stream",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "stream_set": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "comaptibility/set/stream",
+          "param": "param"
+        },
+        {
+          "type": "SYSDBFIRE",
+          "id": "cam"
+        }
+      ]
+    }
+  },
+  "exposure": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_exposure",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "image": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_image",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "focus": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_focus",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "roi_get": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_get_roi",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "compatibility_set": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility_set",
+          "param": "comp"
+        }
+      ]
+    }
+  },
+  "camprofile_get": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "comaptibility_get_camprofile",
+          "param": "profile"
+        }
+      ]
+    }
+  },
+  "compatibility_button": {
+    "POST": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility/set/button",
+          "param": "btn_cmd"
+        }
+      ]
+    }
+  },
+  "motion_profile_get": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera_get_motion_profile",
+          "param": "mprofile"
+        }
+      ]
+    }
+  },
+  "privacy_profile_get": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "camera_get_privacy_profile",
+          "param": "pprofile"
+        }
+      ]
+    }
+  },
+  "copy_setting_info": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility/get/copy_setting_info",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "poe_control": {
+    "POST" : {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibitity/set/poe_setting",
+          "param": "param"
+        }
+      ]
+    }
+  },
+  "calibration_status_get": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "compatibility/get/cali_stat",
+          "param": "status"
+        }
+      ]
+    }
+  }
+}

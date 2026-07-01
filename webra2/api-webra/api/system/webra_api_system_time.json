@@ -1,0 +1,27 @@
+{
+  "GET": {
+    "permission": ["open"],
+    "proc": [
+      {
+        "type": "API",
+        "id": "time/get_time",
+        "param": "time"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.tz_index",
+        "param": "tz_index"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.date.daylight",
+        "param": "daylight"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": []
+  },
+  "timezone": "#include system/webra_api_system_time_timezone.json"
+}

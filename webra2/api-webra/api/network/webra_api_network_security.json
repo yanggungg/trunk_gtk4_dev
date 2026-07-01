@@ -1,0 +1,414 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "net.proto.srtspon",
+        "param": "srtspon"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.srtsp_method",
+        "param": "srtsp_method"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.srtsp_level",
+        "param": "srtsp_level"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.httpson",
+        "param": "httpson"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.httpauth_method",
+        "param": "httpauth_method"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.enable",
+        "param": "filter/enable"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.opmode",
+        "param": "filter/opmode"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.RCNT",
+        "param": "filter/RCNT"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R0.type",
+        "param": "filter/R0/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R0.addr",
+        "param": "filter/R0/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R1.type",
+        "param": "filter/R1/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R1.addr",
+        "param": "filter/R1/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R2.type",
+        "param": "filter/R2/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R2.addr",
+        "param": "filter/R2/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R3.type",
+        "param": "filter/R3/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R3.addr",
+        "param": "filter/R3/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R4.type",
+        "param": "filter/R4/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R4.addr",
+        "param": "filter/R4/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R5.type",
+        "param": "filter/R5/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R5.addr",
+        "param": "filter/R5/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R6.type",
+        "param": "filter/R6/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R6.addr",
+        "param": "filter/R6/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R7.type",
+        "param": "filter/R7/type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.filter.rule.R7.addr",
+        "param": "filter/R7/addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.use",
+        "param": "nac/use"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.eap_type",
+        "param": "nac/eap_type"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.eapol_ver",
+        "param": "nac/eapol_ver"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.id",
+        "param": "nac/id"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.pw",
+        "param": "nac/pw"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.anonymous",
+        "param": "nac/anonymous"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.inner_auth",
+        "param": "nac/inner_auth"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.8021x.prikey_pw",
+        "param": "nac/prikey_pw"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "net.proto.srtspon",
+        "param": "srtspon"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.srtsp_method",
+        "param": "srtsp_method"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.srtsp_level",
+        "param": "srtsp_level"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.httpson",
+        "param": "httpson"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.proto.httpauth_method",
+        "param": "httpauth_method"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.enable",
+        "param": "filter/enable"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.opmode",
+        "param": "filter/opmode"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.RCNT",
+        "param": "filter/RCNT"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R0.type",
+        "param": "filter/R0/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R0.addr",
+        "param": "filter/R0/addr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R1.type",
+        "param": "filter/R1/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R1.addr",
+        "param": "filter/R1/addr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R2.type",
+        "param": "filter/R2/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R2.addr",
+        "param": "filter/R2/addr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R3.type",
+        "param": "filter/R3/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R3.addr",
+        "param": "filter/R3/addr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R4.type",
+        "param": "filter/R4/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R4.addr",
+        "param": "filter/R4/addr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R5.type",
+        "param": "filter/R5/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R5.addr",
+        "param": "filter/R5/addr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R6.type",
+        "param": "filter/R6/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R6.addr",
+        "param": "filter/R6/addr"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R7.type",
+        "param": "filter/R7/type"
+      },
+      {
+        "type": "DBSET",
+        "id": "net.filter.rule.R7.addr",
+        "param": "filter/R7/addr"
+      },
+      {
+        "type": "API",
+        "id": "network/ipfilter",
+        "param": "filter/set"
+      },
+      {
+        "type": "API",
+        "id": "network/nac/set",
+        "param": "nac"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "net"
+      }
+    ]
+  },
+  "install_certification": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/certification/install",
+          "param": "install"
+        }
+      ]
+    }
+  },
+  "delete_certification": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/certification/delete",
+          "param": "delete"
+        }
+      ]
+    }
+  },
+  "certification_info": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/certification/get_info",
+          "param": "info"
+        }
+      ]
+    }
+  },
+  "check_private_key_pass": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/certification/check_private_key_pass",
+          "param": "check"
+        }
+      ]
+    }
+  },
+  "delete_key_file": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/certification/delete_key_file",
+          "param": "delete"
+        }
+      ]
+    }
+  },
+  "cancel_nac_certification": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/nac/certification/cancel",
+          "param": "nac_cancel"
+        }
+      ]
+    }
+  },
+  "delete_nac_certification": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/nac/certification/delete",
+          "param": "nac_delete"
+        }
+      ]
+    }
+  },
+  "get_nac_certification_list": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/nac/certification/get_list",
+          "param": "nac_list"
+        }
+      ]
+    }
+  },
+  "get_nac_certification_info": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/nac/certification/get_info",
+          "param": "nac_info"
+        }
+      ]
+    }
+  }
+}

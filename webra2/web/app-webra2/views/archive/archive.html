@@ -1,0 +1,8 @@
+<!-- archive -->
+<div class="archive">
+  <tabset class="subtab">
+    <tab ng-repeat="tab in tabs" heading="{{tab.lang | translate}}" active="tab.active" disable="tab.disable" select="selectTab(tab.id)"></tab>
+  </tabset>
+
+  <div class="archive-content" ng-include src="'views/' + currArchivePage + timestamp_nocache"></div>
+</div>

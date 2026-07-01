@@ -1,0 +1,23 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "SESSION", 
+        "id": "check_pass", 
+        "param": "check_pass"
+      }
+    ]
+  },
+  "POST": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "SESSION", 
+        "id": "check_pass", 
+        "param": "check_pass"
+      }
+    ]
+  }
+}
+

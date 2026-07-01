@@ -1,0 +1,45 @@
+
+<!-- header -->
+<div ng-controller="HeaderCtrl" ng-app="header" ng-init="init()">
+  <div id="header" class="header">
+    <div class="header_top" ng-show="viewMode == true">
+
+      <!-- brand -->
+      <a style="float:left;margin:0px;padding:0px;" href="#/live">
+        <div class="brand-logo"> 
+        </div>
+      </a>
+
+      <div class="brand-side">Endura™</div>
+
+      <!-- //brand -->
+
+      <!-- gnb-menu -->
+      <div class="gnb-menu">
+        <ul class="gnb-entry">
+          <li class="gnb-entry-li" ng-repeat="gnbEntry in gnb" ng-class="active(gnbEntry.id);tabLine($index);" >
+            <a href="#/{{gnbEntry.id}}"  class="gnb {{'gnb_' + gnbEntry.id}}" ng-class="active(gnbEntry.id)" ng-click="clicked(gnbEntry.id , gnbEntry.text)" accesskey="{{$index+1}}" target="{{gnbEntry.target}}">{{Lang[gnbEntry.text] || gnbEntry.text}}</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+    <div id="text_header" class="textbar">
+      <div  class="textbarleft">
+        <span id="pageInfo" ng-model="pageInfo">
+        {{pageInfo}}</span>
+      </div>
+      <div class="textbarright" id="viewMode_div">
+        <input id="viewmode" type="image" class="textbarright" ng-model="viewMode" ng-click="changeViewMode()"   src="img/liveview/oipFullScreen.png"></input>
+        <span>{{Lang["View Mode"] || "View Mode"}}</span>
+        <!-- <div ng-show="true" id="tooltip_area" class="custom_tooltip" >{{Lang["Maximize viewing area"] || "Maximize viewing area"}}</div> -->
+      </div>
+     
+
+    </div>
+  </div>
+</div>
+   
+<!-- header -->
+
+

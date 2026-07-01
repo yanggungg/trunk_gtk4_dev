@@ -1,0 +1,385 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.info.sysid",
+        "param": "systemid"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.passwd_enable",
+        "param": "passwd_enable"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.passwd_expired",
+        "param": "passwd_expired"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.auto_logout",
+        "param": "auto_logout"
+      },
+      {
+        "type": "DBGET",
+        "id": "usr.auto_logout_min",
+        "param": "auto_logout_min"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.poe_limit",
+        "param": "poe_limit"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.poe_hub_limit",
+        "param": "poe_hub_limit"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.sig_type",
+        "param": "sig_type"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.passwd_changed_by_force",
+        "param": "renew_password"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "DBSET",
+        "id": "sys.info.sysid",
+        "param": "systemid"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.info.passwd_enable",
+        "param": "passwd_enable"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.info.passwd_expired",
+        "param": "passwd_expired"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr.auto_logout",
+        "param": "auto_logout"
+      },
+      {
+        "type": "DBSET",
+        "id": "usr.auto_logout_min",
+        "param": "auto_logout_min"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.info.poe_limit",
+        "param": "poe_limit"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.info.poe_hub_limit",
+        "param": "poe_hub_limit"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.info.sig_type",
+        "param": "sig_type"
+      },
+      {
+        "type": "DBSET",
+        "id": "sys.info.passwd_changed_by_force",
+        "param": "renew_password"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "sys"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "usr"
+      }
+    ]
+  },
+  "fwupdate_nvr": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_url",
+          "param": "path"
+        }
+      ]
+    },
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nvr",
+          "param": "upload"
+        }
+      ]
+    }
+  },
+  "fwupdate_verify": {
+    "POST": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_url_verify",
+          "param": "path"
+        }
+      ]
+    }
+  },
+  "fwupdate_ipcam": {
+    "PUT": {
+      "permission": [],
+      "proc": []
+    }
+  },
+  "factory": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/factory",
+          "param": "factory"
+        }
+      ]
+    }
+  },
+  "get_sysdb": {
+    "GET": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "FILE",
+          "id": "system/get_sysdb",
+          "param": "download"
+        }
+      ]
+    }
+  },
+  "set_sysdb": {
+    "PUT": {
+      "permission": ["system_setup"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/set_sysdb",
+          "param": "upload"
+        }
+      ]
+    }
+  },
+  "create_syslog": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/create_syslog",
+          "param": "syslog"
+        }
+      ]
+    }
+  },
+  "get_syslog": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/get_syslog",
+          "param": "syslog"
+        }
+      ]
+    },
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "FILE",
+          "id": "system/get_syslog",
+          "param": "download"
+        }
+      ]
+    }
+  },
+  "get_nandlog": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "FILE",
+          "id": "system/create_nandlog",
+          "param": "download"}
+      ]
+    }
+  },
+  "reboot": {
+    "GET": {
+      "permission": ["shutdown"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/reboot",
+          "param": "reboot"
+        }
+      ]
+    }
+  },
+  "self_diagnosis": {
+    "PUT": {
+      "permission": [],
+      "proc": []
+    }
+  },
+  "net_wizard": {
+    "PUT": {
+      "permission": [],
+      "proc": []
+    }
+  },
+  "fwupgrade_nand_clear": {
+    "PUT": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_clear",
+          "param": "clear"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_check": {
+    "PUT": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_check",
+          "param": "check"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_upgrade": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_upgrade",
+          "param": "upgrade"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_backup": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_backup",
+          "param": "backup"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_validate": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_validate",
+          "param": "validate"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_open": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_open",
+          "param": "open"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_prepare": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_prepare",
+          "param": "prepare"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_reboot": {
+    "PUT": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_reboot",
+          "param": "reboot"
+        }
+      ]
+    }
+  },
+  "fwupgrade_nand_all_in_one": {
+    "PUT": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_all_in_one",
+          "param": "firmware"
+        }
+      ]
+    },
+    "POST": {
+      "permission": ["open"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fwupgrade_nand_all_in_one",
+          "param": "firmware"
+        }
+      ]
+    }
+  },
+  "fw_mntinfo": {
+    "GET": {
+      "permission": [],
+      "proc": [
+        {
+          "type": "API",
+          "id": "system/fw_mntinfo",
+          "param": "mntinfo"
+        }
+      ]
+    }
+  }
+}

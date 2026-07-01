@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<script type="text/javascript" src="../scripts/jquery/jquery-1.6.1.js"></script>
+	<script type="text/javascript" src="../scripts/global.js"></script>
+
+  <script type="text/javascript" src="../scripts/libs/json3.min.js"></script>
+
+	<script type="text/javascript">
+          info_include();
+	</script>
+</head>
+<body topmargin="0" leftmargin="0" marginwidth="0" marginheight="0">
+    <script type="text/javascript">
+      function getActiveXInfo() {
+        var data;
+
+        $.ajax({
+          url: '../activex/AxManifest.json',
+          async: false,
+          dataType: 'json',
+          success: function (response) {
+            data = response;
+          }
+        });
+
+        return data;
+      }
+
+      var axInfo = getActiveXInfo();
+      var wString =  "codebase=../activex/regtrustsite.cab#version=";
+      var activex_ver = wString + axInfo.data.regtrustsite["VersionString"];
+      if (browerIE) {
+          document.writeln("<object");
+          document.writeln("id='Trustax'");
+          document.writeln("CLASSID='CLSID:" + axInfo.data.regtrustsite.ClassId + "'");
+          document.writeln(activex_ver);
+          document.writeln("width=0");
+          document.writeln("height=0");
+          document.writeln(">");
+          document.writeln("</object>");
+      }
+    </script>
+
+    <!--object ID="Trustax"
+        CLASSID="CLSID:9282A3AA-4954-46B4-B4AE-F086CE3F1110"
+        CODEBASE="../activex/regtrustsite.cab#version=1,0,0,5" width="0" height="0">
+    </object-->
+
+    <script type="text/javascript">
+    	addLoadEvent(on_load);
+    	addUnLoadEvent(on_unload);
+
+    	function GoUrl()
+    	{
+    		var movepage = "live.htm";
+
+    		if ( INFO_VENDOR == "SAMSUNG" )
+            {
+                movepage = "live_samsung.htm";
+            }
+            else
+            {
+                movepage = "live.htm";
+            }
+    		self.location = movepage;
+    	}
+
+    	function on_load()
+    	{
+    	    var urllocation = window.location;
+	        var urlhost = location.hostname;
+
+    		var re = Trustax.CallMethod2( urlhost );
+    		GoUrl();
+    	}
+
+    	function on_unload()
+    	{
+    	}
+    </script>
+</body>
+</html>

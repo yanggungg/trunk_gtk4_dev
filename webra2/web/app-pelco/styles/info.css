@@ -1,0 +1,33 @@
+.info {
+  position: fixed;
+  top: 115px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  background-color: #edeff1;
+  vertical-align:middle;
+}
+
+.center_table {
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto;
+  width:400px;
+}
+
+.info_title {
+  text-align:center;
+  margin-top:40px;
+  margin-bottom:0px;
+  font-weight:bold;
+}
+
+.span_info{
+	display: block;
+	font-weight:bold;
+}
+.span_info1{
+	display: block;
+	margin-top: 10px;
+	font-weight:bold;
+}

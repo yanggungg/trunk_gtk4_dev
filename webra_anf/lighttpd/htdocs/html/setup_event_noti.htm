@@ -1,0 +1,417 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html>
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <style type="text/css">
+      @import url("../styles/styles/global.css");
+      @import url("../styles/styles/setup.css");
+    </style>
+    <script type="text/javascript" src="../scripts/global.js"></script>
+
+    <script type="text/javascript">
+      info_include();
+    </script>
+
+
+    <script type="text/javascript" src="../scripts/libs.js"></script>
+
+    <script type="text/javascript" src="../scripts/top_menu.js"></script>
+    <script type="text/javascript" src="../scripts/left_menu.js"></script>
+    <script type="text/javascript" src="../scripts/validate.js"></script>
+    <script type="text/javascript" src="../scripts/AuthorityCheck.js"></script>
+
+    <script type="text/javascript">
+    passwordRenewCheck();
+      language_include();
+    </script>
+
+    <link href="../scripts/jquery/themes/ipx/jquery.ui.all.css" rel="stylesheet" type="text/css"/>
+    <script src="../scripts/jquery/jquery-1.6.1.min.js"></script>
+    <script src="../scripts/jquery/jquery-ui-1.8.11.custom.min.js"></script>
+
+    <title></title>
+  </head>
+
+  <body>
+
+    <div id="c_g_div_wrapper">
+      <div id="title_layer">
+        <script type="text/javascript">
+          print_top_menu(document, "SETUP");
+        </script>
+      </div>
+      <div id="c_sp_div_menubar">
+        <div id="c_sp_div_menubar_sub">
+          <ul style="padding-left:10px; padding-top:10px;">
+            <script type="text/javascript">
+              print_left_menu(document, "Event", "Event notification");
+            </script>
+          </ul>
+        </div>
+
+        <form name="eventsetting_emailnoti" id="eventsetting_emailnoti" action='/cgi-bin/webra_fcgi.fcgi'>
+          <div id="c_sp_div_contents">
+            <div class="c_sp_div_frame c_sp_div_frame_dot">
+              <h2><span id='lang_EventNoti'>Event Notification</span></h2>
+              <div id="event_tabs">
+                <ul>
+                  <li><a href="#fragment-buzzer"><span id="lang_Buzzeroutsetting">BUZZER</span></a></li>
+                  <li><a href="#fragment-disp"><span id="lang_disp">DISPLAY</span></a></li>
+                  <li><a href="#fragment-email"><span id="lang_email">EMAIL</span></a></li>
+                  <li class='ftp'><a href="#fragment-ftp"><span id="lang_ftp">FTP</span></a></li>
+                  <li class='sms'><a href="#fragment-sms"><span id="lang_sms">SMS</span></a></li>
+                </ul>
+
+                <div id="fragment-buzzer">
+                  <h2><span id='lang_Buzzeroutsetting'>Buzzer out setting</span></h2>
+                  <div class="container">
+                    <dl>
+                      <dt><span class="list"><span id='lang_Duration'>Duration</span></span></dt>
+                      <dd>
+                      <select id="buzzer_duration" name="buzzer_duration" class="lstdisp" >
+                        <option value="0">TRANSPARENT</option>
+                        <option value="5">5 SEC</option>
+                        <option value="10">10 SEC</option>
+                        <option value="15">15 SEC</option>
+                        <option value="20">20 SEC</option>
+                        <option value="30">30 SEC</option>
+                        <option value="40">40 SEC</option>
+                        <option value="60">60 SEC</option>
+                        <option value="120">120 SEC</option>
+                        <option value="180">180 SEC</option>
+                        <option value="300">300 SEC</option>
+                        <option value="9999">UNTIL KEY</option>
+                      </select>
+                      </dd>
+                    </dl>
+                  </div>
+                </div>
+                <div id="fragment-disp">
+                  <h2><span id='lang_vpopup'>VIDEO POPUP</span></h2>
+                  <div class="container">
+                    <dl>
+                      <dt><span class="list"><span id='lang_vpopup_Duration'>Video Popup Duration</span></span></dt>
+                      <dd>
+                      <select id="vpopup_duration" name="vpopup_duration" class="lstdisp" >
+                        <option value="5">5 SEC</option>
+                        <option value="10">10 SEC</option>
+                        <option value="15">15 SEC</option>
+                        <option value="20">20 SEC</option>
+                        <option value="30">30 SEC</option>
+                        <option value="40">40 SEC</option>
+                        <option value="60">60 SEC</option>
+                        <option value="120">120 SEC</option>
+                        <option value="180">180 SEC</option>
+                        <option value="300">300 SEC</option>
+                        <option value="9999">UNTIL KEY</option>
+                      </select>
+                      </dd>
+                      <!--
+                      <dt><span class="list"><span id='lang_vpopup__multi'>Multi view display during Simultaneous event</span></span></dt>
+                      <dt>
+                      <span class="list">
+                        <input type='checkbox' id='vpopup_spot' name='vpopup_spot' class='chkdisp'>
+                        Enable Spot Monitor OSD Popup
+                      </span>
+                      </dt>
+                      -->
+                      <!--
+                      <dd>
+                      <select id="vpopup_multi" name="vpopup_multi" class="lstdisp" >
+                        <option value="1">On</option>
+                        <option value="0">Off</option>
+                      </select>
+                      </dd>
+                      <dd>
+                      </dd>
+                      -->
+                    </dl>
+                  </div>
+                  <h2><span id='lang_opopup'>OSD POPUP</span></h2>
+                  <div class="container">
+                    <dl>
+                      <dt><span class="list"><span id='lang_opopup_Duration'>OSD Popup Duration</span></span></dt>
+                      <dd>
+                      <select id="opopup_duration" name="opopup_duration" class="lstdisp" >
+                        <option value="5">5 SEC</option>
+                        <option value="10">10 SEC</option>
+                        <option value="15">15 SEC</option>
+                        <option value="20">20 SEC</option>
+                        <option value="30">30 SEC</option>
+                        <option value="40">40 SEC</option>
+                        <option value="60">60 SEC</option>
+                        <option value="120">120 SEC</option>
+                        <option value="180">180 SEC</option>
+                        <option value="300">300 SEC</option>
+                        <option value="9999">UNTIL KEY</option>
+                      </select>
+                      </dd>
+                      <!--
+                      <dt>
+                      <span class="list">
+                        <input type='checkbox' id='opopup_spot' name='opopup_spot' class='chkdisp'>
+                        Enable Spot Monitor OSD Popup
+                      </span>
+                      </dt>
+                      -->
+                    </dl>
+                  </div>
+
+                </div>
+                <div id="fragment-email">
+                  <h2><span id='lang_emailnoti'>E-mail notification setting</span></h2>
+                  <div class="container">
+                    <dl>
+                      <dt><span class="list"><span id='lang_Add_Email'>Add New E-Mail</span></span></dt>
+                      <dd>
+                      <input type="button" id='email_list_open' value="EDIT" class="lstbut"/>
+                      </dd>
+                      <dt><span class="list"><span id='lang_mail_freq'>Minimum E-Mail Frequency</span></span></dt>
+                      <dd>
+                      <select id="email_freq" name="email_freq" class="lstdisp" >
+                        <option value="1">1 MIN</option>
+                        <option value="5">5 MIN</option>
+                        <option value="10">10 MIN</option>
+                        <option value="15">15 MIN</option>
+                        <option value="30">30 MIN</option>
+                        <option value="60">60 MIN</option>
+                      </select>
+                      </dd>
+                      <dt>
+                      <span id='lang_include_snapshot_image'>INCLUDE SNAPSHOT IMAGE</span>
+                      </dt>
+                      <dd>
+                      <input type="checkbox" name="email_jpeg" id="email_jpeg"/>
+                      </dd>
+                    </dl>
+                  </div>
+
+                </div>
+                
+                <div id="fragment-ftp" class='ftp'>
+                  <h2><span id='lang_ftpnotification'>FTP NOTIFICATION</span></h2>
+                  <div class="container">
+                    <dl>
+                      <dt><span class="list"><span id='lang_ftpserver'>FTP SERVER</span></span></dt>
+                      <dd>
+                      <input type='button' id="button_ftpserver_edit" name="button_ftpserver_edit" value='EDIT' class="lstbut" />
+                      </dd>
+                      
+                      <dt><span class="list"><span id='lang_directory'>DIRECTORY</span></span></dt>
+                      <dd>
+                      <select id="ftp_dir_mode" name="ftp_dir_mode" class="lstdisp" >
+                        <option value='0'>MANUAL</option>
+                        <option value='1'>MANUAL_DATE</option>
+                        <option value='2'>SYSTEM ID</option>
+                        <option value='3'>SYSTEM ID_DATE</option>
+                      </select>
+                      <input type='text' id="ftp_dir_path" name="ftp_dir_path" class="lsttxt" maxlength="31"/>
+                      </dd>
+                      
+                      <dt><span class="list"><span id='lang_file_name'>FILE NAME</span></span></dt>
+                      <dd>
+                      <select id="ftp_fname_mode" name="ftp_fname_mode" class="lstdisp" >
+                        <option value='0'>MANUAL</option>
+                        <option value='1'>MANUAL_DATE_TIME</option>
+                        <option value='2'>SYSTEM ID</option>
+                        <option value='3'>SYSTEM ID_DATE_TIME</option>
+                      </select>
+                      <input type='text' id="ftp_fname_prefix" name="ftp_fname_prefix" class="lsttxt" maxlength="31"/>
+                      </dd>
+                      <br/>
+                      
+                      <dt><span class="list"><span id='lang_minimum_frequency'>MINIMUM FREQUENCY</span></span></dt>
+                      <dd>
+                      <select id="ftp_freq" name="ftp_freq" class="lstdisp" >
+                      <option value='1'>1 MIN</option>
+                      <option value='5'>5 MIN</option>
+                      <option value='10'>10 MIN</option>
+                      <option value='15'>15 MIN</option>
+                      <option value='30'>30 MIN</option>
+                      <option value='60'>60 MIN</option>
+                      </select>
+                      </dd>
+                      
+                      <dt><span class="list"><span id='lang_webra_link'>INCLUDE WEBRA LINK</span></span></dt>
+                      <dd>
+                      <input type="checkbox" name="ftp_weblink" id="ftp_weblink"/>
+                      </dd>
+                      
+                      <dt><span class="list"><span id='lang_include_snapshot_image'>INCLUDE SNAPSHOT IMAGE</span></span></dt>
+                      <dd>
+                      <input type="checkbox" name="ftp_jpeg" id="ftp_jpeg"/>
+                      </dd>
+                    </dl>
+                  </div>
+                  <input id="btn_help" type="button" value="HELP"></input>
+                </div> <!-- end of div 'fragment-ftp' -->
+
+                <div id="fragment-sms" class='sms'>
+                  <h2><span id='lang_smsnotification'>SMS NOTIFICATION</span></h2>
+                  <div class="container">
+                    <dl>
+                      <dt><span class="list"><span id='lang_server'>SERVER</span></span></dt>
+                      <dd>
+                        <select id="sms_server" name="sms_server">
+                          <option value="BIZ PPURIO">BIZ PPURIO</option>
+                          <option value="CLICKATELL">CLICKATELL</option>
+                        </select>
+                      </dd>
+                      
+                      <dt><span class="list"><span id='lang_app_id'>APP ID</span></span></dt>
+                      <dd>
+                        <input type='text' id="sms_appid" name="sms_appid" class="lsttxt" maxlength="31"/>
+                      </dd>
+                      
+                      <dt><span class="list"><span id='lang_user'>USER</span></span></dt>
+                      <dd>
+                        <input type='text' id="sms_user" name="sms_user" class="lsttxt" maxlength="31"/>
+                      </dd>
+                      <dt><span class="list"><span id='lang_password'>PASSWORD</span></span></dt>
+                      <dd>
+                        <input type='password' id="sms_password" name="sms_password" class="lsttxt" maxlength="31"/>
+                      </dd>
+                      <br/>
+                      
+                      <dt><span class="list"><span id='lang_schedule'>SCHEDULE</span></span></dt>
+                      <dd>
+                        <select id="sms_sched_from" name="sms_sched_from" class="lstdisp" disabled>
+                          <option value='0'>00:00</option>
+                        </select>
+                        ~
+                        <select id="sms_sched_to" name="sms_sched_to" class="lstdisp" disabled>
+                          <option value='0'>00:00</option>
+                        </select>
+                      </dd>
+                      
+                      <dt>
+                        <span id='lang_sms_limit_count' class="list">SMS LIMIT COUNT</span>
+                      </dt>
+                      <dd>
+                        <input type="text" name="sms_count" id="sms_count" value="0" disabled/>
+                      </dd>
+                      <br/>
+
+                      <dt>
+                        <span id='lang_test_number' class="list">TEST NUMBER</span>
+                      </dt>
+                      <dd>
+                        <input type="text" id="sms_test_number"/>
+                        <input type="button" id="sms_test" value="TEST"/>
+                      </dd>
+                    </dl>
+                  </div>
+                </div> <!-- end of div 'fragment-sms' -->
+              </div>
+            </div>
+            <div id="c_g_div_button">
+              <input type="submit" value="lang_OK" class="c_sp_btn_okcancel"/>
+              <input type="button" value="lang_CANCEL" id="cancel" class="c_sp_btn_okcancel"/>
+            </div>
+            <div id="c_g_div_msg">
+              <div id="errMsg">
+              </div>
+              <div id="printMsg">
+              </div>
+            </div>
+          </div>
+          <input type='hidden' name='email_cnt' id='email_cnt'/>
+        </form>
+      </div>
+    </div>
+
+    <div id="dialog_email">
+      <div id="email_noti">
+        <dl>
+          <dt>
+          <span id="lang_dialog_email">E-Mail</span>
+          </dt>
+          <dd>
+          <input type="text" id="email_new" name="email_new"/>
+          <input type="button" id="email_add" name="email_add" value="ADD"/>
+          </dd>
+
+          <dt>
+          <span id="lang_list">List</span>
+          </dt>
+          <dd>
+          <select id="email_list" name="email_list" multiple="multiple" size="8">
+          </select>
+          </dd>
+
+        </dl>
+
+      </div>
+    </div>
+
+  <div id="dialog_help" style="display: none">
+    <p>
+      <span id="lang_evtftp_help_1">1. Because the file name will continuously be overwritten if set to "MANUAL," please choose "SYSTEM ID_DATE_TIME" for FILENAME entry to maintain information for every event that occurs.</span>
+    </p>
+    <p>
+      <span id="lang_evtftp_help_2">2. When using "OVERWRITE" disk write mode, it may not be possible to play a Web-Link after a long period of time has elapsed due to overwrite.</span>
+    </p>
+  </div>
+
+  <div id="dialog_please_wait" style="display: none">
+    <p>
+      <span id="lang_please_wait">
+        Please wait...
+      </span>
+    </p>
+    <p>
+      <span id="lang_sms_test_success">
+        Test SMS sending succeeded.
+      </span>
+    </p>
+    <p>
+      <span id="lang_sms_test_fail">
+        Test SMS sending failed.
+      </span>
+    </p>
+  </div>
+
+  <div id="dialog_ftpserver" class='ftp'>
+    <dl>
+      <dt><span id='lang_host_name'>HOST NAME</span></dt>
+      <dd><input type='text' id='ftp_host'></input></dd>
+      
+      <dt><span id='lang_port'>PORT</span></dt>
+      <dd><input type='text' id='ftp_port' value='21'></input></dd>
+      
+      <dt><span id='lang_user_name'>USER NAME</span></dt>
+      <dd><input type='text' id='ftp_username'></input></dd>
+      
+      <dt><span id='lang_password'>PASASWORD</span></dt>
+      <dd><input type='password' id='ftp_passwd'></input></dd>
+    </dl>
+    <input disabled type='button' id='button_connection_test' value="CONNECTION_TEST" class='btn'/>
+  </div> <!-- end of div "dialog_ftpserver" -->
+    
+    <script type="text/javascript" src="../scripts/init/EventInit.js"></script>
+    <script type="text/javascript">
+      ShowInit('EventNoti');
+    </script>
+
+    <script type="text/javascript" src="../scripts/zzmvc.js"></script>
+    <script type="text/javascript" src="../scripts/Scmevt.js"></script>
+    <script type="text/javascript" src="../scripts/model/EventModel.js"></script>
+
+    <script type="text/javascript" src="../scripts/SchedWidget.js"></script>
+    <script type="text/javascript" src="../scripts/view/EventView.js"></script>
+    <script type="text/javascript" src="../scripts/controller/EventController.js"></script>
+
+    <script type="text/javascript">
+      zzmvc({
+        name: 'EventNoti',
+        action: 'index',
+        debug: false
+      });
+
+      dvrpoke();
+    </script>
+  </body>
+</html>

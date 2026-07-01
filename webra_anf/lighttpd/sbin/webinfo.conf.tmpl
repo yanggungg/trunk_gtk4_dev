@@ -1,0 +1,103 @@
+server.port=@HTTP_PORT@
+ssl.engine="@USESSL@"
+ssl.pemfile="/NFDVR/webra/lighttpd/sbin/lighttpd.pem"
+
+auth.require = (
+	"/info" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/jpeg" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/passwd" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/uds" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/activex" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/cgi-bin" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/content" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/html" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/language" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/scripts" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/styles" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/template" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/index.htm" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/redirect.html" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/Viewer.htm" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+	"/bplayer.zip" =>
+		(
+			"method" => "@METHOD@",
+			"realm" => "WEB Remote Viewer",
+			"require" => "valid-user"
+		),
+)
+

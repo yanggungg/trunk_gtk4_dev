@@ -1,0 +1,5 @@
+---- parse_desc Matches (4 in 1 files) ----
+Upnpc.c (z:\filesys\nfdvr\upnp\miniupnpc-20090605):static char *parse_desc(char *desc)
+Upnpc.c (z:\filesys\nfdvr\upnp\miniupnpc-20090605):		desc_ip = parse_desc(tmp_ip);
+Upnpc.c (z:\filesys\nfdvr\upnp\miniupnpc-20090605):		desc_ip = parse_desc(tmp_ip);
+Upnpc.c (z:\filesys\nfdvr\upnp\miniupnpc-20090605):		desc_ip = parse_desc(tmp_ip);

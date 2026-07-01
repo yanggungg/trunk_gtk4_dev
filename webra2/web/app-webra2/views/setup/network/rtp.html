@@ -1,0 +1,123 @@
+<div id="setupPage" ng-controller="SetupPageCtrl" ng-init="initAPI({'api' : 'network/rtp'})">
+  <div id="ViewController" ng-controller="SetupNetworkRtpCtrl">
+    <ul tabset>
+      <li tab heading="{{'RTP' | translate}}">
+        <!-- RTP TAB START -->
+        <div>
+          <h4 class="titleText"><span>|</span> {{ "UDP" | translate }}</h4>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">{{ "PORT RANGE" | translate }}</label>
+          <div class="controls">
+            <input class="input-box form-control" ng-model="data.rtpsport" ng-change="callback_change_udp_port(0)" type="number"/>
+            <span>~</span>
+            <input class="input-box form-control" ng-model="data.rtpeport" ng-change="callback_change_udp_port(1)" type="number"/>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="titleText"><span>|</span> {{ "AUDIO BACK CHANNEL" | translate }}</h4>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">{{ "MODE" | translate }}</label>
+          <div class="controls">
+            <select class="dropdown-box form-control float-left" ng-model="data.audio_backch_mode" integer>
+              <option value="1">{{ "AUTO" | translate }}</option>
+              <option value="0">{{ "MANUAL" | translate }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">{{ "PORT" | translate }}</label>
+          <div class="controls">
+            <input class="input-box form-control" ng-model="data.audio_backch_port" type="text" ng-change="callback_change_audio_backch_port()" ng-disabled="data.audio_backch_mode===1" integer/>
+            <span>~</span>
+            <input class="input-box form-control" type="text" ng-model="audio_backch_port_end" ng-disabled="true"/>
+          </div>
+        </div>
+        <!-- RTP TAB END -->
+      </li>
+      <li tab heading="{{'MULTICAST' | translate}}">
+        <!-- MULTICAST TAB START -->
+        <table class="webra-table event-sensor">
+          <thead>
+            <tr>
+              <th>
+
+              </th>
+              <th colspan="3">
+                {{"1ST STREAM" | translate}}
+              </th>
+              <th colspan="3">
+                {{"2ND STREAM" | translate}}
+              </th>
+            </tr>
+            <tr>
+              <th>
+                {{"CHANNEL" | translate}}
+              </th>
+              <th>
+                {{"MULTICAST IP" | translate}}
+              </th>
+              <th>
+                {{"VIDEO PORT" | translate}}
+              </th>
+              <th>
+                {{"AUDIO PORT" | translate}}
+              </th>
+              <th>
+                {{"MULTICAST IP" | translate}}
+              </th>
+              <th>
+                {{"VIDEO PORT" | translate}}
+              </th>
+              <th>
+                {{"AUDIO PORT" | translate}}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="ch in chs">
+              <td>
+                <span>{{ch.camtitle}}</span>
+              </td>
+              <td>
+                <input class="input-box form-control" ng-model="ch.1st_multicast" ng-change="check_multicast_duplicate()" type="text" style="width: 120px"/>
+              </td>
+              <td>
+                <input class="input-box form-control_width90" ng-model="ch.1st_videoport" ng-change="check_port_duplicate()" type="number" style="width: 90px"/>
+              </td>
+              <td>
+                <input class="input-box form-control_width90" ng-model="ch.1st_audioport" ng-change="check_port_duplicate()" type="number" style="width: 90px"/>
+              </td>
+              <td>
+                <input class="input-box form-control" ng-model="ch.2nd_multicast" ng-change="check_multicast_duplicate()" type="text" style="width: 120px"/>
+              </td>
+              <td>
+                <input class="input-box form-control_width90" ng-model="ch.2nd_videoport" ng-change="check_port_duplicate()" type="number" style="width: 90px"/>
+              </td>
+              <td>
+                <input class="input-box form-control_width90" ng-model="ch.2nd_audioport" ng-change="check_port_duplicate()" type="number" style="width: 90px"/>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                {{"TTL" | translate}}
+              </td>
+              <td>
+                <input class="input-box form-control" ng-model="data.ttl" ng-change="callback_change_ttl()" type="number" style="width: 120px"/>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- MULTICAST TAB END -->
+      </li>
+    </ul>
+
+    <fieldset>
+    </fieldset>
+  </div>
+</div>

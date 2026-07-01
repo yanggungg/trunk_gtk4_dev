@@ -1,0 +1,12 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "API",
+        "id": "storage/media_list",
+        "param": "media_list"
+      }
+    ]
+  }
+}

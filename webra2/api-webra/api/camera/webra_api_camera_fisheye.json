@@ -1,0 +1,56 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "cam.C$$.title",
+            "param": "$$/name"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.fisheye_itx.F$$.mount_mode",
+            "param": "$$/mount_mode"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.fisheye_itx.F$$.default_view",
+            "param": "$$/default_view"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.fisheye_itx.F$$.tmp_dewarp",
+            "param": "$$/tmp_dewarp"
+          },
+          {
+            "type": "DBGET",
+            "id": "cam.fisheye_itx.F$$.tmp_view",
+            "param": "$$/tmp_view"
+          }
+        ]
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "CHANNEL",
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "cam.fisheye_itx.F$$.mount_mode",
+            "param": "$$/mount_mode"
+          }
+        ]
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "cam"
+      }
+    ]
+  }
+}

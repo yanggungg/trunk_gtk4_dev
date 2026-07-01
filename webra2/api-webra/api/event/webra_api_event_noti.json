@@ -1,0 +1,495 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "REPEAT",
+        "start": 0,
+        "end": 10,
+        "statement": [
+          {
+            "type": "DBGET",
+            "id": "act.event.email.S$$.wday",
+            "param": "email/sched/$$/wday"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.event.email.S$$.from_h",
+            "param": "email/sched/$$/from_h"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.event.email.S$$.from_m",
+            "param": "email/sched/$$/from_m"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.event.email.S$$.to_h",
+            "param": "email/sched/$$/to_h"
+          },
+          {
+            "type": "DBGET",
+            "id": "act.event.email.S$$.to_m",
+            "param": "email/sched/$$/to_m"
+          }
+        ]
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.security.support_snapshot",
+        "param": "snapshot_support"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.buzzer.duration",
+        "param": "event/buzzer/duration"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.display.vpopup.duration",
+        "param": "event/display/vpopup/duration"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.display.vpopup.multi",
+        "param": "event/display/vpopup/multi"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.display.vpopup.spot",
+        "param": "event/display/vpopup/spot"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.display.duration.popup",
+        "param": "event/display/duration/popup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.display.spot.popup",
+        "param": "event/display/spot/popup"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.email.freq",
+        "param": "event/email/freq"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.email.jpeg",
+        "param": "event/email/jpeg"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.email.serv",
+        "param": "event/email/serv"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ACNT",
+        "param": "event/ACNT"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A0.address",
+        "param": "event/A0/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A1.address",
+        "param": "event/A1/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A2.address",
+        "param": "event/A2/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A3.address",
+        "param": "event/A3/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A4.address",
+        "param": "event/A4/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A5.address",
+        "param": "event/A5/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A6.address",
+        "param": "event/A6/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.A7.address",
+        "param": "event/A7/address"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.weblink",
+        "param": "event/ftp/weblink"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.jpeg",
+        "param": "event/ftp/jpeg"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.freq",
+        "param": "event/ftp/freq"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.dir_mode",
+        "param": "event/ftp/dir_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.dir_path",
+        "param": "event/ftp/dir_path"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.fname_mode",
+        "param": "event/ftp/fname_mode"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.fname_prefix",
+        "param": "event/ftp/fname_prefix"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.host",
+        "param": "event/ftp/host"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.port",
+        "param": "event/ftp/port"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.username",
+        "param": "event/ftp/username"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.ftp.passwd",
+        "param": "event/ftp/passwd"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.server",
+        "param": "event/sms/server"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.appid",
+        "param": "event/sms/appid"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.user",
+        "param": "event/sms/user"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.password",
+        "param": "event/sms/password"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.sched_from",
+        "param": "event/sms/sched_from"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.sched_to",
+        "param": "event/sms/sched_to"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.count",
+        "param": "event/sms/count"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.sms.security",
+        "param": "event/sms/security"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.mobilepush.freq",
+        "param": "event/mobilepush/freq"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.mobilepush.pushservice",
+        "param": "event/mobilepush/pushservice"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.email.al_switch",
+        "param": "event/al_switch"
+      },
+      {
+        "type": "DBGET",
+        "id": "act.event.email.al_switch_port",
+        "param": "event/al_switch_port"
+      }
+    ]
+  },
+  "POST": {
+    "permission": ["system_setup"],
+    "proc": [
+      {
+        "type": "REPEAT",
+        "start": 0,
+        "end": 10,
+        "statement": [
+          {
+            "type": "DBSET",
+            "id": "act.event.email.S$$.wday",
+            "param": "email/sched/$$/wday"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.event.email.S$$.from_h",
+            "param": "email/sched/$$/from_h"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.event.email.S$$.from_m",
+            "param": "email/sched/$$/from_m"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.event.email.S$$.to_h",
+            "param": "email/sched/$$/to_h"
+          },
+          {
+            "type": "DBSET",
+            "id": "act.event.email.S$$.to_m",
+            "param": "email/sched/$$/to_m"
+          }
+        ]
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.buzzer.duration",
+        "param": "event/buzzer/duration"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.display.vpopup.duration",
+        "param": "event/display/vpopup/duration"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.display.vpopup.multi",
+        "param": "event/display/vpopup/multi"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.display.vpopup.spot",
+        "param": "event/display/vpopup/spot"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.display.duration.popup",
+        "param": "event/display/duration/popup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.display.spot.popup",
+        "param": "event/display/spot/popup"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.email.freq",
+        "param": "event/email/freq"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.email.jpeg",
+        "param": "event/email/jpeg"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.email.serv",
+        "param": "event/email/serv"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ACNT",
+        "param": "event/ACNT"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A0.address",
+        "param": "event/A0/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A1.address",
+        "param": "event/A1/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A2.address",
+        "param": "event/A2/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A3.address",
+        "param": "event/A3/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A4.address",
+        "param": "event/A4/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A5.address",
+        "param": "event/A5/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A6.address",
+        "param": "event/A6/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.A7.address",
+        "param": "event/A7/address"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.weblink",
+        "param": "event/ftp/weblink"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.jpeg",
+        "param": "event/ftp/jpeg"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.freq",
+        "param": "event/ftp/freq"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.dir_mode",
+        "param": "event/ftp/dir_mode"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.dir_path",
+        "param": "event/ftp/dir_path"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.fname_mode",
+        "param": "event/ftp/fname_mode"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.fname_prefix",
+        "param": "event/ftp/fname_prefix"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.host",
+        "param": "event/ftp/host"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.port",
+        "param": "event/ftp/port"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.username",
+        "param": "event/ftp/username"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.ftp.passwd",
+        "param": "event/ftp/passwd"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.server",
+        "param": "event/sms/server"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.appid",
+        "param": "event/sms/appid"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.user",
+        "param": "event/sms/user"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.password",
+        "param": "event/sms/password"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.sched_from",
+        "param": "event/sms/sched_from"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.sched_to",
+        "param": "event/sms/sched_to"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.count",
+        "param": "event/sms/count"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.sms.security",
+        "param": "event/sms/security"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.mobilepush.freq",
+        "param": "event/mobilepush/freq"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.mobilepush.pushservice",
+        "param": "event/mobilepush/pushservice"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.email.al_switch",
+        "param": "event/al_switch"
+      },
+      {
+        "type": "DBSET",
+        "id": "act.event.email.al_switch_port",
+        "param": "event/al_switch_port"
+      },
+      {
+        "type": "SYSDBFIRE",
+        "id": "act"
+      }
+    ]
+  }
+}

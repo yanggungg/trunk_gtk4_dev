@@ -1,0 +1,10 @@
+#!/bin/sh
+
+SVR_NAME=proxy_svr
+PROXY_SVR=/NFDVR/$SVR_NAME
+
+while :
+do
+	echo "START PROXY_SVR"
+	$PROXY_SVR
+done

@@ -1,0 +1,109 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "net.proto.ipaddr",
+        "param": "ipaddr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.gateway",
+        "param": "gateway"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.subnet",
+        "param": "subnet"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.dns1",
+        "param": "dns1"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.dns2",
+        "param": "dns2"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.webport",
+        "param": "webport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtspport",
+        "param": "rtspport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.ddnssvr",
+        "param": "ddnssvr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.httpson",
+        "param": "httpson"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.ddnson",
+        "param": "ddnson"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.dhcpon",
+        "param": "dhcpon"
+      },
+      {
+        "type": "API",
+        "id": "network/ddns_status",
+        "param": "ddns"
+      },
+      {
+        "type": "API",
+        "id": "network/unimo_checker_status",
+        "param": "unimo_checker_status"
+      },
+      {
+        "type": "API",
+        "id": "network/external_ip",
+        "param": "external_ip"
+      }
+    ]
+  },
+  "connection_status":{
+    "GET" : {
+      "permission" : ["live"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/connection_status_info",
+          "param": "connection_status"
+        }
+      ]
+    }
+  },
+  "connection_status_refresh":{
+    "GET" : {
+      "permission" : ["live"],
+      "proc": [
+        {
+          "type": "API",
+          "id": "network/connection_status_info_refresh",
+          "param": "connection_status"
+        }
+      ]
+    }
+  },
+  "check_rtsp_over_ws" : {
+    "PUT" : {
+      "permission" : ["open"],
+      "proc": [
+        { "type" : "API", "id" : "network/rtsp_over_ws/check", "param" : "checkType" }
+      ]
+    }
+  }
+}

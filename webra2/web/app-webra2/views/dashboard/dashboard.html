@@ -1,0 +1,56 @@
+<!-- search -->
+<div ng-controller="DashBoardCtrl" class="container-fluid">
+  <div style="width:1024px;height:800px;background-color:white;margin:auto;margin-top:30px;padding:1px;">
+    <div style="margin-bottom:40px;width:auto;height:auto;">
+      <div style="background-color:#edeff1;margin:20px;margin-top:20px;width:350px;height:430px;float:left;margin-bottom:0px;">
+        <ul>
+          <span>{{ "HOME" | translate }}</span>
+          
+          <li>{{ "HELP" | translate }}</li>
+          <li>{{ "NVR SELF-DIAGNOSIS" | translate }}</li>
+          <li>{{ "NETWORK SETUP WIZARD" | translate }}</li>
+          <li>{{ "NETWORK STATUS" | translate }}</li>
+        </ul>
+
+      </div>
+
+      <div style="background-color:#edeff1;margin:10px;margin-top:20px;width:285px;height:200px;float:left;overflow: auto;">
+        <div toolbar-Noti notitype="system"></div>
+      </div>
+
+      <div style="background-color:#edeff1;margin:10px;margin-top:20px;width:285px;height:200px;float:left;overflow: auto;">
+        <div toolbar-Noti notitype="network"></div>
+      </div>
+
+      <div style="background-color:#edeff1;margin:10px;margin-top:20px;width:285px;height:200px;float:left;overflow: auto;">
+        <div toolbar-Noti notitype="storage"></div>
+      </div>
+
+      <div style="background-color:#edeff1;margin:10px;margin-top:20px;width:285px;height:200px;float:left;overflow: auto;">
+        <div toolbar-Noti notitype="session"></div>
+      </div>
+    </div>
+    
+    <div style="float:none;"></div>
+    
+    
+    <div>
+
+      <div style="background-color:#edeff1;margin:10px;margin-top:20px;margin-left:20px;width:970px;height:300px;float:left;text-align: center;padding:15px;font-weight:bold;">
+        자가진단 결과
+        <div>
+          <tabset menu1="true">
+            <tab heading="menu1">내용1</tab>
+            <tab heading="menu2">내용2</tab>
+            <tab heading="menu3">내용3</tab>
+          </tabset>
+        </div>
+      </div>
+      
+    </div>
+
+    
+  </div>
+
+    
+</div>

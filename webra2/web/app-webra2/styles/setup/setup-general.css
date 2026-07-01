@@ -1,0 +1,78 @@
+@media screen and (min-width: 900px) {
+  .setup .page-header-box {
+    position: fixed;
+    height: 70px;
+    top: 45px;
+    left: 210px;
+    right: 0px;
+    padding: 31px 53px 0px 53px;
+    background-color: #e9eff4;
+    vertical-align:bottom;
+  }
+
+  .setup .page-header-box .setup-content-area.title-text {
+    font-size: 11px;
+    line-height: 11px;
+    height: 10px;
+    color: #526581;
+  }
+
+  .setup .page-header-box .setup-content-area.sub-title-text {
+    line-height: 28px;
+    font-size: 20px;
+    height: 28px;
+    color: #27364d;
+    border-bottom: 1px solid #adb8c7;
+  }
+
+
+  .setup .setup-page-contents {
+    position: fixed;
+    min-width: 680px;
+    top: 115px;
+    left: 210px;
+    right: 0px;
+    bottom: 0px;
+    overflow: auto;
+
+    padding-left: 53px;
+    padding-right: 53px;
+    padding-top: 10px;
+
+    background-color: #e9eff4;
+  }
+
+  .setup .setup-page-contents .prev_submit_area{
+    width: 100%;
+    height: 30px;
+    border-bottom: 1px solid #d3d4d6;
+  }
+
+  .setup .setup-page-contents .submit_area {
+    padding-top: 15px;
+    padding-bottom: 30px;
+    height: 69px;
+    text-align: right;
+    width: 100%;
+    border-top: 1px solid #ffffff;
+  }
+
+  .setup .setup-page-contents .submit_area button {
+    margin-left: 1px;
+    width: 111px;
+    height: 22px;
+  }
+
+}
+
+@media screen and (max-width: 900px) {
+  .setup .page-header-box {
+    background-color: #e9eff4;
+    vertical-align:bottom;
+  }
+
+  .setup .setup-page-contents {
+    background-color: #e9eff4;
+    /*min-width: 680px;*/
+  }
+}

@@ -1,0 +1,27 @@
+<div id="progressController" ng-controller="progressCtrl">
+
+  <div class="modal-header">
+    <h3 class="modal-title">{{"DISK FORMAT" | translate}}</h3>
+  </div>
+
+  <div class="modal-body">
+    <label class="contor-label" ng-show="!flag_format_progress">{{ "PASSWORD CHECK" | translate }}</label>
+    <input class="input-box input-format-password" ng-show="!flag_format_progress" type='password' ng-model="val_user_passwd"></input>
+    <div ng-show="flag_format_progress">
+      <div class="progress progress-striped active">
+        <!-- <div id="fw_enable_bar" class="bar" ng-style="getStyle()"></div> -->
+        <progressbar class="progress-striped active" value="value_progress"></progressbar>
+      </div>
+    </div>
+    <div>
+      <label style='color:red' ng-show="flag_password_invalid">{{"Password invalid!" | translate}}</label> 
+      <label style='color:red' ng-show='flag_system_not_ready'>{{"NVR File System Not Ready! Waiting..." | translate}}</label>
+    </div>
+  </div>
+
+
+  <div class="modal-footer">
+    <button type='button' class="button2" ng-disabled="flag_format_progress" ng-click="format(val_user_passwd)">{{ "FORMAT" | translate }}</button>
+    <button type='button' class="button2" ng-disabled="flag_format_progress" ng-click="close()">{{ "CANCEL" | translate }}</button>
+  </div>
+</div>

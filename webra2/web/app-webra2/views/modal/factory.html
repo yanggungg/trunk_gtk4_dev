@@ -1,0 +1,11 @@
+<div class="modal-header">
+  <h3 class="modal-title">{{"FACTORY DEFAULT" | translate}}</h3>
+</div>
+<div class="modal-body">
+  {{ msg | translate }}
+  <span ng-click="get_nand_log()" style="color:#e9eff4">...</span>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-primary" ng-disabled="start_btn_status" ng-click="start()">{{"OK" | translate}}</button>
+  <button class="btn btn-default" ng-disabled="close_btn_status" ng-click="close()">{{"CANCEL" | translate}}</button>
+</div>

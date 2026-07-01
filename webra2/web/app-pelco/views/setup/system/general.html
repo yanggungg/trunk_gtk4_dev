@@ -1,0 +1,78 @@
+<div ng-controller="SystemCtrl" ng-init="init()">
+  <div class="confirmation" ng-show="messagebox == 1">
+    <p ng-bind-html='confirmation' />
+  </div>
+  <div class="error" ng-show="messagebox == 2">
+    <p ng-bind-html='error' />
+  </div>
+  <div class="warning" ng-show="messagebox == 3">
+    <p ng-bind-html='warning' />
+  </div>
+          <fieldset class="pelco-fieldset">
+             <legend class="pelco-legend">{{Lang["General Settings"] || "General Settings"}}</legend>
+              {{Lang["Device Name"] || "Device Name"}} :
+            <input type="text" ng-model="devicename" ng-blur="validate_devicename();" ng-change="$emit('settingChanged');" ></input>
+          </fieldset>
+        
+          <fieldset class="pelco-fieldset">
+            <legend class="pelco-legend">{{Lang["Time Settings"] || "Time Settings"}}</legend>
+            <label>{{Lang["Time Server"] || "Time Server"}} :</label>
+              <input type="radio" ng-model="timeserver" value="none" style="margin:4px;" ng-change="validate_ntp();$emit('settingChanged');" >{{Lang["None"] || "None"}}</input>
+              <input type="radio" ng-model="timeserver" value="auto" style="margin:4px;" ng-change="validate_ntp();$emit('settingChanged');" >{{Lang["DHCP"] || "DHCP"}}</input>
+              <input type="radio" ng-model="timeserver" value="manual" style="margin:4px;" ng-change="validate_ntp();$emit('settingChanged');" >{{Lang["Manual"] || "Manual"}} : <input type="text" ng-model="timeServerText" ng-blur="validate_ntp();" ng-change="$emit('settingChanged');">
+            </input></input>
+
+            <p>
+              {{Lang["Time Zone"] || "Time Zone"}} :
+               <select ng-model="country" style="width:150px;" ng-options = "c.main for c in zone" ng-change="change_timezone()">
+              </select>
+              <select id="city" ng-model="city" style="width:200px;" >
+              </select>
+            <p>
+            <label>{{Lang["Current Date"] || "Current Date"}} : {{AllChannelSystemGeneralData.systemLocalTime.DstTimeStr}} ({{gmt_info}})</label>
+          </fieldset>
+
+          <fieldset class="pelco-fieldset">
+            <legend class="pelco-legend">{{Lang["Channel Names"] || "Channel Names"}}</legend>
+             <div ng-repeat="ch in channelInfo">
+              {{Lang["Channel"] || "Channel"}} {{ch.num}} : 
+              <input type="text" ng-model="ch.channelName" maxlength="32" ng-change="$emit('settingChanged');" id="{{'chName'+$index}}" ng-blur="change_channelName($index)"/>
+            </div>
+          </fieldset>
+
+          <!-- 언어 설정을 위해 임시로 만든 영역 시작 
+          <fieldset class="pelco-fieldset">
+            <legend class="pelco-legend">{{Lang["LANGUAGE"] || "LANGUAGE"}}</legend>
+             <select ng-change="ChangeLanguage()" ng-init="initLanguage()" ng-model="language">
+               <option value="english">{{Lang["ENGLISH"] || "ENGLISH"}}</option>
+               <option value="arabic">Arabic</option>
+               <option value="french">{{Lang["FRENCH"] || "FRENCH"}}</option>
+               <option value="german">{{Lang["GERMAN"] || "GERMAN"}}</option>
+               <option value="italian">{{Lang["ITALIAN"] || "ITALIAN"}}</option>
+               <option value="portuguese">{{Lang["PORTUGUESE"] || "PORTUGUESE"}}</option>
+               <option value="russian">{{Lang["RUSSIAN"] || "RUSSIAN"}}</option>
+               <option value="spanish">{{Lang["SPANISH"] || "SPANISH"}}</option>
+               <option value="turkish">{{Lang["TURKISH"] || "TURKISH"}}</option>
+               <option value="korean">{{Lang["KOREAN"] || "KOREAN"}}</option>
+               <option value="chinese(t)">{{Lang["CHINESE(T)"] || "CHINESE(T)"}}</option>
+
+             </select>
+          </fieldset>
+          언어 설정을 위해 임시로 만든 영역 끝 -->
+
+
+          <div >
+            <div class="btn-div">
+              <Button class="setting-btn" ng-click="save_setting()" ng-disabled="messagebox == 2">{{Lang["Save"] || "Save"}}</Button>
+              <Button class="setting-btn" ng-click="reset()">{{Lang["Reset"] || "Reset"}}</Button>
+            </div>
+            <div class="btn-div-right">
+              <Button class="setting-btn" ng-click="getSystemLog()" ng-hide="group_permission!='ADMIN'">{{Lang["Generate System Log"] || "Generate System Log"}}</Button>
+              <Button class="setting-btn" ng-click="reboot()">{{Lang["Reboot Encoder"] || "Reboot Encoder"}}</Button>
+              <Button class="setting-btn" ng-click="factoryDefault()" ng-hide="group_permission!='ADMIN'">{{Lang["Restore All Encoder Default"] || "Restore All Encoder Default"}}</Button>
+            </div>
+        </div>  
+
+
+          
+</div>

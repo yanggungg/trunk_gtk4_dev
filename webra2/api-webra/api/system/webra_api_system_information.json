@@ -1,0 +1,82 @@
+{
+  "GET": {
+    "permission": [],
+    "proc": [
+      {
+        "type": "DBGET",
+        "id": "sys.info.swver",
+        "param": "swver"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.fwup_time",
+        "param": "fwup_time"
+      },
+      {
+	      "type": "DBGET",
+	      "id": "sys.info.model",
+	      "param": "model"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.hwver",
+        "param": "hwver"
+      },
+      {
+        "type": "DBGET",
+        "id": "sys.info.sysid",
+        "param": "sysid"
+      },
+      {
+        "type": "API",
+        "id": "storage/disk_count",
+        "param": "count"
+      },
+      {
+        "type": "API",
+        "id": "storage/disk_capacity",
+        "param": "capacity"
+      },
+      {
+        "type": "API",
+        "id": "storage/disk_usage",
+        "param": "usage"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.ipaddr",
+        "param": "ipaddr"
+      },
+			{
+        "type": "DBGET",
+        "id": "net.ipv6.linklocal",
+        "param": "ipv6addr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.ddnssvr",
+        "param": "ddnsaddr"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.rtp.rtspport",
+        "param": "rtspport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.proto.webport",
+        "param": "webport"
+      },
+      {
+        "type": "DBGET",
+        "id": "net.ddns.hostname",
+        "param": "hostname"
+      },
+      {
+        "type": "API",
+        "id": "system/get_info",
+        "param": "information"
+      }
+    ]
+  }
+}
