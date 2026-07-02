@@ -20,6 +20,7 @@
 /src/tmp
 /src/include/novatek
 /src/include/webra_*.h
+/src/warning/
 
 # Per-model/arch selection symlinks (retargeted by make_host.sh depending
 # on the model/arch chosen at build time)
@@ -59,6 +60,17 @@
 /webra2/web/app-webra2/language/
 /webra2/web/app-webra2/styles/styles
 /webra2/web/app-webra2/webra.appcache
+/webra2/web/app-webra2/img/logo.png
+/webra2/web/app-webra2/img/logo_login.png
+
+# webra2 runtime symlinks into /tmp (created when the web server starts;
+# broken/dangling until the server is actually running)
+/webra2/conf/openssl.cnf
+/webra2/conf/sslcertification.pem
+/webra2/passwd
+/webra2/web/app-webra2/info
+/webra2/web/app-webra2/jpeg
+/webra2/web/app-webra2/uds
 
 # lib/ build outputs
 /lib/libarch.so
@@ -66,16 +78,34 @@
 /lib/libsst.so
 /lib/libmtd/*.o
 
+# Symlink to the device's NTFS support lib, appears when an NTFS-formatted
+# USB/storage device is mounted at runtime -- not a build output
+/lib/libntfs-3g.so.84
+
 # Runtime/log/env output
 /log/
 /make.env.model
 /data/bplayer/BackupPlayer.exe
 /data/gui/color.cfg
 /data/gui/uxconf.cfg
+/data/gui/login_user.itx
 /data/install/ramdisk_fwup.gz
 /data/oem_info/tmp.env
 /data/nf_sysdb.conf
 /data/nf_sysdb_version.conf
+/data/nf_sysdb_alarm.conf
+/data/nf_sysdb_cam.conf
+/data/nf_sysdb_net.conf
+/data/nf_sysdb_sys.conf
+/data/nf_sysdb_usr.conf
+/data/facedata.db
+
+# Nabto (remote P2P access) runtime state, includes a generated device
+# private key -- must never be committed
+/data/nabto/
+
+# PDS (parameter/firmware update partition) runtime marker
+/pds/version.up
 
 # DDR-size selector symlink (points at whichever of 3296_2G/3296_4G was
 # selected at build time, same pattern as the symlinks above)
@@ -98,3 +128,11 @@
 /lib/gobj/lib/libgobjmedia.so.0.0.0
 /lib/gobj/lib/libipx_dispmux.so
 /run_ipx.sh
+
+# Previously-tracked files that the running device rewrites in place at
+# runtime (map/network config regenerated on the fly, onvif lighttpd port
+# config tweaked by setup scripts) -- tracking one runtime snapshot is
+# meaningless. Untracked via `git rm --cached` and moved here instead.
+/maps-data/maps.txt
+/maps-data/maps_backup.txt
+/onvif/lighttpd/sbin/lighttpd_onvif.conf
