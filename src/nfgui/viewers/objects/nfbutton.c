@@ -203,7 +203,6 @@ static gboolean nfbutton_event_handler(NFBUTTON *nfbutton, GdkEvent *event, gpoi
 static void nfbutton_draw_button(NFBUTTON *nfbutton)
 {
 	GdkDrawable *drawable;
-	GdkGC *gc;
 	guint fg_color;
 	gint bg_color = -1;
 	guint x, y, w, h;
@@ -225,7 +224,6 @@ static void nfbutton_draw_button(NFBUTTON *nfbutton)
 		return;
 
 	drawable = nfui_nfobject_get_window((NFOBJECT*)nfbutton);
-	gc = nfui_nfobject_get_gc((NFOBJECT*)nfbutton);
 
 	nfui_nfobject_get_offset((NFOBJECT*)nfbutton, &x, &y);
 
@@ -236,21 +234,29 @@ gdk_drawable_set_colormap(drawable, gdk_rgb_get_colormap());
 	{
 g_assert(GDK_IS_PIXBUF(pm));
 		nfui_get_pixbuf_size(pm, &w, &h);
-		nfutil_draw_pixbuf(drawable, gc, pm, x, y, w, h, NFALIGN_LEFT, 0);
+		nfutil_draw_pixbuf(drawable, NULL, pm, x, y, w, h, NFALIGN_LEFT, 0);
 	}
 	else
 	{
+		cairo_t *cr;
+		GdkColor *color;
+
 		w = nfbutton->object.width;
 		h = nfbutton->object.height;
-		gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfui_nfobject_get_bg_color((NFOBJECT*)nfbutton, nfbutton->object.status)));
-		gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+
+		cr = nfui_nfobject_get_cr((NFOBJECT*)nfbutton);
+		color = &UX_COLOR(nfui_nfobject_get_bg_color((NFOBJECT*)nfbutton, nfbutton->object.status));
+		cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+		cairo_rectangle(cr, x, y, w, h);
+		cairo_fill(cr);
+		nfui_nfobject_release_cr(cr);
 	}
 
 	if(nfbutton->icon[nfbutton->object.status]) {
 g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 		nfui_get_pixbuf_size(nfbutton->icon[nfbutton->object.status], &icon_w, &icon_h);
 
-		nfutil_draw_pixbuf(drawable, gc, nfbutton->icon[nfbutton->object.status], x + nfbutton->icon_pos.x, y + nfbutton->icon_pos.y, icon_w, icon_h, NFALIGN_LEFT, 0);
+		nfutil_draw_pixbuf(drawable, NULL, nfbutton->icon[nfbutton->object.status], x + nfbutton->icon_pos.x, y + nfbutton->icon_pos.y, icon_w, icon_h, NFALIGN_LEFT, 0);
 
 		icon_margin += (nfbutton->icon_pos.x + nfbutton->icon_pos.left_margin + nfbutton->icon_pos.right_margin + icon_w);
 	}
@@ -295,14 +301,14 @@ g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 			if (nfui_nfobject_is_supported_multi_lang(nfbutton)) {
 				nfutil_draw_text_with_pango(key, NULL, 
 					(bg_color<0 ? NULL : &UX_COLOR(bg_color)), 
-						drawable, gc, nfbutton->strLabel, 
+						drawable, NULL, nfbutton->strLabel, 
 						x, y, w, h, nfbutton->pango_font, 
 					&UX_COLOR(fg_color), nfbutton->font_align, nfbutton->font_margin);
 			}
 			else {
 			nfutil_draw_text_with_pango_eng(key, NULL, 
 						(bg_color<0 ? NULL : &colors[bg_color]), 
-						drawable, gc, nfbutton->strLabel, 
+						drawable, NULL, nfbutton->strLabel, 
 						x, y, w, h, nfbutton->pango_font, 
 						&colors[fg_color], nfbutton->font_align, nfbutton->font_margin);
 			}
@@ -312,7 +318,7 @@ g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 			if (nfui_nfobject_is_supported_multi_lang(nfbutton)) {
 				nfutil_draw_text_with_pango_spacing(key, NULL, 
 					(bg_color<0 ? NULL : &UX_COLOR(bg_color)), 
-						drawable, gc, nfbutton->strLabel, 
+						drawable, NULL, nfbutton->strLabel, 
 						x, y, w, h, nfbutton->pango_font, 
 					&UX_COLOR(fg_color), nfbutton->font_align, 
 						nfbutton->font_margin, nfbutton->spacing_type);
@@ -320,7 +326,7 @@ g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 			else {
 				nfutil_draw_text_with_pango_spacing_eng(key, NULL, 
 						(bg_color<0 ? NULL : &colors[bg_color]), 
-						drawable, gc, nfbutton->strLabel, 
+						drawable, NULL, nfbutton->strLabel, 
 						x, y, w, h, nfbutton->pango_font, 
 						&colors[fg_color], nfbutton->font_align, 
 						nfbutton->font_margin, nfbutton->spacing_type);
@@ -344,7 +350,7 @@ g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 		{
 // skshin			
 			nfutil_draw_short_text_eng(key, NULL, (bg_color<0 ? NULL : &UX_COLOR(bg_color)), 
-					drawable, gc, nfbutton->strLabel, 0, 
+					drawable, NULL, nfbutton->strLabel, 0, 
 					//(x + icon_w), y, (w - icon_w), h, nfbutton->pango_font,
 					x, y, w, h, nfbutton->pango_font,
 					&UX_COLOR(fg_color), NULL, nfbutton->font_align, nfbutton->font_margin, 0, nfbutton->spacing_type);
@@ -357,7 +363,7 @@ g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 		{
 // skshin			
 			nfutil_draw_short_text(key, NULL, (bg_color<0 ? NULL : &UX_COLOR(bg_color)), 
-					drawable, gc, nfbutton->strLabel, nfbutton->valid_cnt,
+					drawable, NULL, nfbutton->strLabel, nfbutton->valid_cnt,
 					//(x + icon_w), y, (w - icon_w), h, nfbutton->pango_font,
 					x, y, w, h, nfbutton->pango_font,
 					&UX_COLOR(fg_color), NULL, nfbutton->font_align, nfbutton->font_margin, 0, nfbutton->spacing_type);
@@ -370,8 +376,6 @@ g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 #endif
 	}
 
-	nfui_nfobject_gc_unref(gc);
-
 	if(nfbutton->group->next) {
 		if(nfbutton->draw_outline
 					&& nfbutton->object.kfocus == NFOBJECT_FOCUS) 
@@ -381,24 +385,22 @@ g_assert(GDK_IS_PIXBUF(nfbutton->icon[nfbutton->object.status]));
 
 static void nfbutton_draw_outlines(NFOBJECT *obj)
 {
-	GdkDrawable *drawable = NULL;
 	GdkPoint points[5];
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	gint line_gap;
 	guint x, y;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(146));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			BUTTON_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
-	
+	color = &UX_COLOR(146);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, BUTTON_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
+
 	nfui_nfobject_get_offset(obj, &x, &y);
 	line_gap = BUTTON_LINE_BORDER - 1;
 /*
@@ -418,15 +420,15 @@ static void nfbutton_draw_outlines(NFOBJECT *obj)
 			points,
 			5);
 */
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* BUTTON_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					x + line_gap,
 					y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 

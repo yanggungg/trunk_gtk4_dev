@@ -43,7 +43,6 @@ typedef enum {
 static gboolean nfcombobox_event_handler(NFCOMBOBOX *combo, GdkEvent *event, gpointer data);
 static gboolean nfcombobox_button_cb(NFOBJECT *button, GdkEvent *event, gpointer data);
 static gboolean nfcombobox_label_cb(NFOBJECT *label, GdkEvent *event, gpointer data);
-static void nfcombobox_set_gc(NFCOMBOBOX *combo);
 static void nfcombobox_draw_bg(NFCOMBOBOX *combo);
 static void nfcombobox_set_child_position(NFCOMBOBOX *combo);
 static void nfcombobox_draw_outlines(NFOBJECT *obj);
@@ -415,11 +414,7 @@ static gboolean nfcombobox_event_handler(NFCOMBOBOX *combo, GdkEvent *event, gpo
 
 	switch(event->type) {
 		case GDK_EXPOSE:
-			if(!combo->bg_gc) 
-				nfcombobox_set_gc(combo);
-
-			if(combo->bg_gc) 
-				nfcombobox_draw_bg(combo);
+			nfcombobox_draw_bg(combo);
 
 			if(nfui_nfobject_is_supported_multi_lang(combo))
 				nfui_nfobject_support_multi_lang(combo->label, TRUE);
@@ -531,9 +526,6 @@ static gboolean nfcombobox_event_handler(NFCOMBOBOX *combo, GdkEvent *event, gpo
 			guint i;
 			gchar *strTemp;
 
-			if(combo->bg_gc)
-				g_object_unref(combo->bg_gc);
-
 			//if(combo->menu_color)
 			//	gdk_color_free(combo->menu_color);	
 			
@@ -600,23 +592,6 @@ static gboolean nfcombobox_event_handler(NFCOMBOBOX *combo, GdkEvent *event, gpo
 }
 
 
-static void nfcombobox_set_gc(NFCOMBOBOX *combo)
-{
-	GdkDrawable *drawable = NULL;
-
-	g_return_if_fail(combo != NULL);
-
-	drawable = nfui_nfobject_get_window((NFOBJECT*)combo);
-
-	if(drawable) {
-		combo->bg_gc = gdk_gc_new(drawable);
-		gdk_gc_set_rgb_fg_color(combo->bg_gc, &UX_COLOR(combo->combo_fixed.object.bg_color[NFOBJECT_STATE_NORMAL]));
-	}else
-		DMSG(1, "combobox drawable is NULL.");
-
-}
-
-
 static void nfcombobox_set_child_position(NFCOMBOBOX *combo)
 {
 	guint w, h;
@@ -661,8 +636,9 @@ static void nfcombobox_change_child_position(NFCOMBOBOX *combo)
 static void nfcombobox_draw_bg(NFCOMBOBOX *combo)
 {
 	GdkDrawable *drawable = NULL;
+	cairo_t *cr;
+	GdkColor *color;
 	guint px, py;
-	GdkRectangle rect;
 
 	g_return_if_fail(combo != NULL);
 
@@ -672,48 +648,48 @@ static void nfcombobox_draw_bg(NFCOMBOBOX *combo)
 	drawable = nfui_nfobject_get_window((NFOBJECT*)combo);
 	nfui_nfobject_get_offset((NFOBJECT*)combo, &px, &py);
 
-	nfui_nfobject_get_clip_rect((NFOBJECT*)combo, &rect);
-	gdk_gc_set_clip_rectangle(combo->bg_gc, &rect);	
-
-	if(drawable)	
-		gdk_draw_rectangle(drawable,
-				combo->bg_gc,
-				TRUE,
+	if(drawable)
+	{
+		cr = nfui_nfobject_get_cr((NFOBJECT*)combo);
+		color = &UX_COLOR(combo->combo_fixed.object.bg_color[NFOBJECT_STATE_NORMAL]);
+		cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+		cairo_rectangle(cr,
 				(gint)px,
 				(gint)py,
 				(gint)(combo->combo_fixed.object.width - combo->button->width),
 				(gint)(combo->combo_fixed.object.height));
+		cairo_fill(cr);
+		nfui_nfobject_release_cr(cr);
+	}
 	else
 		DMSG(1, "combobox drawable is NULL.");
 
-	if(combo->combo_fixed.object.kfocus == NFOBJECT_FOCUS) 
+	if(combo->combo_fixed.object.kfocus == NFOBJECT_FOCUS)
 		nfcombobox_draw_outlines((NFOBJECT*)combo);
 }
 
 static void nfcombobox_draw_outlines(NFOBJECT *obj)
 {
-	GdkDrawable *drawable = NULL;
 	GdkPoint points[5];
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 	gint line_width;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
+	cr = nfui_nfobject_get_cr(obj);
 
 	if(nfui_is_focus_at_child(obj))
-		gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(161));
+		color = &UX_COLOR(161);
 	else
-		gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(160));
+		color = &UX_COLOR(160);
 
-	gdk_gc_set_line_attributes(line_gc,
-			COMBOBOX_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, COMBOBOX_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = COMBOBOX_LINE_BORDER - 1;
@@ -728,33 +704,33 @@ static void nfcombobox_draw_outlines(NFOBJECT *obj)
 	points[2].y = pos_y + obj->height - line_gap;
 	points[3].x = pos_x + line_gap;
 	points[3].y = pos_y + obj->height - line_gap;
-	points[4].x = pos_x + line_gap;
-	points[4].y = pos_y + line_gap;
 
-	gdk_draw_lines(drawable,
-			line_gc,
-			points,
-			5);
+	/* COMBOBOX_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_move_to(cr, points[0].x, points[0].y);
+	cairo_line_to(cr, points[1].x, points[1].y);
+	cairo_line_to(cr, points[2].x, points[2].y);
+	cairo_line_to(cr, points[3].x, points[3].y);
+	cairo_close_path(cr);
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 static void nfcombobox_draw_submenu_outline(NFOBJECT *obj)
 {
-	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	GdkPoint points[5];
 	gint pos_x, pos_y;
 
-	drawable = nfui_nfobject_get_window(obj);
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(161));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			COMBOBOX_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(161);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, COMBOBOX_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 
@@ -766,15 +742,16 @@ static void nfcombobox_draw_submenu_outline(NFOBJECT *obj)
 	points[2].y = pos_y + obj->height - 1;
 	points[3].x = pos_x + obj->width - 1;
 	points[3].y = pos_y + 1;
-	points[4].x = pos_x + 1;
-	points[4].y = pos_y + 1;
 
-	gdk_draw_lines(drawable,
-			line_gc,
-			points,
-			5);
+	/* COMBOBOX_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_move_to(cr, points[0].x, points[0].y);
+	cairo_line_to(cr, points[1].x, points[1].y);
+	cairo_line_to(cr, points[2].x, points[2].y);
+	cairo_line_to(cr, points[3].x, points[3].y);
+	cairo_close_path(cr);
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 static void nfcombobox_reset_submenu(NFCOMBOBOX *combo)
@@ -1851,10 +1828,11 @@ static void nfcombobox_create_scroll_bar(NFCOMBOBOX *combo)
 static gboolean nfcombobox_draw_scroll_bar(NFCOMBOBOX *combo)
 {
 	GdkDrawable *drawable = NULL;
-	GdkGC *bg = NULL;
+	cairo_t *cr;
+	GdkColor *color;
 	gint x, y, w, h;
 	gint submenu_margin = COMBOBOX_SUBMENU_MARGIN;
-	
+
 
 	if(combo->scroll.cur_step < 0 || combo->scroll.cur_step > combo->scroll.total_step)
 		return FALSE;
@@ -1867,23 +1845,21 @@ static gboolean nfcombobox_draw_scroll_bar(NFCOMBOBOX *combo)
 
 	nfui_nfobject_get_offset((NFOBJECT*)combo->submenu, &x, &y);
 
-	bg = gdk_gc_new(drawable);
-	gdk_gc_set_rgb_fg_color(bg, &UX_COLOR(combo->combo_fixed.object.bg_color[NFOBJECT_STATE_NORMAL]));
-
 	// draw bg
 	x += combo->submenu->width - combo->scroll_up->width - (submenu_margin/2);
 	y += combo->scroll_up->height + (submenu_margin/2);
 	w = combo->scroll_up->width;
 	h = combo->submenu->height - combo->scroll_up->height - combo->scroll_down->height;
 
-	gdk_draw_rectangle(drawable, bg, TRUE, x, y, w, h);
-	
-	g_object_unref(bg);
+	cr = nfui_nfobject_get_cr((NFOBJECT*)combo->submenu);
+	color = &UX_COLOR(combo->combo_fixed.object.bg_color[NFOBJECT_STATE_NORMAL]);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+	cairo_rectangle(cr, x, y, w, h);
+	cairo_fill(cr);
+	nfui_nfobject_release_cr(cr);
 
 	// darw bar
 	if(combo->scroll.cur_step <= combo->scroll.total_step) {
-
-		bg = gdk_gc_new(drawable);
 
 		if(combo->scroll.cur_step == combo->scroll.total_step) {
 			y = (combo->submenu->height - combo->scroll_down->height - combo->scroll.size_h);
@@ -1892,9 +1868,7 @@ static gboolean nfcombobox_draw_scroll_bar(NFCOMBOBOX *combo)
 		else
 			y += (combo->scroll.cur_step * combo->scroll.interval);
 
-		nfutil_draw_pixbuf(drawable, bg, combo->scroll.pb_bar, x, y, w, combo->scroll.size_h, NFALIGN_LEFT, 0);
-
-		g_object_unref(bg);
+		nfutil_draw_pixbuf(drawable, NULL, combo->scroll.pb_bar, x, y, w, combo->scroll.size_h, NFALIGN_LEFT, 0);
 	}
 
 	return TRUE;

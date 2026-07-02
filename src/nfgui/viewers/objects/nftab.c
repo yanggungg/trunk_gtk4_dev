@@ -113,25 +113,24 @@ static gboolean repeat_key_proc(gpointer data)
 
 static void nftab_draw_outlines(NFTAB *nftab)
 {
-	GdkDrawable *drawable = NULL;
 	GdkPoint points[5];
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap = 0;
 	gint line_width;
 
-	drawable = nfui_nfobject_get_window((NFOBJECT*)nftab);
 	nfui_nfobject_get_offset((NFOBJECT*)nftab, &pos_x, &pos_y);
 
 	/* outline */
-	line_gc = nfui_nfobject_get_gc((NFOBJECT*)nftab);
+	cr = nfui_nfobject_get_cr((NFOBJECT*)nftab);
 
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(0));
-	gdk_gc_set_line_attributes(line_gc,
-			TAB_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(0);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, TAB_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	line_gap = TAB_LINE_BORDER - 1;
 
@@ -139,7 +138,7 @@ static void nftab_draw_outlines(NFTAB *nftab)
 		pos_x += ((nftab->tab_width+2) * nftab->cur_page);
 	else
 		pos_y += (nftab->tab_height * nftab->cur_page);
-/*	
+/*
 	points[0].x = pos_x + line_gap;
 	points[0].y = pos_y + line_gap;
 	points[1].x = pos_x + nftab->tab_width - line_gap;
@@ -156,15 +155,15 @@ static void nftab_draw_outlines(NFTAB *nftab)
 			points,
 			5);
 */
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* TAB_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					nftab->tab_width - (line_gap * 2),
 					nftab->tab_height - (line_gap * 2));
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 static guint prvGetClickedTabNum(NFTAB *nftab, guint mx, guint my)
@@ -195,13 +194,13 @@ static void prvTabClicked(NFTAB *nftab, guint page_num)
 {
 	guint px, py;
 	GdkDrawable *drawable;
-	GdkGC *gc;
+	cairo_t *cr;
+	GdkColor *color;
 
 	if(page_num == nftab->cur_page)
 		return;
 
 	drawable = nfui_nfobject_get_window((NFOBJECT*)nftab);
-	gc = nfui_nfobject_get_gc((NFOBJECT*)nftab);
 
 	nftab->old_page = nftab->cur_page;
 	nftab->cur_page = page_num;
@@ -210,34 +209,38 @@ static void prvTabClicked(NFTAB *nftab, guint page_num)
 
 	if(nftab->direction == NFTAB_DIR_H)		px += (nftab->tab_width+2) * nftab->cur_page;
 	else	py += nftab->tab_height * nftab->cur_page;
-	
+
 	if(nftab->pmActive[nftab->cur_page])
 	{
-		nfutil_draw_pixbuf(drawable, gc, nftab->pmActive[nftab->cur_page], px, py, nftab->tab_width, nftab->tab_height, NFALIGN_LEFT, 0);
+		nfutil_draw_pixbuf(drawable, NULL, nftab->pmActive[nftab->cur_page], px, py, nftab->tab_width, nftab->tab_height, NFALIGN_LEFT, 0);
 
 #if 0
-		nfutil_draw_text_with_pango_spacing("NFTAB_ACTIVE", nftab->pmActive, NULL,  
-		                                    drawable, gc, nftab->strTitle[nftab->cur_page], 
-		                                    px, py, nftab->tab_width, nftab->tab_height, 
-		                                    nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_ACTIVE]], 
+		nfutil_draw_text_with_pango_spacing("NFTAB_ACTIVE", nftab->pmActive, NULL,
+		                                    drawable, gc, nftab->strTitle[nftab->cur_page],
+		                                    px, py, nftab->tab_width, nftab->tab_height,
+		                                    nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_ACTIVE]],
 		                                    NFALIGN_LEFT, nftab->margin, TAB_SPACING);
 #else
-		nfutil_draw_short_text("NFTAB_ACTIVE", nftab->pmActive[nftab->cur_page], NULL,  drawable, gc, nftab->strTitle[nftab->cur_page], nftab->valid_cnt[nftab->cur_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_ACTIVE]), NULL, NFALIGN_LEFT, nftab->margin, 0, SEMI_CONDENSED_SPACING);
+		nfutil_draw_short_text("NFTAB_ACTIVE", nftab->pmActive[nftab->cur_page], NULL,  drawable, NULL, nftab->strTitle[nftab->cur_page], nftab->valid_cnt[nftab->cur_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_ACTIVE]), NULL, NFALIGN_LEFT, nftab->margin, 0, SEMI_CONDENSED_SPACING);
 #endif
 	}
 	else
 	{
-		gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_ACTIVE]));
-		gdk_draw_rectangle(drawable, gc, TRUE, px, py, nftab->tab_width, nftab->tab_height);
+		cr = nfui_nfobject_get_cr((NFOBJECT*)nftab);
+		color = &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_ACTIVE]);
+		cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+		cairo_rectangle(cr, px, py, nftab->tab_width, nftab->tab_height);
+		cairo_fill(cr);
+		nfui_nfobject_release_cr(cr);
 
 #if 0
-		nfutil_draw_text_with_pango_spacing("NFTAB_ACTIVE", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_ACTIVE]], 
-		                                    drawable, gc, nftab->strTitle[nftab->cur_page], 
-		                                    px, py, nftab->tab_width, nftab->tab_height, 
+		nfutil_draw_text_with_pango_spacing("NFTAB_ACTIVE", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_ACTIVE]],
+		                                    drawable, gc, nftab->strTitle[nftab->cur_page],
+		                                    px, py, nftab->tab_width, nftab->tab_height,
 		                                    nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_ACTIVE]],
 		                                    NFALIGN_LEFT, nftab->margin, TAB_SPACING);
 #else
-		nfutil_draw_short_text("NFTAB_ACTIVE", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_ACTIVE]), drawable, gc, nftab->strTitle[nftab->cur_page], nftab->valid_cnt[nftab->cur_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_ACTIVE]), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
+		nfutil_draw_short_text("NFTAB_ACTIVE", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_ACTIVE]), drawable, NULL, nftab->strTitle[nftab->cur_page], nftab->valid_cnt[nftab->cur_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_ACTIVE]), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
 #endif
 	}
 #if 0
@@ -245,37 +248,41 @@ static void prvTabClicked(NFTAB *nftab, guint page_num)
 #endif
 
 	nfui_nfobject_get_offset((NFOBJECT*)nftab, &px, &py);
-	
+
 	if(nftab->direction == NFTAB_DIR_H)		px += (nftab->tab_width+2) * nftab->old_page;
 	else		py += nftab->tab_height * nftab->old_page;
-	
+
 	if(nftab->pmNormal[nftab->old_page])
 	{
-		nfutil_draw_pixbuf(drawable, gc, nftab->pmNormal[nftab->old_page], px, py, nftab->tab_width, nftab->tab_height, NFALIGN_LEFT, 0);
+		nfutil_draw_pixbuf(drawable, NULL, nftab->pmNormal[nftab->old_page], px, py, nftab->tab_width, nftab->tab_height, NFALIGN_LEFT, 0);
 
 #if 0
 		nfutil_draw_text_with_pango_spacing("NFTAB_NORMAL", nftab->pmNormal, NULL,
-		                                    drawable, gc, nftab->strTitle[nftab->old_page], 
+		                                    drawable, gc, nftab->strTitle[nftab->old_page],
 		                                    px, py, nftab->tab_width, nftab->tab_height,
-		                                    nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]], 
+		                                    nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]],
 		                                    NFALIGN_LEFT, nftab->margin, TAB_SPACING);
 #else
-		nfutil_draw_short_text("NFTAB_ACTIVE", nftab->pmNormal[nftab->old_page], NULL,  drawable, gc, nftab->strTitle[nftab->old_page], nftab->valid_cnt[nftab->old_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]), NULL, NFALIGN_LEFT, nftab->margin, 0, SEMI_CONDENSED_SPACING);
+		nfutil_draw_short_text("NFTAB_ACTIVE", nftab->pmNormal[nftab->old_page], NULL,  drawable, NULL, nftab->strTitle[nftab->old_page], nftab->valid_cnt[nftab->old_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]), NULL, NFALIGN_LEFT, nftab->margin, 0, SEMI_CONDENSED_SPACING);
 #endif
 	}
 	else
 	{
-		gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_NORMAL]));
-		gdk_draw_rectangle(drawable, gc, TRUE, px, py, nftab->tab_width, nftab->tab_height);
+		cr = nfui_nfobject_get_cr((NFOBJECT*)nftab);
+		color = &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_NORMAL]);
+		cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+		cairo_rectangle(cr, px, py, nftab->tab_width, nftab->tab_height);
+		cairo_fill(cr);
+		nfui_nfobject_release_cr(cr);
 
 #if 0
-		nfutil_draw_text_with_pango_spacing("NFTAB_NORMAL", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_NORMAL]], 
-		                                    drawable, gc, nftab->strTitle[nftab->old_page], 
-		                                    px, py, nftab->tab_width, nftab->tab_height, 
-		                                    nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]], 
+		nfutil_draw_text_with_pango_spacing("NFTAB_NORMAL", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_NORMAL]],
+		                                    drawable, gc, nftab->strTitle[nftab->old_page],
+		                                    px, py, nftab->tab_width, nftab->tab_height,
+		                                    nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]],
 		                                    NFALIGN_LEFT, nftab->margin, TAB_SPACING);
 #else
-		nfutil_draw_short_text("NFTAB_ACTIVE", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_NORMAL]), drawable, gc, nftab->strTitle[nftab->old_page], nftab->valid_cnt[nftab->old_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
+		nfutil_draw_short_text("NFTAB_ACTIVE", NULL, &UX_COLOR(nftab->object.bg_color[NFOBJECT_STATE_NORMAL]), drawable, NULL, nftab->strTitle[nftab->old_page], nftab->valid_cnt[nftab->old_page], px, py, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(nftab->color_idx[NFTAB_STATE_NORMAL]), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
 #endif
 	}
 #if 0
@@ -293,11 +300,9 @@ static void prvTabClicked(NFTAB *nftab, guint page_num)
 	nfui_signal_emit(nftab->page[nftab->cur_page], GDK_EXPOSE, TRUE);
 
 	if(nftab->draw_outlines) {
-		if(nftab->object.kfocus == NFOBJECT_FOCUS) 
+		if(nftab->object.kfocus == NFOBJECT_FOCUS)
 			nfui_signal_emit(nftab, GDK_EXPOSE, FALSE);
 	}
-
-	nfui_nfobject_gc_unref(gc);
 }
 
 static void prvGetBtnPos(NFTAB *nftab, gint index, gint *pos_x, gint *pos_y)
@@ -317,7 +322,8 @@ static void prvGetBtnPos(NFTAB *nftab, gint index, gint *pos_x, gint *pos_y)
 static void prvNftabDraw(NFTAB *nftab)
 {
 	GdkDrawable *drawable;
-	GdkGC *gc;
+	cairo_t *cr;
+	GdkColor *color;
 	GdkPixbuf *pm;
 	guint col_idx;
 	guint bg_col;
@@ -327,7 +333,6 @@ static void prvNftabDraw(NFTAB *nftab)
 	gchar strBuf[16];
 
 	drawable = nfui_nfobject_get_window((NFOBJECT*)nftab);
-	gc = nfui_nfobject_get_gc((NFOBJECT*)nftab);
 
 	nfui_nfobject_get_offset((NFOBJECT*)nftab, &off_x, &off_y);
 
@@ -402,30 +407,34 @@ static void prvNftabDraw(NFTAB *nftab)
 
 		if(pm)
 		{
-			nfutil_draw_pixbuf(drawable, gc, pm, x, y, nftab->tab_width, nftab->tab_height, NFALIGN_LEFT, 0);
+			nfutil_draw_pixbuf(drawable, NULL, pm, x, y, nftab->tab_width, nftab->tab_height, NFALIGN_LEFT, 0);
 
 #if 0
-			nfutil_draw_text_with_pango_spacing(strBuf, pm, NULL,  
-			                                    drawable, gc, nftab->strTitle[i], 
-			                                    x, y, nftab->tab_width, nftab->tab_height, 
-			                                    nftab->pango_font, &UX_COLOR(col_idx), 
+			nfutil_draw_text_with_pango_spacing(strBuf, pm, NULL,
+			                                    drawable, gc, nftab->strTitle[i],
+			                                    x, y, nftab->tab_width, nftab->tab_height,
+			                                    nftab->pango_font, &UX_COLOR(col_idx),
 			                                    NFALIGN_LEFT, nftab->margin, TAB_SPACING);
 #else
-			nfutil_draw_short_text(strBuf, pm, NULL, drawable, gc, nftab->strTitle[i], nftab->valid_cnt[i], x, y, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(col_idx), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
+			nfutil_draw_short_text(strBuf, pm, NULL, drawable, NULL, nftab->strTitle[i], nftab->valid_cnt[i], x, y, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(col_idx), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
 #endif
 		}
 		else
 		{
-			gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col));
-			gdk_draw_rectangle(drawable, gc, TRUE, x, y, nftab->tab_width, nftab->tab_height);
+			cr = nfui_nfobject_get_cr((NFOBJECT*)nftab);
+			color = &UX_COLOR(bg_col);
+			cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+			cairo_rectangle(cr, x, y, nftab->tab_width, nftab->tab_height);
+			cairo_fill(cr);
+			nfui_nfobject_release_cr(cr);
 #if 0
-			nfutil_draw_text_with_pango_spacing(strBuf, NULL, &UX_COLOR(bg_col], 
-			                                    drawable, gc, nftab->strTitle[i], 
-			                                    x, y, nftab->tab_width, nftab->tab_height, 
-			                                    nftab->pango_font, &UX_COLOR(col_idx], 
+			nfutil_draw_text_with_pango_spacing(strBuf, NULL, &UX_COLOR(bg_col],
+			                                    drawable, gc, nftab->strTitle[i],
+			                                    x, y, nftab->tab_width, nftab->tab_height,
+			                                    nftab->pango_font, &UX_COLOR(col_idx],
 			                                    NFALIGN_LEFT, nftab->margin, TAB_SPACING);
 #else
-			nfutil_draw_short_text(strBuf, NULL, &UX_COLOR(bg_col), drawable, gc, nftab->strTitle[i], nftab->valid_cnt[i], x, y, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(col_idx), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
+			nfutil_draw_short_text(strBuf, NULL, &UX_COLOR(bg_col), drawable, NULL, nftab->strTitle[i], nftab->valid_cnt[i], x, y, nftab->tab_width, nftab->tab_height, nftab->pango_font, &UX_COLOR(col_idx), NULL, NFALIGN_LEFT, nftab->margin, 0, TAB_SPACING);
 #endif
 		}
 #if 0
@@ -434,11 +443,9 @@ static void prvNftabDraw(NFTAB *nftab)
 	}
 
 	if(nftab->draw_outlines) {
-		if(nftab->object.kfocus == NFOBJECT_FOCUS) 
+		if(nftab->object.kfocus == NFOBJECT_FOCUS)
 			nftab_draw_outlines(nftab);
 	}
-
-	nfui_nfobject_gc_unref(gc);
 }
 
 static gboolean prvKeypadPressed(NFTAB *nftab, KEYPAD_KID dir)

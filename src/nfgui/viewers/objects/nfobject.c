@@ -679,10 +679,50 @@ GdkGC* nfui_nfobject_get_scrolledscr_gc(NFOBJECT *obj)
 
     if(scrolled_fixed && !(scrolled_fixed->gc))
         scrolled_fixed->gc = gdk_gc_new(scrolled_fixed->scrolledscr);
-        	
+
 	nfui_nfobject_get_clip_scrolledscr_rect(obj, &rect);
-	gdk_gc_set_clip_rectangle(scrolled_fixed->gc, &rect);	
+	gdk_gc_set_clip_rectangle(scrolled_fixed->gc, &rect);
 	return scrolled_fixed->gc;
+}
+
+cairo_t* nfui_nfobject_get_cr(NFOBJECT *obj)
+{
+	NFWINDOW *nfwin = NULL;
+	NFSCROLLEDFIXED *scrolled_fixed;
+	GdkRectangle rect;
+	GdkDrawable *drawable;
+	cairo_t *cr;
+
+	_check_obj_slot(obj);
+
+	if (nfui_nfobject_is_scrolledfixed_usescr(obj) && nfui_nfobject_is_scrolledfixed_child(obj))
+	{
+		scrolled_fixed = nfui_nfobject_get_scrolledfixed(obj);
+		drawable = scrolled_fixed->scrolledscr;
+		nfui_nfobject_get_clip_scrolledscr_rect(obj, &rect);
+	}
+	else
+	{
+		nfwin = nfui_nfobject_get_top(obj);
+
+		if (nfwin->backscr_use == 1 && nfwin->backscr)
+			drawable = nfwin->backscr;
+		else
+			drawable = nfwin->main_widget->window;
+
+		nfui_nfobject_get_clip_rect(obj, &rect);
+	}
+
+	cr = gdk_cairo_create(drawable);
+	cairo_rectangle(cr, rect.x, rect.y, rect.width, rect.height);
+	cairo_clip(cr);
+
+	return cr;
+}
+
+void nfui_nfobject_release_cr(cairo_t *cr)
+{
+	cairo_destroy(cr);
 }
 
 NFOBJECT *nfui_nfobject_get_top(NFOBJECT *obj)

@@ -109,51 +109,46 @@ static gboolean repeat_key_proc(gpointer data)
 static void prvDrawOutLines(NFOBJECT *obj)
 {
 	NFTIMESPIN *nfts;
-	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 	gint line_width;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
+	cr = nfui_nfobject_get_cr(obj);
 
 	if(nfui_is_focus_at_child(obj))
-		gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(137));
+		color = &UX_COLOR(137);
 	else
-		gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(136));
+		color = &UX_COLOR(136);
 
-	gdk_gc_set_line_attributes(line_gc,
-			NFTS_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, NFTS_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = NFTS_LINE_BORDER - 1;
 	line_width = obj->width - ((NFTIMESPIN*)obj)->up_btn->width;
 
 #if defined(__SAMSUNG_UI__)
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
-					pos_x,
-					pos_y,
-					line_width - 1,
-					obj->height - 1);
+	/* NFTS_LINE_BORDER is 1 (odd) here -> +0.5 pixel-center correction applies.
+	 * NOTE: this branch is not compiled by any Makefile in this tree (no vendor
+	 * defines __SAMSUNG_UI__) and could not be build- or hardware-tested. */
+	cairo_rectangle(cr, pos_x + 0.5, pos_y + 0.5, line_width - 2, obj->height - 2);
 #else
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* NFTS_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					line_width - (line_gap * 2),
 					obj->height - (line_gap * 2));
 #endif
-	nfui_nfobject_gc_unref(line_gc);
+	cairo_stroke(cr);
 
+	nfui_nfobject_release_cr(cr);
 }
 
 static void prvChangeFocus(NFTIMESPIN *nfts, nfts_field_type new_focus)
@@ -1208,20 +1203,20 @@ static gboolean nftimespin_event_handler(NFTIMESPIN *nfts, GdkEvent *event, gpoi
 	{
 		case GDK_EXPOSE:
 		{
-			GdkDrawable *drawable;
-			GdkGC *gc;
+			cairo_t *cr;
+			GdkColor *color;
 			guint x, y, w, h;
-
-			drawable = nfui_nfobject_get_window((NFOBJECT*)nfts);
-			gc = nfui_nfobject_get_gc((NFOBJECT*)nfts);
 
 			nfui_nfobject_get_offset((NFOBJECT*)nfts, &x, &y);
 			w = ((NFOBJECT*)nfts)->width;
 			h = ((NFOBJECT*)nfts)->height;
 
-			gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfts->bg_color[NFTS_NOFOCUS]));
-			gdk_draw_rectangle(drawable, gc, TRUE, (gint)x, (gint)y, (gint)w, (gint)h);
-			nfui_nfobject_gc_unref(gc);
+			cr = nfui_nfobject_get_cr((NFOBJECT*)nfts);
+			color = &UX_COLOR(nfts->bg_color[NFTS_NOFOCUS]);
+			cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+			cairo_rectangle(cr, (gint)x, (gint)y, (gint)w, (gint)h);
+			cairo_fill(cr);
+			nfui_nfobject_release_cr(cr);
 
 #if defined(__SAMSUNG_UI__)
 			prvDrawOutLines((NFOBJECT*)nfts);

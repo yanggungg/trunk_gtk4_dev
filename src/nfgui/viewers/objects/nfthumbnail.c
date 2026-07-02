@@ -66,9 +66,9 @@ static void nfthumbnail_change_child_position(NFTHUMBNAIL *thumbnail)
 
 static void nfthumbnail_draw_bg(NFTHUMBNAIL *thumbnail, guint fg_idx, guint bg_idx)
 {
-	GdkDrawable *drawable = NULL;
 	GdkPoint points[5];
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 
 	guint pos_x, pos_y;
 
@@ -119,23 +119,20 @@ static void nfthumbnail_draw_bg(NFTHUMBNAIL *thumbnail, guint fg_idx, guint bg_i
 		}
 	}
 
-	drawable = nfui_nfobject_get_window((NFOBJECT*)thumbnail);
-	line_gc = nfui_nfobject_get_gc((NFOBJECT*)thumbnail);
-
 	nfui_nfobject_get_offset((NFOBJECT*)thumbnail, &pos_x, &pos_y);
 
 	obj_width = thumbnail->th_fixed.object.width;
 	obj_height = thumbnail->th_fixed.object.height;
 
 // outline stroke
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(bg_idx));
+	cr = nfui_nfobject_get_cr((NFOBJECT*)thumbnail);
 
-	gdk_gc_set_line_attributes(line_gc,
-			THUMBNAIL_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(bg_idx);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
 
+	cairo_set_line_width(cr, THUMBNAIL_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	points[0].x = pos_x;
 	points[0].y = pos_y;
@@ -145,15 +142,16 @@ static void nfthumbnail_draw_bg(NFTHUMBNAIL *thumbnail, guint fg_idx, guint bg_i
 	points[2].y = pos_y + obj_height - THUMBNAIL_LINE_BORDER;
 	points[3].x = pos_x;
 	points[3].y = pos_y + obj_height - THUMBNAIL_LINE_BORDER;
-	points[4].x = pos_x;
-	points[4].y = pos_y;
 
-	gdk_draw_lines(drawable,
-			line_gc,
-			points,
-			5);
+	/* THUMBNAIL_LINE_BORDER is odd (1) -> +0.5 pixel-center correction applies */
+	cairo_move_to(cr, points[0].x + 0.5, points[0].y + 0.5);
+	cairo_line_to(cr, points[1].x + 0.5, points[1].y + 0.5);
+	cairo_line_to(cr, points[2].x + 0.5, points[2].y + 0.5);
+	cairo_line_to(cr, points[3].x + 0.5, points[3].y + 0.5);
+	cairo_close_path(cr);
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);	
+	nfui_nfobject_release_cr(cr);
 }
 
 static gboolean nfthumbnail_event_handler(NFTHUMBNAIL *thumbnail, GdkEvent *event, gpointer data)

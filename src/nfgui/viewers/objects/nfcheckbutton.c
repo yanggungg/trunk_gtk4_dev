@@ -15,7 +15,7 @@
 static gboolean nfcheck_button_event_handler(NFCHECKBUTTON *check, GdkEvent *event, gpointer data);
 static void nfcheck_button_draw_button(NFCHECKBUTTON *check);
 static void nfcheck_draw_outlines(NFOBJECT *obj);
-static void nfcheck_button_draw_text(NFCHECKBUTTON *check, GdkDrawable *drawable, GdkGC *gc, GdkPixbuf *pm, guint x, guint y);
+static void nfcheck_button_draw_text(NFCHECKBUTTON *check, GdkDrawable *drawable, GdkPixbuf *pm, guint x, guint y);
 
 static void _set_check_type_normal(NFCHECKBUTTON *check)
 {
@@ -305,18 +305,15 @@ static gboolean nfcheck_button_event_handler(NFCHECKBUTTON *check, GdkEvent *eve
 static void nfcheck_button_draw_button(NFCHECKBUTTON *check)
 {
 	GdkDrawable *drawable = NULL;
-	GdkGC *gc = NULL;
 	GdkPixbuf *pm = NULL;
 	guint x, y;
 
-	if(check->object.status < NFOBJECT_STATE_NORMAL 
-		&& check->object.status > NFOBJECT_STATE_DISABLE) 
+	if(check->object.status < NFOBJECT_STATE_NORMAL
+		&& check->object.status > NFOBJECT_STATE_DISABLE)
 		return;
 
 	drawable = nfui_nfobject_get_window((NFOBJECT*)check);
 	if(!drawable)	return;
-
-	gc = nfui_nfobject_get_gc((NFOBJECT*)check);
 
 	nfui_nfobject_get_offset((NFOBJECT*)check, &x, &y);
 
@@ -324,16 +321,14 @@ static void nfcheck_button_draw_button(NFCHECKBUTTON *check)
         pm = check->active_image[check->object.status];
     else
         pm = check->inactive_image[check->object.status];
-        
-	nfutil_draw_pixbuf(drawable, gc, pm, x, y, -1, -1, NFALIGN_LEFT, 0);
-	
-	if(strlen(check->strLabel))
-		nfcheck_button_draw_text(check, drawable, gc, pm, x, y);
 
-	nfui_nfobject_gc_unref(gc);
+	nfutil_draw_pixbuf(drawable, NULL, pm, x, y, -1, -1, NFALIGN_LEFT, 0);
+
+	if(strlen(check->strLabel))
+		nfcheck_button_draw_text(check, drawable, pm, x, y);
 }
 
-static void nfcheck_button_draw_text(NFCHECKBUTTON *check, GdkDrawable *drawable, GdkGC *gc, GdkPixbuf *pm, guint x, guint y)
+static void nfcheck_button_draw_text(NFCHECKBUTTON *check, GdkDrawable *drawable, GdkPixbuf *pm, guint x, guint y)
 {
 	gchar *key = NULL;
 	gchar key_temp[NFCHECK_CASHING_KEY_SIZE];
@@ -377,14 +372,14 @@ static void nfcheck_button_draw_text(NFCHECKBUTTON *check, GdkDrawable *drawable
 	if(check->spacing_type == NORMAL_SPACING)
 	{
 		nfutil_draw_text_with_pango(key, pm, 
-				NULL, drawable, gc, check->strLabel, 
+				NULL, drawable, NULL, check->strLabel, 
 				x, y, w, h, check->pango_font, 
 				&UX_COLOR(fg_color), check->font_align, check->font_margin);
 	}
 	else
 	{
 		nfutil_draw_text_with_pango_spacing(key, pm, 
-				NULL, drawable, gc, check->strLabel, 
+				NULL, drawable, NULL, check->strLabel, 
 				x, y, w, h, check->pango_font, 
 				&UX_COLOR(fg_color), check->font_align, 
 				check->font_margin, check->spacing_type);
@@ -393,14 +388,14 @@ static void nfcheck_button_draw_text(NFCHECKBUTTON *check, GdkDrawable *drawable
 	if(nftool_cur_language_is_eng())
 	{
 		nfutil_draw_short_text(key, pm, NULL, 
-				drawable, gc, check->strLabel, 0, 
+				drawable, NULL, check->strLabel, 0, 
 				x , y, w, h, check->pango_font,
 				&UX_COLOR(fg_color), NULL, check->font_align, check->font_margin, 0, check->spacing_type);
 	}
 	else
 	{
 		nfutil_draw_short_text(key, pm, NULL, 
-				drawable, gc, check->strLabel, check->valid_cnt,
+				drawable, NULL, check->strLabel, check->valid_cnt,
 				x, y, w, h, check->pango_font,
 				&UX_COLOR(fg_color), NULL, check->font_align, check->font_margin, 0, check->spacing_type);
 	}
@@ -410,23 +405,21 @@ static void nfcheck_button_draw_text(NFCHECKBUTTON *check, GdkDrawable *drawable
 
 static void nfcheck_draw_outlines(NFOBJECT *obj)
 {
-	GdkDrawable *drawable = NULL;
 	GdkPoint points[5];
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(146));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			CHECK_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(146);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, CHECK_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = CHECK_LINE_BORDER - 1;
@@ -447,15 +440,15 @@ static void nfcheck_draw_outlines(NFOBJECT *obj)
 			points,
 			5);
 */
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* CHECK_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 NFOBJECT* nfui_checkbutton_new(gboolean active)

@@ -24,8 +24,6 @@ typedef struct {
 	
 	NFOBJECT *label[LOGLABEL_ALL];
 
-	GdkGC *bg_gc;
-
 	gchar strLabel[LOGLABEL_ALL][NFLOGLABEL_CASHING_KEY_SIZE];
 	guint label_width[LOGLABEL_ALL];
 

@@ -685,13 +685,14 @@ static gint _draw_vertical_scrollbar(NFSCROLLEDFIXED *scrolled_fixed)
 {
 	NFOBJECT *top_obj;
 	GdkDrawable *drawable = NULL;
-	GdkGC *scroll_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	gint off_x, off_y;
 	gint realscr_h;
 
 	if (!nfui_nfobject_is_shown(scrolled_fixed->up_btn)) return -1;
 	if (!scrolled_fixed->vscroll_info.bar) return -1;
-	
+
 	top_obj = nfui_nfobject_get_top((NFOBJECT*)scrolled_fixed);
 	drawable = nfui_nfobject_get_window((NFOBJECT*)top_obj);
 
@@ -702,15 +703,18 @@ static gint _draw_vertical_scrollbar(NFSCROLLEDFIXED *scrolled_fixed)
 
 	realscr_h = ((NFOBJECT*)scrolled_fixed)->height - scrolled_fixed->realscr_hmargin;
 
-	scroll_gc = nfui_nfobject_get_gc((NFOBJECT*)top_obj);	
+	cr = nfui_nfobject_get_cr((NFOBJECT*)top_obj);
 
-	gdk_gc_set_rgb_fg_color(scroll_gc, &UX_COLOR(((NFOBJECT*)scrolled_fixed)->bg_color[NFOBJECT_STATE_NORMAL]));
-	gdk_draw_rectangle(drawable, scroll_gc, TRUE, off_x, off_y, MOUSE_IN_MARGIN_PIXEL, realscr_h);
+	color = &UX_COLOR(((NFOBJECT*)scrolled_fixed)->bg_color[NFOBJECT_STATE_NORMAL]);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+	cairo_rectangle(cr, off_x, off_y, MOUSE_IN_MARGIN_PIXEL, realscr_h);
+	cairo_fill(cr);
 
 	off_x += MOUSE_IN_MARGIN_PIXEL;
 	off_y += scrolled_fixed->up_btn->height;
-	nfutil_draw_pixbuf(drawable, scroll_gc, scrolled_fixed->vscroll, off_x, off_y, -1, -1, NFALIGN_LEFT, 0);	
-	nfui_nfobject_gc_unref(scroll_gc);
+	gdk_cairo_set_source_pixbuf(cr, scrolled_fixed->vscroll, off_x, off_y);
+	cairo_paint(cr);
+	nfui_nfobject_release_cr(cr);
 
 	return 0;
 }
@@ -719,7 +723,8 @@ static gint _create_scrolledscr(NFSCROLLEDFIXED *scrolled_fixed)
 {
 	NFOBJECT *top_win;
 	GdkDrawable *drawable;
-	GdkGC *gc;
+	cairo_t *cr;
+	GdkColor *color;
 	gint off_x, off_y;
 	gint scrolled_width, scrolled_height;
 
@@ -727,14 +732,16 @@ static gint _create_scrolledscr(NFSCROLLEDFIXED *scrolled_fixed)
 	{
 		top_win = nfui_nfobject_get_top((NFOBJECT*)scrolled_fixed);
 		drawable = nfui_nfobject_get_window(top_win);
-		
+
 		scrolled_fixed->scrolledscr = gdk_pixmap_new(drawable, scrolled_fixed->scrolledscr_width, scrolled_fixed->scrolledscr_height, -1);
 
-		gc = gdk_gc_new(scrolled_fixed->scrolledscr);
-		gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(((NFOBJECT*)scrolled_fixed)->bg_color[NFOBJECT_STATE_NORMAL]));
-		gdk_draw_rectangle(scrolled_fixed->scrolledscr, gc, TRUE, 0, 0, scrolled_fixed->scrolledscr_width, scrolled_fixed->scrolledscr_height);
-		g_object_unref(gc);
-	}	
+		cr = gdk_cairo_create(scrolled_fixed->scrolledscr);
+		color = &UX_COLOR(((NFOBJECT*)scrolled_fixed)->bg_color[NFOBJECT_STATE_NORMAL]);
+		cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+		cairo_rectangle(cr, 0, 0, scrolled_fixed->scrolledscr_width, scrolled_fixed->scrolledscr_height);
+		cairo_fill(cr);
+		cairo_destroy(cr);
+	}
 
 	return 0;
 }
@@ -910,7 +917,8 @@ static gint _draw_horizontal_scrollbar(NFSCROLLEDFIXED *scrolled_fixed)
 {
 	NFOBJECT *top_obj;
 	GdkDrawable *drawable = NULL;
-	GdkGC *scroll_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	gint off_x, off_y;
 	gint realscr_w;
 
@@ -927,15 +935,18 @@ static gint _draw_horizontal_scrollbar(NFSCROLLEDFIXED *scrolled_fixed)
 
 	realscr_w = ((NFOBJECT*)scrolled_fixed)->width - scrolled_fixed->realscr_vmargin;
 
-	scroll_gc = nfui_nfobject_get_gc((NFOBJECT*)top_obj);	
+	cr = nfui_nfobject_get_cr((NFOBJECT*)top_obj);
 
-	gdk_gc_set_rgb_fg_color(scroll_gc, &UX_COLOR(((NFOBJECT*)scrolled_fixed)->bg_color[NFOBJECT_STATE_NORMAL]));
-	gdk_draw_rectangle(drawable, scroll_gc, TRUE, off_x, off_y, realscr_w, MOUSE_IN_MARGIN_PIXEL);
+	color = &UX_COLOR(((NFOBJECT*)scrolled_fixed)->bg_color[NFOBJECT_STATE_NORMAL]);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+	cairo_rectangle(cr, off_x, off_y, realscr_w, MOUSE_IN_MARGIN_PIXEL);
+	cairo_fill(cr);
 
 	off_x += scrolled_fixed->left_btn->width;
 	off_y += MOUSE_IN_MARGIN_PIXEL;
-	nfutil_draw_pixbuf(drawable, scroll_gc, scrolled_fixed->hscroll, off_x, off_y, -1, -1, NFALIGN_LEFT, 0);	
-	nfui_nfobject_gc_unref(scroll_gc);
+	gdk_cairo_set_source_pixbuf(cr, scrolled_fixed->hscroll, off_x, off_y);
+	cairo_paint(cr);
+	nfui_nfobject_release_cr(cr);
 
 	return 0;
 }

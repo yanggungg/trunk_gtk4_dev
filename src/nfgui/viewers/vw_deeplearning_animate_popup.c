@@ -282,27 +282,32 @@ static gint _set_animate_widget(gint win_x, gint win_y)
 static gint _draw_snap_frame(NFOBJECT *obj)
 {
 	GdkDrawable *drawable = NULL;
-	GdkGC *gc;
+	cairo_t *cr;
+	GdkColor *frame_color;
 
     drawable = nfui_nfobject_get_window(obj);
-    gc = nfui_nfobject_get_gc(obj);
+    cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(434));
-	gdk_draw_rectangle(drawable, gc, FALSE, 522, 44, EVENT_FRAME_WIDTH, EVENT_FRAME_HEIGHT);
+	frame_color = &UX_COLOR(434);
+	cairo_set_source_rgb(cr, frame_color->red / 65535.0, frame_color->green / 65535.0, frame_color->blue / 65535.0);
+	cairo_rectangle(cr, 522+0.5, 44+0.5, EVENT_FRAME_WIDTH-1, EVENT_FRAME_HEIGHT-1);
+	cairo_stroke(cr);
 
 	if (strlen(g_animate_text))
 	{
-		nfutil_draw_text_with_pango(NULL, NULL, &UX_COLOR(200), drawable, gc, g_animate_text, 18, 44, 500, 281, nffont_get_pango_font(NFFONT_MEDIUM_SEMI), &UX_COLOR(389), NFALIGN_CENTER, 0);
+		nfutil_draw_text_with_pango(NULL, NULL, &UX_COLOR(200), drawable, NULL, g_animate_text, 18, 44, 500, 281, nffont_get_pango_font(NFFONT_MEDIUM_SEMI), &UX_COLOR(389), NFALIGN_CENTER, 0);
 	}
 
 	if (g_snap_pbuf)
 	{
-		gdk_draw_pixbuf(drawable, gc, g_snap_pbuf, 0, 0, 
-			522+(EVENT_FRAME_WIDTH-gdk_pixbuf_get_width(g_snap_pbuf))/2, 44+(EVENT_FRAME_HEIGHT-gdk_pixbuf_get_height(g_snap_pbuf))/2, 
-			-1, -1, GDK_RGB_DITHER_NONE, 0, 0);
+		gint snap_x = 522+(EVENT_FRAME_WIDTH-gdk_pixbuf_get_width(g_snap_pbuf))/2;
+		gint snap_y = 44+(EVENT_FRAME_HEIGHT-gdk_pixbuf_get_height(g_snap_pbuf))/2;
+
+		gdk_cairo_set_source_pixbuf(cr, g_snap_pbuf, snap_x, snap_y);
+		cairo_paint(cr);
 	}
 
-    nfui_nfobject_gc_unref(gc);
+    nfui_nfobject_release_cr(cr);
     return 0;
 }
 
@@ -412,21 +417,17 @@ static gboolean post_wnd_event_cb(NFOBJECT *obj, GdkEvent *event, gpointer data)
 static gboolean post_fixed_event_handler(NFOBJECT *obj, GdkEvent *event, gpointer data)
 {
 	GdkDrawable *drawable = NULL;
-	GdkGC *gc;
 
 	GdkPixbuf *pbuf;
 
-	switch (event->type) 
+	switch (event->type)
 	{
 		case GDK_EXPOSE:
 		{
 			drawable = nfui_nfobject_get_window(obj);
-			gc = nfui_nfobject_get_gc(obj);
 
 			pbuf = nfui_get_popup_pixbuf_composite(MK_IMG_POPUP_BG_NO_LINE, obj->width, obj->height);
-			nfutil_draw_pixbuf(drawable, gc, pbuf, (gint)obj->x, (gint)obj->y, -1, -1, NFALIGN_LEFT, 0);
-
-			nfui_nfobject_gc_unref(gc);
+			nfutil_draw_pixbuf(drawable, NULL, pbuf, (gint)obj->x, (gint)obj->y, -1, -1, NFALIGN_LEFT, 0);
 
 			_draw_snap_frame(obj);
 		}

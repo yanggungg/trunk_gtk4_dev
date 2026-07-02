@@ -74,23 +74,21 @@ static void nfloglabel_change_child_position(NFLOGLABEL *nfloglabel)
 
 static void nfloglabel_draw_outlines(NFOBJECT *obj)
 {
-	GdkDrawable *drawable = NULL;
+	cairo_t *cr;
 	GdkPoint points[5];
-	GdkGC *line_gc;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 	gint line_width;
 
-	drawable = nfui_nfobject_get_window(obj);
-	line_gc = nfui_nfobject_get_gc(obj);
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(146));
+	color = &UX_COLOR(146);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
 
-	gdk_gc_set_line_attributes(line_gc,
-			LOGLABEL_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	cairo_set_line_width(cr, LOGLABEL_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 
@@ -105,37 +103,22 @@ static void nfloglabel_draw_outlines(NFOBJECT *obj)
 	points[2].y = pos_y + obj->height - line_gap;
 	points[3].x = pos_x + line_gap;
 	points[3].y = pos_y + obj->height - line_gap;
-	points[4].x = pos_x + line_gap;
-	points[4].y = pos_y + line_gap;
 
-	gdk_draw_lines(drawable,
-			line_gc,
-			points,
-			5);
-			
-	nfui_nfobject_gc_unref(line_gc);
+	cairo_move_to(cr, points[0].x + 0.5, points[0].y + 0.5);
+	cairo_line_to(cr, points[1].x + 0.5, points[1].y + 0.5);
+	cairo_line_to(cr, points[2].x + 0.5, points[2].y + 0.5);
+	cairo_line_to(cr, points[3].x + 0.5, points[3].y + 0.5);
+	cairo_close_path(cr);
+	cairo_stroke(cr);
 
-}
-
-static void nfloglabel_set_gc(NFLOGLABEL *nfloglabel)
-{
-	GdkDrawable *drawable = NULL;
-
-	g_return_if_fail(nfloglabel != NULL);
-
-	drawable = nfui_nfobject_get_window((NFOBJECT*)nfloglabel);
-
-	if(drawable) {
-		nfloglabel->bg_gc = gdk_gc_new(drawable);
-		gdk_gc_set_rgb_fg_color(nfloglabel->bg_gc, &UX_COLOR(nfloglabel->label_bg_idx));
-	}else
-		g_warning("nfloglabel drawable is NULL.");
-
+	nfui_nfobject_release_cr(cr);
 }
 
 static void nfloglabel_draw_bg(NFLOGLABEL *nfloglabel)
 {
 	GdkDrawable *drawable = NULL;
+	cairo_t *cr;
+	GdkColor *color;
 	guint px, py;
 
 	g_return_if_fail(nfloglabel != NULL);
@@ -148,38 +131,41 @@ static void nfloglabel_draw_bg(NFLOGLABEL *nfloglabel)
 
 	if(drawable)
 	{
-		gdk_draw_rectangle(drawable,
-				nfloglabel->bg_gc,
-				TRUE,
+		cr = nfui_nfobject_get_cr((NFOBJECT*)nfloglabel);
+		color = &UX_COLOR(nfloglabel->label_bg_idx);
+		cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+		cairo_rectangle(cr,
 				(gint)px,
 				(gint)py,
 				(gint)(nfloglabel->label_width[LOGLABEL_TYPE]),
 				(gint)(nfloglabel->log_fixed.object.height));
+		cairo_fill(cr);
 
 		px += (nfloglabel->label_width[LOGLABEL_TYPE] + 2);
 
-		gdk_draw_rectangle(drawable,
-				nfloglabel->bg_gc,
-				TRUE,
+		cairo_rectangle(cr,
 				(gint)px,
 				(gint)py,
 				(gint)(nfloglabel->label_width[LOGLABEL_TIME]),
 				(gint)(nfloglabel->log_fixed.object.height));
+		cairo_fill(cr);
 
 		px += (nfloglabel->label_width[LOGLABEL_TIME] + 2);
 
-		gdk_draw_rectangle(drawable,
-				nfloglabel->bg_gc,
-				TRUE,
+		cairo_rectangle(cr,
 				(gint)px,
 				(gint)py,
 				(gint)(nfloglabel->label_width[LOGLABEL_SETBY]),
-				(gint)(nfloglabel->log_fixed.object.height));		
+				(gint)(nfloglabel->log_fixed.object.height));
+		cairo_fill(cr);
+
+		nfui_nfobject_release_cr(cr);
 	}
 	else
 		g_warning("nfloglabel drawable is NULL.");
 
-	if(nfloglabel->log_fixed.object.kfocus == NFOBJECT_FOCUS) 
+	if(nfloglabel->log_fixed.object.kfocus == NFOBJECT_FOCUS)
 		nfloglabel_draw_outlines((NFOBJECT*)nfloglabel);
 }
 
@@ -193,12 +179,8 @@ static gboolean nfloglabel_event_handler(NFLOGLABEL *nfloglabel, GdkEvent *event
 		case GDK_EXPOSE :
 		{
 			guint i;
-		
-			if(!nfloglabel->bg_gc) 
-				nfloglabel_set_gc(nfloglabel);
 
-			if(nfloglabel->bg_gc) 
-				nfloglabel_draw_bg(nfloglabel);
+			nfloglabel_draw_bg(nfloglabel);
 
 			for (i = 0; i < LOGLABEL_ALL; i++)
 			{
@@ -234,9 +216,6 @@ static gboolean nfloglabel_event_handler(NFLOGLABEL *nfloglabel, GdkEvent *event
 			break;
 
 		case GDK_DELETE :
-			if(nfloglabel->bg_gc)
-				g_object_unref(nfloglabel->bg_gc);
-		
 			break;
 
 		default :

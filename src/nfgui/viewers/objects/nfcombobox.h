@@ -49,8 +49,6 @@ struct _NFCOMBOBOX {
 
     SCROLLBAR scroll;
 
-    GdkGC *bg_gc;
-    
     //GdkColor *menu_color;
 
     GSList *data;

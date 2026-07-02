@@ -180,6 +180,14 @@ GdkGC* nfui_nfobject_get_gc(NFOBJECT *obj);
     #define nfui_nfobject_gc_unref(x)   ;
 #endif
 
+/* cairo counterpart of nfui_nfobject_get_gc()/nfui_nfobject_gc_unref() for callers being
+ * migrated off GdkGC. Unlike get_gc(), which caches one long-lived GdkGC per window/scrolled-
+ * fixed object, this creates a fresh cairo_t per call (the idiomatic cairo lifecycle) -- so,
+ * unlike gc_unref(), release_cr() is a real cairo_destroy() and must always be paired with a
+ * get_cr() call. */
+cairo_t* nfui_nfobject_get_cr(NFOBJECT *obj);
+void nfui_nfobject_release_cr(cairo_t *cr);
+
 NFOBJECT *nfui_nfobject_get_top(NFOBJECT *obj);
 NFOBJECT *nfui_nfobject_get_scrolledfixed(NFOBJECT *obj);
 gint nfui_nfobject_is_scrolledfixed_child(NFOBJECT *obj);

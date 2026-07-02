@@ -22,41 +22,38 @@
 static void prvDrawOutLines(NFOBJECT *obj)
 {
 	NFIPEDITOR *ipe;
-	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(136));
-	gdk_gc_set_line_attributes(line_gc,
-			IPE_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	cr = nfui_nfobject_get_cr(obj);
+
+	color = &UX_COLOR(136);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, IPE_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = IPE_LINE_BORDER - 1;
 
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* IPE_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
-
+	nfui_nfobject_release_cr(cr);
 }
 
 static gboolean nfipeditor_event_handler(NFIPEDITOR *ipe, GdkEvent *event, gpointer data)
 {
 	GdkDrawable *drawable;
-	GdkGC *gc;
 
 	switch(event->type)
 	{
@@ -66,7 +63,6 @@ static gboolean nfipeditor_event_handler(NFIPEDITOR *ipe, GdkEvent *event, gpoin
 			gchar strIP[32];
 
 			drawable = nfui_nfobject_get_window((NFOBJECT*)ipe);
-			gc = nfui_nfobject_get_gc((NFOBJECT*)ipe);
 
 			nfui_nfobject_get_offset((NFOBJECT*)ipe, &left, &top);
 
@@ -74,25 +70,23 @@ static gboolean nfipeditor_event_handler(NFIPEDITOR *ipe, GdkEvent *event, gpoin
 
 			if(ipe->object.status == NFOBJECT_STATE_DISABLE)
 			{
-				nfutil_draw_text_with_pango(NULL, NULL, NULL, 
-				                    drawable, gc, strIP, 
-				                    left, top, ipe->object.width, ipe->object.height, 
-							ipe->pango_font, &UX_COLOR(145), 
-				                    NFALIGN_CENTER, 0);				
+				nfutil_draw_text_with_pango(NULL, NULL, NULL,
+				                    drawable, NULL, strIP,
+				                    left, top, ipe->object.width, ipe->object.height,
+							ipe->pango_font, &UX_COLOR(145),
+				                    NFALIGN_CENTER, 0);
 
 			}
 			else
 			{
-				nfutil_draw_text_with_pango(NULL, NULL, NULL, 
-				                    drawable, gc, strIP, 
-				                    left, top, ipe->object.width, ipe->object.height, 
-				                    ipe->pango_font, &UX_COLOR(ipe->fg_color), 
-				                    NFALIGN_CENTER, 0);				
+				nfutil_draw_text_with_pango(NULL, NULL, NULL,
+				                    drawable, NULL, strIP,
+				                    left, top, ipe->object.width, ipe->object.height,
+				                    ipe->pango_font, &UX_COLOR(ipe->fg_color),
+				                    NFALIGN_CENTER, 0);
 			}
 
-			nfui_nfobject_gc_unref(gc);
-
-			if(ipe->object.kfocus == NFOBJECT_FOCUS) 
+			if(ipe->object.kfocus == NFOBJECT_FOCUS)
 				prvDrawOutLines((NFOBJECT*)ipe);
 		}
 		break;

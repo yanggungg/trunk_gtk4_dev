@@ -17,35 +17,33 @@
 static void prvDrawOutline(NFOBJECT *obj)
 {
 	NFFIXED *nffixed;
-	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(146));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			FIXED_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(146);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, FIXED_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = FIXED_LINE_BORDER - 1;
 
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* FIXED_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
-	nfui_nfobject_gc_unref(line_gc);
+	cairo_stroke(cr);
 
+	nfui_nfobject_release_cr(cr);
 }
 
 

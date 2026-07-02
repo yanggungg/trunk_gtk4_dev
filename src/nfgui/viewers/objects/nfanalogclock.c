@@ -31,55 +31,76 @@
 // private variable
 //
 
-static gint _draw_arc_colorbg(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, GdkGC *gc)
+/* every gdk_draw_arc() call in this file is a full 360-degree circle (ang1=0,
+ * ang2=360*64), so there is no direction/angle-offset math to port -- just
+ * draw a plain filled circle from the same bbox (x, y, diam, diam). */
+static void _fill_circle(cairo_t *cr, gint x, gint y, gint diam)
+{
+    gdouble radius = diam / 2.0;
+
+    cairo_arc(cr, x + radius, y + radius, radius, 0, 2 * G_PI);
+    cairo_fill(cr);
+}
+
+static gint _draw_arc_colorbg(NFANALOGCLOCK *nfanaclock, cairo_t *cr)
 {
     GdkPoint end_pt;
-    
-    gint ang1 = 0;
-    gint ang2 = 360*64;
+    GdkColor *color;
+
     gint bg_col_idx;
-    
-    gint subarch, border;
+
+    gint subarch;
 
     gint line_len;
     gint i;
-    
-    bg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)nfanaclock, NFOBJECT_STATE_NORMAL);
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-    gdk_draw_rectangle(drawable, gc, TRUE, 0, 0, nfanaclock->diameter, nfanaclock->diameter);
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfanaclock->border_color));
-    gdk_draw_arc(drawable, gc, TRUE, 0, 0, nfanaclock->diameter, nfanaclock->diameter, ang1, ang2);
+    bg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)nfanaclock, NFOBJECT_STATE_NORMAL);
+    color = &UX_COLOR(bg_col_idx);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    cairo_rectangle(cr, 0, 0, nfanaclock->diameter, nfanaclock->diameter);
+    cairo_fill(cr);
+
+    color = &UX_COLOR(nfanaclock->border_color);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    _fill_circle(cr, 0, 0, nfanaclock->diameter);
 
     subarch = nfanaclock->diameter-8;
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfanaclock->arcbg_color));
-    gdk_draw_arc(drawable, gc, TRUE, 4, 4, subarch, subarch, ang1, ang2);
+    color = &UX_COLOR(nfanaclock->arcbg_color);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    _fill_circle(cr, 4, 4, subarch);
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfanaclock->font_color));
-    gdk_gc_set_line_attributes(gc, 2, GDK_LINE_SOLID, GDK_CAP_NOT_LAST, GDK_JOIN_MITER);
+    color = &UX_COLOR(nfanaclock->font_color);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    /* line width 2 is even -> integer coordinates, no +0.5 pixel-center correction */
+    cairo_set_line_width(cr, 2);
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+    cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
     line_len = (nfanaclock->diameter-8)/2;
-    
+
     for (i = 0; i < 12; i++)
     {
         if ((i == 0) || (i == 3) || (i == 6) || (i == 9)) continue;
-    
-        end_pt.x = cosf((i*30-90)*M_PI/180) * line_len +  nfanaclock->diameter/2; 
-        end_pt.y = sinf((i*30-90)*M_PI/180) * line_len + nfanaclock->diameter/2; 
 
-        gdk_draw_line(drawable, gc, nfanaclock->diameter/2, nfanaclock->diameter/2, end_pt.x, end_pt.y);
+        end_pt.x = cosf((i*30-90)*M_PI/180) * line_len +  nfanaclock->diameter/2;
+        end_pt.y = sinf((i*30-90)*M_PI/180) * line_len + nfanaclock->diameter/2;
+
+        cairo_move_to(cr, nfanaclock->diameter/2, nfanaclock->diameter/2);
+        cairo_line_to(cr, end_pt.x, end_pt.y);
+        cairo_stroke(cr);
     }
 
     subarch = nfanaclock->diameter*9/10;
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfanaclock->arcbg_color));
-    gdk_draw_arc(drawable, gc, TRUE, (nfanaclock->diameter-subarch)/2, (nfanaclock->diameter-subarch)/2, subarch, subarch, ang1, ang2);
+    color = &UX_COLOR(nfanaclock->arcbg_color);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    _fill_circle(cr, (nfanaclock->diameter-subarch)/2, (nfanaclock->diameter-subarch)/2, subarch);
 
     return 0;
 }
 
-static gint _draw_clock_text(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, GdkGC *gc)
+static gint _draw_clock_text(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable)
 {
     gint text_w, text_h;
     gint pos_x, pos_y;
@@ -90,8 +111,8 @@ static gint _draw_clock_text(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, G
     pos_x = (nfanaclock->diameter - text_w)/2;
     pos_y = 4;
 
-    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, gc, "12", 0, pos_x, pos_y, text_w, text_h, 
-        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_CENTER, 0, 0, SEMI_CONDENSED_SPACING); 
+    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, NULL, "12", 0, pos_x, pos_y, text_w, text_h,
+        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_CENTER, 0, 0, SEMI_CONDENSED_SPACING);
 
 // 3
     text_w = nfutil_string_width(0, drawable, nfanaclock->pango_font, "3", NORMAL_SPACING);
@@ -99,8 +120,8 @@ static gint _draw_clock_text(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, G
     pos_x = nfanaclock->diameter - text_w - 4;
     pos_y = (nfanaclock->diameter - text_h)/2;
 
-    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, gc, "3", 0, pos_x, pos_y, text_w, text_h, 
-        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_RIGHT, 0, 0, SEMI_CONDENSED_SPACING);  
+    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, NULL, "3", 0, pos_x, pos_y, text_w, text_h,
+        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_RIGHT, 0, 0, SEMI_CONDENSED_SPACING);
 
 // 6
     text_w = nfutil_string_width(0, drawable, nfanaclock->pango_font, "6", NORMAL_SPACING);
@@ -108,8 +129,8 @@ static gint _draw_clock_text(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, G
     pos_x = (nfanaclock->diameter - text_w)/2;
     pos_y = nfanaclock->diameter - text_h - 4;
 
-    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, gc, "6", 0, pos_x, pos_y, text_w, text_h, 
-        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_CENTER, 0, 0, SEMI_CONDENSED_SPACING); 
+    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, NULL, "6", 0, pos_x, pos_y, text_w, text_h,
+        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_CENTER, 0, 0, SEMI_CONDENSED_SPACING);
 
 // 9
     text_w = nfutil_string_width(0, drawable, nfanaclock->pango_font, "9", NORMAL_SPACING);
@@ -117,13 +138,13 @@ static gint _draw_clock_text(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, G
     pos_x = 4;
     pos_y = (nfanaclock->diameter - text_h)/2;
 
-    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, gc, "9", 0, pos_x, pos_y, text_w, text_h, 
-        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_LEFT, 0, 0, SEMI_CONDENSED_SPACING);   
-        
+    nfutil_draw_short_text(0, NULL, &UX_COLOR(nfanaclock->arcbg_color), drawable, NULL, "9", 0, pos_x, pos_y, text_w, text_h,
+        nfanaclock->pango_font, &UX_COLOR(nfanaclock->font_color), NULL, NFALIGN_LEFT, 0, 0, SEMI_CONDENSED_SPACING);
+
     return 0;
 }
 
-static gint _draw_clock_bg(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, GdkGC *gc, gint off_x, gint off_y)
+static gint _draw_clock_bg(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, cairo_t *cr, gint off_x, gint off_y)
 {
     if (nfanaclock->bg_img)
     {
@@ -132,28 +153,35 @@ static gint _draw_clock_bg(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, Gdk
     else
     {
         if (!nfanaclock->bg)
-        {   
+        {
+            cairo_t *bg_cr;
+
             nfanaclock->bg = gdk_pixmap_new(drawable, nfanaclock->diameter, nfanaclock->diameter, -1);
-            
-            _draw_arc_colorbg(nfanaclock, nfanaclock->bg, gc);
-            _draw_clock_text(nfanaclock, nfanaclock->bg, gc);
+
+            bg_cr = gdk_cairo_create(nfanaclock->bg);
+            _draw_arc_colorbg(nfanaclock, bg_cr);
+            _draw_clock_text(nfanaclock, nfanaclock->bg);
+            /* nfanaclock->bg is about to be read back as a cairo source below --
+             * flush it first (see cw_slider.c for the exact symptom this avoids). */
+            cairo_surface_flush(cairo_get_target(bg_cr));
+            cairo_destroy(bg_cr);
         }
 
         off_x += (nfanaclock->object.width - nfanaclock->diameter)/2;
         off_y += (nfanaclock->object.height - nfanaclock->diameter)/2;
 
-        gdk_draw_drawable(drawable, gc, nfanaclock->bg, 0, 0, off_x, off_y, -1, -1);
+        gdk_cairo_set_source_pixmap(cr, nfanaclock->bg, off_x, off_y);
+        cairo_paint(cr);
     }
-        
+
     return 0;
 }
 
-static gint _draw_clock_min(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, GdkGC *gc, gint off_x, gint off_y)
+static gint _draw_clock_min(NFANALOGCLOCK *nfanaclock, cairo_t *cr, gint off_x, gint off_y)
 {
     GdkPoint end_pt;
-    
-    gint x, y;
-    gint i, min, sec;
+
+    gint min, sec;
     gint degree, line_len;
 
     off_x += nfanaclock->object.width/2;
@@ -161,101 +189,125 @@ static gint _draw_clock_min(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, Gd
 
     dtf_get_local_hourmin(nfanaclock->timet, 0, &min, &sec);
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfanaclock->min_color));
-    gdk_gc_set_line_attributes(gc, 6, GDK_LINE_SOLID, GDK_CAP_NOT_LAST, GDK_JOIN_MITER);
+    /* line width 6 is even -> integer coordinates, no +0.5 pixel-center correction */
+    cairo_set_line_width(cr, 6);
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+    cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
+    {
+        GdkColor *color = &UX_COLOR(nfanaclock->min_color);
+        cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    }
 
     degree = min*6 + sec/10;
     line_len = nfanaclock->diameter/2;
     line_len = line_len*8/10;
 
-    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x; 
-    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y; 
-    gdk_draw_line(drawable, gc, off_x, off_y, end_pt.x, end_pt.y);
+    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x;
+    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y;
+    cairo_move_to(cr, off_x, off_y);
+    cairo_line_to(cr, end_pt.x, end_pt.y);
+    cairo_stroke(cr);
 
     degree += 180;
     degree = degree > 360 ? (degree-360) : degree;
     line_len /= 8;
 
-    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x; 
-    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y; 
-    gdk_draw_line(drawable, gc, off_x, off_y, end_pt.x, end_pt.y);
+    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x;
+    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y;
+    cairo_move_to(cr, off_x, off_y);
+    cairo_line_to(cr, end_pt.x, end_pt.y);
+    cairo_stroke(cr);
 
     return 0;
 }
 
-static gint _draw_clock_hour(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, GdkGC *gc, gint off_x, gint off_y)
+static gint _draw_clock_hour(NFANALOGCLOCK *nfanaclock, cairo_t *cr, gint off_x, gint off_y)
 {
     GdkPoint end_pt;
 
-    gint x, y;
-    gint i, hour, min;
+    gint hour, min;
     gint degree, line_len;
-    
+
     off_x += nfanaclock->object.width/2;
-    off_y += nfanaclock->object.height/2;   
+    off_y += nfanaclock->object.height/2;
 
     dtf_get_local_hourmin(nfanaclock->timet, &hour, &min, 0);
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfanaclock->hour_color));
-    gdk_gc_set_line_attributes(gc, 10, GDK_LINE_SOLID, GDK_CAP_NOT_LAST, GDK_JOIN_MITER);
+    /* line width 10 is even -> integer coordinates, no +0.5 pixel-center correction */
+    cairo_set_line_width(cr, 10);
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+    cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
+    {
+        GdkColor *color = &UX_COLOR(nfanaclock->hour_color);
+        cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    }
 
     degree = hour*30 + min/2;
     line_len = nfanaclock->diameter/2;
     line_len = line_len*5/10;
-    
-    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x; 
-    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y; 
-    gdk_draw_line(drawable, gc, off_x, off_y, end_pt.x, end_pt.y);
+
+    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x;
+    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y;
+    cairo_move_to(cr, off_x, off_y);
+    cairo_line_to(cr, end_pt.x, end_pt.y);
+    cairo_stroke(cr);
 
     degree += 180;
     degree = degree > 360 ? (degree-360) : degree;
     line_len /= 8;
 
-    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x; 
-    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y; 
-    gdk_draw_line(drawable, gc, off_x, off_y, end_pt.x, end_pt.y);
-    
+    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x;
+    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y;
+    cairo_move_to(cr, off_x, off_y);
+    cairo_line_to(cr, end_pt.x, end_pt.y);
+    cairo_stroke(cr);
+
     return 0;
 }
 
-static gint _draw_clock_sec(NFANALOGCLOCK *nfanaclock, GdkDrawable *drawable, GdkGC *gc, gint off_x, gint off_y)
+static gint _draw_clock_sec(NFANALOGCLOCK *nfanaclock, cairo_t *cr, gint off_x, gint off_y)
 {
     GdkPoint end_pt;
+    GdkColor *color;
 
-    gint x, y;
-    gint i, sec;
+    gint sec;
     gint degree, line_len;
-    
-    gint ang1 = 0;
-    gint ang2 = 360*64;
 
     off_x += nfanaclock->object.width/2;
-    off_y += nfanaclock->object.height/2;   
+    off_y += nfanaclock->object.height/2;
 
     dtf_get_local_hourmin(nfanaclock->timet, 0, 0, &sec);
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfanaclock->sec_color));
-    gdk_gc_set_line_attributes(gc, 2, GDK_LINE_SOLID, GDK_CAP_NOT_LAST, GDK_JOIN_MITER);
+    color = &UX_COLOR(nfanaclock->sec_color);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    /* line width 2 is even -> integer coordinates, no +0.5 pixel-center correction */
+    cairo_set_line_width(cr, 2);
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+    cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
     degree = sec*6;
     line_len = nfanaclock->diameter/2;
     line_len = line_len*8/10;
-    
-    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x; 
-    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y; 
-    gdk_draw_line(drawable, gc, off_x, off_y, end_pt.x, end_pt.y);
+
+    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x;
+    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y;
+    cairo_move_to(cr, off_x, off_y);
+    cairo_line_to(cr, end_pt.x, end_pt.y);
+    cairo_stroke(cr);
 
     degree += 180;
     degree = degree > 360 ? (degree-360) : degree;
     line_len /= 8;
-    
-    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x; 
-    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y; 
-    gdk_draw_line(drawable, gc, off_x, off_y, end_pt.x, end_pt.y);
+
+    end_pt.x = cosf((degree-90)*M_PI/180) * line_len + off_x;
+    end_pt.y = sinf((degree-90)*M_PI/180) * line_len + off_y;
+    cairo_move_to(cr, off_x, off_y);
+    cairo_line_to(cr, end_pt.x, end_pt.y);
+    cairo_stroke(cr);
 
     off_x -= 5;
     off_y -= 5;
-    gdk_draw_arc(drawable, gc, TRUE, off_x, off_y, 10, 10, ang1, ang2);
+    _fill_circle(cr, off_x, off_y, 10);
 
     return 0;
 }
@@ -275,21 +327,20 @@ static gboolean nfanalogclock_event_handler(NFANALOGCLOCK *nfanaclock, GdkEvent 
         case GDK_EXPOSE:
         {
             GdkDrawable *drawable;
-            GdkGC *gc;
-            gint i;
+            cairo_t *cr;
             gint off_x, off_y;
-        
+
             drawable = nfui_nfobject_get_window((NFOBJECT*)nfanaclock);
-            gc = nfui_nfobject_get_gc((NFOBJECT*)nfanaclock);
+            cr = nfui_nfobject_get_cr((NFOBJECT*)nfanaclock);
 
             nfui_nfobject_get_offset((NFOBJECT*)nfanaclock, &off_x, &off_y);
-        
-            _draw_clock_bg(nfanaclock, drawable, gc, off_x, off_y);
-            _draw_clock_min(nfanaclock, drawable, gc, off_x, off_y);
-            _draw_clock_hour(nfanaclock, drawable, gc, off_x, off_y);
-            _draw_clock_sec(nfanaclock, drawable, gc, off_x, off_y);
 
-            nfui_nfobject_gc_unref(gc);
+            _draw_clock_bg(nfanaclock, drawable, cr, off_x, off_y);
+            _draw_clock_min(nfanaclock, cr, off_x, off_y);
+            _draw_clock_hour(nfanaclock, cr, off_x, off_y);
+            _draw_clock_sec(nfanaclock, cr, off_x, off_y);
+
+            nfui_nfobject_release_cr(cr);
         }
         break;
 

@@ -39,7 +39,7 @@ struct _NFSPINBUTTON {
 	NFOBJECT *up_btn;
 	NFOBJECT *down_btn;
 	
-	GdkGC *bg_gc;
+	gboolean bg_initialized;
 
 #if 0
 	GdkFont *font;

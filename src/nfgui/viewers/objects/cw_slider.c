@@ -20,7 +20,7 @@ static gboolean cw_slider_event_handler(CWSLIDER *cwwidget, GdkEvent *event, gpo
 
 static void cw_slider_paint(CWSLIDER *cwwidget);
 
-static void cw_slider_draw(CWSLIDER *cwwidget, GdkGC *gc, GdkDrawable *drawable, GdkPixmap *pixmap);
+static void cw_slider_draw(CWSLIDER *cwwidget, GdkPixmap *pixmap);
 
 static void cw_slider_button_press (CWSLIDER *cwwidget, gint x, gint y);
 static void cw_slider_button_release (CWSLIDER *cwwidget, gint x, gint y);
@@ -112,72 +112,65 @@ static gboolean cw_slider_event_handler(CWSLIDER *cwwidget, GdkEvent *event, gpo
 	
 }
 
-static void 
+static void
 cw_slider_paint(CWSLIDER *cwwidget)
 {
 	GdkDrawable *drawable;
 	cairo_t *cr;
-	GdkGC *gc;
 	GdkColor color;
 	guint x, y;
 
 	nfui_nfobject_get_offset((NFOBJECT*)cwwidget, &x, &y);
 
-	drawable = nfui_nfobject_get_window((NFOBJECT*)cwwidget);	
-	gc = nfui_nfobject_get_gc((NFOBJECT*)cwwidget);
+	drawable = nfui_nfobject_get_window((NFOBJECT*)cwwidget);
 
 	//color = cw_util_set_dec_gdkcolor(255, 0, 0);
-	//gdk_gc_set_rgb_fg_color(gc, &color);	
+	//gdk_gc_set_rgb_fg_color(gc, &color);
 	//gdk_draw_rectangle (drawable, gc, FALSE, x, y, cwwidget->w_width, cwwidget->w_height);
 
-	GdkPixbuf *pixmap = NULL;
+	GdkPixmap *pixmap = NULL;
 
 	pixmap = gdk_pixmap_new(drawable,
 	                        cwwidget->object.width, cwwidget->object.height,
 	                        -1);
 
-	cw_slider_draw(cwwidget, gc, drawable, pixmap);
-			
-	gdk_draw_drawable (drawable, gc, pixmap, 0, 0,
-						x, y,
-						cwwidget->w_width, cwwidget->w_height);
+	cw_slider_draw(cwwidget, pixmap);
+
+	cr = nfui_nfobject_get_cr((NFOBJECT*)cwwidget);
+	gdk_cairo_set_source_pixmap(cr, pixmap, x, y);
+	cairo_paint(cr);
+	nfui_nfobject_release_cr(cr);
 
 	g_object_unref(pixmap);
-	//g_object_unref(gc);
-	
 }
 
 static void
-cw_slider_draw(CWSLIDER *cwwidget, GdkGC *gc, GdkDrawable *drawable, GdkPixmap *pixmap)
+cw_slider_draw(CWSLIDER *cwwidget, GdkPixmap *pixmap)
 {
-	guint x, y;
+	cairo_t *cr;
+	GdkColor *color;
 	gint bg_col_idx;
 
-	nfui_nfobject_get_offset((NFOBJECT*)cwwidget, &x, &y);
-
 //	ifn_set_gdkcolor(cwwidget->bg_color_r, cwwidget->bg_color_g, cwwidget->bg_color_b, &color);
-	
+
 	bg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)cwwidget, NFOBJECT_STATE_NORMAL);
 
-	gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-	gdk_draw_rectangle (pixmap, gc, TRUE, 0, 0, cwwidget->w_width, cwwidget->w_height);
+	cr = gdk_cairo_create(pixmap);
 
+	color = &UX_COLOR(bg_col_idx);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+	cairo_rectangle(cr, 0, 0, cwwidget->w_width, cwwidget->w_height);
+	cairo_fill(cr);
 
 	if(nfui_nfobject_is_disabled((NFOBJECT*)cwwidget))
 	{
-		gdk_draw_pixbuf(pixmap, gc, cwwidget->bg_d_pixbuf, 
-								0, 0, 
-								cwwidget->slider_d_width/2, 0, 
-								cwwidget->bg_d_width, cwwidget->bg_d_height, 
-								GDK_RGB_DITHER_NORMAL, 0, 0);
+		gdk_cairo_set_source_pixbuf(cr, cwwidget->bg_d_pixbuf, cwwidget->slider_d_width/2, 0);
+		cairo_paint(cr);
 	}
 	else
 	{
-		gdk_draw_pixbuf(pixmap, gc, cwwidget->bg_pixbuf, 
-								0, 0, 
-								cwwidget->slider_n_width/2, 0, 
-								cwwidget->bg_width, cwwidget->bg_height, 
-								GDK_RGB_DITHER_NORMAL, 0, 0);
+		gdk_cairo_set_source_pixbuf(cr, cwwidget->bg_pixbuf, cwwidget->slider_n_width/2, 0);
+		cairo_paint(cr);
 	}
 
 	gdouble per = (gdouble)cwwidget->bg_width / (gdouble)(cwwidget->max-cwwidget->min);
@@ -187,42 +180,33 @@ cw_slider_draw(CWSLIDER *cwwidget, GdkGC *gc, GdkDrawable *drawable, GdkPixmap *
 
 	if(nfui_nfobject_is_disabled((NFOBJECT*)cwwidget))
 	{
-		gdk_draw_pixbuf(pixmap, gc, cwwidget->slider_d_pixbuf, 0, 0,
-									focus_x, 
-									0,
-									cwwidget->slider_d_width, 
-									cwwidget->slider_d_height,
-									GDK_RGB_DITHER_NORMAL, 0, 0);
+		gdk_cairo_set_source_pixbuf(cr, cwwidget->slider_d_pixbuf, focus_x, 0);
+		cairo_paint(cr);
 	}
 	else if(cwwidget->slider_kind == 0)
 	{
-		gdk_draw_pixbuf(pixmap, gc, cwwidget->slider_n_pixbuf, 0, 0,
-									focus_x, 
-									0,
-									cwwidget->slider_n_width, 
-									cwwidget->slider_n_height,
-									GDK_RGB_DITHER_NORMAL, 0, 0);
+		gdk_cairo_set_source_pixbuf(cr, cwwidget->slider_n_pixbuf, focus_x, 0);
+		cairo_paint(cr);
 	}
 	else if(cwwidget->slider_kind == 1)
 	{
-		gdk_draw_pixbuf(pixmap, gc, cwwidget->slider_o_pixbuf, 0, 0,
-									focus_x, 
-									0,
-									cwwidget->slider_o_width, 
-									cwwidget->slider_o_height,
-									GDK_RGB_DITHER_NORMAL, 0, 0);
+		gdk_cairo_set_source_pixbuf(cr, cwwidget->slider_o_pixbuf, focus_x, 0);
+		cairo_paint(cr);
 	}
 	else if(cwwidget->slider_kind == 2)
 	{
-		gdk_draw_pixbuf(pixmap, gc, cwwidget->slider_s_pixbuf, 0, 0,
-									focus_x, 
-									0,
-									cwwidget->slider_s_width, 
-									cwwidget->slider_s_height,
-									GDK_RGB_DITHER_NORMAL, 0, 0);
+		gdk_cairo_set_source_pixbuf(cr, cwwidget->slider_s_pixbuf, focus_x, 0);
+		cairo_paint(cr);
 	}
-	
-		
+
+	/* pixmap is about to be read back as a cairo source (in cw_slider_paint) --
+	 * force cairo's Xlib backend to submit the drawing above before that happens,
+	 * otherwise the blit can race ahead of it until an unrelated X event flushes
+	 * the connection (symptom: slider stays blank after a tab switch until the
+	 * mouse moves over it). */
+	cairo_surface_flush(cairo_get_target(cr));
+
+	cairo_destroy(cr);
 }
 
 static void cw_slider_motion_notify (CWSLIDER *cwwidget, gint x, gint y)

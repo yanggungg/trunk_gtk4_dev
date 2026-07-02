@@ -35,9 +35,7 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 		case GDK_EXPOSE:
 		{
 			GdkDrawable *drawable = NULL;
-			GdkGC *odd_bg = NULL;
-			GdkGC *even_bg = NULL;
-			GdkGC *gc = NULL;
+			cairo_t *cr = NULL;
 			GdkFont *time_font = NULL;
 			gint off_x, off_y;
 			gint x, y, w, h;
@@ -52,12 +50,7 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 
 			drawable = nfui_nfobject_get_window((NFOBJECT*)nftl2);
 
-			gc = gdk_gc_new(drawable);
-			odd_bg = gdk_gc_new(drawable);
-			even_bg = gdk_gc_new(drawable);
-
-			gdk_gc_set_rgb_fg_color(odd_bg, &colors[nftl2->row_color[0]]);
-			gdk_gc_set_rgb_fg_color(even_bg, &colors[nftl2->row_color[1]]);
+			cr = nfui_nfobject_get_cr((NFOBJECT*)nftl2);
 
 			nfui_nfobject_get_offset((NFOBJECT*)nftl2, &off_x, &off_y);
 
@@ -83,7 +76,7 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 				tmStartTime = *NFLOCALTIME(&(tvStartTime.tv_sec));
 				tvStartTime.tv_sec += 7200;
 
-				nfutil_draw_text(gc, drawable, g_strdup_printf("%02d", tmStartTime.tm_hour), x, y, w, h, time_font, &colors[COLOR_IDX(NOT_CARE)], NFALIGN_LEFT, 0);
+				nfutil_draw_text(NULL, drawable, g_strdup_printf("%02d", tmStartTime.tm_hour), x, y, w, h, time_font, &colors[COLOR_IDX(NOT_CARE)], NFALIGN_LEFT, 0);
 
 				x += temp;
 			}
@@ -94,34 +87,42 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 			/* Outline */
 			if(nftl2->object.kfocus == NFOBJECT_FOCUS)
 			{
+				GdkColor *border_color;
+
 				if(nftl2->object.grab_kfocus)
-					gdk_gc_set_rgb_fg_color(gc, &colors[NFTL2_SEL_BORDER_COLOR]);
+					border_color = &colors[NFTL2_SEL_BORDER_COLOR];
 				else
-					gdk_gc_set_rgb_fg_color(gc, &colors[NFTL2_BORDER_COLOR]);
+					border_color = &colors[NFTL2_BORDER_COLOR];
+
+				cairo_set_source_rgb(cr, border_color->red / 65535.0, border_color->green / 65535.0, border_color->blue / 65535.0);
 
 				x = off_x;
 				y = off_y + NFTL2_HEADLINE_SIZE;
 				w = nftl2->object.width;
 				h = NFTL2_BORDER_SIZE;
-				gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+				cairo_rectangle(cr, x, y, w, h);
+				cairo_fill(cr);
 
 				x = off_x;
 				y = off_y + nftl2->da_y;;
 				w = NFTL2_BORDER_SIZE;
 				h = nftl2->da_h;
-				gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+				cairo_rectangle(cr, x, y, w, h);
+				cairo_fill(cr);
 
 				x = off_x;
 				y = off_y + nftl2->da_y + nftl2->da_h;
 				w = nftl2->object.width;
 				h = NFTL2_BORDER_SIZE;
-				gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+				cairo_rectangle(cr, x, y, w, h);
+				cairo_fill(cr);
 
 				x = off_x + nftl2->da_x + nftl2->da_w;
 				y = off_y + nftl2->da_y;
 				w = NFTL2_BORDER_SIZE;
 				h = nftl2->da_h;
-				gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+				cairo_rectangle(cr, x, y, w, h);
+				cairo_fill(cr);
 			}
 
 			/* Line BG */
@@ -132,8 +133,11 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 
 			for(i=0; i<nftl2->rows; i++)
 			{
-				if(i%2)	gdk_draw_rectangle(drawable, odd_bg, TRUE, x, y, w, h);
-				else	gdk_draw_rectangle(drawable, even_bg, TRUE, x, y, w, h);
+				GdkColor *row_color = i%2 ? &colors[nftl2->row_color[0]] : &colors[nftl2->row_color[1]];
+
+				cairo_set_source_rgb(cr, row_color->red / 65535.0, row_color->green / 65535.0, row_color->blue / 65535.0);
+				cairo_rectangle(cr, x, y, w, h);
+				cairo_fill(cr);
 
 				y += (nftl2->cell_height + nftl2->row_space);
 			}
@@ -171,11 +175,14 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 
 					if(temp != 0)
 					{
+						GdkColor *data_color = &colors[nftl2->data_color[temp]];
+
 						tx = x + (nftl2->cell_width * (i-count));
 						tw = nftl2->cell_width * count;
 
-						gdk_gc_set_rgb_fg_color(gc, &colors[nftl2->data_color[temp]]);
-						gdk_draw_rectangle(drawable, gc, TRUE, tx, ty, tw, h);
+						cairo_set_source_rgb(cr, data_color->red / 65535.0, data_color->green / 65535.0, data_color->blue / 65535.0);
+						cairo_rectangle(cr, tx, ty, tw, h);
+						cairo_fill(cr);
 					}
 
 					if(i < nftl2->columns)
@@ -187,7 +194,10 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 			}
 
 			/* time bar */
-			gdk_gc_set_rgb_fg_color(gc, &colors[NFTL2_DEF_TBAR_COLOR]);
+			{
+				GdkColor *tbar_color = &colors[NFTL2_DEF_TBAR_COLOR];
+				cairo_set_source_rgb(cr, tbar_color->red / 65535.0, tbar_color->green / 65535.0, tbar_color->blue / 65535.0);
+			}
 
 			off_pos = nftl2->offset * NFTL2_OFFTOPOS;
 
@@ -204,9 +214,10 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 			}
 
 			if(x + w > off_x + nftl2->da_x + nftl2->da_w)
-				w = x + w- (off_x+nftl2->da_x + nftl2->da_w); 
+				w = x + w- (off_x+nftl2->da_x + nftl2->da_w);
 
-			gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+			cairo_rectangle(cr, x, y, w, h);
+			cairo_fill(cr);
 
 			x = off_x + nftl2->da_x + ((off_pos + nftl2->cur_pos)*nftl2->cell_width) - 2;
 			y += 2;
@@ -219,9 +230,10 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 			}
 
 			if(x + w > off_x + nftl2->da_x + nftl2->da_w)
-				w = x + w- (off_x+nftl2->da_x + nftl2->da_w); 
+				w = x + w- (off_x+nftl2->da_x + nftl2->da_w);
 
-			gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+			cairo_rectangle(cr, x, y, w, h);
+			cairo_fill(cr);
 			x = off_x + nftl2->da_x + ((off_pos + nftl2->cur_pos)*nftl2->cell_width) - 1;
 			y += 2;
 			w = 4;
@@ -233,8 +245,9 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 			}
 
 			if(x + w > off_x + nftl2->da_x + nftl2->da_w)
-				w = x + w - (off_x+nftl2->da_x + nftl2->da_w); 
-			gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+				w = x + w - (off_x+nftl2->da_x + nftl2->da_w);
+			cairo_rectangle(cr, x, y, w, h);
+			cairo_fill(cr);
 
 
 
@@ -243,13 +256,12 @@ static gboolean nftimeline2_event_handler(NFTIMELINE2 *nftl2, GdkEvent *event, g
 			w = nftl2->cell_width;
 			h = nftl2->da_h;
 
-			gdk_draw_rectangle(drawable, gc, TRUE, x, y, w, h);
+			cairo_rectangle(cr, x, y, w, h);
+			cairo_fill(cr);
 
 
 
-			g_object_unref(gc);
-			g_object_unref(odd_bg);
-			g_object_unref(even_bg);
+			nfui_nfobject_release_cr(cr);
 		}
 		break;
 

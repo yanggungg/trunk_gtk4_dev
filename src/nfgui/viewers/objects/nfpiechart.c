@@ -23,6 +23,30 @@
 
 #define CRATE(cval, mval)       ((cval*100/mval) * 64 * (-3.6))
 
+/* GDK angle unit (1/64 degree, gdk_draw_arc convention) -> cairo radians, filled circle only
+ * (pie_diam/punch_diam are always used for both bbox width and height, so it's a true circle
+ * and a plain center+radius is enough -- no ellipse scaling needed). angle2 may be negative
+ * (see CRATE above), so pick cairo_arc vs cairo_arc_negative per the sign, matching the
+ * documented GDK-GC-to-cairo arc conversion. */
+static void nfpiechart_draw_gdk_arc(cairo_t *cr, gint x, gint y, gint diam, gint angle1, gint angle2)
+{
+    gdouble cx, cy, radius, a1, a2;
+
+    cx = x + diam / 2.0;
+    cy = y + diam / 2.0;
+    radius = diam / 2.0;
+
+    a1 = angle1 * G_PI / (180.0 * 64);
+    a2 = (angle1 + angle2) * G_PI / (180.0 * 64);
+
+    if (angle2 >= 0)
+        cairo_arc(cr, cx, cy, radius, a1, a2);
+    else
+        cairo_arc_negative(cr, cx, cy, radius, a1, a2);
+
+    cairo_fill(cr);
+}
+
 
 
 
@@ -32,24 +56,27 @@
 // private variable
 //
 
-static gint _draw_chart_arc(NFPIECHART *nfpiechart, GdkDrawable *drawable, GdkGC *gc, gint off_x, gint off_y)
+static gint _draw_chart_arc(NFPIECHART *nfpiechart, cairo_t *cr, gint off_x, gint off_y)
 {
     gint i;
     gint ang1 = 0;
-    gint ang2 = 360*64; 
+    gint ang2 = 360*64;
+    GdkColor *color;
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfpiechart->arcbg_color));
-    gdk_draw_arc(drawable, gc, TRUE, off_x, off_y, nfpiechart->pie_diam, nfpiechart->pie_diam, ang1, ang2);
+    color = &UX_COLOR(nfpiechart->arcbg_color);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    nfpiechart_draw_gdk_arc(cr, off_x, off_y, nfpiechart->pie_diam, ang1, ang2);
 
     ang1 = 90*64;
     ang2 = 0;
 
     for (i = 0; i < nfpiechart->cnt_chart; i++)
-    {   
+    {
         ang2 = CRATE(nfpiechart->chart_value[i], nfpiechart->max_value);
-        
-        gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(nfpiechart->chart_color[i]));
-        gdk_draw_arc(drawable, gc, TRUE, off_x, off_y, nfpiechart->pie_diam, nfpiechart->pie_diam, ang1, ang2);
+
+        color = &UX_COLOR(nfpiechart->chart_color[i]);
+        cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+        nfpiechart_draw_gdk_arc(cr, off_x, off_y, nfpiechart->pie_diam, ang1, ang2);
 
         ang1 += ang2;
     }
@@ -57,23 +84,25 @@ static gint _draw_chart_arc(NFPIECHART *nfpiechart, GdkDrawable *drawable, GdkGC
     return 0;
 }
 
-static gint _draw_penetrate_arc(NFPIECHART *nfpiechart, GdkDrawable *drawable, GdkGC *gc, gint off_x, gint off_y)
+static gint _draw_penetrate_arc(NFPIECHART *nfpiechart, cairo_t *cr, gint off_x, gint off_y)
 {
     gint ang1 = 0;
     gint ang2 = 360*64;
     gint bg_color;
+    GdkColor *color;
 
     if (!nfpiechart->punch_diam) return -1;
 
     bg_color = nfui_nfobject_get_bg_color((NFOBJECT*)nfpiechart, NFOBJECT_STATE_NORMAL);
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_color));
-    gdk_draw_arc(drawable, gc, TRUE, off_x, off_y, nfpiechart->punch_diam, nfpiechart->punch_diam, ang1, ang2);
+    color = &UX_COLOR(bg_color);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    nfpiechart_draw_gdk_arc(cr, off_x, off_y, nfpiechart->punch_diam, ang1, ang2);
 
     return 0;
 }
 
-static gint _draw_text(NFPIECHART *nfpiechart, GdkDrawable *drawable, GdkGC *gc, gint off_x, gint off_y)
+static gint _draw_text(NFPIECHART *nfpiechart, GdkDrawable *drawable, gint off_x, gint off_y)
 {
     gint valid_cnt = 0;
     gchar strTemp[128];
@@ -82,11 +111,11 @@ static gint _draw_text(NFPIECHART *nfpiechart, GdkDrawable *drawable, GdkGC *gc,
     if (!strlen(nfpiechart->strLabel)) return -1;
 
     bg_color = nfui_nfobject_get_bg_color((NFOBJECT*)nfpiechart, NFOBJECT_STATE_NORMAL);
-    
+
 //  valid_cnt = nfutil_string_get_valid_count(0, drawable, nfpiechart->pango_font, nfpiechart->strLabel, nfpiechart->punch_diam);
-    nfutil_draw_short_text_eng(0, 0, &UX_COLOR(bg_color), drawable, gc, nfpiechart->strLabel, valid_cnt, 
+    nfutil_draw_short_text_eng(0, 0, &UX_COLOR(bg_color), drawable, NULL, nfpiechart->strLabel, valid_cnt,
         off_x, off_y, nfpiechart->punch_diam, nfpiechart->punch_diam, nfpiechart->pango_font, &UX_COLOR(nfpiechart->font_color), 0, NFALIGN_CENTER, 0, 0, 0);
-    
+
     return 0;
 }
 
@@ -102,27 +131,26 @@ static gboolean nfpiechart_event_handler(NFPIECHART *nfpiechart, GdkEvent *event
         case GDK_EXPOSE:
         {          
             GdkDrawable *drawable;
-            GdkGC *gc;
+            cairo_t *cr;
             gint i;
             gint off_x, off_y;
-       
-            drawable = nfui_nfobject_get_window((NFOBJECT*)nfpiechart);
-            gc = nfui_nfobject_get_gc((NFOBJECT*)nfpiechart);
 
+            drawable = nfui_nfobject_get_window((NFOBJECT*)nfpiechart);
+            cr = nfui_nfobject_get_cr((NFOBJECT*)nfpiechart);
 
             nfui_nfobject_get_offset((NFOBJECT*)nfpiechart, &off_x, &off_y);
 
             off_x += (nfpiechart->object.width - nfpiechart->pie_diam)/2;
             off_y += (nfpiechart->object.height - nfpiechart->pie_diam)/2;
-            _draw_chart_arc(nfpiechart, drawable, gc, off_x, off_y);
+            _draw_chart_arc(nfpiechart, cr, off_x, off_y);
 
             off_x += (nfpiechart->pie_diam - nfpiechart->punch_diam)/2;
             off_y += (nfpiechart->pie_diam - nfpiechart->punch_diam)/2;
-            _draw_penetrate_arc(nfpiechart, drawable, gc, off_x, off_y);
+            _draw_penetrate_arc(nfpiechart, cr, off_x, off_y);
 
-            _draw_text(nfpiechart, drawable, gc, off_x, off_y);
+            nfui_nfobject_release_cr(cr);
 
-            nfui_nfobject_gc_unref(gc);         
+            _draw_text(nfpiechart, drawable, off_x, off_y);
         }
         break;
 

@@ -1491,27 +1491,21 @@ static gboolean post_fixed_event_cb(NFOBJECT *obj, GdkEvent *evt, gpointer data)
 	switch(evt->type) {
 		case GDK_EXPOSE:
 			{
-				GdkDrawable *drawable = NULL;
-				GdkGC *gc;
+				cairo_t *cr;
+				GdkColor *line_color;
 
-				drawable = nfui_nfobject_get_window(obj);
-				gc = nfui_nfobject_get_gc(obj);
+				cr = nfui_nfobject_get_cr(obj);
 
-				gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(301));
+				line_color = &UX_COLOR(301);
+				cairo_set_source_rgb(cr, line_color->red / 65535.0, line_color->green / 65535.0, line_color->blue / 65535.0);
 
-				gdk_draw_rectangle(drawable,
-						gc,
-						TRUE,
-						60, 440,
-						900, 2);
+				cairo_rectangle(cr, 60, 440, 900, 2);
+				cairo_fill(cr);
 
-				gdk_draw_rectangle(drawable,
-						gc,
-						TRUE,
-						988, 50,
-						2, 948);
+				cairo_rectangle(cr, 988, 50, 2, 948);
+				cairo_fill(cr);
 
-				nfui_nfobject_gc_unref(gc);
+				nfui_nfobject_release_cr(cr);
 			}
 			break;
 

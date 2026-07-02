@@ -13,35 +13,27 @@ static void nftable_draw_outline(NFTABLE *ntb);
 
 static void nftable_draw_outline(NFTABLE *ntb)
 {
-	GdkDrawable *drawable;
+	cairo_t *cr;
 	GdkColor line_color = UX_COLOR(392);
-	GdkGC *line_gc;
 	gint pos_x, pos_y, size_w, size_h;
 	gint gap = 0;
 	gint i;
 
 
-	drawable = nfui_nfobject_get_window((NFOBJECT*)ntb);
-	line_gc = nfui_nfobject_get_gc((NFOBJECT*)ntb);
-	gdk_gc_set_rgb_fg_color(line_gc, &line_color);
+	cr = nfui_nfobject_get_cr((NFOBJECT*)ntb);
+	cairo_set_source_rgb(cr, line_color.red / 65535.0, line_color.green / 65535.0, line_color.blue / 65535.0);
 
-	gdk_gc_set_line_attributes(line_gc,
-							1,
-							GDK_LINE_SOLID,
-							GDK_CAP_NOT_LAST,
-							GDK_JOIN_BEVEL);
+	cairo_set_line_width(cr, 1);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_BEVEL);
 
 	nfui_nfobject_get_offset((NFOBJECT*)ntb, &pos_x, &pos_y);
 	size_w = ((NFOBJECT*)ntb)->width;
 	size_h = ((NFOBJECT*)ntb)->height;
 
-	/* outline */
-	gdk_draw_rectangle(drawable,
-			line_gc,
-			FALSE,
-			pos_x - 1, pos_y - 1,
-			size_w + 2, size_h + 2);
-
+	/* outline -- line width 1 (odd) -> +0.5 pixel-center correction */
+	cairo_rectangle(cr, pos_x - 1 + 0.5, pos_y - 1 + 0.5, size_w + 1, size_h + 1);
+	cairo_stroke(cr);
 
 	/* inline */
 	for(i=0; i<(ntb->cols - 1); i++) {
@@ -49,29 +41,23 @@ static void nftable_draw_outline(NFTABLE *ntb)
 
 		if(i > 0) gap += ntb->col_space;
 
-		gdk_draw_line(drawable,
-				line_gc,
-				pos_x + gap, 
-				pos_y,
-				pos_x + gap, 
-				(pos_y + size_h));
+		cairo_move_to(cr, pos_x + gap + 0.5, pos_y + 0.5);
+		cairo_line_to(cr, pos_x + gap + 0.5, pos_y + size_h + 0.5);
+		cairo_stroke(cr);
 	}
-	
-	gap = 0;	
+
+	gap = 0;
 	for(i=0; i<(ntb->rows - 1); i++) {
 		gap += ntb->cell_height;
 
 		if(i > 0) gap += ntb->row_space;
 
-		gdk_draw_line(drawable,
-				line_gc,
-				pos_x, 
-				pos_y + gap,
-				pos_x + size_w, 
-				pos_y + gap);
+		cairo_move_to(cr, pos_x + 0.5, pos_y + gap + 0.5);
+		cairo_line_to(cr, pos_x + size_w + 0.5, pos_y + gap + 0.5);
+		cairo_stroke(cr);
 	}
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 static gboolean nftable_event_handler(NFTABLE *ntb, GdkEvent *event, gpointer data)

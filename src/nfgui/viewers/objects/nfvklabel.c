@@ -25,36 +25,33 @@
 static void nfvklabel_draw_outlines(NFOBJECT *obj, gint color_idx)
 {
     NFVKLABEL* nfvklabel;
-    GdkDrawable *drawable = NULL;
-    GdkGC *line_gc;
+    cairo_t *cr;
+    GdkColor *color;
     guint pos_x, pos_y;
     gint line_gap;
 
-    drawable = nfui_nfobject_get_window(obj);
-
     /* outline */
-    line_gc = nfui_nfobject_get_gc(obj);
-    gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(color_idx));
+    cr = nfui_nfobject_get_cr(obj);
 
-    gdk_gc_set_line_attributes(line_gc,
-            VKLABEL_LINE_BORDER,
-            GDK_LINE_SOLID,
-            GDK_CAP_NOT_LAST,
-            GDK_JOIN_MITER);
+    color = &UX_COLOR(color_idx);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+    cairo_set_line_width(cr, VKLABEL_LINE_BORDER);
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+    cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
     nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
     line_gap = VKLABEL_LINE_BORDER - 1;
 
-    gdk_draw_rectangle(drawable,
-                    line_gc,
-                    FALSE,
+    /* VKLABEL_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+    cairo_rectangle(cr,
                     pos_x + line_gap,
                     pos_y + line_gap,
                     obj->width - (line_gap * 2),
                     obj->height - (line_gap * 2));
-                    
-    nfui_nfobject_gc_unref(line_gc);
+    cairo_stroke(cr);
 
+    nfui_nfobject_release_cr(cr);
 }
 
 static gint _check_drag_section(NFVKLABEL *nfvklabel, gint row, gint *cursor_dsc, gint *cursor_dec)
@@ -319,18 +316,18 @@ static gint _get_drag_section_param(NFVKLABEL *nfvklabel, gint row, gint *sectio
 static gint _set_drag_section(NFVKLABEL *nfvklabel, gint row, gint section_pos_x, gint section_pos_w, gint section_state)
 {
     GdkDrawable *drawable = NULL;
-    GdkGC *gc;
+    cairo_t *cr;
+    GdkColor *color;
 
     gint bg_col_idx, fg_col_idx;
     gint off_x, off_y;
     gint str_len;
     gint cursor_dsc, cursor_dec;
     gint i;
-    
+
     gchar strTemp[NFVKLABEL_MAX_STRING_SIZE];
 
     drawable = nfui_nfobject_get_window((NFOBJECT*)nfvklabel);
-    gc = nfui_nfobject_get_gc((NFOBJECT*)nfvklabel);
     nfui_nfobject_get_offset((NFOBJECT*)nfvklabel, &off_x, &off_y);
 
     if (section_state == VK_SECTION_DRAW)
@@ -394,36 +391,36 @@ static gint _set_drag_section(NFVKLABEL *nfvklabel, gint row, gint section_pos_x
         off_y += nfvklabel->row_h*2;
     }
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-    gdk_draw_rectangle(drawable,
-                    gc,
-                    TRUE,
+    cr = nfui_nfobject_get_cr((NFOBJECT*)nfvklabel);
+    color = &UX_COLOR(bg_col_idx);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    cairo_rectangle(cr,
                     section_pos_x,
                     off_y+3,
                     section_pos_w,
                     nfvklabel->row_h-6);
+    cairo_fill(cr);
+    nfui_nfobject_release_cr(cr);
 
-    nfutil_draw_short_text_eng_vk(NULL, 
-                                NULL, 
-                                (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), 
-                                drawable, 
-								gc,
-                                strTemp, 
-                                0, 
-                                section_pos_x, 
-                                off_y, 
-                                section_pos_w, 
-                                nfvklabel->row_h, 
-                                nfvklabel->pango_font, 
-                                &UX_COLOR(fg_col_idx), 
-                                NULL, 
-                                nfvklabel->align, 
-                                0, 
-                                0, 
-                                nfvklabel->spacing_type );      
+    nfutil_draw_short_text_eng_vk(NULL,
+                                NULL,
+                                (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))),
+                                drawable,
+								NULL,
+                                strTemp,
+                                0,
+                                section_pos_x,
+                                off_y,
+                                section_pos_w,
+                                nfvklabel->row_h,
+                                nfvklabel->pango_font,
+                                &UX_COLOR(fg_col_idx),
+                                NULL,
+                                nfvklabel->align,
+                                0,
+                                0,
+                                nfvklabel->spacing_type );
 
-    nfui_nfobject_gc_unref(gc);     
-    
     return 1;
 }
 
@@ -656,7 +653,8 @@ static void _get_cursor_param(NFVKLABEL *nfvklabel, gint *cursor_pos_x, gint *cu
 static void _set_cursor(NFVKLABEL *nfvklabel, gint cursor_pos_x, gint cursor_pos_w)
 {
     GdkDrawable *drawable = NULL;
-    GdkGC *gc;
+    cairo_t *cr;
+    GdkColor *color;
 
     gint bg_col_idx, fg_col_idx;
     gint off_x, off_y;
@@ -665,8 +663,7 @@ static void _set_cursor(NFVKLABEL *nfvklabel, gint cursor_pos_x, gint cursor_pos
     gchar strTemp[NFVKLABEL_MAX_STRING_SIZE];
 
     drawable = nfui_nfobject_get_window((NFOBJECT*)nfvklabel);
-    gc = nfui_nfobject_get_gc((NFOBJECT*)nfvklabel);
-    
+
     nfui_nfobject_get_offset((NFOBJECT*)nfvklabel, &off_x, &off_y);
 
     memset(strTemp, 0x00, sizeof(strTemp));
@@ -695,14 +692,16 @@ static void _set_cursor(NFVKLABEL *nfvklabel, gint cursor_pos_x, gint cursor_pos
         fg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)nfvklabel, NFOBJECT_STATE_NORMAL);
     }
 
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-    gdk_draw_rectangle(drawable,
-                    gc,
-                    TRUE,
+    cr = nfui_nfobject_get_cr((NFOBJECT*)nfvklabel);
+    color = &UX_COLOR(bg_col_idx);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    cairo_rectangle(cr,
                     cursor_pos_x,
                     off_y+3,
                     cursor_pos_w,
                     nfvklabel->row_h-6);
+    cairo_fill(cr);
+    nfui_nfobject_release_cr(cr);
 
     if (str_len > cursor_cc)
     {
@@ -719,26 +718,24 @@ static void _set_cursor(NFVKLABEL *nfvklabel, gint cursor_pos_x, gint cursor_pos
 #endif
     }
 
-    nfutil_draw_short_text_eng_vk(NULL, 
-                                NULL, 
-                                (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), 
-                                drawable, 
-								gc,
-                                strTemp, 
-                                0, 
-                                cursor_pos_x, 
-                                off_y, 
-                                cursor_pos_w, 
-                                nfvklabel->row_h, 
-                                nfvklabel->pango_font, 
-                                &UX_COLOR(fg_col_idx), 
-                                NULL, 
-                                nfvklabel->align, 
-                                0, 
-                                0, 
-                                nfvklabel->spacing_type );      
-                                
-    nfui_nfobject_gc_unref(gc);                                 
+    nfutil_draw_short_text_eng_vk(NULL,
+                                NULL,
+                                (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))),
+                                drawable,
+								NULL,
+                                strTemp,
+                                0,
+                                cursor_pos_x,
+                                off_y,
+                                cursor_pos_w,
+                                nfvklabel->row_h,
+                                nfvklabel->pango_font,
+                                &UX_COLOR(fg_col_idx),
+                                NULL,
+                                nfvklabel->align,
+                                0,
+                                0,
+                                nfvklabel->spacing_type );
 }
 
 static gboolean _draw_cursor_display(gpointer data)
@@ -1149,23 +1146,27 @@ static gint _lineup_vklabel(NFVKLABEL *nfvklabel)
 static void _display_row1_label(NFVKLABEL *nfvklabel)
 {
     GdkDrawable *drawable;
-    GdkGC *gc;
+    cairo_t *cr;
+    GdkColor *color;
     gchar strTemp[NFVKLABEL_MAX_STRING_SIZE];
     gint bg_col_idx, fg_col_idx;
     gint str_len;
     guint left, top;
-    gint i;     
+    gint i;
 
     drawable = nfui_nfobject_get_window((NFOBJECT*)nfvklabel);
-    gc = nfui_nfobject_get_gc((NFOBJECT*)nfvklabel);
 
     bg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)nfvklabel, NFOBJECT_STATE_NORMAL);
     fg_col_idx = nfvklabel->fg_color_idx;
 
     nfui_nfobject_get_offset((NFOBJECT*)nfvklabel, &left, &top);
-    
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-    gdk_draw_rectangle(drawable, gc, TRUE, left, top, nfvklabel->object.width, nfvklabel->row_h);
+
+    cr = nfui_nfobject_get_cr((NFOBJECT*)nfvklabel);
+    color = &UX_COLOR(bg_col_idx);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    cairo_rectangle(cr, left, top, nfvklabel->object.width, nfvklabel->row_h);
+    cairo_fill(cr);
+    nfui_nfobject_release_cr(cr);
 
 	str_len = _strlen(nfvklabel->row1_label);
 
@@ -1176,55 +1177,57 @@ static void _display_row1_label(NFVKLABEL *nfvklabel)
         if(nfvklabel->invisible)
         {
             for(i = 0; i < str_len; i++)
-                strTemp[i] = '*';       
+                strTemp[i] = '*';
         }
         else
             strcpy(strTemp, nfvklabel->row1_label);
 
-        nfutil_draw_short_text_eng_vk(NULL, 
-                                    NULL, 
-                                    (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), 
-                                    drawable, 
-									gc,
-                                    strTemp, 
-                                    0, 
-                                    left, 
-                                    top, 
-                                    nfvklabel->object.width, 
-                                    nfvklabel->row_h, 
-                                    nfvklabel->pango_font, 
-                                    &UX_COLOR(fg_col_idx), 
-                                    NULL, 
-                                    nfvklabel->align, 
-                                    nfvklabel->margin, 
-                                    0, 
+        nfutil_draw_short_text_eng_vk(NULL,
+                                    NULL,
+                                    (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))),
+                                    drawable,
+									NULL,
+                                    strTemp,
+                                    0,
+                                    left,
+                                    top,
+                                    nfvklabel->object.width,
+                                    nfvklabel->row_h,
+                                    nfvklabel->pango_font,
+                                    &UX_COLOR(fg_col_idx),
+                                    NULL,
+                                    nfvklabel->align,
+                                    nfvklabel->margin,
+                                    0,
                                     nfvklabel->spacing_type );
     }
-
-    nfui_nfobject_gc_unref(gc);
 }
 
 static void _display_row2_label(NFVKLABEL *nfvklabel)
 {
     GdkDrawable *drawable;
-    GdkGC *gc;
+    cairo_t *cr;
+    GdkColor *color;
     gchar strTemp[NFVKLABEL_MAX_STRING_SIZE];
     gint bg_col_idx, fg_col_idx;
     gint str_len;
     guint left, top;
-    gint i;     
+    gint i;
 
     drawable = nfui_nfobject_get_window((NFOBJECT*)nfvklabel);
-    gc = nfui_nfobject_get_gc((NFOBJECT*)nfvklabel);
 
     bg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)nfvklabel, NFOBJECT_STATE_NORMAL);
     fg_col_idx = nfvklabel->fg_color_idx;
 
     nfui_nfobject_get_offset((NFOBJECT*)nfvklabel, &left, &top);
     top += nfvklabel->row_h;
-    
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-    gdk_draw_rectangle(drawable, gc, TRUE, left, top, nfvklabel->object.width, nfvklabel->row_h);
+
+    cr = nfui_nfobject_get_cr((NFOBJECT*)nfvklabel);
+    color = &UX_COLOR(bg_col_idx);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    cairo_rectangle(cr, left, top, nfvklabel->object.width, nfvklabel->row_h);
+    cairo_fill(cr);
+    nfui_nfobject_release_cr(cr);
 
 	str_len = _strlen(nfvklabel->row2_label);
 
@@ -1235,55 +1238,57 @@ static void _display_row2_label(NFVKLABEL *nfvklabel)
         if(nfvklabel->invisible)
         {
             for(i = 0; i < str_len; i++)
-                strTemp[i] = '*';       
+                strTemp[i] = '*';
         }
         else
             strcpy(strTemp, nfvklabel->row2_label);
 
-        nfutil_draw_short_text_eng_vk(NULL, 
-                                    NULL, 
-                                    (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), 
-                                    drawable, 
-									gc,
-                                    strTemp, 
-                                    0, 
-                                    left, 
-                                    top, 
-                                    nfvklabel->object.width, 
-                                    nfvklabel->row_h, 
-                                    nfvklabel->pango_font, 
-                                    &UX_COLOR(fg_col_idx), 
-                                    NULL, 
-                                    nfvklabel->align, 
-                                    nfvklabel->margin, 
-                                    0, 
+        nfutil_draw_short_text_eng_vk(NULL,
+                                    NULL,
+                                    (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))),
+                                    drawable,
+									NULL,
+                                    strTemp,
+                                    0,
+                                    left,
+                                    top,
+                                    nfvklabel->object.width,
+                                    nfvklabel->row_h,
+                                    nfvklabel->pango_font,
+                                    &UX_COLOR(fg_col_idx),
+                                    NULL,
+                                    nfvklabel->align,
+                                    nfvklabel->margin,
+                                    0,
                                     nfvklabel->spacing_type );
     }
-
-    nfui_nfobject_gc_unref(gc);
 }
 
 static void _display_row3_label(NFVKLABEL *nfvklabel)
 {
     GdkDrawable *drawable;
-    GdkGC *gc;
+    cairo_t *cr;
+    GdkColor *color;
     gchar strTemp[NFVKLABEL_MAX_STRING_SIZE];
     gint bg_col_idx, fg_col_idx;
     gint str_len;
     guint left, top;
-    gint i;     
+    gint i;
 
     drawable = nfui_nfobject_get_window((NFOBJECT*)nfvklabel);
-    gc = nfui_nfobject_get_gc((NFOBJECT*)nfvklabel);
 
     bg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)nfvklabel, NFOBJECT_STATE_NORMAL);
     fg_col_idx = nfvklabel->fg_color_idx;
 
     nfui_nfobject_get_offset((NFOBJECT*)nfvklabel, &left, &top);
     top += nfvklabel->row_h*2;
-    
-    gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-    gdk_draw_rectangle(drawable, gc, TRUE, left, top, nfvklabel->object.width, nfvklabel->row_h);
+
+    cr = nfui_nfobject_get_cr((NFOBJECT*)nfvklabel);
+    color = &UX_COLOR(bg_col_idx);
+    cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+    cairo_rectangle(cr, left, top, nfvklabel->object.width, nfvklabel->row_h);
+    cairo_fill(cr);
+    nfui_nfobject_release_cr(cr);
 
 	str_len = _strlen(nfvklabel->row3_label);
 
@@ -1299,27 +1304,25 @@ static void _display_row3_label(NFVKLABEL *nfvklabel)
         else
             strcpy(strTemp, nfvklabel->row3_label);
 
-        nfutil_draw_short_text_eng_vk(NULL, 
-                                    NULL, 
-                                    (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), 
-                                    drawable, 
-									gc,
-                                    strTemp, 
-                                    0, 
-                                    left, 
-                                    top, 
-                                    nfvklabel->object.width, 
-                                    nfvklabel->row_h, 
-                                    nfvklabel->pango_font, 
-                                    &UX_COLOR(fg_col_idx), 
-                                    NULL, 
-                                    nfvklabel->align, 
-                                    nfvklabel->margin, 
-                                    0, 
+        nfutil_draw_short_text_eng_vk(NULL,
+                                    NULL,
+                                    (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))),
+                                    drawable,
+									NULL,
+                                    strTemp,
+                                    0,
+                                    left,
+                                    top,
+                                    nfvklabel->object.width,
+                                    nfvklabel->row_h,
+                                    nfvklabel->pango_font,
+                                    &UX_COLOR(fg_col_idx),
+                                    NULL,
+                                    nfvklabel->align,
+                                    nfvklabel->margin,
+                                    0,
                                     nfvklabel->spacing_type );
     }
-
-    nfui_nfobject_gc_unref(gc);
 }
 
 static gint _move_cusor_cc(NFVKLABEL *nfvklabel, VK_MOVE_E move)

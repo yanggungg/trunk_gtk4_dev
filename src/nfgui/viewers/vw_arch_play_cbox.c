@@ -447,19 +447,15 @@ static gboolean _ctl_box_fixed1_event_handler(NFOBJECT *obj, GdkEvent *event, gp
 		case GDK_EXPOSE:
 		{
 			gchar name[32];
-			GdkGC *gc;
 			GdkDrawable *drawable;
-			
-			g_sprintf(name, "MKB_IMG_PB_CB_BG_01_%d", CTL_MAIN_BOX_SIZE_W);			
-			
+
+			g_sprintf(name, "MKB_IMG_PB_CB_BG_01_%d", CTL_MAIN_BOX_SIZE_W);
+
 			nf_ui_create_image_button_method(name, CTL_MAIN_BOX_SIZE_W, IMG_PLAY_FULL_BG_01_01, IMG_PLAY_FULL_BG_01_02, IMG_PLAY_FULL_BG_01_03);
 
 			drawable = nfui_nfobject_get_window((NFOBJECT*)obj);
-			gc = gdk_gc_new(drawable);
 
-			nfutil_draw_image(drawable, gc, name, obj->x, obj->y, -1, -1, NFALIGN_LEFT, 0);
-
-	 		nfui_nfobject_gc_unref(gc);			
+			nfutil_draw_image(drawable, NULL, name, obj->x, obj->y, -1, -1, NFALIGN_LEFT, 0);
 		}
 		
 		break;

@@ -11,41 +11,40 @@
 
 static void nfimglabel_draw_outlines(NFOBJECT* obj)
 {
-	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(146));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			IMGLABEL_BORDER_SIZE,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(146);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, IMGLABEL_BORDER_SIZE);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = IMGLABEL_BORDER_SIZE - 1;
 
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* IMGLABEL_BORDER_SIZE is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 static void nfimglabel_erase_outlines(NFOBJECT* obj)
 {
 	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 	gint c_idx;
@@ -57,33 +56,32 @@ static void nfimglabel_erase_outlines(NFOBJECT* obj)
 	c_idx = obj->bg_color[NFOBJECT_STATE_NORMAL];
 	if(c_idx < 0) return;
 
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(c_idx));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			IMGLABEL_BORDER_SIZE,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(c_idx);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, IMGLABEL_BORDER_SIZE);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = IMGLABEL_BORDER_SIZE - 1;
 
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* IMGLABEL_BORDER_SIZE is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(line_gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 static gboolean nfimglabel_event_handler(NFIMGLABEL *nfimglabel, GdkEvent *event, gpointer data)
 {
 	GdkDrawable *drawable;
-	GdkGC *gc;
 
 	switch(event->type)
 	{
@@ -95,7 +93,6 @@ static gboolean nfimglabel_event_handler(NFIMGLABEL *nfimglabel, GdkEvent *event
 			gchar key_temp[NFIMGLABEL_CASHING_KEY_SIZE];
 
 			drawable = nfui_nfobject_get_window((NFOBJECT*)nfimglabel);
-			gc = nfui_nfobject_get_gc((NFOBJECT*)nfimglabel);
 
 			if(nfimglabel->use_cashing)
 			{
@@ -137,53 +134,51 @@ static gboolean nfimglabel_event_handler(NFIMGLABEL *nfimglabel, GdkEvent *event
 				nfui_get_pixbuf_size(nfimglabel->pixbuf, &pm_w, &pm_h);
 
 			
-				nfutil_draw_pixbuf(drawable, gc, nfimglabel->pixbuf, left, top, nfimglabel->object.width, nfimglabel->object.height, NFALIGN_LEFT, 2);
+				nfutil_draw_pixbuf(drawable, NULL, nfimglabel->pixbuf, left, top, nfimglabel->object.width, nfimglabel->object.height, NFALIGN_LEFT, 2);
 
 				if(nfimglabel->use_strip)
 				{
 					if(nfui_nfobject_is_supported_multi_lang(nfimglabel))
-						nfutil_draw_short_text(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, nfimglabel->valid_cnt, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, nfimglabel->valid_cnt, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
 					else
-						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, nfimglabel->valid_cnt, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, nfimglabel->valid_cnt, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
 				}
 				else
 				{
 					if(nfui_nfobject_is_supported_multi_lang(nfimglabel))
-						nfutil_draw_short_text(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, 0, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, 0, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
 					else
-						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, 0, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, 0, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_LEFT, 4, nfimglabel->shadow, NORMAL_SPACING);
 					//nfutil_draw_text_with_pango(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, left+pm_w+4, top, nfimglabel->object.width, nfimglabel->object.height,  nfimglabel->pango_font, &colors[nfimglabel->fg_color_idx], NFALIGN_LEFT, 0);
 				}
 			}
 			else
 			{
-				nfutil_draw_pixbuf(drawable, gc, nfimglabel->pixbuf, left, top, nfimglabel->object.width, nfimglabel->object.height, NFALIGN_CENTER_LEFT, 2);
+				nfutil_draw_pixbuf(drawable, NULL, nfimglabel->pixbuf, left, top, nfimglabel->object.width, nfimglabel->object.height, NFALIGN_CENTER_LEFT, 2);
 
 				if(nfimglabel->use_strip)
 				{
 					if(nfui_nfobject_is_supported_multi_lang(nfimglabel))
-						nfutil_draw_short_text(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, nfimglabel->valid_cnt, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, nfimglabel->valid_cnt, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
 					else
-						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, nfimglabel->valid_cnt, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, nfimglabel->valid_cnt, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
 				}
 				else
 				{
 					if(nfui_nfobject_is_supported_multi_lang(nfimglabel))
-						nfutil_draw_short_text(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, 0, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, 0, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
 					else
-						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, 0, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
+						nfutil_draw_short_text_eng(key, NULL, NULL, drawable, NULL, nfimglabel->strLabel, 0, left, top, nfimglabel->object.width, nfimglabel->object.height, nfimglabel->pango_font, &UX_COLOR(nfimglabel->fg_color_idx), NULL, NFALIGN_CENTER_RIGHT, 4, nfimglabel->shadow, NORMAL_SPACING);
 					//nfutil_draw_text_with_pango(key, NULL, NULL, drawable, gc, nfimglabel->strLabel, left, top, nfimglabel->object.width, nfimglabel->object.height,  nfimglabel->pango_font, &colors[nfimglabel->fg_color_idx], NFALIGN_CENTER_RIGHT, 0);
 				}
 			}
 
 			if(nfimglabel->draw_outline) {
-				if(nfimglabel->object.kfocus == NFOBJECT_FOCUS) 
+				if(nfimglabel->object.kfocus == NFOBJECT_FOCUS)
 					nfimglabel_draw_outlines((NFOBJECT*)nfimglabel);
 				else
 					nfimglabel_erase_outlines((NFOBJECT*)nfimglabel);
 			}
-		
-			nfui_nfobject_gc_unref(gc);
 		}
 		break;
 

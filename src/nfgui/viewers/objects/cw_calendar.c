@@ -79,8 +79,8 @@ static int _get_rec_info(CWCALENDAR *cwwidget)
 
 static void _prvDrawBorder(CWCALENDAR *cwwidget)
 {
-	GdkDrawable* drawable;
-	GdkGC *gc;
+	cairo_t *cr;
+	GdkColor *color;
 
 	guint left, top;
 	guint width, height;
@@ -89,25 +89,30 @@ static void _prvDrawBorder(CWCALENDAR *cwwidget)
 	width = CWCLD(cwwidget)->w_width+1;
 	height = CWCLD(cwwidget)->w_height+1;
 
-	drawable = nfui_nfobject_get_window((NFOBJECT*)cwwidget);
-	gc = nfui_nfobject_get_gc((NFOBJECT*)cwwidget);
+	cr = nfui_nfobject_get_cr((NFOBJECT*)cwwidget);
 
 	if (cwwidget->object.grab_kfocus)
-		gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(623));
-	else if(cwwidget->object.kfocus == NFOBJECT_FOCUS) 
-		gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(622));
+		color = &UX_COLOR(623);
+	else if(cwwidget->object.kfocus == NFOBJECT_FOCUS)
+		color = &UX_COLOR(622);
 	else
-		gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(605));
+		color = &UX_COLOR(605);
 
-	gdk_draw_rectangle(drawable, gc, TRUE, left-BORDER_SIZE, top-BORDER_SIZE, width+BORDER_SIZE*2, BORDER_SIZE);
-	gdk_draw_rectangle(drawable, gc, TRUE, left-BORDER_SIZE, top-BORDER_SIZE, BORDER_SIZE, height+BORDER_SIZE*2);
-	gdk_draw_rectangle(drawable, gc, TRUE, left-BORDER_SIZE, top+height, width+BORDER_SIZE*2, BORDER_SIZE);
-	gdk_draw_rectangle(drawable, gc, TRUE, left+width, top-BORDER_SIZE, BORDER_SIZE, height+BORDER_SIZE*2);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
 
-	nfui_nfobject_gc_unref(gc);
+	cairo_rectangle(cr, left-BORDER_SIZE, top-BORDER_SIZE, width+BORDER_SIZE*2, BORDER_SIZE);
+	cairo_fill(cr);
+	cairo_rectangle(cr, left-BORDER_SIZE, top-BORDER_SIZE, BORDER_SIZE, height+BORDER_SIZE*2);
+	cairo_fill(cr);
+	cairo_rectangle(cr, left-BORDER_SIZE, top+height, width+BORDER_SIZE*2, BORDER_SIZE);
+	cairo_fill(cr);
+	cairo_rectangle(cr, left+width, top-BORDER_SIZE, BORDER_SIZE, height+BORDER_SIZE*2);
+	cairo_fill(cr);
+
+	nfui_nfobject_release_cr(cr);
 }
 
-static void _draw_days(CWCALENDAR *cwwidget, cairo_t *cr, GdkGC *gc, GdkDrawable *drawable)
+static void _draw_days(CWCALENDAR *cwwidget, cairo_t *cr, GdkDrawable *drawable)
 {
 	int i, j;
 	guint x, y;
@@ -213,7 +218,6 @@ static void _draw_days(CWCALENDAR *cwwidget, cairo_t *cr, GdkGC *gc, GdkDrawable
 		sprintf(text, "%d", i);
 
         color = UX_COLOR(font_color);
-		gdk_gc_set_rgb_fg_color(gc, &color);		
 		nfutil_draw_text_with_pango(NULL, NULL, NULL, drawable, NULL, text,
 							xpos, ypos-cwwidget->col_height, cwwidget->col_width, cwwidget->col_height, 
 							nffont_get_pango_font(NFFONT_MINI_NORMAL_4), &color, NFALIGN_CENTER, 0);
@@ -236,43 +240,43 @@ static void _draw_calendar_paint(CWCALENDAR *cwwidget)
 {
 	GdkDrawable *drawable;
 	cairo_t *cr;
-	GdkGC *gc;
+	GdkColor *color;
 	guint x, y;
 
 	nfui_nfobject_get_offset((NFOBJECT*)cwwidget, &x, &y);
-	
-	drawable = nfui_nfobject_get_window((NFOBJECT*)cwwidget);
-	cr = gdk_cairo_create( drawable );
-	gc = nfui_nfobject_get_gc((NFOBJECT*)cwwidget);
-	
-	gdk_gc_set_rgb_fg_color(GDK_GC(gc), &UX_COLOR(616));
-	gdk_draw_rectangle(drawable, gc, TRUE,
-							x, y, 
-							CWCLD(cwwidget)->w_width, CWCLD(cwwidget)->w_height);
 
-	gdk_gc_set_rgb_fg_color(GDK_GC(gc), &UX_COLOR(608));
-	
+	drawable = nfui_nfobject_get_window((NFOBJECT*)cwwidget);
+	cr = nfui_nfobject_get_cr((NFOBJECT*)cwwidget);
+
+	color = &UX_COLOR(616);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+	cairo_rectangle(cr, x, y, CWCLD(cwwidget)->w_width, CWCLD(cwwidget)->w_height);
+	cairo_fill(cr);
+
+	color = &UX_COLOR(608);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+	/* GDK's default (unset) GC line width draws a 1px hairline (odd) -> +0.5 pixel-center correction */
+	cairo_set_line_width(cr, 1);
+
 	int i, values = 0;
 	for( i = 0 ; i < 7 ; i++, values += (cwwidget->col_height) )
 	{
-		gdk_draw_line(drawable, gc, 
-				x, y + values, 
-				x + CWCLD(cwwidget)->w_width, y + values);
-	} 
+		cairo_move_to(cr, x + 0.5, y + values + 0.5);
+		cairo_line_to(cr, x + CWCLD(cwwidget)->w_width + 0.5, y + values + 0.5);
+		cairo_stroke(cr);
+	}
 
 	values = 0;
 	for( i = 0 ; i < 8 ; i++, values += (cwwidget->col_width) )
 	{
-
-		gdk_draw_line(drawable, gc, 
-				x + values, y, 
-				x + values, y + CWCLD(cwwidget)->w_height);		
+		cairo_move_to(cr, x + values + 0.5, y + 0.5);
+		cairo_line_to(cr, x + values + 0.5, y + CWCLD(cwwidget)->w_height + 0.5);
+		cairo_stroke(cr);
 	}
-	
-	_draw_days(cwwidget, cr, gc, drawable);
-	
-	nfui_nfobject_gc_unref(gc);
-	cairo_destroy (cr);
+
+	_draw_days(cwwidget, cr, drawable);
+
+	nfui_nfobject_release_cr(cr);
 }
 
 static gint _flip_over_page(CWCALENDAR *cwwidget, guint year, guint month)

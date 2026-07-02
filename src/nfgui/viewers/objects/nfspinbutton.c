@@ -28,7 +28,6 @@ static void prvDownButtonProc(NFSPINBUTTON *spin, gboolean event_send);
 
 
 static gboolean nfspinbutton_event_handler(NFSPINBUTTON *spin, GdkEvent *event, gpointer data);
-static void nfspinbutton_set_bg_gc(NFSPINBUTTON *spin);
 static void nfspinbutton_set_child_position(NFSPINBUTTON *spin);
 static void nfspinbutton_draw_bg(NFSPINBUTTON *spin);
 static gboolean nfspinbutton_label_cb(NFOBJECT *label, GdkEvent *event, gpointer data);
@@ -283,25 +282,6 @@ static gboolean repeat_key_proc(gpointer data)
 	return FALSE;
 }
 
-static void nfspinbutton_set_bg_gc(NFSPINBUTTON *spin)
-{
-	GdkDrawable *drawable = NULL;
-	GdkRectangle rect;
-
-	g_return_if_fail(spin != NULL);
-
-	drawable = nfui_nfobject_get_window((NFOBJECT*)spin);
-
-	if(drawable) {
-		spin->bg_gc = gdk_gc_new(drawable);
-		nfui_nfobject_get_clip_rect(spin, &rect);
-		gdk_gc_set_clip_rectangle(spin->bg_gc, &rect);
-		gdk_gc_set_rgb_fg_color(spin->bg_gc, &UX_COLOR(spin->spin_fixed.object.bg_color[NFOBJECT_STATE_NORMAL]));
-	}else
-		g_warning("%s : spin button drawable is NULL.", __FUNCTION__);
-}
-
-
 static void nfspinbutton_set_child_position(NFSPINBUTTON *spin)
 {
 	guint w, h;
@@ -353,8 +333,9 @@ static void nfspinbutton_change_child_position(NFSPINBUTTON *spin)
 static void nfspinbutton_draw_bg(NFSPINBUTTON *spin)
 {
 	GdkDrawable *drawable = NULL;
+	cairo_t *cr;
+	GdkColor *color;
 	guint px, py;
-	GdkRectangle rect;
 
 	g_return_if_fail(spin != NULL);
 
@@ -364,18 +345,21 @@ static void nfspinbutton_draw_bg(NFSPINBUTTON *spin)
 	drawable = nfui_nfobject_get_window((NFOBJECT*)spin);
 	nfui_nfobject_get_offset((NFOBJECT*)spin, &px, &py);
 
-	nfui_nfobject_get_clip_rect((NFOBJECT*)spin, &rect);
-	gdk_gc_set_clip_rectangle(spin->bg_gc, &rect);	
-
 	if(drawable)
 	{
-		gdk_draw_rectangle(drawable,
-			spin->bg_gc,
-			TRUE,
+		cr = nfui_nfobject_get_cr((NFOBJECT*)spin);
+		color = &UX_COLOR(spin->spin_fixed.object.bg_color[NFOBJECT_STATE_NORMAL]);
+		cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+		cairo_rectangle(cr,
 			(gint)px,
 			(gint)py,
 			(gint)(spin->spin_fixed.object.width - spin->up_btn->width),
 			(gint)spin->spin_fixed.object.height);
+		cairo_fill(cr);
+
+		nfui_nfobject_release_cr(cr);
+		spin->bg_initialized = TRUE;
 	}
 	else
 	{
@@ -384,48 +368,47 @@ static void nfspinbutton_draw_bg(NFSPINBUTTON *spin)
 		return;
 	}
 
-	if(spin->spin_fixed.object.kfocus == NFOBJECT_FOCUS && spin->draw_outline) 
+	if(spin->spin_fixed.object.kfocus == NFOBJECT_FOCUS && spin->draw_outline)
 		nfspin_draw_outlines((NFOBJECT*)spin);
 }
 
 static void nfspin_draw_outlines(NFOBJECT *obj)
 {
 	NFSPINBUTTON *spin;
-	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 	gint line_width;
-
-	drawable = nfui_nfobject_get_window(obj);
+	gint rect_x, rect_y, rect_w, rect_h;
 
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
+	cr = nfui_nfobject_get_cr(obj);
 
 	if(nfui_is_focus_at_child(obj))
-		gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(185));
+		color = &UX_COLOR(185);
 	else
-		gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(184));
+		color = &UX_COLOR(184);
 
-	gdk_gc_set_line_attributes(line_gc,
-			SPIN_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, SPIN_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = SPIN_LINE_BORDER - 1;
 	line_width = obj->width - NF_SPINBUTTON(obj)->up_btn->width;
 
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
-					pos_x + line_gap,
-					pos_y + line_gap,
-					line_width - (line_gap * 2),
-					obj->height - (line_gap * 2));
+	rect_x = pos_x + line_gap;
+	rect_y = pos_y + line_gap;
+	rect_w = line_width - (line_gap * 2);
+	rect_h = obj->height - (line_gap * 2);
 
-	nfui_nfobject_gc_unref(line_gc);
+	cairo_rectangle(cr, rect_x, rect_y, rect_w, rect_h);
+	cairo_stroke(cr);
+
+	nfui_nfobject_release_cr(cr);
 }
 
 static void prvUpButtonProc(NFSPINBUTTON *spin, gboolean event_send)
@@ -653,12 +636,7 @@ static gboolean nfspinbutton_event_handler(NFSPINBUTTON *spin, GdkEvent *event, 
 
 	switch(event->type) {
 		case GDK_EXPOSE:
-			if(!spin->bg_gc) {
-				nfspinbutton_set_bg_gc(spin);
-			}
-
-			if(spin->bg_gc) 
-				nfspinbutton_draw_bg(spin);
+			nfspinbutton_draw_bg(spin);
 
 			if(spin->spacing_type != NORMAL_SPACING)
 			{
@@ -714,9 +692,6 @@ static gboolean nfspinbutton_event_handler(NFSPINBUTTON *spin, GdkEvent *event, 
 					g_source_remove(spin->mrepeat_src);
 					spin->mrepeat_src = 0;
 				}
-
-				if(spin->bg_gc)
-					g_object_unref(spin->bg_gc);
 
 				if(spin->data)
 				{	
@@ -1434,7 +1409,7 @@ gboolean nfui_spin_button_set_text(NFSPINBUTTON *spin, gchar* text)
 		return FALSE;
 	}
 
-	if(!spin->bg_gc) {
+	if(!spin->bg_initialized) {
 		g_warning("can't set the text before drawing spin-button");
 		return FALSE;
 	}

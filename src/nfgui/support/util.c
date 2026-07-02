@@ -36,8 +36,43 @@ void nfutil_nfrect_set(nfrect* rtRect, guint x, guint y, guint width, guint heig
 }
 
 
+/* cairo replacement for gdk_draw_pixbuf(drawable, gc, pbuf, src_x, src_y, dst_x, dst_y, w, h, GDK_RGB_DITHER_NONE, 0, 0).
+ * gdk_cairo_set_source_pixbuf() only takes one offset for the whole pixbuf-as-pattern, so a
+ * non-zero src_x/src_y crop has to be folded into that single offset and the paint clipped to
+ * the destination rect -- this is the one real 1:1 API mismatch in the whole draw_pixbuf family. */
+static void nfutil_cairo_paint_pixbuf(GdkDrawable *drawable, GdkPixbuf *pbuf, gint src_x, gint src_y, gint dst_x, gint dst_y, gint w, gint h)
+{
+	cairo_t *cr = gdk_cairo_create(drawable);
+	gdk_cairo_set_source_pixbuf(cr, pbuf, dst_x - src_x, dst_y - src_y);
+	cairo_rectangle(cr, dst_x, dst_y, w, h);
+	cairo_clip(cr);
+	cairo_paint(cr);
+	cairo_destroy(cr);
+}
+
+/* cairo replacement for gdk_gc_set_rgb_fg_color(gc, color) / gdk_pango_renderer_set_override_color.
+ * GdkColor channels are 0-65535, cairo wants doubles in [0,1] -- always go through this helper
+ * instead of dividing inline at a call site (a missed /65535.0 is a silent "colors look wrong"
+ * bug that a build never catches). */
+static void nfutil_cairo_set_source_color(cairo_t *cr, const GdkColor *color)
+{
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+}
+
+/* cairo replacement for pango_renderer_draw_layout(renderer, layout, px, py) as used with the old
+ * GdkPangoRenderer, where px/py are Pango-unit offsets from an origin set via a PangoContext
+ * matrix translation (pango_matrix_translate). cairo has no such context-level transform hookup
+ * for pango_cairo_show_layout(), so the translation is folded directly into the move_to instead --
+ * mathematically identical for a pure translation (no rotation/scale was ever used here). */
+static void nfutil_cairo_show_layout_at(cairo_t *cr, PangoLayout *layout, gdouble origin_x, gdouble origin_y, gint px, gint py)
+{
+	cairo_move_to(cr, origin_x + px / (gdouble)PANGO_SCALE, origin_y + py / (gdouble)PANGO_SCALE);
+	pango_cairo_show_layout(cr, layout);
+}
+
 void nfutil_draw_pixbuf(GdkDrawable *drawable, GdkGC *gc, GdkPixbuf *pbuf, gint x, gint y, gint w, gint h, nfalign_type halign, guint margin)
 {
+	(void)gc;
 	gint pbuf_w, pbuf_h;
 	gint dest_x, dest_y;
 	gint draw_w, draw_h;
@@ -85,11 +120,12 @@ void nfutil_draw_pixbuf(GdkDrawable *drawable, GdkGC *gc, GdkPixbuf *pbuf, gint 
 	}
 #endif	
 
-  	gdk_draw_pixbuf(drawable, gc, pbuf, 0, 0, dest_x, dest_y, draw_w, draw_h, GDK_RGB_DITHER_NONE, 0, 0);
+  	nfutil_cairo_paint_pixbuf(drawable, pbuf, 0, 0, dest_x, dest_y, draw_w, draw_h);
 }
 
 void nfutil_draw_image_no_cache(GdkDrawable *drawable, GdkGC *gc, const gchar *path, gint x, gint y, gint w, gint h, nfalign_type halign, guint margin)
 {
+	(void)gc;
 	GdkPixbuf *pbuf = NULL;
 	gint pbuf_w, pbuf_h;
 	gint dest_x, dest_y;
@@ -126,12 +162,13 @@ void nfutil_draw_image_no_cache(GdkDrawable *drawable, GdkGC *gc, const gchar *p
 	}
 
 
- 	gdk_draw_pixbuf(drawable, gc, pbuf, 0, 0, dest_x, dest_y, draw_w, draw_h, GDK_RGB_DITHER_NONE, 0, 0);
+ 	nfutil_cairo_paint_pixbuf(drawable, pbuf, 0, 0, dest_x, dest_y, draw_w, draw_h);
 	g_object_unref(pbuf);
 }
 
 void nfutil_draw_image(GdkDrawable *drawable, GdkGC *gc, const gchar *path, gint x, gint y, gint w, gint h, nfalign_type halign, guint margin)
 {
+	(void)gc;
 	GdkPixbuf *pbuf = NULL;
 	gint pbuf_w, pbuf_h;
 	gint dest_x, dest_y;
@@ -203,19 +240,20 @@ else {
 	}
 }
 #else
- 	gdk_draw_pixbuf(drawable, gc, pbuf, 0, 0, dest_x, dest_y, draw_w, draw_h, GDK_RGB_DITHER_NONE, 0, 0);
+ 	nfutil_cairo_paint_pixbuf(drawable, pbuf, 0, 0, dest_x, dest_y, draw_w, draw_h);
 #endif
 
 }
 
 void nfutil_draw_image2(GdkDrawable *drawable, GdkGC *gc, const gchar *path, gint src_x, gint src_y, gint dst_x, gint dst_y, gint width, gint height)
 {
+	(void)gc;
 	GdkPixbuf *pbuf = NULL;
 
 	pbuf = nfui_get_image_from_file(path, NULL);
 	if(!pbuf)	return;
 
- 	gdk_draw_pixbuf(drawable, gc, pbuf, src_x, src_y, dst_x, dst_y, width, height, GDK_RGB_DITHER_NONE, 0, 0);
+ 	nfutil_cairo_paint_pixbuf(drawable, pbuf, src_x, src_y, dst_x, dst_y, width, height);
 }
 
 struct LAYOUTSIZE {
@@ -229,8 +267,6 @@ static GHashTable* pango_hash_table = NULL;
 static void prvDrawTextWithPango(gint conv, const gchar *key, GdkPixbuf *bgimg, GdkColor *bgcol, GdkDrawable *drawable, GdkGC* gc,  const gchar* str, gint valid_cnt, gint x, gint y, gint w, gint h, const gchar *font, GdkColor *font_color, GdkColor *out_color, nfalign_type halign, guint margin, gint shadow, nfutil_pango_spacing_type spacing_type)
 {
 	GdkScreen *screen;
-	PangoRenderer *renderer;
-	PangoMatrix matrix = PANGO_MATRIX_INIT;
 	PangoContext *context;
 	PangoLayout *layout;
 	PangoFontDescription *desc;
@@ -254,7 +290,7 @@ static void prvDrawTextWithPango(gint conv, const gchar *key, GdkPixbuf *bgimg, 
 
 	GdkDrawable *pDrawable = NULL;
 	GdkPixmap *pango_pbuf = NULL;
-	GdkGC *pGc = NULL;
+	cairo_t *cr = NULL;
 	struct LAYOUTSIZE *lsize = NULL;
 
 	if(str == NULL || strlen(str) == 0)
@@ -262,12 +298,12 @@ static void prvDrawTextWithPango(gint conv, const gchar *key, GdkPixbuf *bgimg, 
 
 	if(key)
 	{
-		
+
 //		if(pango_hash_table == NULL)
 //		{
 //			pango_hash_table = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 //		}
-		
+
 //		memset(strHashKey, 0, sizeof(strHashKey));
 //		g_sprintf(strHashKey, "%s_%s_%d_%d%d_%s_#%x%x%x_%d_%d_%d", key, str, valid_cnt, w, h, font, font_color->red, font_color->green, font_color->blue, halign, margin, shadow);
 
@@ -282,7 +318,7 @@ static void prvDrawTextWithPango(gint conv, const gchar *key, GdkPixbuf *bgimg, 
 
 //		pango_pbuf = gdk_pixmap_new(drawable, w, h, -1);
 //		pGc = gdk_gc_new(pango_pbuf);
-		pGc = gdk_gc_new(drawable);
+		cr = gdk_cairo_create(drawable);
 
 //		pDrawable = (GdkDrawable*)pango_pbuf;
 		pDrawable = (GdkDrawable*)drawable;
@@ -295,14 +331,14 @@ ny = y;
 	else
 	{
 		pDrawable = drawable;
-		pGc = gdk_gc_new(drawable);
+		cr = gdk_cairo_create(drawable);
 		nx = x;
 		ny = y;
 	}
 
 	if(bgimg)
 	{
-		gdk_draw_pixbuf(pDrawable, pGc, bgimg, 0, 0, nx, ny, w, h, GDK_RGB_DITHER_NONE, 0, 0);
+		nfutil_cairo_paint_pixbuf(pDrawable, bgimg, 0, 0, nx, ny, w, h);
 	}
 	else {
 /*		if(bgcol)
@@ -341,18 +377,13 @@ ny = y;
 		strTemp[k++] = '.';
 		strTemp[k++] = '.';
 		strTemp[k++] = '.';
-		
+
 		strip_str = strTemp;
 	}
 
 	screen = gdk_drawable_get_screen(drawable);
-	renderer = gdk_pango_renderer_get_default(screen);
-
-	gdk_pango_renderer_set_drawable(GDK_PANGO_RENDERER(renderer), pDrawable);
-	gdk_pango_renderer_set_gc(GDK_PANGO_RENDERER(renderer), pGc);
 
 	context = gdk_pango_context_get_for_screen(screen);
-gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 
 	layout = pango_layout_new(context);
 
@@ -360,13 +391,13 @@ gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 		pango_layout_set_spacing(layout, (-1)*PANGO_SCALE);
 	//else
 	//	pango_layout_set_spacing(layout, (-4)*PANGO_SCALE);
-	
+
 	desc = pango_font_description_from_string(font);
 	pango_layout_set_font_description(layout, desc);
 
 	if(spacing_type != NORMAL_SPACING)
 	{
-		attrs = pango_layout_get_attributes(layout); 
+		attrs = pango_layout_get_attributes(layout);
 		if(attrs == NULL)
 		{
 			attrs = pango_attr_list_new();
@@ -385,7 +416,7 @@ gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 
 	///////////////////////////////////////////////////////////////////////////////////////
 	if(bgcol) {
-		attrs = pango_layout_get_attributes(layout); 
+		attrs = pango_layout_get_attributes(layout);
 		if(attrs == NULL)
 		{
 			attrs = pango_attr_list_new();
@@ -401,14 +432,10 @@ gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 		}
 	}
 	///////////////////////////////////////////////////////////////////////////////////////
-	
+
 
 	pango_layout_set_text(layout, strip_str, -1);
 
-	pango_matrix_translate(&matrix, (float)(nx+w/2), (float)(ny+h/2));
-	pango_context_set_matrix(context, &matrix);
-
-	pango_layout_context_changed(layout);
 	pango_layout_get_size(layout, &lw, &lh);
 	pango_layout_get_pixel_size(layout, &pw, &ph);
 
@@ -430,27 +457,24 @@ gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 		temp = PANGO_SCALE;
 
 		if(out_color)
-			gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, out_color);
+			nfutil_cairo_set_source_color(cr, out_color);
 		else
-			gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, &UX_COLOR(308));
-		pango_renderer_draw_layout(renderer, layout, left-temp, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top+temp);
-		pango_renderer_draw_layout(renderer, layout, left-temp, top+temp);
-		pango_renderer_draw_layout(renderer, layout, left-temp, top);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top);
-		pango_renderer_draw_layout(renderer, layout, left, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left, top+temp);
+			nfutil_cairo_set_source_color(cr, &UX_COLOR(308));
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top+temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top+temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top+temp);
 	}
 
-	gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, font_color);
+	nfutil_cairo_set_source_color(cr, font_color);
 
-	pango_renderer_draw_layout(renderer, layout, left, top);
+	nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top);
 
-	pango_font_description_free(desc);	// just moved here  
-	gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, NULL);
-	gdk_pango_renderer_set_drawable(GDK_PANGO_RENDERER(renderer), NULL);
-	gdk_pango_renderer_set_gc(GDK_PANGO_RENDERER(renderer), NULL);
+	pango_font_description_free(desc);	// just moved here
 
 	if(attrs)
 		pango_attr_list_unref(attrs);
@@ -458,10 +482,10 @@ gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 	g_object_unref(layout);
 	g_object_unref(context);
 
-	g_object_unref(pGc);
-	pGc = NULL;
+	cairo_destroy(cr);
+	cr = NULL;
 
-// skshin	
+// skshin
 #if 0
 	if(pango_pbuf)
 	{
@@ -504,8 +528,6 @@ gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg, GdkColor *bgcol, GdkDrawable *drawable, GdkGC* gc,  const gchar* str, gint valid_cnt, gint x, gint y, gint w, gint h, const gchar *font, GdkColor *font_color, GdkColor *out_color, nfalign_type halign, guint margin, gint shadow, nfutil_pango_spacing_type spacing_type)
 {
 	GdkScreen *screen;
-	PangoRenderer *renderer;
-	PangoMatrix matrix = PANGO_MATRIX_INIT;
 	PangoContext *context;
 	PangoLayout *layout;
 	PangoFontDescription *desc;
@@ -529,7 +551,7 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 
 	GdkDrawable *pDrawable = NULL;
 	GdkPixmap *pango_pbuf = NULL;
-	GdkGC *pGc = NULL;
+	cairo_t *cr = NULL;
 	struct LAYOUTSIZE *lsize = NULL;
 
 	if(str == NULL || strlen(str) == 0)
@@ -537,12 +559,12 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 
 	if(key)
 	{
-		
+
 		if(pango_hash_table == NULL)
 		{
 			pango_hash_table = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 		}
-		
+
 		memset(strHashKey, 0, sizeof(strHashKey));
 		g_sprintf(strHashKey, "%s_%s_%d_%d%d_%s_#%x%x%x_%d_%d_%d", key, str, valid_cnt, w, h, font, font_color->red, font_color->green, font_color->blue, halign, margin, shadow);
 
@@ -554,25 +576,25 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 			return;
 		}
 
-		pGc = gdk_gc_new(drawable);
+		cr = gdk_cairo_create(drawable);
 
 		pDrawable = (GdkDrawable*)drawable;
 
 		nx = x;
 		ny = y;
-		
+
 	}
 	else
 	{
 		pDrawable = drawable;
-		pGc = gdk_gc_new(drawable);
+		cr = gdk_cairo_create(drawable);
 		nx = x;
 		ny = y;
 	}
 
 	if(bgimg)
 	{
-		gdk_draw_pixbuf(pDrawable, pGc, bgimg, 0, 0, nx, ny, w, h, GDK_RGB_DITHER_NONE, 0, 0);
+		nfutil_cairo_paint_pixbuf(pDrawable, bgimg, 0, 0, nx, ny, w, h);
 	}
 	else {
 /*		if(bgcol)
@@ -609,18 +631,13 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 			else
 				strTemp[i] = utf_str[utf_str_output_pos++];
 		}
-		
+
 		strip_str = strTemp;
 	}
 
 	screen = gdk_drawable_get_screen(drawable);
-	renderer = gdk_pango_renderer_get_default(screen);
-
-	gdk_pango_renderer_set_drawable(GDK_PANGO_RENDERER(renderer), pDrawable);
-	gdk_pango_renderer_set_gc(GDK_PANGO_RENDERER(renderer), pGc);
 
 	context = gdk_pango_context_get_for_screen(screen);
-	gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 
 	layout = pango_layout_new(context);
 
@@ -628,14 +645,14 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 		pango_layout_set_spacing(layout, (-1)*PANGO_SCALE);
 	//else
 	//	pango_layout_set_spacing(layout, (-4)*PANGO_SCALE);
-	
+
 	desc = pango_font_description_from_string(font);
 
 	pango_layout_set_font_description(layout, desc);
 
 	if(spacing_type != NORMAL_SPACING)
 	{
-		attrs = pango_layout_get_attributes(layout); 
+		attrs = pango_layout_get_attributes(layout);
 		if(attrs == NULL)
 		{
 			attrs = pango_attr_list_new();
@@ -653,10 +670,6 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 
 	pango_layout_set_text(layout, strip_str, -1);
 
-	pango_matrix_translate(&matrix, (float)(nx+w/2), (float)(ny+h/2));
-	pango_context_set_matrix(context, &matrix);
-
-	pango_layout_context_changed(layout);
 	pango_layout_get_size(layout, &lw, &lh);
 	pango_layout_get_pixel_size(layout, &pw, &ph);
 
@@ -674,23 +687,23 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 	{
 		left = (-(w/2) + margin) * PANGO_SCALE;
 	}
-	else if(halign == NFALIGN_CENTER_LEFT)	
+	else if(halign == NFALIGN_CENTER_LEFT)
 	{
 		left = (nx+w/2-margin)*PANGO_SCALE - lw;
 	}
-	else if(halign == NFALIGN_CENTER_RIGHT)	
+	else if(halign == NFALIGN_CENTER_RIGHT)
 	{
 		left = margin*PANGO_SCALE;
 	}
 	else if(halign == NFALIGN_CENTER_DOWN)
 	{
-		left = -(lw/2); top = -lh + (((h/2-margin)) * PANGO_SCALE); 
+		left = -(lw/2); top = -lh + (((h/2-margin)) * PANGO_SCALE);
 	} //wiggls - otmii
 	else if(halign == NFALIGN_LEFT_UP)
 	{
-		left = (-(w/2) + margin) * PANGO_SCALE; top = (-(h/2) * PANGO_SCALE); 
+		left = (-(w/2) + margin) * PANGO_SCALE; top = (-(h/2) * PANGO_SCALE);
 	}
-	else 
+	else
 	{
 		//printf(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ELSE \n");
 		left = -(lw/2);
@@ -703,36 +716,32 @@ static void prvDrawTextWithPangoVk(gint conv, const gchar *key, GdkPixbuf *bgimg
 		temp = PANGO_SCALE;
 
 		if(out_color)
-			gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, out_color);
+			nfutil_cairo_set_source_color(cr, out_color);
 		else
-			gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, &UX_COLOR(308));
-		pango_renderer_draw_layout(renderer, layout, left-temp, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top+temp);
-		pango_renderer_draw_layout(renderer, layout, left-temp, top+temp);
-		pango_renderer_draw_layout(renderer, layout, left-temp, top);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top);
-		pango_renderer_draw_layout(renderer, layout, left, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left, top+temp);
+			nfutil_cairo_set_source_color(cr, &UX_COLOR(308));
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top+temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top+temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top+temp);
 	}
 
-	gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, font_color);
+	nfutil_cairo_set_source_color(cr, font_color);
 
-	pango_renderer_draw_layout(renderer, layout, left, top);
+	nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top);
 
-	pango_font_description_free(desc);	// just moved here  
-	gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, NULL);
-	gdk_pango_renderer_set_drawable(GDK_PANGO_RENDERER(renderer), NULL);
-	gdk_pango_renderer_set_gc(GDK_PANGO_RENDERER(renderer), NULL);
-
+	pango_font_description_free(desc);	// just moved here
 
 	g_object_unref(layout);
 	g_object_unref(context);
 
-	g_object_unref(pGc);
-	pGc = NULL;
+	cairo_destroy(cr);
+	cr = NULL;
 
-// skshin	
+// skshin
 #if 0
 	if(pango_pbuf)
 	{
@@ -814,8 +823,6 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
                                         gint shadow, nfutil_pango_spacing_type spacing_type)
 {
 	GdkScreen *screen;
-	PangoRenderer *renderer;
-	PangoMatrix matrix = PANGO_MATRIX_INIT;
 	PangoContext *context;
 	PangoLayout *layout;
 	PangoFontDescription *desc;
@@ -835,7 +842,7 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 
 	GdkDrawable *pDrawable = NULL;
 	GdkPixmap *pango_pbuf = NULL;
-	GdkGC *pGc = NULL;
+	cairo_t *cr = NULL;
 	struct LAYOUTSIZE *lsize = NULL;
 
 	if(str == NULL || strlen(str) == 0)
@@ -847,7 +854,7 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 		{
 			pango_hash_table = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, g_free);
 		}
-		
+
 		memset(strHashKey, 0, sizeof(strHashKey));
 		g_sprintf(strHashKey, "%s_%s_%d%d_%s_#%x%x%x_%d_%d_%d", key, str, w, h, font, font_color->red, font_color->green, font_color->blue, halign, margin, shadow);
 
@@ -862,7 +869,7 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 
 //		pango_pbuf = gdk_pixmap_new(drawable, w, h, -1);
 //		pGc = gdk_gc_new(pango_pbuf);
-		pGc = gdk_gc_new(drawable);
+		cr = gdk_cairo_create(drawable);
 
 		pDrawable = (GdkDrawable*)drawable;
 //		pDrawable = (GdkDrawable*)pango_pbuf;
@@ -874,16 +881,16 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 	else
 	{
 		pDrawable = drawable;
-		pGc = gdk_gc_new(drawable);
+		cr = gdk_cairo_create(drawable);
 		nx = x;
 		ny = y;
 	}
-	
+
 
 	if(bgimg)
 	{
 		//gdk_draw_drawable(pDrawable, pGc, bgimg, 0, 0, nx, ny, w, h);
-		gdk_draw_pixbuf(pDrawable, pGc, bgimg, 0, 0, nx, ny, w, h, GDK_RGB_DITHER_NORMAL, 0, 0);
+		nfutil_cairo_paint_pixbuf(pDrawable, bgimg, 0, 0, nx, ny, w, h);
 	}
 	else {
 /*		if(bgcol)
@@ -899,25 +906,20 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 		p = lookup_string(str);
 
 	screen = gdk_drawable_get_screen(drawable);
-	renderer = gdk_pango_renderer_get_default(screen);
-
-	gdk_pango_renderer_set_drawable(GDK_PANGO_RENDERER(renderer), pDrawable);
-	gdk_pango_renderer_set_gc(GDK_PANGO_RENDERER(renderer), pGc);
 
 	context = gdk_pango_context_get_for_screen(screen);
-	gdk_pango_context_set_colormap(context, gdk_rgb_get_colormap());
 
 	layout = pango_layout_new(context);
 
 
 
-	// added hmkong 
+	// added hmkong
 	//pango_layout_set_spacing(layout, (-4)*PANGO_SCALE);
 
 	desc = pango_font_description_from_string(font);
 	pango_layout_set_font_description(layout, desc);
 
-  attrs = pango_layout_get_attributes(layout); 
+  attrs = pango_layout_get_attributes(layout);
   if(attrs == NULL)
   {
     attrs = pango_attr_list_new();
@@ -940,12 +942,8 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 #if 1
 	if(p!=NULL)		pango_layout_set_text(layout, p, -1);
 	else 			pango_layout_set_text(layout, str, -1);
-#endif 
+#endif
 
-	pango_matrix_translate(&matrix, (float)(nx+w/2), (float)(ny+h/2));
-	pango_context_set_matrix(context, &matrix);
-
-	pango_layout_context_changed(layout);
 	pango_layout_get_size(layout, &lw, &lh);
 	pango_layout_get_pixel_size(layout, &pw, &ph);
 
@@ -966,24 +964,21 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 
 		temp = PANGO_SCALE;
 
-		gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, &UX_COLOR(308));
-		pango_renderer_draw_layout(renderer, layout, left-temp, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top+temp);
-		pango_renderer_draw_layout(renderer, layout, left-temp, top+temp);
-		pango_renderer_draw_layout(renderer, layout, left-temp, top);
-		pango_renderer_draw_layout(renderer, layout, left+temp, top);
-		pango_renderer_draw_layout(renderer, layout, left, top-temp);
-		pango_renderer_draw_layout(renderer, layout, left, top+temp);
+		nfutil_cairo_set_source_color(cr, &UX_COLOR(308));
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top+temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top+temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left-temp, top);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left+temp, top);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top-temp);
+		nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top+temp);
 	}
 
-	gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, font_color);
-	pango_renderer_draw_layout(renderer, layout, left, top);
+	nfutil_cairo_set_source_color(cr, font_color);
+	nfutil_cairo_show_layout_at(cr, layout, nx+w/2.0, ny+h/2.0, left, top);
 
-	pango_font_description_free(desc);	// just moved here  
-	gdk_pango_renderer_set_override_color(GDK_PANGO_RENDERER(renderer), PANGO_RENDER_PART_FOREGROUND, NULL);
-	gdk_pango_renderer_set_drawable(GDK_PANGO_RENDERER(renderer), NULL);
-	gdk_pango_renderer_set_gc(GDK_PANGO_RENDERER(renderer), NULL);
+	pango_font_description_free(desc);	// just moved here
 
 
 //////
@@ -1000,8 +995,8 @@ static void prvDrawTextWithPangoSpacing(gint conv, const gchar *key, GdkPixbuf *
 //attrs = NULL;
 
 
-	g_object_unref(pGc);
-	pGc = NULL;
+	cairo_destroy(cr);
+	cr = NULL;
 
 
 // skshin

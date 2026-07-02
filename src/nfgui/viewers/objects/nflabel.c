@@ -19,44 +19,43 @@
 static void nflabel_draw_outlines(NFOBJECT *obj)
 {
 	NFLABEL* nflabel;
-	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 
 	if (((NFLABEL *)obj)->style & NFSTY_NOOUTLINE) return;
 
-	drawable = nfui_nfobject_get_window(obj);
-
 	/* outline */
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(146));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			LABEL_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(146);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, LABEL_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = LABEL_LINE_BORDER - 1;
 
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* LABEL_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
-	nfui_nfobject_gc_unref(line_gc);
+	cairo_stroke(cr);
 
+	nfui_nfobject_release_cr(cr);
 }
 
 static void nflabel_erase_outlines(NFOBJECT *obj)
 {
 	NFLABEL* nflabel;
 	GdkDrawable *drawable = NULL;
-	GdkGC *line_gc;
+	cairo_t *cr;
+	GdkColor *color;
 	guint pos_x, pos_y;
 	gint line_gap;
 	gint c_idx;
@@ -70,33 +69,33 @@ static void nflabel_erase_outlines(NFOBJECT *obj)
 	c_idx = obj->bg_color[obj->status];
 	if(c_idx < 0) return;
 
-	line_gc = nfui_nfobject_get_gc(obj);
-	gdk_gc_set_rgb_fg_color(line_gc, &UX_COLOR(c_idx));
+	cr = nfui_nfobject_get_cr(obj);
 
-	gdk_gc_set_line_attributes(line_gc,
-			LABEL_LINE_BORDER,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	color = &UX_COLOR(c_idx);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
+
+	cairo_set_line_width(cr, LABEL_LINE_BORDER);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	nfui_nfobject_get_offset(obj, &pos_x, &pos_y);
 	line_gap = LABEL_LINE_BORDER - 1;
 
-	gdk_draw_rectangle(drawable,
-					line_gc,
-					FALSE,
+	/* LABEL_LINE_BORDER is even -> integer coordinates, no +0.5 pixel-center correction */
+	cairo_rectangle(cr,
 					pos_x + line_gap,
 					pos_y + line_gap,
 					obj->width - (line_gap * 2),
 					obj->height - (line_gap * 2));
-	nfui_nfobject_gc_unref(line_gc);
+	cairo_stroke(cr);
 
+	nfui_nfobject_release_cr(cr);
 }
 
 static gboolean nflabel_event_handler(NFLABEL *nflabel, GdkEvent *event, gpointer data)
 {
 	GdkDrawable *drawable;
-	GdkGC *gc;
+	cairo_t *cr = NULL;
 
 	switch(event->type)
 	{
@@ -104,10 +103,8 @@ static gboolean nflabel_event_handler(NFLABEL *nflabel, GdkEvent *event, gpointe
 			{
 				guint left, top;
 				gint height;
-				GdkPixmap *pm = NULL;
 				gint bg_col_idx;
 				gint fg_col_idx;
-				GdkGC *pm_gc;
 				gchar *key = NULL;
 				gchar key_temp[NFLABEL_CASHING_KEY_SIZE];
 				gchar *label_string=NULL;;
@@ -115,9 +112,6 @@ static gboolean nflabel_event_handler(NFLABEL *nflabel, GdkEvent *event, gpointe
 				gchar buffer_string[NFLABEL_MAX_STRING_SIZE];
 
 				drawable = nfui_nfobject_get_window((NFOBJECT*)nflabel);
-				pm = gdk_pixmap_new(drawable, nflabel->object.width, nflabel->object.height, -1);
-				gc = nfui_nfobject_get_gc((NFOBJECT*)nflabel);
-				pm_gc = gdk_gc_new(pm);
 
 				if(nfui_nfobject_is_disabled((NFOBJECT*)nflabel))
 				{
@@ -192,9 +186,9 @@ static gboolean nflabel_event_handler(NFLABEL *nflabel, GdkEvent *event, gpointe
 						guint char_w = 0, string_w = 0, max_char_cnt = 0, string_cnt = 0;
 						guint i = 0;
 
-						g_assert(GDK_IS_DRAWABLE(pm));
-						char_w = nfutil_string_width(0, pm, nflabel->pango_font, "@", NORMAL_SPACING);
-						string_w = nfutil_string_width(nfui_nfobject_is_supported_multi_lang(nflabel), pm, nflabel->pango_font, nflabel->strLabel, NORMAL_SPACING);
+						g_assert(GDK_IS_DRAWABLE(drawable));
+						char_w = nfutil_string_width(0, drawable, nflabel->pango_font, "@", NORMAL_SPACING);
+						string_w = nfutil_string_width(nfui_nfobject_is_supported_multi_lang(nflabel), drawable, nflabel->pango_font, nflabel->strLabel, NORMAL_SPACING);
 						max_char_cnt = (nflabel->object.width-nflabel->margin)/char_w;
 						string_cnt = strlen(nflabel->strLabel);
 
@@ -228,9 +222,14 @@ static gboolean nflabel_event_handler(NFLABEL *nflabel, GdkEvent *event, gpointe
 				{
 //					gdk_gc_set_rgb_fg_color(pm_gc, &colors[bg_col_idx]);
 //					gdk_draw_rectangle(pm, pm_gc, TRUE, 0, 0, nflabel->object.width, nflabel->object.height);
+					GdkColor *bg_color;
+
 					nfui_nfobject_get_offset((NFOBJECT*)nflabel, &left, &top);
-					gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
-					gdk_draw_rectangle(drawable, gc, TRUE, left, top, nflabel->object.width, nflabel->object.height);
+					cr = nfui_nfobject_get_cr((NFOBJECT*)nflabel);
+					bg_color = &UX_COLOR(bg_col_idx);
+					cairo_set_source_rgb(cr, bg_color->red / 65535.0, bg_color->green / 65535.0, bg_color->blue / 65535.0);
+					cairo_rectangle(cr, left, top, nflabel->object.width, nflabel->object.height);
+					cairo_fill(cr);
 				}
 #endif
 
@@ -266,25 +265,24 @@ static gboolean nflabel_event_handler(NFLABEL *nflabel, GdkEvent *event, gpointe
 
 
 			if(nflabel->is_vk)
-			{ 
+			{
 				if(nfui_nfobject_is_supported_multi_lang(nflabel))
-					nfutil_draw_short_text_vk(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, gc, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
+					nfutil_draw_short_text_vk(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, NULL, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
 				else
-					nfutil_draw_short_text_eng_vk(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, gc, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
+					nfutil_draw_short_text_eng_vk(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, NULL, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
 			}
 			else
 			{
 				if(nfui_nfobject_is_supported_multi_lang(nflabel))
-					nfutil_draw_short_text(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, gc, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
+					nfutil_draw_short_text(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, NULL, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
 				else
-					nfutil_draw_short_text_eng(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, gc, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
+					nfutil_draw_short_text_eng(key, NULL, (bg_col_idx < 0 ? NULL : (&UX_COLOR(bg_col_idx))), drawable, NULL, buffer_string, nflabel->valid_cnt, left, top, nflabel->object.width, height, nflabel->pango_font, &UX_COLOR(fg_col_idx), NULL, nflabel->align, nflabel->margin, nflabel->shadow, nflabel->spacing_type);
 			}
 
 
 //			gdk_draw_drawable(drawable, gc, pm, 0, 0, left, top, nflabel->object.width, nflabel->object.height);
-			nfui_nfobject_gc_unref(gc);
-			g_object_unref(pm_gc);
-			g_object_unref(pm);
+			if(cr)
+				nfui_nfobject_release_cr(cr);
 
 			if(nflabel->object.use_focus) {
 				if(nflabel->draw_outline) { 
@@ -840,11 +838,11 @@ void nfui_nflabel_set_fg_color(NFLABEL *nflabel, gint *fg_color)
 
 void nfui_nflabel_erase(NFLABEL *nflabel)
 {
-	GdkGC *gc;
-	GdkDrawable *drawable = NULL;
+	cairo_t *cr;
+	GdkColor *color;
 	gint bg_col_idx;
 	int left, top;
-	
+
 	if(nfui_nfobject_is_disabled((NFOBJECT*)nflabel))
 	{
 		bg_col_idx = ((NFOBJECT*)nflabel)->bg_color[NFOBJECT_STATE_DISABLE];
@@ -854,12 +852,13 @@ void nfui_nflabel_erase(NFLABEL *nflabel)
 		bg_col_idx = nfui_nfobject_get_bg_color((NFOBJECT*)nflabel, NFOBJECT_STATE_NORMAL);
 	}
 
-	gc = nfui_nfobject_get_gc((NFOBJECT*)nflabel);
-	drawable = nfui_nfobject_get_window((NFOBJECT*)nflabel);
-	gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(bg_col_idx));
+	cr = nfui_nfobject_get_cr((NFOBJECT*)nflabel);
+	color = &UX_COLOR(bg_col_idx);
+	cairo_set_source_rgb(cr, color->red / 65535.0, color->green / 65535.0, color->blue / 65535.0);
 
 	nfui_nfobject_get_offset((NFOBJECT*)nflabel, &left, &top);
-	gdk_draw_rectangle(drawable, gc, TRUE, left, top, nflabel->object.width, nflabel->object.height);
+	cairo_rectangle(cr, left, top, nflabel->object.width, nflabel->object.height);
+	cairo_fill(cr);
 
-	nfui_nfobject_gc_unref(gc);
+	nfui_nfobject_release_cr(cr);
 }

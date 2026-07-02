@@ -117,19 +117,16 @@ static guint16 art2_preserve_id[MAX_ROW];
 
 static void _change_outLine_list(gint row, gint color)
 {
-	static GdkGC *gc;
-	static GdkDrawable *drawable;
+	static cairo_t *cr;
 	gint i, obj_x, obj_y, obj_w, obj_h;
 	gint outline_w=0, outline_h=0;
+	GdkColor *outline_color;
 
-	drawable = nfui_nfobject_get_window((NFOBJECT*)listlbl_obj[row][0]);
-	gc = nfui_nfobject_get_gc(listlbl_obj[row][0]);
+	cr = nfui_nfobject_get_cr(listlbl_obj[row][0]);
 
-	gdk_gc_set_line_attributes(gc,
-			2,
-			GDK_LINE_SOLID,
-			GDK_CAP_NOT_LAST,
-			GDK_JOIN_MITER);
+	cairo_set_line_width(cr, 2);
+	cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
+	cairo_set_line_join(cr, CAIRO_LINE_JOIN_MITER);
 
 	for (i = 0; i < 5; i++)
 	{
@@ -143,10 +140,12 @@ static void _change_outLine_list(gint row, gint color)
 	outline_h = obj_h+2;
 
 	nfui_nfobject_get_offset(listlbl_obj[row][0], &obj_x, &obj_y);
-	gdk_gc_set_rgb_fg_color(gc, &UX_COLOR(color));
-	gdk_draw_rectangle (drawable, gc, FALSE, obj_x-1, obj_y-1, outline_w, outline_h);
+	outline_color = &UX_COLOR(color);
+	cairo_set_source_rgb(cr, outline_color->red / 65535.0, outline_color->green / 65535.0, outline_color->blue / 65535.0);
+	cairo_rectangle(cr, obj_x-1+0.5, obj_y-1+0.5, outline_w-1, outline_h-1);
+	cairo_stroke(cr);
 
-	nfui_nfobject_gc_unref(gc);
+	nfui_nfobject_release_cr(cr);
 }
 
 static gint _draw_selectLine(gint row)
